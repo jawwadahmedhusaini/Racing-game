@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-pages/
+dist-benchmark/
 .vite/
 test-results/
 playwright-report/
@@ -11,6 +12,7 @@ artifacts/*.zip
 
 # Generated screenshots and local archive checksums
 artifacts/*.png
+artifacts/phase0-captures/
 artifacts/SHA256SUMS.txt
 
 # Local asset evaluation and Python inspection tools

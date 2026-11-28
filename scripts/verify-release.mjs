@@ -17,7 +17,7 @@ try {
   expect(release.status()).toBe(200);expect((await release.json()).version).toBe(version);
   report.version=version;
   await expect(page.locator('.loading')).toHaveCount(0, { timeout: 60000 });
-  expect(await page.evaluate(() => '__apex' in window)).toBe(false);
+  expect(await page.evaluate(() => '__apex' in window || '__apexPerf' in window)).toBe(false);
   report.testApiAbsent = true;
   for (const [width, height] of [[1280, 800], [1600, 900], [844, 390], [390, 844]]) {
     await page.setViewportSize({ width, height });

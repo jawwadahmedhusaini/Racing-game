@@ -1,3 +1,13 @@
+# Phase 0 verification
+
+- ESLint, strict TypeScript, both normal/Pages production builds, 301 TypeScript tests and seven Python asset tests passed. The one-minute recording matched its pinned state hash, and the altered-input test changed the hash.
+- Six Chromium SwiftShader benchmark runs completed at desktop and mobile viewport profiles with the recorded replay hash and within their initial Harbor draw-call ceilings. The smoke test exercised the updated browser form, warm restart, budget check, JSON export, and save isolation. [Protocol and measurements](docs/phase0-baseline.md)
+- Five targeted Chromium workflows passed for the title, sprint completion and re-entry, career and settings persistence, tab locking, and blocked storage/audio. [Browser results](artifacts/phase0-browser.json)
+- The normal production build has 100 byte-identical web files compared with the published ZIP. The changed drive entry and bundle contain the save scaffolding. The renamed drive bundle grew from 169,674 to 170,468 bytes. The normal and Pages builds route separately from the benchmark.
+- Both locally generated ZIPs passed CRC. The hardware acceptance gate remains open for the GTX 1650 laptop and Pixel 7a.
+
+## Historical release evidence
+
 # APEX RUSH 3.2 preview verification
 
 - 293 unit tests passed, including sprint validation, timing, records, recovery, and BMW asset geometry.

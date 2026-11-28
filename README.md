@@ -113,6 +113,8 @@ Progress belongs to the current browser profile and origin. Clearing site data c
 
 ## Validation
 
+Run `npm run verify` for lint, strict build, unit, asset and Chromium tests. Use `npm run perf` for the desktop and mobile viewport matrix. The benchmark also runs in a device browser through its separate local server. [Phase 0 baseline and commands](docs/phase0-baseline.md) · [Architecture decisions](docs/architecture-decisions.md)
+
 ```sh
 npm test
 npm run test:e2e

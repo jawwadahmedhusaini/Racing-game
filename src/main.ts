@@ -17,7 +17,7 @@ import {RaceSimulation,NO_INPUT,type Controls} from './game/simulation';
 import {InputSystem} from './game/input';
 import {AudioSystem} from './game/audio';
 import {Effects} from './game/effects';
-import {loadSave,saveProgress,canDriveCar,buyCar,upgradeCar,SAVE_KEY} from './game/storage';
+import {freshSave,loadSave,saveProgress,canDriveCar,buyCar,upgradeCar,SAVE_KEY} from './game/storage';
 import {UI,type Result} from './ui/ui';
 import {logo} from './ui/icons';
 import {loadSurfaceAssets} from './game/materials';
@@ -27,6 +27,22 @@ import {abortable} from './game/preparation';
 import {RAMP,surfaceTilt} from './game/ramp';
 import {RaceCamera} from './game/camera';
 import {featuredRace,readRaceChoice,rememberRaceChoice} from './game/race-choice';
+import {createProfileProbe} from '../scripts/perf/probe';
+
+declare const __APEX_BENCHMARK__:boolean;
+const benchmark = __APEX_BENCHMARK__ ? readBenchmarkSettings() : null;
+function readBenchmarkSettings(){
+  const params=new URLSearchParams(location.search);
+  const quality=params.get('profile');
+  return quality==='low'||quality==='medium'||quality==='high'||quality==='ultra'
+    ? {quality,adaptiveResolution:params.get('adaptive')==='1'} as const : null;
+}
+function sessionSave(){
+  if(!benchmark)return loadSave(OPEN_GARAGE);
+  const save=freshSave();
+  Object.assign(save.settings,benchmark,{music:0,engine:0,effects:0});
+  return save;
+}
 
 const app=document.getElementById('app')!;
 const loading=app.querySelector<HTMLElement>('.loading')!;loading.innerHTML=`<span class="brand">${logo}<span>APEX<span class="brand-small">RUSH</span></span></span><div class="loading-bar"></div><p>Opening the garage…</p>`;app.append(loading);
@@ -37,7 +53,7 @@ class Game {
   private readonly systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
   vehicleRequest=0;vehicleLoading=false;vehicleStatus=document.createElement('output');
   preparation?:AbortController;pauseAfterLoad=false;loadMetrics:{totalMs:number;cancelled:boolean;stages:{label:string;elapsedSinceYieldMs:number}[]}={totalMs:0,cancelled:false,stages:[]};
-  ready:Promise<void>;graphicsLost=false;performanceDisplay=document.createElement('output');storageNotice=document.createElement('div');render:RenderSystem;ui:UI;input=new InputSystem();save=loadSave(OPEN_GARAGE);audio=new AudioSystem(this.save.settings);
+  ready:Promise<void>;graphicsLost=false;performanceDisplay=document.createElement('output');storageNotice=document.createElement('div');render:RenderSystem;ui:UI;input=new InputSystem();save=sessionSave();audio=new AudioSystem(this.save.settings);
   showroom=createShowroom();garageCar:CarModel;raceCars:CarModel[]=[];worlds=new Map<TrackId,{track:Track;world:World}>();
   simulation?:RaceSimulation;effects?:Effects;world?:World;paused=false;cameraMode=0;accumulator=0;lastTime=0;hudTime=0;
   manualClock=false;raceCamera=new RaceCamera();rotation=.0;dragging=false;dragX=0;cameraInitialized=false;result?:Result;lastCountdown=4;
@@ -68,12 +84,12 @@ class Game {
     window.addEventListener('blur',()=>{this.dragging=false;});
     this.render.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();this.graphicsLost=true;this.preparation?.abort();this.input.clear();this.audio.muted=true;if(this.simulation)this.pause();showFatal('Graphics interrupted','The browser lost its graphics connection. Reload to restart the game. Your last saved garage and completed races will be restored.');});
     document.addEventListener('visibilitychange',()=>{this.audio.muted=document.hidden||this.graphicsLost;if(document.hidden){this.audio.cancelPreview();this.audio.update(null,false);}if(document.hidden&&this.preparation)this.pauseAfterLoad=true;if(document.hidden&&this.ui.screen==='racing'&&!this.paused)this.pause();});window.addEventListener('blur',()=>{if(this.preparation)this.pauseAfterLoad=true;this.audio.cancelPreview();if(this.ui.screen==='racing'&&!this.paused)this.pause();else this.audio.update(null,false);});
-    window.addEventListener('storage',e=>{if(e.key===SAVE_KEY)this.saveConflict();});
+    if(!benchmark)window.addEventListener('storage',e=>{if(e.key===SAVE_KEY)this.saveConflict();});
     document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const modal=document.getElementById('modal');if(!modal)return;const elements=[...modal.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href]')];if(!elements.length)return;const first=elements[0],last=elements.at(-1)!;if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
     this.ready=Promise.all([this.render.ready,document.fonts.ready]).then(()=>{this.render.captureEnvironment(this.showroom.scene,new THREE.Vector3(0,1.2,0),[this.showroom.group]);loading.style.opacity='0';setTimeout(()=>loading.remove(),600);});
     requestAnimationFrame(t=>this.frame(t));
   }
-  persist(){const result=saveProgress(this.save);this.storageNotice.hidden=result!=='unavailable';if(result==='conflict')this.saveConflict();}
+  persist(){if(benchmark)return;const result=saveProgress(this.save);this.storageNotice.hidden=result!=='unavailable';if(result==='conflict')this.saveConflict();}
   saveConflict(){this.graphicsLost=true;this.input.clear();this.audio.muted=true;if(this.simulation)this.pause();showFatal('Progress changed in another tab','Reload to use the latest saved progress. This tab has stopped so it cannot overwrite your other session.');}
   cancelVehicleLoad(){this.vehicleRequest++;this.vehicleLoading=false;this.vehicleStatus.hidden=true;}
   async selectCar(index:number){
@@ -93,7 +109,7 @@ class Game {
     if(this.graphicsLost)return;
     if(this.vehicleLoading&&['paint','buy','upgrade','rev','race-select','featured-race','start','event'].includes(action)){this.ui.toast('Your car is still loading. Please wait a moment.');return;}
     if(this.preparation){if(action==='cancel-load'){this.preparation.abort();this.ui.loadProgress('Returning to race selection…',0);}return;}
-    if(action!=='setting')void this.audio.start().catch(()=>{});if(!['paint','setting'].includes(action))this.audio.tone(680,.05,.07);
+    if(!benchmark&&action!=='setting')void this.audio.start().catch(()=>{});if(!['paint','setting'].includes(action))this.audio.tone(680,.05,.07);
     switch(action){
       case 'orbit':this.revealedAt=-Infinity;this.rotation+=Number(value)*Math.PI/6;break;
       case 'vehicles':this.ui.vehicles();break;
@@ -185,10 +201,11 @@ class Game {
       await checkpoint('Ready at the starting line…',94);
       this.render.render(); // Upload textures and warm the first frame before starting the countdown.
       await checkpoint('Ready to race',100);
-      if(mode!=='career')rememberRaceChoice({track:trackId,mode});
+      if(!benchmark&&mode!=='career')rememberRaceChoice({track:trackId,mode});
       this.lastRace={track:trackId,mode,event};this.ui.hud(this.simulation);this.ui.updateHUD(this.simulation);
       // Keep keys deliberately pressed during loading; focus loss and pause still clear them.
       this.accumulator=0;this.lastTime=performance.now();this.render.governor.reset();
+      if(benchmark)this.manualClock=true;
       if(this.pauseAfterLoad||document.hidden)this.pause();
     }catch(error){
       this.loadMetrics.cancelled=controller.signal.aborted;
@@ -290,7 +307,9 @@ function showFatal(title:string,message:string){
   const retry=document.createElement('button');retry.className='primary';retry.textContent='RELOAD GAME';retry.onclick=()=>location.reload();fatal.append(heading,description,retry);app.append(fatal);retry.focus();
 }
 let startupStage='assets';
-try {if(!await claimPlaySession()){showFatal('The game is open in another tab','Close the other APEX RUSH tab, then reload here. One active session protects your credits and race progress.');}else{await loadVehicleAsset(CARS.find(c=>c.id===loadSave(OPEN_GARAGE).selected)!);startupStage='graphics';game=new Game();await game.ready;}}
+try {if(!benchmark&&!await claimPlaySession()){showFatal('The game is open in another tab','Close the other APEX RUSH tab, then reload here. One active session protects your credits and race progress.');}else{await loadVehicleAsset(CARS.find(c=>c.id===sessionSave().selected)!);startupStage='graphics';game=new Game();await game.ready;
+  if(benchmark)Object.defineProperty(window,'__apexPerf',{value:createProfileProbe(game)});
+}}
 catch(error){console.error(error);showFatal(startupStage==='assets'?'Game files could not load':'Graphics could not start',startupStage==='assets'?'Check your connection, then reload to retry the download. If you are playing the ZIP, keep the web folder intact and run the included launcher.':'Use a current Chrome, Edge, Firefox or Safari browser with WebGL 2 and hardware acceleration enabled, then reload.');}
 
 // Development-only observability. Production builds do not expose test controls or progression cheats.

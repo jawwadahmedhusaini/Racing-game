@@ -3,14 +3,22 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import shutil
 import hashlib
+import json
 
 root=Path(__file__).resolve().parent.parent
+dist=root/'dist'
+source_version=json.loads((root/'package.json').read_text())['version']
+build_version=json.loads((dist/'version.json').read_text())['version']
+if build_version!=source_version:
+    raise SystemExit(f'Build is {build_version}, expected {source_version}. Run npm run build before packaging.')
+if (dist/'scripts'/'perf').exists():
+    raise SystemExit('The player ZIP requires the normal production build.')
 release=root/'artifacts'/'release'
 release.mkdir(parents=True, exist_ok=True)
 web=release/'web'
 if web.exists():
     shutil.rmtree(web)
-shutil.copytree(root/'dist',web)
+shutil.copytree(dist,web)
 for source in (root/'scripts'/'release').iterdir():
     if source.is_file():
         shutil.copy2(source,release/source.name)
@@ -19,12 +27,12 @@ with ZipFile(root/'artifacts'/'apex-rush-web.zip','w',ZIP_DEFLATED,compresslevel
         if file.is_file():
             archive.write(file,Path('APEX-RUSH')/file.relative_to(release))
 with ZipFile(root/'artifacts'/'apex-rush-source.zip','w',ZIP_DEFLATED,compresslevel=8) as archive:
-    for name in ['src','public','scripts','tests']:
+    for name in ['src','public','scripts','tests','docs','.github']:
         for file in sorted((root/name).rglob('*')):
             if file.is_file() and '__pycache__' not in file.parts:
                 archive.write(file,Path('Racing-game')/file.relative_to(root))
     for file in sorted(root.iterdir()):
-        if file.is_file() and (file.suffix in ['.md','.json','.ts','.html'] or file.name=='.gitignore'):
+        if file.is_file() and (file.suffix in ['.md','.json','.ts','.html','.mjs'] or file.name=='.gitignore'):
             archive.write(file,Path('Racing-game')/file.name)
     evidence = ['imported-art-release.json','imported-art-browser.json','imported-art-review.json','lf-garage.png','lf-mobile.png','imported-city-0.png','imported-city-850.png','imported-city-1270.png','imported-city-1780.png','next-asset-intake.json','neon-streaming-review.json','neon-review.json','streaming-garage.json','streaming-race.json','neon-0.png','neon-270.png','neon-1270.png','neon-1780.png','neon-2320.png','wall-before.txt','collision-review.json','wall-coast-browser.json','wall-city-browser.json','wall-coast-left.png','wall-coast-right.png','wall-city-left.png','wall-city-right.png','browser-rerun.json','ramp-before.txt','ramp-review.json','ramp-coast-browser.json','ramp-city-browser.json','ramp-coast-climb.png','ramp-coast-jump.png','ramp-city-climb.png','ramp-city-jump.png','audio-render.json','engine-demo.wav','bmw-garage.png','bmw-mobile.png','bmw-race.png','sound-contact-review.json','audit-review.json','asset-intake.json','solstice-browser.json','startup-baseline.json','startup-review.json','unit-results.json','browser-results.json','dependency-audit.json','performance.json','production-smoke.json','hosting-smoke.json','visual-review.json',
                 'garage-final.png','spectre-final.png','stratos-final.png','solstice-final.png','solstice-rear.png','solstice-mobile.png','garage-final.jpg','ultra-garage.png','race-loading.png','reverse-driving.png','coast-grid.png','city-grid.png','coast-start.png','coast-final.png','city-final.png','mobile-garage.png','mobile-race.png','results.png','production-race.png']
@@ -32,6 +40,10 @@ with ZipFile(root/'artifacts'/'apex-rush-source.zip','w',ZIP_DEFLATED,compressle
         file=root/'artifacts'/name
         if file.exists():
             archive.write(file,Path('Racing-game')/'artifacts'/name)
+    for name in ['phase0-performance.json','phase0-browser.json']:
+        report=root/'artifacts'/name
+        if report.is_file():
+            archive.write(report,Path('Racing-game')/report.relative_to(root))
 checksums=[]
 for name in ['apex-rush-web.zip','apex-rush-source.zip']:
     path=root/'artifacts'/name

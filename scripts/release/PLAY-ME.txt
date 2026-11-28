@@ -26,8 +26,7 @@ Release an empty boost to recharge.
 The bundled `web` directory is also ready for any static web host at its domain
 root. It must be served over HTTP/HTTPS; opening index.html directly does not
 load browser modules correctly. Share the hosted edition at:
-https://jawwadahmedhusaini.github.io/Racing-game/
-(The repository owner must enable GitHub Pages if it is not already active.)
+https://jawwadahmedhusaini.github.io/Racing-game/preview/
 
 Use a modern browser with WebGL 2 and hardware acceleration. Start with
 Medium or Low quality on slower hardware. Browser-local saved progress is tied
@@ -50,8 +49,9 @@ The countdown begins only after the first race frame is prepared.
 EDITABLE SOURCE AND TESTS
 This play ZIP contains the compiled game. The editable TypeScript project,
 asset-build scripts and automated tests are maintained separately:
-https://github.com/jawwadahmedhusaini/Racing-game
-Source ZIP: https://github.com/jawwadahmedhusaini/Racing-game/raw/refs/heads/main/downloads/APEX-RUSH-SOURCE.zip
+Published 3.2.0 baseline:
+https://github.com/jawwadahmedhusaini/Racing-game/tree/77c1bad3535cc18a52aca704b92761551843bd7c
+Source ZIP: https://github.com/jawwadahmedhusaini/Racing-game/archive/77c1bad3535cc18a52aca704b92761551843bd7c.zip
 
 2.4: SOLSTICE GT is a separately authored long-bonnet car, available for 2,500 credits.
 Settings > Reduced Camera Motion gives a steadier driving view.
@@ -76,3 +76,7 @@ ENGINE in the garage. Existing saves remain; handling records now use v5.
 2.7.0: LF GT community car (4,500 credits), separate body and wheel rig, race LOD,
        and four imported building designs in Neon Harbor. Existing progress stays.
        New art credits and sources: web/licenses/imported-art.json.
+
+3.0.0: Original Orion R starter, rebuilt Neon Harbor and separate city-v8 records.
+3.1.0: Open preview roster and Ferrari 575 GTC-derived Cavallo 575 GTC.
+3.2.0: Neon Harbor pit bay, updated BMW and a one-lap Sprint with six rivals.

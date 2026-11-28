@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.2.0 preview (2026-11-28)
+
+- Neon Harbor pit bay with vehicle and tuning sheets, updated BMW material and wheel detail, and an open roster.
+- One-lap Neon Harbor Sprint against six opponents, direct garage entry, separate records, and new braking and apex markers.
+
+## 3.1.0 preview
+
+- Open preview roster, dedicated studio garage, and the Ferrari 575 GTC-derived Cavallo 575 GTC.
+
+## 3.0.0 preview
+
+- Original Orion R starter, revised Neon Harbor circuit, and separate city-v8 records.
+
+## 2.7.0
+
+- LF GT and four artist-authored Harbor building designs. See [imported art notes](IMPORTED_ART_UPGRADE.md).
+
 ## 2.6.0 — Neon Harbor and demand-loaded cars (2026-10-27)
 
 - Redesigned the city into a 2.71 km port, downtown and elevated-road circuit; preserved Coast.

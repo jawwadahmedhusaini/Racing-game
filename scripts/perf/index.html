@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APEX RUSH Performance Benchmark</title>
+  <link rel="icon" href="../../favicon.svg">
+  <style>
+    :root { color-scheme: dark; font: 16px system-ui; background: #0a151e; color: #eef2f5; }
+    body { margin: 0; }
+    main { max-width: 42rem; padding: 1.5rem; margin: auto; }
+    form { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+    label { display: grid; gap: .4rem; }
+    input, select, button { font: inherit; padding: .45rem; }
+    iframe { position: fixed; inset: 0; border: 0; width: 100%; height: 100%; }
+    #status.running { position: fixed; z-index: 1; left: .5rem; top: .25rem; background: #0a151e; padding: .4rem; pointer-events: none; }
+    pre { max-height: 50vh; overflow: auto; padding: 1rem; background: #182b38; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>APEX RUSH performance benchmark</h1>
+    <p>Run in the foreground. Choose landscape on phones. For comparable cold results, clear this benchmark host’s cache first and record the network profile.</p>
+    <form>
+      <label>Graphics preset
+        <select name="quality">
+          <option>low</option><option>medium</option><option>high</option><option>ultra</option>
+        </select>
+      </label>
+      <label>Frames <input name="frames" type="number" min="2" max="24000" value="900" required></label>
+      <label>Adaptive resolution <input name="adaptive" type="checkbox"></label>
+      <button type="submit">Run benchmark</button>
+    </form>
+    <p id="status" role="status"></p>
+    <a id="download" hidden download="apex-performance.json">Download JSON report</a>
+    <pre id="results" hidden></pre>
+  </main>
+  <script type="module" src="./page.ts"></script>
+</body>
+</html>

@@ -1,30 +1,43 @@
 import {CARS,STARTER_CAR_ID,PIT_FEATURED_CAR_ID,type Quality,type Difficulty} from './content';
+import {inspectVersionedSave} from './save-migrations';
 export interface SaveData {version:1;credits:number;owned:string[];selected:string;paints:Record<string,string>;upgrades:Record<string,number>;career:number;stars:number;races:number;wins:number;bestTimes:Record<string,number>;settings:{quality:Quality;difficulty:Difficulty;music:number;engine:number;effects:number;autoAccelerate:boolean;adaptiveResolution:boolean;showPerformance:boolean;reducedMotion:boolean;};}
 export const SAVE_KEY='apex-rush-save-v1';
 const KEY=SAVE_KEY;let loadedRaw:string|null=null;
 export const freshSave=():SaveData=>({version:1,credits:2500,owned:[STARTER_CAR_ID],selected:STARTER_CAR_ID,paints:{},upgrades:{},career:0,stars:0,races:0,wins:0,bestTimes:{},settings:{quality:'high',difficulty:'rookie',music:.15,engine:.5,effects:.55,autoAccelerate:false,adaptiveResolution:true,showPerformance:false,reducedMotion:false}});
+const fields=(value:unknown):Record<string,unknown>=>value&&typeof value==='object'?value as Record<string,unknown>:{};
+const qualities=['low','medium','high','ultra'] as const;
+const difficulties=['rookie','pro','expert'] as const;
 export function parseSave(raw:string|null,openGarage=false):SaveData {
   const base=freshSave();
   if(openGarage)base.selected=PIT_FEATURED_CAR_ID;
-  if(!raw)return base;
-  try {
-    const data=JSON.parse(raw);if(!data||data.version!==1)return base;
-    for(const key of ['credits','career','stars','races','wins'] as const)if(Number.isFinite(data[key])&&data[key]>=0)base[key]=Math.floor(Math.min(data[key],key==='career'?4:1e8));
-    const owned:unknown[]=Array.isArray(data.owned)?data.owned:[];
-    const legacy=!owned.includes(STARTER_CAR_ID);
-    const valid=new Set(CARS.map(car=>car.id));
-    // Old saves always owned the free Vanta, even when ownership was left implicit.
-    base.owned=[...new Set([...(legacy?['vanta']:[]),...owned.filter((id):id is string=>typeof id==='string'&&valid.has(id)),STARTER_CAR_ID])];
-    base.selected=canDriveCar(base,data.selected,openGarage)?data.selected:legacy?'vanta':STARTER_CAR_ID;
-    for(const car of CARS){const paint=data.paints?.[car.id];if(typeof paint==='string'&&/^#[0-9a-f]{6}$/i.test(paint))base.paints[car.id]=paint;const up=data.upgrades?.[car.id];if(Number.isInteger(up)&&up>=0&&up<=3)base.upgrades[car.id]=up;}
-    if(data.bestTimes&&typeof data.bestTimes==='object')for(const [key,value] of Object.entries(data.bestTimes))if((/^(coast|city)-(v[2345678]-)?(time|quick|career|elimination)$/.test(key)||key==='city-v8-sprint')&&typeof value==='number'&&Number.isFinite(value)&&value>0)base.bestTimes[key]=value;
-    const settings=data.settings??{};
-    if(['low','medium','high','ultra'].includes(settings.quality))base.settings.quality=settings.quality;
-    if(['rookie','pro','expert'].includes(settings.difficulty))base.settings.difficulty=settings.difficulty;
-    for(const k of ['music','engine','effects'] as const)if(Number.isFinite(settings[k]))base.settings[k]=Math.max(0,Math.min(1,settings[k]));
-    for(const k of ['autoAccelerate','adaptiveResolution','showPerformance','reducedMotion'] as const)if(typeof settings[k]==='boolean')base.settings[k]=settings[k];
-    return base;
-  }catch{return base;}
+  const inspection=inspectVersionedSave(raw,base.version);
+  if(inspection.status!=='ready')return base;
+  const data=inspection.data;
+  for(const key of ['credits','career','stars','races','wins'] as const){
+    const value=data[key];
+    if(typeof value==='number'&&Number.isFinite(value)&&value>=0)base[key]=Math.floor(Math.min(value,key==='career'?4:1e8));
+  }
+  const owned:unknown[]=Array.isArray(data.owned)?data.owned:[];
+  const legacy=!owned.includes(STARTER_CAR_ID);
+  const valid=new Set(CARS.map(car=>car.id));
+  // Old saves always owned the free Vanta, even when ownership was left implicit.
+  base.owned=[...new Set([...(legacy?['vanta']:[]),...owned.filter((id):id is string=>typeof id==='string'&&valid.has(id)),STARTER_CAR_ID])];
+  base.selected=typeof data.selected==='string'&&canDriveCar(base,data.selected,openGarage)?data.selected:legacy?'vanta':STARTER_CAR_ID;
+  const paints=fields(data.paints),upgrades=fields(data.upgrades);
+  for(const car of CARS){const paint=paints[car.id];if(typeof paint==='string'&&/^#[0-9a-f]{6}$/i.test(paint))base.paints[car.id]=paint;const up=upgrades[car.id];if(typeof up==='number'&&Number.isInteger(up)&&up>=0&&up<=3)base.upgrades[car.id]=up;}
+  for(const [key,value] of Object.entries(fields(data.bestTimes)))if((/^(coast|city)-(v[2345678]-)?(time|quick|career|elimination)$/.test(key)||key==='city-v8-sprint')&&typeof value==='number'&&Number.isFinite(value)&&value>0)base.bestTimes[key]=value;
+  const settings=fields(data.settings);
+  base.settings.quality=qualities.find(quality=>quality===settings.quality)??base.settings.quality;
+  base.settings.difficulty=difficulties.find(difficulty=>difficulty===settings.difficulty)??base.settings.difficulty;
+  for(const k of ['music','engine','effects'] as const){
+    const value=settings[k];
+    if(typeof value==='number'&&Number.isFinite(value))base.settings[k]=Math.max(0,Math.min(1,value));
+  }
+  for(const k of ['autoAccelerate','adaptiveResolution','showPerformance','reducedMotion'] as const){
+    const value=settings[k];
+    if(typeof value==='boolean')base.settings[k]=value;
+  }
+  return base;
 }
 export function canDriveCar(data:SaveData,id:string,openGarage=false){
   return CARS.some(car=>car.id===id)&&(openGarage||data.owned.includes(id));
