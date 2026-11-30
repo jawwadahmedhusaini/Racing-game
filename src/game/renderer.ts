@@ -4,15 +4,20 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { Sky } from 'three/addons/objects/Sky.js';
-import type { Quality } from './content';
+import type { Quality, TrackId } from './content';
 import { publicUrl } from './urls';
 import {ResolutionGovernor} from './performance';
+import {SpeedPass} from './speed-pass';
+import {postTiers,speedLook} from './speed-look';
 
 // Transparent effects and leaf cards should not become solid silhouettes in the AO buffer.
 class ContactAOPass extends GTAOPass {
+  scale=.42;
+  override setSize(width:number,height:number){
+    super.setSize(Math.max(1,Math.round(width*this.scale)),Math.max(1,Math.round(height*this.scale)));
+  }
   override render(renderer:THREE.WebGLRenderer,writeBuffer:THREE.WebGLRenderTarget,readBuffer:THREE.WebGLRenderTarget,deltaTime:number,maskActive:boolean){
     const hidden:THREE.Object3D[]=[],center=new THREE.Vector3();
     this.scene.traverse(object=>{
@@ -34,7 +39,10 @@ export class RenderSystem {
   renderPass: RenderPass;
   bloom: UnrealBloomPass;
   ao: ContactAOPass;
+  speedPass: SpeedPass;
   quality: Quality='high';
+  private raceTrack:TrackId|null=null;
+  private readonly hdrPost:boolean;
   environment?: THREE.Texture;skyBackground?:THREE.Texture;
   probes=new WeakMap<THREE.Scene,THREE.WebGLRenderTarget>();
   ready: Promise<void>;
@@ -46,22 +54,54 @@ export class RenderSystem {
     this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=.85;
     this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.info.autoReset=false;
     this.renderer.domElement.id='game-canvas';this.renderer.domElement.setAttribute('aria-label','3D racing game');container.append(this.renderer.domElement);
-    const target=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4});
-    this.composer=new EffectComposer(this.renderer,target);this.renderPass=new RenderPass(this.scene,this.camera);this.composer.addPass(this.renderPass);
+    this.hdrPost=this.renderer.extensions.has('EXT_color_buffer_float')||this.renderer.extensions.has('EXT_color_buffer_half_float');
+    const target=new THREE.WebGLRenderTarget(1,1,{type:this.hdrPost?THREE.HalfFloatType:THREE.UnsignedByteType});
+    this.composer=new EffectComposer(this.renderer,target);
+    this.composer.setPixelRatio(1);
+    this.renderPass=new RenderPass(this.scene,this.camera);this.composer.addPass(this.renderPass);
     this.ao=new ContactAOPass(this.scene,this.camera,1,1);this.ao.blendIntensity=.45;
     this.ao.updateGtaoMaterial({radius:1.2,distanceExponent:1.5,thickness:1.5,distanceFallOff:.8,scale:1,samples:12,screenSpaceRadius:false});
     this.ao.updatePdMaterial({radius:3,rings:2,samples:8});this.composer.addPass(this.ao);
-    this.bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.16,.55,1.6);this.composer.addPass(this.bloom);this.composer.addPass(new OutputPass());
+    this.bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.19,.52,1.72);
+    this.composer.addPass(this.bloom);
+    this.speedPass=new SpeedPass();
+    this.composer.addPass(this.speedPass);
+    this.ready=this.hdrPost?this.loadEnvironment():Promise.resolve();
+    this.setQuality(this.quality);window.addEventListener('resize',()=>this.resize());
+  }
+  get usePost(){
+    const tier=postTiers[this.quality];
+    return this.hdrPost&&tier.compose&&(this.raceTrack!==null||this.bloom.enabled);
+  }
+  private async loadEnvironment(){
     const pmrem=new THREE.PMREMGenerator(this.renderer);
-    const room=new RoomEnvironment();this.environment=pmrem.fromScene(room,.04).texture;room.dispose();this.scene.environment=this.environment;
-    this.ready=new HDRLoader().loadAsync(publicUrl('assets/venice_sunset_1k.hdr')).then(hdr=>{
-      const old=this.environment;this.environment=pmrem.fromEquirectangular(hdr).texture;this.scene.environment=this.environment;old?.dispose();hdr.mapping=THREE.EquirectangularReflectionMapping;this.skyBackground=hdr;pmrem.dispose();
-    }).catch(()=>{pmrem.dispose();});
-    this.resize();window.addEventListener('resize',()=>this.resize());
+    const room=new RoomEnvironment();
+    this.environment=pmrem.fromScene(room,.04).texture;
+    room.dispose();
+    this.scene.environment=this.environment;
+    try{
+      const hdr=await new HDRLoader().loadAsync(publicUrl('assets/venice_sunset_1k.hdr'));
+      const old=this.environment;
+      this.environment=pmrem.fromEquirectangular(hdr).texture;
+      this.scene.environment=this.environment;
+      old.dispose();
+      hdr.mapping=THREE.EquirectangularReflectionMapping;
+      this.skyBackground=hdr;
+    }catch{ /* Keep the generated showroom environment if the HDR fails to load. */ }
+    finally{pmrem.dispose();}
+  }
+  setRaceTrack(track:TrackId|null){
+    if(this.raceTrack===track)return;
+    this.raceTrack=track;
+    this.updateSpeed(0,0,0,0,false,false);
+    this.resize();
+  }
+  updateSpeed(speed:number,boost:number,slip:number,time:number,reducedMotion:boolean,moving:boolean){
+    this.speedPass.update(this.raceTrack,speedLook(speed,boost,slip,reducedMotion,moving),time);
   }
   setScene(scene:THREE.Scene) {this.scene=scene;scene.environment=this.probes.get(scene)?.texture??this.environment??null;this.renderPass.scene=scene;this.ao.scene=scene;}
   captureEnvironment(scene:THREE.Scene,position:THREE.Vector3,hidden:THREE.Object3D[]=[]){
-    if(this.probes.has(scene))return;
+    if(!this.hdrPost||this.probes.has(scene))return;
     const target=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType}),camera=new THREE.CubeCamera(.25,1500,target);
     camera.position.copy(position);const visibility=hidden.map(o=>o.visible),shadows=this.renderer.shadowMap.enabled,probeOnly:THREE.Object3D[]=[];
     scene.traverse(o=>{if(o.userData.probeOnly)probeOnly.push(o);});
@@ -73,7 +113,7 @@ export class RenderSystem {
     }finally{hidden.forEach((o,i)=>o.visible=visibility[i]);probeOnly.forEach(o=>o.visible=false);this.renderer.shadowMap.enabled=shadows;target.dispose();generator.dispose();}
   }
   async captureEnvironmentStaged(scene:THREE.Scene,position:THREE.Vector3,checkpoint:(label:string)=>Promise<void>){
-    if(this.probes.has(scene))return;
+    if(!this.hdrPost||this.probes.has(scene))return;
     const renderer=this.renderer,target=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType});
     const cube=new THREE.CubeCamera(.25,1500,target);cube.position.copy(position);cube.coordinateSystem=renderer.coordinateSystem;cube.updateCoordinateSystem();cube.updateMatrixWorld(true);
     const oldTarget=renderer.getRenderTarget(),oldFace=renderer.getActiveCubeFace(),oldMip=renderer.getActiveMipmapLevel(),shadows=renderer.shadowMap.enabled;
@@ -91,19 +131,36 @@ export class RenderSystem {
   setQuality(quality:Quality) {
     this.quality=quality;
     this.governor.reset();
-    this.updateResolution();
-    this.renderer.shadowMap.enabled=quality!=='low';this.bloom.enabled=this.ao.enabled=quality==='high'||quality==='ultra';this.resize();
+    const tier=postTiers[quality];
+    this.renderer.shadowMap.enabled=quality!=='low';
+    this.bloom.enabled=this.hdrPost&&tier.bloom;
+    this.ao.enabled=this.hdrPost&&tier.ao>0;
+    this.ao.scale=tier.ao;
+    this.resize();
   }
-  setAdaptive(enabled:boolean){this.governor.enabled=enabled;this.governor.reset();this.updateResolution();this.resize();}
-  sampleFrame(seconds:number,active:boolean){if(this.governor.sample(seconds,active)){this.updateResolution();this.resize();}}
+  setAdaptive(enabled:boolean){this.governor.enabled=enabled;this.governor.reset();this.resize();}
+  sampleFrame(seconds:number,active:boolean){if(this.governor.sample(seconds,active))this.resize();}
   updateResolution(){
     const ratios={low:.75,medium:1,high:1.5,ultra:2};
     const pixels=this.quality==='ultra'?3840*2160:2560*1440;
     const cap=Math.sqrt(pixels/Math.max(1,innerWidth*innerHeight));
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,ratios[this.quality],cap)*this.governor.scale);
   }
-  resize() {this.updateResolution();this.width=window.innerWidth;this.height=window.innerHeight;this.camera.aspect=this.width/this.height;this.camera.updateProjectionMatrix();this.renderer.setSize(this.width,this.height);this.composer.setPixelRatio(this.renderer.getPixelRatio());this.composer.setSize(this.width,this.height);const scale=this.renderer.getPixelRatio()*(this.quality==='ultra'?.75:.5);this.ao.setSize(Math.max(1,Math.round(this.width*scale)),Math.max(1,Math.round(this.height*scale)));}
-  render() { this.renderer.info.reset();if(this.bloom.enabled)this.composer.render();else this.renderer.render(this.scene,this.camera); }
+  resize(){
+    this.updateResolution();
+    this.width=Math.max(1,innerWidth);this.height=Math.max(1,innerHeight);
+    this.camera.aspect=this.width/this.height;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(this.width,this.height);
+    // Composer targets use drawing-buffer dimensions and remain 1 x 1 on the direct path.
+    const ratio=this.renderer.getPixelRatio();
+    this.composer.setSize(this.usePost?Math.round(this.width*ratio):1,this.usePost?Math.round(this.height*ratio):1);
+  }
+  render() {
+    this.renderer.info.reset();
+    if(this.usePost)this.composer.render();
+    else this.renderer.render(this.scene,this.camera);
+  }
 }
 
 export {createShowroom} from './pit-bay';

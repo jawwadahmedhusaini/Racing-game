@@ -20,7 +20,7 @@ const {values}=parseArgs({options:{
   frames:{type:'string',default:'120'},
   profile:{type:'string',default:'all'},
   quality:{type:'string',default:'low,medium,high'},
-  output:{type:'string',default:'artifacts/phase0-performance.json'},
+  output:{type:'string',default:'artifacts/local-performance.json'},
   screenshots:{type:'string'},
   hardware:{type:'boolean'},
   headed:{type:'boolean'},

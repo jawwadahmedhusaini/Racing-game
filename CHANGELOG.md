@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.0 Phase 1 preview (2026-11-30)
+
+- Added Bonnet and Cockpit views, cinematic grid and finish cameras, and reduced-motion coverage.
+- Added tiered speed effects, wet-asphalt light reflections, stabilized shadows, and speed-linked audio.
+- Replaced the multisampled race post-processing chain with a single-sample color path and a combined speed/grade pass.
+
 ## 3.2.0 preview (2026-11-28)
 
 - Neon Harbor pit bay with vehicle and tuning sheets, updated BMW material and wheel detail, and an open roster.

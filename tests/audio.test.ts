@@ -16,3 +16,13 @@ it('all distributed audio has matching provenance hashes, compact PCM data and c
  for(const asset of manifest.assets){const b=readFileSync('public/'+asset.file);total+=b.length;expect(createHash('sha256').update(b).digest('hex')).toBe(asset.sha256);expect(b.toString('ascii',0,4)).toBe('RIFF');expect(b.readUInt32LE(24)).toBe(44100);expect(b.readUInt16LE(22)).toBe(1);expect(b.readUInt16LE(34)).toBe(16);let peak=0;for(let i=44;i<b.length;i+=2)peak=Math.max(peak,Math.abs(b.readInt16LE(i))/32768);expect(peak).toBeLessThan(.86);if(asset.loop)expect(Math.abs(b.readInt16LE(44)-b.readInt16LE(b.length-2))/32768).toBeLessThan(.15);}
  expect(total).toBeLessThan(2*1024*1024);
 });
+
+it('builds wind with speed and softens it inside the cockpit or underpass',async()=>{
+  const {speedAudioMix}=await import('../src/game/audio');
+  const outside=speedAudioMix(84,0,false,false);
+  expect(outside.wind).toBeGreaterThan(speedAudioMix(42,0,false,false).wind);
+  expect(outside.cutoff).toBeGreaterThan(speedAudioMix(84,0,true,false).cutoff);
+  expect(outside.wind).toBeGreaterThan(speedAudioMix(84,0,false,true).wind);
+  expect(speedAudioMix(100,2,false,false).boost).toBeGreaterThan(speedAudioMix(100,1,false,false).boost);
+  expect(speedAudioMix(0,0,false,false).wind).toBe(0);
+});

@@ -1,58 +1,166 @@
+import {MathUtils, PerspectiveCamera, Vector3} from 'three';
 import {groundSpeed} from './contact';
-import {MathUtils,PerspectiveCamera,Vector3} from 'three';
-import type {Track} from './track';
+import {rampHeight} from './ramp';
 import type {Driver} from './simulation';
+import type {Track, TrackSample} from './track';
 
-/** Stateful camera presentation only. Never writes to the driver or its controls. */
+export interface RaceCameraOptions {
+  /** Normalized progress. Supply only while the corresponding shot is active. */
+  intro?: number;
+  finish?: number;
+  /** Positions and direction in world space. */
+  bonnet?: Vector3;
+  cockpit?: Vector3;
+  bodyForward?: Vector3;
+}
+
+function keepLensInsideRoad(point: Vector3, track: Track, distance: number, sample: TrackSample, clearance: number) {
+  // Project the final lens onto the nearby road in plan view. This works for chase,
+  // mounted, and orbiting views, including when smoothing or shake shifts the lens.
+  const offset = new Vector3();
+  for (let i = 0; i < 2; i++) {
+    offset.copy(point).sub(sample.position);
+    offset.y = 0;
+    distance += offset.dot(sample.tangent) / (1 - sample.tangent.y ** 2);
+    sample = track.sample(distance);
+  }
+  const side = offset.copy(point).sub(sample.position).dot(sample.right);
+  const limit = track.width / 2 - .9;
+  const lateral = MathUtils.clamp(side, -limit, limit);
+  point.addScaledVector(sample.right, lateral - side);
+  point.y = Math.max(point.y, sample.position.y + rampHeight(track, distance, lateral) + clearance);
+}
+
+/** Stateful race camera. The driver and car transforms are read-only inputs. */
 export class RaceCamera {
-  focus=new Vector3();lastPosition=new Vector3();forward=new Vector3(0,0,1);
-  initialized=false;acceleration=0;compression=0;roll=0; boost=0;
-  reset(){this.initialized=false;this.acceleration=this.compression=this.roll=this.boost=0;}
-  update(camera:PerspectiveCamera,track:Track,driver:Driver,position:Vector3,dt:number,time:number,mode:number,moving:boolean,reducedMotion=false){
-    dt=MathUtils.clamp(dt,0,.1);
-    const blend=(rate:number)=>1-Math.exp(-rate*dt),s=track.sample(driver.distance);
-    const yaw=s.yaw+driver.heading,speed=groundSpeed(driver),reverse=driver.speed<-.1;
-    const heading=new Vector3(Math.sin(yaw),s.tangent.y,Math.cos(yaw)).normalize();
-    const reset=!this.initialized||position.distanceToSquared(this.lastPosition)>2500;
-    if(reset)this.forward.copy(heading);else if(moving)this.forward.lerp(heading,blend(reverse?10:Math.abs(driver.drift)>.1?4.5:8)).normalize();
-    this.acceleration+=(MathUtils.clamp(moving?driver.acceleration:0,-40,35)-this.acceleration)*blend(5);
-    this.compression+=(Math.max(0,moving?driver.landingImpact:0)-this.compression)*blend(16);
-    const energy=reducedMotion?0:1;
-    const boost=moving&&!reverse?(driver.boost===2?1:driver.boost?.64:0):0;
-    this.boost+=(boost-this.boost)*blend(boost>this.boost?7:4);
-    const braking=Math.max(0,-this.acceleration)*.025*energy;
-    const chase=reverse?11:mode===1?5.7:mode===2?11:7.4;
-    const height=reverse?5.5:mode===1?1.65:mode===2?5.1:2.65;
-    const distance=chase+speed*.009+energy*Math.max(0,this.acceleration)*.014+energy*this.boost*.65-braking*.45;
-    const desired=position.clone().addScaledVector(this.forward,-distance);
-    desired.y+=height-energy*this.compression*.54+braking*.22+(driver.airborne>0?.25:0);
-    const right=new Vector3(-this.forward.z,0,this.forward.x).normalize();
-    desired.addScaledVector(right,energy*driver.drift*.85);
-    // Keep the lens in the drivable corridor, above road/terrain. Scenery is
-    // placed outside this corridor; this also stops the lens crossing barriers.
-    const behind=track.sample(driver.distance-distance*Math.cos(driver.heading));
-    const lateral=desired.clone().sub(behind.position).dot(behind.right),limit=track.width/2-.9;
-    desired.addScaledVector(behind.right,MathUtils.clamp(lateral,-limit,limit)-lateral);
-    desired.y=Math.max(desired.y,behind.position.y+1.1);
-    const focus=position.clone().addScaledVector(heading,reverse?1:12+speed*.045);
-    focus.addScaledVector(right,energy*driver.drift*1.7);focus.y+=.6-braking*.18;
-    if(reset){camera.position.copy(desired);this.focus.copy(focus);this.initialized=true;}
-    else if(moving){
-      // Actual displacement avoids camera creep when physics is paused or capped.
-      const travel=position.clone().sub(this.lastPosition);
-      camera.position.add(travel).lerp(desired,blend(8));this.focus.add(travel).lerp(focus,blend(7));
-    }else{camera.position.lerp(desired,blend(8));this.focus.lerp(focus,blend(7));}
-    // Clamp after smoothing too: a curve or recovery must not interpolate through a wall.
-    const side=camera.position.clone().sub(behind.position).dot(behind.right);
-    camera.position.addScaledVector(behind.right,MathUtils.clamp(side,-limit,limit)-side);
-    camera.position.y=Math.max(camera.position.y,behind.position.y+1.1);
-    const shake=moving&&!reducedMotion?Math.max(driver.collision*.05,this.boost*.014):0;
-    camera.position.addScaledVector(right,Math.sin(time*57)*shake);camera.position.y+=Math.cos(time*71)*shake*.6;
-    camera.lookAt(this.focus);
-    const roll=energy*MathUtils.clamp(-driver.drift*.018-driver.yawVelocity*.009,-.025,.025);
-    this.roll+=(roll-this.roll)*blend(5);camera.rotateZ(reducedMotion?0:this.roll);
-    const fov=reverse?55:reducedMotion?58:55+Math.min(9,speed*.10)+this.boost*8-braking*1.15;
-    camera.fov+=(fov-camera.fov)*blend(4);camera.updateProjectionMatrix();
+  focus = new Vector3();
+  lastPosition = new Vector3();
+  forward = new Vector3(0, 0, 1);
+  initialized = false;
+  acceleration = 0;
+  compression = 0;
+  roll = 0;
+  boost = 0;
+  private lens = new Vector3();
+  private mounted = false;
+  private reducedMotion = false;
+
+  reset() {
+    this.initialized = false;
+    this.acceleration = this.compression = this.roll = this.boost = 0;
+  }
+
+  update(camera: PerspectiveCamera, track: Track, driver: Driver, position: Vector3, dt: number, time: number,
+    mode: number, moving: boolean, reducedMotion = false, options: RaceCameraOptions = {}) {
+    dt = MathUtils.clamp(dt, 0, .1);
+    const blend = (rate: number) => 1 - Math.exp(-rate * dt);
+    const road = track.sample(driver.distance);
+    const yaw = road.yaw + driver.heading;
+    const speed = groundSpeed(driver);
+    const reverse = driver.speed < -.1;
+    const heading = new Vector3(Math.sin(yaw), road.tangent.y, Math.cos(yaw)).normalize();
+    const reset = !this.initialized || position.distanceToSquared(this.lastPosition) > 2500;
+    const motionStopped = reducedMotion && !this.reducedMotion;
+    if (reset || motionStopped) this.forward.copy(heading);
+    else if (moving) this.forward.lerp(heading, blend(reverse ? 10 : Math.abs(driver.drift) > .1 ? 4.5 : 8)).normalize();
+
+    this.acceleration = MathUtils.lerp(this.acceleration, MathUtils.clamp(moving ? driver.acceleration : 0, -40, 35), blend(5));
+    this.compression = MathUtils.lerp(this.compression, Math.max(0, moving ? driver.landingImpact : 0), blend(16));
+    const energy = reducedMotion ? 0 : 1;
+    const boost = moving && !reverse && !reducedMotion ? (driver.boost === 2 ? 1 : driver.boost ? .58 : 0) : 0;
+    this.boost = reducedMotion ? 0 : MathUtils.lerp(this.boost, boost, blend(boost > this.boost ? 7 : 4));
+    const braking = Math.max(0, -this.acceleration) * .025 * energy;
+    const right = new Vector3(-this.forward.z, 0, this.forward.x).normalize();
+    const bonnet = mode === 3;
+    const mounted = bonnet || mode === 4;
+    const bodyForward = options.bodyForward?.lengthSq() ? options.bodyForward : heading;
+    const desired = new Vector3();
+    const focus = new Vector3();
+    let fov: number;
+
+    if (mounted) {
+      const socket = bonnet ? options.bonnet : options.cockpit;
+      if (socket) desired.copy(socket);
+      else {
+        desired.copy(position).addScaledVector(heading, bonnet ? 1.3 : -.35);
+        desired.y += bonnet ? 1.18 : 1.38;
+      }
+      focus.copy(desired).addScaledVector(bodyForward, 25);
+      fov = bonnet ? 60 : 55;
+      if (!reducedMotion && !reverse) fov += Math.min(5, speed * .07);
+    } else {
+      const chase = reverse ? 11 : mode === 1 ? 5.7 : mode === 2 ? 11 : 7.4;
+      const height = reverse ? 5.5 : mode === 1 ? 1.65 : mode === 2 ? 5.1 : 2.65;
+      const distance = chase + speed * .009 + energy * Math.max(0, this.acceleration) * .018 + this.boost * .75 - braking * .55;
+      desired.copy(position).addScaledVector(this.forward, -distance).addScaledVector(right, energy * driver.drift * .95);
+      desired.y += height - energy * this.compression * .54 + braking * .22 + (driver.airborne > 0 ? .25 : 0);
+      const lookAhead = reverse ? 1 : 12 + speed * .065;
+      focus.copy(position).addScaledVector(heading, lookAhead);
+      if (!reverse) {
+        const ahead = track.sample(driver.distance + lookAhead);
+        focus.lerp(ahead.position.addScaledVector(ahead.right, driver.lateral), .26 * energy);
+      }
+      focus.addScaledVector(right, energy * driver.drift * 1.7);
+      focus.y += .6 - braking * .18;
+      fov = reverse ? 55 : reducedMotion ? 58 : 55 + Math.min(11, speed * .12);
+    }
+    if (!reducedMotion && !reverse) fov = MathUtils.lerp(fov - braking * 1.15, 75, this.boost);
+
+    if (reset || motionStopped || mounted || this.mounted) {
+      this.lens.copy(desired);
+      this.focus.copy(focus);
+    } else {
+      // Use measured displacement to follow the car without creeping when physics pauses.
+      if (moving) {
+        const travel = position.clone().sub(this.lastPosition);
+        this.lens.add(travel);
+        this.focus.add(travel);
+      }
+      this.lens.lerp(desired, blend(8));
+      this.focus.lerp(focus, blend(7));
+    }
+
+    desired.copy(this.lens);
+    focus.copy(this.focus);
+    const intro = reducedMotion ? undefined : options.intro;
+    const finish = reducedMotion ? undefined : options.finish;
+    let cinematic = 0;
+    if (intro !== undefined || finish !== undefined) {
+      const finishing = finish !== undefined;
+      const progress = MathUtils.clamp(finish ?? intro ?? 0, 0, 1);
+      cinematic = finishing ? MathUtils.smoothstep(progress, 0, .35) : 1 - MathUtils.smoothstep(progress, .38, 1);
+      const sweep = finishing ? MathUtils.smoothstep(progress, 0, 1) : MathUtils.smoothstep(progress, 0, .88);
+      const angle = finishing ? MathUtils.lerp(2.4, .76, sweep) : MathUtils.lerp(.76, 2.5, sweep);
+      const orbit = position.clone()
+        .addScaledVector(road.tangent, Math.cos(angle) * 7.2)
+        .addScaledVector(road.right, Math.sin(angle) * 6.1);
+      orbit.y += finishing ? 2.85 - progress * .65 : 2.2 + progress * 1.45;
+      desired.lerp(orbit, cinematic);
+      const hero = position.clone().addScaledVector(road.tangent, .6);
+      hero.y += .8;
+      focus.lerp(hero, cinematic);
+      fov = MathUtils.lerp(fov, finishing ? 54 : 51, cinematic);
+    }
+
+    // Apply shake only to the rendered pose so it never feeds back into damping.
+    const shake = moving ? energy * (1 - cinematic) * Math.max(driver.collision * .065, this.boost * .022) : 0;
+    camera.position.copy(desired).addScaledVector(right, Math.sin(time * 57) * shake);
+    camera.position.y += Math.cos(time * 71) * shake * .6;
+    const clearance = mounted ? MathUtils.lerp(.45, 1.1, cinematic) : 1.1;
+    keepLensInsideRoad(camera.position, track, driver.distance, road, clearance);
+    if (mounted && cinematic === 0) focus.copy(camera.position).addScaledVector(bodyForward, 25);
+    camera.lookAt(focus);
+    const roll = energy * (1 - cinematic) * MathUtils.clamp(-driver.drift * .018 - driver.yawVelocity * .009, -.025, .025);
+    this.roll = reducedMotion ? 0 : MathUtils.lerp(this.roll, roll, blend(5));
+    camera.rotateZ(this.roll);
+    const nextFov = reset || reducedMotion ? fov : MathUtils.lerp(camera.fov, fov, blend(4));
+    if (camera.fov !== nextFov) {
+      camera.fov = nextFov;
+      camera.updateProjectionMatrix();
+    }
+    this.initialized = true;
+    this.mounted = mounted;
+    this.reducedMotion = reducedMotion;
     this.lastPosition.copy(position);
   }
 }

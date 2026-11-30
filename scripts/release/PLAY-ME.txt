@@ -1,4 +1,4 @@
-APEX RUSH 3.2.0 — browser racing game
+APEX RUSH 3.3.0 — Phase 1 browser racing preview
 
 1. Unzip the complete download.
 2. Install Python 3 if it is not already on your computer.
@@ -15,7 +15,8 @@ and the Ferrari 575 GTC-derived Cavallo 575 GTC by make and model. Selecting
 a car costs no credits. Car upgrades still use earned credits.
 
 Controls: W/Up accelerate, hold S/Down brake then reverse, A/D or Left/Right steer,
-Space + steering drift, Shift nitro, C camera, R recover, Escape pause.
+Space + steering drift, Shift nitro, C cycles five cameras, R recover, Escape pause.
+Use Reduced Camera Motion to suppress speed blur, streaks, and cinematic camera motion.
 Manual driving: brake before corners and steer through them. Forward does not
 automatically turn the car. Left/right match the chase camera.
 Drift to fill nitro. Activate at a full meter for shockwave boost.
@@ -23,9 +24,8 @@ Hold brake after stopping to reverse; accelerate to drive forward.
 Touch controls include BRAKE / REV and RECOVER. Brake overrides auto-acceleration and nitro.
 Release an empty boost to recharge.
 
-The bundled `web` directory is also ready for any static web host at its domain
-root. It must be served over HTTP/HTTPS; opening index.html directly does not
-load browser modules correctly. Share the hosted edition at:
+The launcher serves the `web` directory over HTTP. Open the URL printed by the
+launcher so the browser can load the game modules. The 3.2.0 baseline remains at:
 https://jawwadahmedhusaini.github.io/Racing-game/preview/
 
 Use a modern browser with WebGL 2 and hardware acceleration. Start with
@@ -47,11 +47,10 @@ Race preparation shows progress and can be cancelled with Escape or Cancel.
 The countdown begins only after the first race frame is prepared.
 
 EDITABLE SOURCE AND TESTS
-This play ZIP contains the compiled game. The editable TypeScript project,
-asset-build scripts and automated tests are maintained separately:
-Published 3.2.0 baseline:
+The companion apex-rush-source.zip contains the editable 3.3.0 TypeScript
+project, asset-build scripts, automated tests and phase reports.
+Published 3.2.0 baseline source:
 https://github.com/jawwadahmedhusaini/Racing-game/tree/77c1bad3535cc18a52aca704b92761551843bd7c
-Source ZIP: https://github.com/jawwadahmedhusaini/Racing-game/archive/77c1bad3535cc18a52aca704b92761551843bd7c.zip
 
 2.4: SOLSTICE GT is a separately authored long-bonnet car, available for 2,500 credits.
 Settings > Reduced Camera Motion gives a steadier driving view.
@@ -80,3 +79,4 @@ ENGINE in the garage. Existing saves remain; handling records now use v5.
 3.0.0: Original Orion R starter, rebuilt Neon Harbor and separate city-v8 records.
 3.1.0: Open preview roster and Ferrari 575 GTC-derived Cavallo 575 GTC.
 3.2.0: Neon Harbor pit bay, updated BMW and a one-lap Sprint with six rivals.
+3.3.0: Phase 1 preview with mounted cameras, track lighting and speed effects.

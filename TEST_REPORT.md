@@ -1,3 +1,13 @@
+# 3.3.0 Phase 1 preview verification
+
+- Lint, strict TypeScript, production and Pages builds, 336 TypeScript tests, and seven Python asset tests passed. The race-state hash matched the pinned 3.2 recording.
+- Three Chromium workflows passed for complete Sprint and re-entry, five cameras, four graphics tiers, reduced motion, and the direct-render fallback. [Browser results](artifacts/phase1-browser.json)
+- The GPU particle stress runs drew 2,048 High or 2,560 Ultra simultaneous particles in one particle draw. Matching Harbor captures used the same selected Orion R, track coordinates, camera transforms, and quality.
+- The camera asset regression checks the actual detailed Stratos model and its race LOD for clear mounted views.
+- Six Chromium SwiftShader runs matched the replay hash and met the draw-call ceilings. The cloud sample recorded lower High frame times and estimated GPU memory, with slower warm race loading. [Performance comparison](docs/phase1-speed.md#320-to-330-performance-comparison)
+- The extracted play ZIP passed a Chromium run through its Python launcher. Four garage layouts, car selection, acceleration, nitro, all five cameras, pause, resume and reverse passed with zero failed or external requests. The device benchmark ZIP served its separate entry and reported version 3.3.0. [Production smoke](artifacts/phase1-production-smoke.json)
+- Physical reference-device checks remain pending. [Phase 1 notes](docs/phase1-speed.md)
+
 # Phase 0 verification
 
 - ESLint, strict TypeScript, both normal/Pages production builds, 301 TypeScript tests and seven Python asset tests passed. The one-minute recording matched its pinned state hash, and the altered-input test changed the hash.

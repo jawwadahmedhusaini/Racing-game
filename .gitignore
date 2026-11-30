@@ -13,6 +13,9 @@ artifacts/*.zip
 # Generated screenshots and local archive checksums
 artifacts/*.png
 artifacts/phase0-captures/
+artifacts/phase1-captures/
+artifacts/APEX-RUSH-Phase-1.patch
+artifacts/local-performance.json
 artifacts/SHA256SUMS.txt
 
 # Local asset evaluation and Python inspection tools

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {publicUrl} from './urls';
 import type {TrackId} from './content';
+import type {RoadLighting} from './road-lighting';
 
 const surfaces = new Map<string, THREE.Texture>();
 const sharedSurfaces=['ground-color.png','ground-normal.png','water-normal.png'];
@@ -29,7 +30,7 @@ export function tiled(name: string, x: number, y=x) { const texture=surface(name
 export function random(seed: number) {return () => {seed=(Math.imul(1664525,seed)+1013904223)|0;return (seed>>>0)/4294967296;};}
 
 /** Aggregate albedo, relief and patchy roughness share the same physical texel scale. */
-export function asphaltMaterial(length: number, width: number, wet: boolean) {
+export function asphaltMaterial(length: number, width: number, wet: boolean, lighting: RoadLighting) {
   const size=512,rng=random(781),canvas=document.createElement('canvas');canvas.width=canvas.height=size;
   const c=canvas.getContext('2d')!,pixels=c.createImageData(size,size),heights=new Float32Array(size*size);
   const roughCanvas=canvas.cloneNode() as HTMLCanvasElement,rough=roughCanvas.getContext('2d')!,roughPixels=rough.createImageData(size,size);
@@ -50,19 +51,7 @@ export function asphaltMaterial(length: number, width: number, wet: boolean) {
   map.colorSpace=THREE.SRGBColorSpace;
   for(const texture of [map,normalMap,roughnessMap]){texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(width/5,length/5);texture.anisotropy=16;}
   const material=new THREE.MeshPhysicalMaterial({map,normalMap,normalScale:new THREE.Vector2(wet?.09:.16,wet?.09:.16),roughnessMap,roughness:1,metalness:0,clearcoat:wet?.18:0,clearcoatRoughness:.32,envMapIntensity:wet?.65:.45});
-  if(wet){
-    // Meter-scale grain and broad wetness need independent spatial scales.
-    // World-space variation avoids the repeated 5 m checkerboard of glossy tiles.
-    material.onBeforeCompile=shader=>{
-      shader.vertexShader='varying vec3 vRoadWorld;\n'+shader.vertexShader;
-      shader.vertexShader=shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvRoadWorld=(modelMatrix*vec4(position,1.)).xyz;');
-      shader.fragmentShader='varying vec3 vRoadWorld;\n'+shader.fragmentShader;
-      shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-        float wetness=.5+.23*sin(vRoadWorld.x*.065+sin(vRoadWorld.z*.047)*1.8)+.2*sin(vRoadWorld.z*.083+vRoadWorld.x*.029);
-        roughnessFactor*=mix(.24,.82,smoothstep(.25,.75,wetness));`);
-    };
-    material.customProgramCacheKey=()=> 'apex-wet-road-v4';
-  }
+  lighting.attach(material);
   return material;
 }
 

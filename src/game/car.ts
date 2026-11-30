@@ -7,7 +7,7 @@ import {random} from './materials';
 import {wingGeometry} from './aero';
 import {AssetCache} from './asset-cache';
 import {reshapeGeometry,reshapePoint} from './vehicle-shape';
-export interface CarModel {group:THREE.Group;body:THREE.Group;wheels:THREE.Group[];dimensions:THREE.Vector3;paint:THREE.MeshPhysicalMaterial;brake:THREE.MeshStandardMaterial;headlamps:THREE.MeshStandardMaterial;flames:THREE.Mesh[];update:(speed:number,steer:number,drift:number,boost:number,braking:boolean,time:number,acceleration?:number,landing?:number)=>void;dispose:()=>void;}
+export interface CarModel {group:THREE.Group;body:THREE.Group;wheels:THREE.Group[];dimensions:THREE.Vector3;paint:THREE.MeshPhysicalMaterial;brake:THREE.MeshStandardMaterial;headlamps:THREE.MeshStandardMaterial;flames:THREE.Mesh[];setView:(cockpit:boolean,mounted:boolean)=>void;update:(speed:number,steer:number,drift:number,boost:number,braking:boolean,time:number,acceleration?:number,landing?:number)=>void;dispose:()=>void;}
 interface VehicleAsset {template:THREE.Group;prepared:Map<string,CarModel>;}
 export function vehicleAssetKey(spec:CarSpec,racing=false){return `${spec.asset??(spec.id==='bmw-m3'?'bmw-m3':spec.shape==='grandtourer'?'solstice-gt':'concept-car')}${racing?'-lod':''}.glb`;}
 function disposeAsset(asset:VehicleAsset){
@@ -138,10 +138,15 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
 
 function animateCar(group:THREE.Group,body:THREE.Group,wheels:THREE.Group[],dimensions:THREE.Vector3,paint:THREE.MeshPhysicalMaterial,brake:THREE.MeshStandardMaterial,headlamps:THREE.MeshStandardMaterial,suspension:CarSpec['suspension'],flames:THREE.Mesh[],dispose:()=>void):CarModel {
   let wheelAngle=0,previousTime=0,heaveVelocity=0;
+  const glazing=body.children.filter(part=>part instanceof THREE.Mesh&&part.material.name==='Glass');
+  const headlampIntensity=headlamps.emissiveIntensity;
   const reverse=group.getObjectByName('reverse-lamp') as THREE.Mesh;
   const tailIntensity=brake.userData.tailIntensity??2.4;
   const stopIntensity=brake.userData.stopIntensity??6;
-  return {group,body,wheels,dimensions,paint,brake,headlamps,flames,dispose,update(speed,steer,drift,boost,braking,time,acceleration=0,landing=0){
+  return {group,body,wheels,dimensions,paint,brake,headlamps,flames,dispose,setView(cockpit,mounted){
+    glazing.forEach(part=>{part.visible=!cockpit;});
+    headlamps.emissiveIntensity=mounted?Math.min(headlampIntensity,.55):headlampIntensity;
+  },update(speed,steer,drift,boost,braking,time,acceleration=0,landing=0){
     const delta=previousTime?Math.max(0,Math.min(.1,time-previousTime)):1/60;
     previousTime=time;
     wheelAngle+=speed*delta/(suspension?.wheelRadius??.38);

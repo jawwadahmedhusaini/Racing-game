@@ -9,7 +9,7 @@ The playable baseline is **APEX RUSH 3.2.0**. Source commit `77c1bad3535cc18a52a
 | `npm ci` | Install exact Node dependencies. Node 24 and Python 3 are the verification environment. |
 | `npm run check` | ESLint, strict TypeScript and production build, Vitest suite, and Python asset tests. |
 | `npm run verify` | Run all of the above plus Playwright browser workflows. Use `CHROMIUM_PATH` for a non-default browser binary. |
-| `npm run perf` | Build the isolated benchmark and run Low, Medium and High at desktop and mobile viewport profiles in headless Chromium with SwiftShader. Writes `artifacts/phase0-performance.json`. |
+| `npm run perf` | Build the isolated benchmark and run Low, Medium and High at desktop and mobile viewport profiles in headless Chromium with SwiftShader. Current branches write `artifacts/local-performance.json`. The pinned Phase 0 branch writes `artifacts/phase0-performance.json`. |
 | `npm run perf -- --hardware --headed --profile desktop --quality low,medium,high --frames 900 --output artifacts/desktop-device.json` | Collect a desktop hardware run using the local Chrome/Chromium binary. The command flags identified software renderers. Record the actual laptop, OS, GPU, browser, power mode and display refresh rate with the file. |
 | `npm run perf -- --serve --host 0.0.0.0` | Expose the benchmark locally for a browser on the same trusted network. Open `http://<laptop-ip>:5280/scripts/perf/` on the physical Android phone. Stop the server after collecting the report. |
 

@@ -1,0 +1,101 @@
+import * as THREE from 'three';
+import {describe, expect, it} from 'vitest';
+import {FollowShadow, RoadLighting} from '../src/game/road-lighting';
+
+describe('race road lighting', () => {
+  it('clears the braking pool when the car is removed and fades as it leaves the road', () => {
+    const lighting = new RoadLighting(true);
+    const position = new THREE.Vector3(3, 8, 5);
+    const forward = new THREE.Vector3(0, 0, 1);
+    const vehicle = {
+      brake: 1,
+      dimensions: new THREE.Vector3(2, 1.3, 4.4),
+      roadPosition: position.clone(),
+    };
+
+    lighting.updateVehicle(0, position, forward, vehicle);
+    lighting.updateVehicle(.1, position, forward, vehicle);
+    expect(lighting.uniforms.roadLightStrengths.value.x).toBeGreaterThan(.7);
+    lighting.updateVehicle(.2, position.clone().add(new THREE.Vector3(0, 6, 0)), forward, vehicle);
+    expect(lighting.uniforms.roadLightStrengths.value.toArray().slice(0, 2)).toEqual([0, 0]);
+    lighting.updateVehicle(.3, position, forward, {...vehicle, active: false});
+    expect(lighting.uniforms.roadLightStrengths.value.toArray().slice(0, 2)).toEqual([0, 0]);
+  });
+
+  it('compiles local reflections only for wet asphalt on high and ultra', () => {
+    const wet = new RoadLighting(true);
+    const dry = new RoadLighting(false);
+    const wetMaterial = new THREE.MeshPhysicalMaterial();
+    const dryMaterial = new THREE.MeshPhysicalMaterial();
+    for (const quality of ['low', 'high', 'ultra', 'medium'] as const) {
+      wet.setQuality(wetMaterial, quality);
+      dry.setQuality(dryMaterial, quality);
+      expect(wetMaterial.defines?.APEX_ROAD_REFLECTIONS === 1).toBe(quality === 'high' || quality === 'ultra');
+      expect(dryMaterial.defines?.APEX_ROAD_REFLECTIONS).toBeUndefined();
+    }
+  });
+
+  it('fades nearby fixture slots to zero across the circuit seam', () => {
+    const wet = new RoadLighting(true, [
+      {distance: 195, position: new THREE.Vector3(2, 8, 3), color: new THREE.Color('#ffc089')},
+    ], 200);
+    wet.setQuality(new THREE.MeshPhysicalMaterial(), 'high');
+    const [slot] = wet.uniforms.roadFixturePositions.value;
+
+    wet.updateFixtures(0);
+    expect(slot.toArray()).toEqual([2, 8, 3, 1]);
+    wet.updateFixtures(22);
+    expect(slot.w).toBeGreaterThan(0);
+    expect(slot.w).toBeLessThan(1);
+    wet.updateFixtures(40);
+    expect(slot.w).toBe(0);
+  });
+
+  it('keeps the nearest fixture in the bounded reflection set', () => {
+    const distances = [70, 75, 81, 84, 100, 104];
+    const lighting = new RoadLighting(true, distances.map(distance => ({
+      distance, position: new THREE.Vector3(distance, 8, 0), color: new THREE.Color('#ffc089'),
+    })), 200);
+    lighting.setQuality(new THREE.MeshPhysicalMaterial(), 'high');
+    lighting.updateFixtures(100);
+
+    const active = lighting.uniforms.roadFixturePositions.value.filter(slot => slot.w > 0);
+    expect(active.map(slot => slot.x)).toEqual([100, 104, 84, 81]);
+    expect(active[0].w).toBe(1);
+  });
+
+  it('feeds changing vehicle light values to the asphalt shader', () => {
+    const lighting = new RoadLighting(false);
+    const material = new THREE.MeshPhysicalMaterial();
+    lighting.attach(material);
+    const physical = THREE.ShaderLib.physical;
+    const shader = {...physical, uniforms: THREE.UniformsUtils.clone(physical.uniforms)} as Parameters<typeof material.onBeforeCompile>[0];
+    material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+
+    const position = new THREE.Vector3(3, 8, 5);
+    lighting.updateVehicle(0, position, new THREE.Vector3(0, 0, 1), {
+      brake: 1, dimensions: new THREE.Vector3(2, 1.3, 4.4), roadPosition: position.clone(),
+    });
+
+    expect(shader.uniforms.roadLightOrigin.value.toArray()).toEqual([3, 8, 5]);
+    expect(shader.uniforms.roadLightStrengths.value.x).toBeGreaterThan(0);
+  });
+
+  it('keeps the shadow projection still within one texel and moves in whole texels', () => {
+    const sun = new THREE.DirectionalLight();
+    sun.shadow.mapSize.set(64, 64);
+    const shadow = new FollowShadow(sun, new THREE.Vector3(0, 1, 1).normalize());
+    const reference = new THREE.Vector3(0, 1, 0);
+    const project = (a: number) => {
+      shadow.update(new THREE.Vector3(a, 0, 0));
+      sun.updateMatrixWorld();
+      sun.target.updateMatrixWorld();
+      sun.shadow.updateMatrices(sun);
+      return reference.clone().applyMatrix4(sun.shadow.matrix).x;
+    };
+    const texel = (sun.shadow.camera.right - sun.shadow.camera.left) / sun.shadow.mapSize.x;
+
+    expect(project(texel * .35)).toBeCloseTo(project(0), 8);
+    expect(Math.abs(project(texel) - project(0))).toBeCloseTo(1 / 64, 8);
+  });
+});

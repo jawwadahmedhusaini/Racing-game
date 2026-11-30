@@ -12,9 +12,17 @@ import {RoadSpace} from './road-space';
 import {HeightField} from './heightfield';
 import {addCircuitDetail} from './circuit-detail';
 import {RAMP,rampHeight,rampGeometry} from './ramp';
+import {FollowShadow,RoadLighting,type RaceVehicleLighting,type RoadReflectionFixture} from './road-lighting';
 
-export interface World {roadSpace:RoadSpace;scene:THREE.Scene;sun:THREE.DirectionalLight;update:(time:number,position:THREE.Vector3,forward?:THREE.Vector3)=>void;}
+export interface World {
+  roadSpace: RoadSpace;
+  scene: THREE.Scene;
+  sun: THREE.DirectionalLight;
+  update(time: number, position: THREE.Vector3, forward?: THREE.Vector3, vehicle?: RaceVehicleLighting): void;
+}
 const UP=new THREE.Vector3(0,1,0);
+const FORWARD=new THREE.Vector3(0,0,1);
+const streetLightColor=(distance:number)=>isHarborWaterfront(distance)?'#8ed8ed':['#91caff','#ffc290','#7bdae9'][Math.floor(distance/120)%3];
 const smooth=(a:number,b:number,x:number)=>{const t=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 export async function createWorld(track:Track,checkpoint:(label:string)=>Promise<void>=async()=>{},signal?:AbortSignal):Promise<World> {
   const night=track.id==='city',scene=new THREE.Scene(),rng=random(night?312:809),half=track.width/2,roadSpace=new RoadSpace(track);
@@ -23,7 +31,8 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   const fog=night?'#172436':'#a7b7bd';scene.background=new THREE.Color(fog);scene.fog=new THREE.FogExp2(fog,night?.0021:.00105);scene.environmentIntensity=night?1.1:.9;
   scene.add(new THREE.HemisphereLight(night?'#a1bfed':'#b8d3ee',night?'#1e2029':'#6c644e',night?.45:.65));
   const sunDirection=new THREE.Vector3(-.65,.48,-.5).normalize();
-  const sun=new THREE.DirectionalLight(night?'#9bbbed':'#ffe4bd',night?.8:3.3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:5,far:450});sun.shadow.bias=-.00009;sun.shadow.normalBias=.025;sun.shadow.radius=2;scene.add(sun,sun.target);
+  const sun=new THREE.DirectionalLight(night?'#9bbbed':'#ffe4bd',night?.8:3.3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:5,far:450});sun.shadow.bias=-.00009;sun.shadow.normalBias=.025;scene.add(sun,sun.target);
+  const followShadow = new FollowShadow(sun, sunDirection);
   const sky=new Sky();sky.scale.setScalar(3000);sky.material.uniforms.turbidity.value=night?6:3.1;sky.material.uniforms.rayleigh.value=night?.35:2;sky.material.uniforms.mieCoefficient.value=.003;sky.material.uniforms.mieDirectionalG.value=.82;sky.material.uniforms.sunPosition.value.copy(night?new THREE.Vector3(-.7,-.12,-.5):sunDirection);scene.add(sky);
   // Bound atmospheric radiance before bloom; a bright horizon must not wash out the whole frame.
   sky.material.fragmentShader=sky.material.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );','texColor *= 1.35 / max(1.35, max(texColor.r, max(texColor.g, texColor.b))); gl_FragColor = vec4(texColor, 1.0);');
@@ -58,7 +67,10 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   const metal=new THREE.MeshStandardMaterial({color:'#949c9e',metalness:.75,roughness:.38});
   const darkMetal=new THREE.MeshStandardMaterial({color:'#283036',metalness:.65,roughness:.4});
   const white=new THREE.MeshStandardMaterial({color:'#e7e3d6',roughness:.86});
-  const road=ribbon(track,-half,half,.015,asphaltMaterial(track.length,track.width,night));scene.add(road);
+  const reflectionFixtures: RoadReflectionFixture[] = [];
+  const roadLighting = new RoadLighting(night, reflectionFixtures, track.length);
+  const asphalt = asphaltMaterial(track.length, track.width, night, roadLighting);
+  const road=ribbon(track,-half,half,.015,asphalt);scene.add(road);
   for(const side of [-1,1]){
     scene.add(ribbon(track,side<0?-half-1:-half*-1,side<0?-half:half+1,-.04,concrete));
     scene.add(wallRibbon(track,side*(half+1),-.15,-2.3,concrete));
@@ -90,8 +102,20 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   for(let d=18;d<track.length;d+=night?38:64){if(night&&isHarborUnderpass(d,track.length))continue;const s=track.sample(d);for(const side of night?[-1,1]:[1]){
     poleTransforms.push(at(s,side*(half+1.5),4.3,new THREE.Vector3(.12,8.6,.12)));
     armTransforms.push(at(s,side*(half+.35),8.4,new THREE.Vector3(2.5,.10,.12)));
-    bulbs.push(at(s,side*(half-.8),8.32,new THREE.Vector3(.85,.07,.34)));
+    const bulb = at(s,side*(half-.8),8.32,new THREE.Vector3(.85,.07,.34));
+    bulbs.push(bulb);
+    if (night) reflectionFixtures.push({distance: d, position: new THREE.Vector3().setFromMatrixPosition(bulb), color: new THREE.Color(streetLightColor(d))});
   }}
+  const {start,end,clearance}=HARBOR_UNDERPASS;
+  if (night) {
+    const color = new THREE.Color('#ffc089');
+    for (let d = start; d < end; d += HARBOR_FIXTURE_SPACING) {
+      const distance = (d + Math.min(d + HARBOR_FIXTURE_SPACING, end)) / 2;
+      const {position} = track.sample(distance);
+      position.y += clearance - .65;
+      reflectionFixtures.push({distance, position, color});
+    }
+  }
   instanced(scene,new THREE.CylinderGeometry(.7,1,1,10),darkMetal,poleTransforms,true);instanced(scene,new THREE.BoxGeometry(),darkMetal,armTransforms,true);
   instanced(scene,new THREE.BoxGeometry(),new THREE.MeshStandardMaterial({color:'#fff2d9',emissive:night?'#ffcf8c':'#ffffff',emissiveIntensity:night?4:.3,roughness:.2}),bulbs,false);
 
@@ -122,10 +146,9 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   for(let d=65;d<track.length;d+=95){const s=track.sample(d);if(Math.abs(s.curvature)<.004||night&&isHarborFreightSection(d))continue;const side=s.curvature>0?1:-1;
     const map=signTexture(s.curvature>0?'‹ ‹ ‹':'› › ›','#e8bd63','BRAKE · TURN IN');const board=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.45),new THREE.MeshStandardMaterial({map,emissiveMap:map,side:THREE.DoubleSide,roughness:.85,emissive:'#ffffff',emissiveIntensity:night?.2:0}));board.position.copy(s.position).addScaledVector(s.right,side*(half+1.2));board.position.y+=2.25;board.rotation.y=s.yaw+Math.PI;scene.add(board);boardPosts.push(at(s,side*(half+1.2),1.05,new THREE.Vector3(.10,2.1,.10)));
   }instanced(scene,new THREE.BoxGeometry(),darkMetal,boardPosts,true);
-  const streetLights:THREE.SpotLight[]=[],headlights:THREE.SpotLight[]=[];
+  const streetLights:THREE.SpotLight[]=[];
   if(night){
     for(let i=0;i<3;i++){const light=new THREE.SpotLight('#ffd29d',550,40,.85,.8,2);scene.add(light,light.target);streetLights.push(light);}
-    for(let i=0;i<2;i++){const light=new THREE.SpotLight('#dcecff',55,65,.28,.6,1.5);scene.add(light,light.target);headlights.push(light);}
   }
   // Combine equal-material road strips before cell culling, avoiding a draw per tire stripe.
   await checkpoint('Optimizing the circuit…');
@@ -135,13 +158,15 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   }
   for(const [material,parts] of ribbons){const merged=mergeGeometries(parts);parts.forEach(g=>g.dispose());if(merged)scene.add(spatialMesh(merged,material,false,130));}
   const details:THREE.InstancedMesh[]=[];scene.traverse(o=>{if(o instanceof THREE.InstancedMesh&&o.userData.detailDistance)details.push(o);});
-  return {scene,sun,roadSpace,update(time,position,forward=new THREE.Vector3(0,0,1)){
+  return {scene,sun,roadSpace,update(time,position,forward=FORWARD,vehicle){
     water.material.uniforms.time.value=time;
     for(const mesh of details){const radius=mesh.boundingSphere?.radius??0,center=mesh.boundingSphere?.center;if(center)mesh.visible=center.distanceTo(position)<(scene.userData.quality==='low'?65:scene.userData.quality==='medium'?95:130)+radius;}
-    sun.position.copy(position).addScaledVector(sunDirection,180);sun.target.position.copy(position);
+    followShadow.update(vehicle?.roadPosition ?? position);
+    roadLighting.setQuality(asphalt, scene.userData.quality ?? 'high');
+    roadLighting.updateVehicle(time, position, forward, vehicle);
     if(night){
-      const progress=nearest(position.x,position.z).progress;
-      const {start,end,clearance}=HARBOR_UNDERPASS;
+      const progress=THREE.MathUtils.euclideanModulo(vehicle?.progress ?? nearest(position.x,position.z).progress, track.length);
+      roadLighting.updateFixtures(progress);
       const nearTunnel=progress>=start-13&&progress<=end+13;
       const poolSpacing=HARBOR_FIXTURE_SPACING*2;
       const tunnelFixture=start+HARBOR_FIXTURE_SPACING/2;
@@ -153,17 +178,10 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
         const sample=track.sample(d);
         light.position.copy(sample.position).addScaledVector(sample.right,nearTunnel?0:half-.8);
         light.position.y+=nearTunnel?clearance-.68:8.2;
-        light.color.set(nearTunnel?'#ffc089':isHarborWaterfront(wrapped)?'#8ed8ed':['#91caff','#ffc290','#7bdae9'][Math.floor(wrapped/120)%3]);
+        light.color.set(nearTunnel?'#ffc089':streetLightColor(wrapped));
         light.intensity=nearTunnel?1320:550;
         light.angle=nearTunnel?.72:.85;
         light.target.position.copy(sample.position);
-      });
-      headlights.forEach((light,i)=>{
-        const right=new THREE.Vector3().crossVectors(forward,UP);
-        light.position.copy(position).addScaledVector(right,(i-.5)*1.6).addScaledVector(forward,1.7);
-        light.position.y+=.55;
-        light.target.position.copy(position).addScaledVector(forward,28);
-        light.target.position.y-=.25;
       });
     }
   }};

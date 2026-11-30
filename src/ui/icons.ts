@@ -6,6 +6,7 @@ const paths:Record<string,string>={
  bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-7Z"/>',
  sound:'<path d="m11 4-6 5H2v6h3l6 5Zm4 4a7 7 0 0 1 0 8m3-12a12 12 0 0 1 0 16"/>',
  pause:'<path d="M8 4v16M16 4v16" stroke-width="4"/>',
+ camera:'<path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="3.5"/>',
  play:'<path d="m8 4 12 8-12 8Z"/>',
  trophy:'<path d="M7 3h10v6a5 5 0 0 1-10 0Zm0 2H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4m-5 2v6m-5 1h10"/>',
  star:'<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>',

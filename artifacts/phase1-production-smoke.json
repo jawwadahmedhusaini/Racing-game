@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-30T16:15:21.556Z",
+  "production": true,
+  "errors": [],
+  "layouts": [
+    {
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "visible": true
+    },
+    {
+      "width": 1600,
+      "height": 900,
+      "overflow": false,
+      "visible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "visible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "visible": true
+    }
+  ],
+  "failedRequests": [],
+  "externalRequests": [],
+  "version": "3.3.0",
+  "testApiAbsent": true,
+  "cavalloSelectedWithoutCharge": true,
+  "bmwAndAudioAssets": true,
+  "ultraRendered": true,
+  "keyboardAcceleration": true,
+  "nitro": true,
+  "allRaceCameras": true,
+  "pause": true,
+  "resume": true,
+  "reverse": true,
+  "passed": true
+}
