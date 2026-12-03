@@ -1,4 +1,4 @@
-APEX RUSH 3.3.0 — Phase 1 browser racing preview
+APEX RUSH 3.4.0 — Phase 2 browser racing preview
 
 1. Unzip the complete download.
 2. Install Python 3 if it is not already on your computer.
@@ -17,6 +17,11 @@ a car costs no credits. Car upgrades still use earned credits.
 Controls: W/Up accelerate, hold S/Down brake then reverse, A/D or Left/Right steer,
 Space + steering drift, Shift nitro, C cycles five cameras, R recover, Escape pause.
 Use Reduced Camera Motion to suppress speed blur, streaks, and cinematic camera motion.
+Press accelerate at the launch cue. Tap or hold drift while turning, then release
+and press nitro again when TAP AGAIN appears. Hold a line up the marked ramp,
+then tap drift with left or right steering while rising to attempt a barrel roll.
+Settings > View Controls contains bindings, steering tuning, haptics and tilt.
+A standard controller uses left stick, RT / LT, A drift, B nitro, X recover, Y camera.
 Manual driving: brake before corners and steer through them. Forward does not
 automatically turn the car. Left/right match the chase camera.
 Drift to fill nitro. Activate at a full meter for shockwave boost.
@@ -47,7 +52,7 @@ Race preparation shows progress and can be cancelled with Escape or Cancel.
 The countdown begins only after the first race frame is prepared.
 
 EDITABLE SOURCE AND TESTS
-The companion apex-rush-source.zip contains the editable 3.3.0 TypeScript
+The companion apex-rush-source.zip contains the editable 3.4.0 TypeScript
 project, asset-build scripts, automated tests and phase reports.
 Published 3.2.0 baseline source:
 https://github.com/jawwadahmedhusaini/Racing-game/tree/77c1bad3535cc18a52aca704b92761551843bd7c
@@ -80,3 +85,4 @@ ENGINE in the garage. Existing saves remain; handling records now use v5.
 3.1.0: Open preview roster and Ferrari 575 GTC-derived Cavallo 575 GTC.
 3.2.0: Neon Harbor pit bay, updated BMW and a one-lap Sprint with six rivals.
 3.3.0: Phase 1 preview with mounted cameras, track lighting and speed effects.
+3.4.0: Timed launch, quality-scored drift, perfect nitro, ramp rolls, takedowns and analog controls.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.4.0 Phase 2 preview (2026-12-03)
+
+- Timed starts, tap and hold drift with chain scoring, and a timed second nitro press.
+- Ramp barrel rolls and high-relative-speed takedowns with short protected recovery.
+- Standard gamepad driving and rumble, keyboard remapping, calibrated tilt, and steering tuning.
+- Version 9 records for the updated handling. Legacy times, credits and garage progress remain in the save.
+
 ## 3.3.0 Phase 1 preview (2026-11-30)
 
 - Added Bonnet and Cockpit views, cinematic grid and finish cameras, and reduced-motion coverage.

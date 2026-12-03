@@ -3,15 +3,18 @@ import {Track,angleDelta,GUARDRAIL_HEIGHT} from './track';
 import {contactOffset,footprint,resolveContactSpeed,resolveStaticContactSpeed,velocity,setVelocity,groundSpeed} from './contact';
 import {rampSupport,rampContact,RAMP} from './ramp';
 import {planOpponent,rivalProfile} from './opponents';
+import type {SteeringAssist} from './drive-controls';
 import {shiftGear} from './engine-voice';
+import {clearRoll,freshHandling,launchWindow,nitroTuning,rollPoints,takedownPoints,updateBoost,updateDrift,updateRoll} from './handling';
+import {takedownCandidate,tickRecovery,wreckCar} from './takedown';
 
-export interface Controls {throttle:number; brake:number; steer:number; drift:boolean; nitro:boolean;}
+export interface Controls {throttle:number; brake:number; steer:number; drift:boolean; nitro:boolean; manualThrottle?:number; steeringAssist?:SteeringAssist;}
 export const NO_INPUT:Controls={throttle:0,brake:0,steer:0,drift:false,nitro:false};
 export interface Driver {
   id:number; name:string; spec:CarSpec; distance:number; lateral:number; speed:number; heading:number; yawVelocity:number; impactYaw:number; sideSpeed:number; brakeInput:number; impact:number; impactSerial:number; impactCooldown:number; scrape:number; landingSerial:number;
   nitro:number; boost:number; drift:number; driftTotal:number; airborne:number; verticalSpeed:number; rampLift:number; jumpRewardPending:boolean; jumpClean:boolean;
   finishTime:number|null; eliminated:boolean; eliminationPosition:number|null; collision:number; steer:number; lap:number;
-  targetLane:number; lastRamp:number; boostCooldown:number; boostPrevious:boolean; jumpTotal:number; reverseHold:number; slipAngle:number; acceleration:number; landingImpact:number; throttle:number; gear:number;
+  targetLane:number; lastRamp:number; boostPrevious:boolean; jumpTotal:number; reverseHold:number; slipAngle:number; acceleration:number; landingImpact:number; throttle:number; gear:number; handling:ReturnType<typeof freshHandling>;
 }
 export interface RaceOptions {car:CarSpec;track:Track;mode:RaceMode;difficulty:Difficulty;upgrade:number; laps?:number;}
 export class RaceSimulation {
@@ -19,6 +22,8 @@ export class RaceSimulation {
   status:'countdown'|'racing'|'finished'='countdown';countdown=3.5;elapsed=0;laps:number;resultPosition=0;
   eliminatedAt=0;nextElimination=28;bestSpeed=0;lastEvent='';eventTimer=0;rank=1;finishedAt=0;
   bestLap:number|null=null;
+  private launchHeld=false;
+  private launchArmed=false;
   private lapStart=0;
   private nextLap=1;
   private readonly railDeparture=new Map<Driver,number>();
@@ -28,7 +33,7 @@ export class RaceSimulation {
     this.laps=options.mode===HARBOR_SPRINT.mode?HARBOR_SPRINT.laps:options.laps??raceLapCount(options.mode);
     const names=['YOU','M. KOVA','J. SANTOS','R. WOLFF','A. RIVERA','K. MORI','L. COSTA'];
     const gridSize=this.mode==='time'?1:this.mode===HARBOR_SPRINT.mode?1+HARBOR_SPRINT.rivals:names.length;
-    for(let i=0;i<gridSize;i++)this.drivers.push({id:i,name:names[i],spec:i===0?options.car:CARS[(i-1)%CARS.length],distance:-Math.floor(i/2)*7,lateral:(i%2===0?-1:1)*3,speed:0,heading:0,yawVelocity:0,impactYaw:0,sideSpeed:0,brakeInput:0,impact:0,impactSerial:0,impactCooldown:0,scrape:0,landingSerial:0,nitro:65,boost:0,drift:0,driftTotal:0,airborne:0,verticalSpeed:0,rampLift:0,jumpRewardPending:false,jumpClean:false,finishTime:null,eliminated:false,eliminationPosition:null,collision:0,steer:0,lap:1,targetLane:(i%2===0?-1:1)*3,lastRamp:-1,boostCooldown:0,boostPrevious:false,jumpTotal:0,reverseHold:0,slipAngle:0,acceleration:0,landingImpact:0,throttle:0,gear:1});
+    for(let i=0;i<gridSize;i++)this.drivers.push({id:i,name:names[i],spec:i===0?options.car:CARS[(i-1)%CARS.length],distance:-Math.floor(i/2)*7,lateral:(i%2===0?-1:1)*3,speed:0,heading:0,yawVelocity:0,impactYaw:0,sideSpeed:0,brakeInput:0,impact:0,impactSerial:0,impactCooldown:0,scrape:0,landingSerial:0,nitro:65,boost:0,drift:0,driftTotal:0,airborne:0,verticalSpeed:0,rampLift:0,jumpRewardPending:false,jumpClean:false,finishTime:null,eliminated:false,eliminationPosition:null,collision:0,steer:0,lap:1,targetLane:(i%2===0?-1:1)*3,lastRamp:-1,boostPrevious:false,jumpTotal:0,reverseHold:0,slipAngle:0,acceleration:0,landingImpact:0,throttle:0,gear:1,handling:freshHandling()});
     this.updateRank();
   }
   get player(){return this.drivers[0];}
@@ -68,11 +73,25 @@ export class RaceSimulation {
   }
   private substep(dt:number,input:Controls) {
     if(this.status==='finished')return;
-    if(this.status==='countdown'){this.countdown-=dt;if(this.countdown<=0){this.status='racing';this.event('GO · OWN THE HORIZON');}return;}
+    if(this.status==='countdown'){
+      const pressed=!input.brake&&(input.manualThrottle??input.throttle)>=.65;
+      if(!pressed)this.launchArmed=false;
+      else if(!this.launchHeld)this.launchArmed=this.countdown>=launchWindow[0]&&this.countdown<=launchWindow[1];
+      this.launchHeld=pressed;
+      this.countdown-=dt;
+      if(this.countdown<=0){
+        this.status='racing';
+        if(this.launchArmed){this.player.speed=4.7;this.event('PERFECT START');}
+        else this.event('GO · OWN THE HORIZON');
+      }
+      return;
+    }
     this.elapsed+=dt;this.eventTimer=Math.max(0,this.eventTimer-dt);
     for(const d of this.drivers) {
       if(d.eliminated||d.finishTime!==null)continue;
-      const before=d.distance,controls=d.id===0?input:this.aiInput(d);this.integrate(d,dt,controls);
+      const before=d.distance;
+      const controls=tickRecovery(d,dt)?NO_INPUT:d.id===0?input:this.aiInput(d);
+      this.integrate(d,dt,controls);
       if(d===this.player&&!this.railDeparture.has(d)&&d.distance>=this.track.length*this.nextLap){
         const line=this.track.length*this.nextLap;
         const fraction=clamp((line-before)/Math.max(1e-9,d.distance-before),0,1);
@@ -91,15 +110,22 @@ export class RaceSimulation {
     for(let pass=0;pass<3;pass++){
     for(let i=0;i<this.drivers.length;i++)for(let j=i+1;j<this.drivers.length;j++) {
       const a=this.drivers[i],b=this.drivers[j];if(a.eliminated||b.eliminated||a.finishTime!==null||b.finishTime!==null||Math.abs(a.airborne+a.rampLift-b.airborne-b.rampLift)>1)continue;
+      if(a.handling.wreck>0||b.handling.wreck>0)continue;
       const aYaw=this.track.sample(a.distance).yaw,bYaw=this.track.sample(b.distance).yaw,roadTurn=angleDelta(aYaw,bYaw);
       const contact=contactOffset(a,b,this.track.length,roadTurn);
       if(contact){
+        const candidate=takedownCandidate(a,b,contact,roadTurn);
         const closing=resolveContactSpeed(a,b,contact,roadTurn);
         this.registerImpact(a,closing);this.registerImpact(b,closing);
         a.lateral+=contact.x;b.lateral-=contact.x;a.distance+=contact.z;b.distance-=contact.z;
         a.heading=angleDelta(0,a.heading-angleDelta(aYaw,this.track.sample(a.distance).yaw));
         b.heading=angleDelta(0,b.heading-angleDelta(bYaw,this.track.sample(b.distance).yaw));
         if(closing>1)a.collision=b.collision=.25;
+        if(candidate&&closing>=candidate.threshold){
+          const {attacker,victim}=candidate;
+          wreckCar(attacker,victim);
+          this.event(attacker.id===0?`TAKEDOWN · +22 NITRO · +${takedownPoints} PTS`:'WRECKED · RECOVERING');
+        }
       }
     }
     // Rival contact can push a car across the wall after its own integration.
@@ -124,31 +150,25 @@ export class RaceSimulation {
     const max=d.spec.topSpeed/3.6*(1+up*.024);
     const nitroRating=clamp(d.spec.nitro/90,.8,1.15);
     const accel=(15+d.spec.acceleration*.09)*(1+up*.06);
-    d.boostCooldown=Math.max(0,d.boostCooldown-dt);
-    const pressingWall=d.airborne+d.rampLift<=GUARDRAIL_HEIGHT&&Math.abs(d.lateral)>=this.roadClearance(d)-.04&&-Math.sin(d.heading+d.slipAngle)*Math.sign(d.lateral)>.15;
-    if(c.nitro&&!c.brake&&d.speed>5&&!pressingWall) {
-      if(d.nitro>0){
-        if(!d.boostPrevious||d.boost===0){d.boost=d.nitro>=95?2:1;if(d.id===0)this.event(d.boost===2?'SHOCKWAVE':'NITRO');}
-        d.nitro=Math.max(0,d.nitro-dt*(d.boost===2?23:17)/nitroRating);
-      }
-    } else {d.boost=0;d.nitro=Math.min(100,d.nitro+dt*(c.throttle>0?2.3:1.2));}
-    d.boostPrevious=c.nitro;
-    if(d.nitro<=0)d.boost=0;
+    const railGap=this.roadClearance(d)-Math.abs(d.lateral);
+    const pressingWall=d.airborne+d.rampLift<=GUARDRAIL_HEIGHT&&railGap<=.04&&-Math.sin(d.heading+d.slipAngle)*Math.sign(d.lateral)>.15;
+    const boostStarted=updateBoost(d,c,dt,pressingWall||d.impact>.4&&d.collision>0,nitroRating);
+    if(d.id===0&&boostStarted)this.event(boostStarted===2?'SHOCKWAVE':boostStarted===3?'PERFECT NITRO':'NITRO');
     const steering=clamp(c.steer,-1,1);d.steer=steering;
-    const drifting=c.drift&&!c.brake&&d.speed>13&&Math.abs(steering)>.1&&d.airborne<.05&&d.rampLift===0&&d.collision===0;
-    d.drift+=((drifting?steering:0)-d.drift)*(1-Math.exp(-dt*(drifting?5:7)));
-    // Separate travel slip from body yaw. Grip returns smoothly after drift release.
+    const assist=c.steeringAssist==='stable'?1.5:c.steeringAssist==='direct'?0:1;
+    const edgePressure=steering*d.lateral>0?clamp((1-railGap/2.5)*assist,0,1):0;
     const grip=d.spec.handling/90;
-    d.slipAngle+=((drifting?d.drift*.16:0)-d.slipAngle)*(1-Math.exp(-dt*(drifting?5:8*grip)));
-    if(drifting){d.nitro=Math.min(100,d.nitro+dt*15);d.driftTotal+=dt;}
+    if(inAir)updateRoll(d,dt,c.drift&&!d.handling.driftHeld,steering);
+    const drifting=updateDrift(d,c,dt,steering,inAir,edgePressure);
+    const boost=nitroTuning[d.boost];
     // A held brake stops forward travel first, then engages reverse after a deliberate dwell.
     // Opponents use the same brakes but cannot request reverse.
     const throttle=c.brake?0:c.throttle;d.throttle=throttle;
     if(c.brake&&d.id===0&&d.speed<=.05)d.reverseHold+=dt;else d.reverseHold=0;
     if(inAir){
       // Braking/traction cannot change horizontal momentum while the tires are airborne.
-      const thrust=(d.boost===2?16:d.boost?10:0)*nitroRating;
-      const ceiling=max+(d.boost===2?30:19)*nitroRating;
+      const thrust=boost.air*nitroRating;
+      const ceiling=max+boost.airHeadroom*nitroRating;
       d.speed=Math.min(d.speed*Math.exp(-dt*.018)+dt*thrust,Math.max(d.speed,ceiling));
     }else if(d.speed<0){
       if(throttle>0)d.speed=Math.min(0,d.speed+dt*39*throttle);
@@ -161,13 +181,13 @@ export class RaceSimulation {
       const release=d.id===0?Math.max(0,-steering*Math.sign(d.lateral)*Math.sign(d.speed)):0;
       const wallGrip=1/(1+18*d.scrape*(1-release));
       const power=throttle*accel*wallGrip*(1-Math.pow(d.speed/(max+(d.boost?25*nitroRating:0)),2));
-      const ceiling=max+(d.boost===2?30:d.boost?19:0)*nitroRating;
+      const ceiling=max+boost.headroom*nitroRating;
       // Releasing/exhausting boost lowers the power ceiling, not existing momentum.
-      d.speed=clamp(d.speed+dt*(power-c.brake*39-(throttle?1.4:5.2)-Math.abs(d.drift)*5.5+(d.boost===2?32:d.boost?21:0)*nitroRating),0,Math.max(d.speed,ceiling));
+      d.speed=clamp(d.speed+dt*(power-c.brake*39-(throttle?1.4:5.2)-Math.abs(d.drift)*5.5+boost.ground*nitroRating),0,Math.max(d.speed,ceiling));
     }
     // Integrate the car's own world heading. Curved road coordinates never steer it.
     // Positive control means physical right, which is negative world-Y yaw.
-    const desiredYaw=-steering*this.turnCapacity(d)*(inAir?.16:drifting?1.17:1);
+    const desiredYaw=-steering*this.turnCapacity(d)*(inAir?(d.handling.rollDirection===0?.24:.1):drifting?1.17-.36*edgePressure:1);
     // Countersteering unloads a grounded corner from the rail. Let the tires
     // respond promptly while the player is actively steering into the road.
     const unloading=d.id===0&&!inAir&&steering*d.lateral*d.speed<0&&this.roadClearance(d)-Math.abs(d.lateral)<.8;
@@ -204,7 +224,18 @@ export class RaceSimulation {
         const roadVerticalSpeed=(this.track.sample(d.distance).position.y-sample.position.y)/dt;
         d.landingImpact=clamp((roadVerticalSpeed-d.verticalSpeed)/18,0,1);d.landingSerial++;
         d.speed*=1-d.landingImpact*.035;d.sideSpeed*=.45;d.airborne=0;d.verticalSpeed=0;d.rampLift=floor;
-        if(d.jumpRewardPending){if(d.jumpClean&&Math.abs(d.heading)<.8&&d.impact<.3){d.nitro=Math.min(100,d.nitro+12);if(d.id===0)this.event('CLEAN LANDING · +12 NITRO');}else if(d.id===0)this.event('ROUGH LANDING · LINE UP YOUR APPROACH');d.jumpRewardPending=false;d.jumpClean=false;}
+        if(d.jumpRewardPending){
+          const h=d.handling,rolling=h.rollDirection!==0;
+          const clean=d.jumpClean&&Math.abs(d.heading)<.8&&d.impact<.3&&(!rolling||h.rollCompleted);
+          if(clean){
+            const award=rolling?24:12;
+            d.nitro=Math.min(100,d.nitro+award);
+            if(rolling)h.stunts++;
+            if(d.id===0)this.event(rolling?`BARREL ROLL · +24 NITRO · +${rollPoints} PTS`:'CLEAN LANDING · +12 NITRO');
+          }else if(d.id===0)this.event('ROUGH LANDING · LINE UP YOUR APPROACH');
+          clearRoll(d);
+          d.jumpRewardPending=false;d.jumpClean=false;
+        }
       }
     }
     if(!this.railDeparture.has(d)){
@@ -291,11 +322,13 @@ export class RaceSimulation {
     Object.assign(d,{lateral:0,heading:0,yawVelocity:0,impactYaw:0,sideSpeed:0,impact:0,scrape:0,collision:0,
       speed,reverseHold:0,slipAngle:0,drift:0,acceleration:0,landingImpact:0,airborne:0,verticalSpeed:0,
       rampLift:0,jumpRewardPending:false,jumpClean:false,boost:0});
+    Object.assign(d.handling,{boostAge:-1,driftTap:0,driftQuality:0,driftSegment:0,driftGrace:0,driftChain:0,driftLinked:false,roll:0,rollDirection:0,rollCompleted:false});
     this.railDeparture.delete(d);
   }
   recover(){
     if(this.status==='finished')return;
     const d=this.player;
+    if(d.handling.wreck>0)return;
     const departure=this.railDeparture.get(d);
     if(departure!==undefined){this.recoverDeparture(d,departure);return;}
     this.resetOnRoad(d,clamp(d.speed,0,25));

@@ -38,7 +38,7 @@ export function speedAudioMix(speed:number,boost:number,cockpit:boolean,enclosed
   return {
     wind:energy**1.75*(cockpit?.106:enclosed?.135:.205),
     cutoff:(cockpit?.50:enclosed?.68:1)*(320+2120*energy),
-    boost:boost===2?.17:boost===1?.108:0,
+    boost:boost===2?.17:boost===3?.139:boost===1?.108:0,
   };
 }
 
@@ -128,7 +128,7 @@ export class AudioSystem {
     target(this.tires!.gain,tire*.26,t,.035);target(this.tireFilter!.frequency,1000+tire*1700,t,.05);
     target(this.squeal!.frequency,700+tire*400+Math.sin(t*21)*17,t,.03);target(this.squealGain!.gain,tire*tire*.045,t);
     target(this.boost!.gain,airflow.boost,t,.065);
-    target(this.boostFilter!.frequency,boostLevel===2?1560:2340,t,.08);
+    target(this.boostFilter!.frequency,boostLevel===2?1560:boostLevel===3?3200:2340,t,.08);
     if(this.scrape)target(this.scrape.gain,playing?(driver?.scrape??0)*.32:0,t,.035);
     // Two nearest rivals, distance attenuation, stereo passing and bounded Doppler.
     const nearby=playing&&driver?rivals.filter(d=>d!==driver&&!d.eliminated&&d.finishTime===null).map(d=>{const dz=((d.distance-driver.distance+trackLength/2)%trackLength+trackLength)%trackLength-trackLength/2,dx=d.lateral-driver.lateral;return {d,dz,dx,distance:Math.hypot(dx,dz)};}).filter(o=>o.distance<60).sort((a,b)=>a.distance-b.distance).slice(0,2):[];
@@ -136,6 +136,7 @@ export class AudioSystem {
     if(driver!==this.lastDriver){this.lastDriver=driver;this.lastImpact=driver?.impactSerial??0;this.lastLanding=driver?.landingSerial??0;this.lastThrottle=0;this.lastBoost=0;}
     if(boostLevel&&boostLevel!==this.lastBoost&&this.settings.effects>0){
       if(boostLevel===2)this.oscTone(88,.26,.12,this.effectsBus!,0,1.62,'triangle');
+      if(boostLevel===3)this.oscTone(540,.19,.11,this.effectsBus!,0,1.56,'sine');
       this.burst('noise',boostLevel===2?.19:.13,.095,this.effectsBus!,boostLevel===2?2000:2900);
     }
     if(playing||!driver)this.lastBoost=boostLevel;

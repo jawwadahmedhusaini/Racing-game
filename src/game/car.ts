@@ -173,7 +173,7 @@ function animateCar(group:THREE.Group,body:THREE.Group,wheels:THREE.Group[],dime
     }
     brake.emissiveIntensity=braking&&speed>=0?stopIntensity:tailIntensity;
     if(reverse)(reverse.material as THREE.MeshStandardMaterial).emissiveIntensity=speed<-.1?5:0;
-    flames.forEach((f,i)=>{f.visible=boost>0;f.scale.y=(.75+Math.sin(time*70+i)*.15)*(boost===2?1.65:1);(f.material as THREE.MeshBasicMaterial).color.set(i%2?'#ffffff':boost===2?'#b56bff':'#53c5ff');});
+    flames.forEach((f,i)=>{f.visible=boost>0;f.scale.y=(.75+Math.sin(time*70+i)*.15)*(boost===2?1.65:boost===3?1.28:1);(f.material as THREE.MeshBasicMaterial).color.set(i%2?'#ffffff':boost===2?'#b56bff':boost===3?'#ffc267':'#53c5ff');});
   }};
 }
 

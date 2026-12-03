@@ -34,7 +34,7 @@ const ribbonFragment = /* glsl */`
     float across = abs(vAcross);
     float core = 1.0 - smoothstep(0.0, 0.27, across);
     float glow = (1.0 - smoothstep(0.0, 1.0, across)) * 0.65;
-    vec3 tint = mix(vec3(0.08, 0.83, 1.9), vec3(0.98, 0.19, 2.0), vMode);
+    vec3 tint = vMode > 1.5 ? vec3(2.0, 0.82, 0.12) : mix(vec3(0.08, 0.83, 1.9), vec3(0.98, 0.19, 2.0), vMode);
     gl_FragColor = vec4(mix(tint, vec3(2.4, 2.7, 3.0), core), (core * 0.55 + glow) * vOpacity);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -232,7 +232,7 @@ class ExhaustRibbons {
         this.vertex.copy(sample.center).addScaledVector(sample.right, side * this.exhaustWidth + edge * width);
         this.vertex.toArray(this.positions.array, slot * 3);
         this.opacity.array[slot] = fade;
-        this.modes.array[slot] = sample.mode === 2 ? 1 : 0;
+        this.modes.array[slot] = sample.mode === 2 ? 1 : sample.mode === 3 ? 2 : 0;
       }
     }
     this.positions.needsUpdate = this.opacity.needsUpdate = this.modes.needsUpdate = true;
@@ -305,7 +305,7 @@ export class BoostEffects {
     } else {
       this.updateRing(dt, driver, position, up, forward);
       const speedStrength = THREE.MathUtils.smoothstep(Math.abs(driver.speed), 50, 92);
-      const boostStrength = driver.boost === 2 ? .62 : driver.boost > 0 ? .25 : 0;
+      const boostStrength = driver.boost === 2 ? .62 : driver.boost === 3 ? .44 : driver.boost > 0 ? .25 : 0;
       const strength = showStreaks ? Math.min(1, speedStrength * .72 + boostStrength) : 0;
       this.streakMaterial.uniforms.elapsed.value += dt;
       this.streakMaterial.uniforms.strength.value = strength;

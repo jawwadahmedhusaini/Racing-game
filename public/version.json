@@ -1,10 +1,10 @@
 {
-  "version": "3.3.0",
-  "date": "2026-11-30",
+  "version": "3.4.0",
+  "date": "2026-12-03",
   "changes": [
-    "Five race cameras, driver-eye cockpit, and short grid and finish shots",
-    "Tiered speed effects, circuit grading, and reduced-motion support",
-    "Harbor headlight and brake pools, wet-road highlight reflections, and stable shadows",
-    "Layered wind and distinct nitro cues with the existing engine banks"
+    "Timed launch, linked drift scoring and perfect nitro",
+    "Fast-ramp barrel rolls and takedowns with protected recovery",
+    "Analog controller driving, keyboard remaps and calibrated tilt",
+    "New handling records with legacy records preserved"
   ]
 }

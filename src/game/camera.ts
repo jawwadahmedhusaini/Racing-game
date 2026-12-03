@@ -5,6 +5,7 @@ import type {Driver} from './simulation';
 import type {Track, TrackSample} from './track';
 
 export interface RaceCameraOptions {
+  contact?:number;
   /** Normalized progress. Supply only while the corresponding shot is active. */
   intro?: number;
   finish?: number;
@@ -67,7 +68,7 @@ export class RaceCamera {
     this.acceleration = MathUtils.lerp(this.acceleration, MathUtils.clamp(moving ? driver.acceleration : 0, -40, 35), blend(5));
     this.compression = MathUtils.lerp(this.compression, Math.max(0, moving ? driver.landingImpact : 0), blend(16));
     const energy = reducedMotion ? 0 : 1;
-    const boost = moving && !reverse && !reducedMotion ? (driver.boost === 2 ? 1 : driver.boost ? .58 : 0) : 0;
+    const boost = moving && !reverse && !reducedMotion ? (driver.boost === 2 ? 1 : driver.boost===3?.76:driver.boost ? .58 : 0) : 0;
     this.boost = reducedMotion ? 0 : MathUtils.lerp(this.boost, boost, blend(boost > this.boost ? 7 : 4));
     const braking = Math.max(0, -this.acceleration) * .025 * energy;
     const right = new Vector3(-this.forward.z, 0, this.forward.x).normalize();
@@ -142,6 +143,7 @@ export class RaceCamera {
       fov = MathUtils.lerp(fov, finishing ? 54 : 51, cinematic);
     }
 
+    if(!reducedMotion)fov-=3.5*(options.contact??0);
     // Apply shake only to the rendered pose so it never feeds back into damping.
     const shake = moving ? energy * (1 - cinematic) * Math.max(driver.collision * .065, this.boost * .022) : 0;
     camera.position.copy(desired).addScaledVector(right, Math.sin(time * 57) * shake);

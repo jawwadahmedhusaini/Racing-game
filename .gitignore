@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 dist/
 dist-pages/
 dist-benchmark/
@@ -15,6 +15,7 @@ artifacts/*.png
 artifacts/phase0-captures/
 artifacts/phase1-captures/
 artifacts/APEX-RUSH-Phase-1.patch
+artifacts/APEX-RUSH-Phase-2.patch
 artifacts/local-performance.json
 artifacts/SHA256SUMS.txt
 

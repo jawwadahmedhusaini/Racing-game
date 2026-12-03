@@ -1,6 +1,7 @@
 import {RaceSimulation} from '../../src/game/simulation';
 import type {RenderSystem} from '../../src/game/renderer';
 import tape from '../../tests/fixtures/neon-harbor-sprint-3.2.json';
+import expected from '../../tests/fixtures/neon-harbor-sprint-3.4.expected.json';
 import {canonicalRaceState} from './race-state';
 import {estimateWorkingSet} from './graphics';
 import {summarize} from './metrics';
@@ -175,7 +176,7 @@ export function createProfileProbe(game:ProfileGame){
       }
       const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonicalRaceState(race)));
       const actual=Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('');
-      return {actual,expected:tape.sha256,match:actual===tape.sha256};
+      return {actual,expected:expected.sha256,match:actual===expected.sha256};
     },
   };
 }

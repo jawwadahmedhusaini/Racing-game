@@ -16,9 +16,13 @@ Version **2.4.1** fixes sudden slowdown after boost, head-on/reverse contact res
 
 ![APEX RUSH 2.4 garage](artifacts/garage-final.jpg)
 
+## 3.4 Phase 2 preview
+
+The local play ZIP contains timed launches, drift chains, perfect nitro, ramp rolls, takedowns and analog driving controls. The matching source ZIP includes the tests, tuning table and performance comparison. [Phase 2 notes](docs/phase2-handling.md)
+
 ## 3.3 Phase 1 preview
 
-For the local 3.3 preview, extract `apex-rush-web.zip` and open its launcher. The companion `apex-rush-source.zip` includes the matching source and validation reports.
+To play a local ZIP, extract it and open its launcher.
 
 Use **C** or the camera button in a race to cycle three chase views, Bonnet, and Cockpit. Harbor's lights reflect along the wet asphalt, while speed and nitro affect the camera, road effects, and sound. **Reduced Camera Motion** provides a steadier view. [Phase 1 validation](docs/phase1-speed.md)
 
