@@ -1,3 +1,12 @@
+# 3.5.0 Phase 3 preview verification
+
+- Strict TypeScript, ESLint, the normal and Pages builds, 372 TypeScript tests, and seven Python asset tests passed. The archived 60-second input sequence uses a pinned 3.5 state hash alongside the earlier release hashes.
+- All 600 seeded Neon Harbor Sprint simulations finished every driver. The reference pilot won 71.5% on Rookie, 48.5% on Pro, and 20.0% on Expert. The Pro median absolute gap was 2.81 s. The slowest gain of 3 m took 8.93 s on Expert. [Raw difficulty results](artifacts/phase3-rival-balance.json)
+- Three targeted Chromium workflows passed. They cover a new player's Sprint and re-entry, a developer ghost followed by the saved personal ghost, Drift Attack results, a completed Head-to-Head, and Takedown Rush setup. [Browser results](artifacts/phase3-browser.json)
+- The extracted play ZIP passed through its Python launcher. The smoke test covered four viewport layouts, vehicle selection, all five cameras, acceleration, nitro, pause, resume, reverse, and zero failed or external requests. Both bundled developer recordings were served by the extracted package. [Offline production check](artifacts/phase3-production-smoke.json)
+- Both optimized SwiftShader runs matched the 3.5 replay hash. The new race trajectories exceeded the existing draw-call caps. Three additional matched Harbor views produced identical draw and triangle counts in 3.4 and 3.5. [Software comparison and open caps](docs/phase3-rivals.md#340-to-350-software-performance)
+- Frame pacing and thermals on the GTX 1650 laptop and Pixel 7a remain unmeasured. [Tuning, measurements and playcheck](docs/phase3-rivals.md)
+
 # 3.4.0 Phase 2 preview verification
 
 - Strict TypeScript, ESLint, normal and Pages production builds, 360 unit tests, and seven Python asset tests passed. The 60-second archived inputs matched their separate 3.4 state hash in Node and Chromium at micro-unit precision. The 3.2 input fixture and hash remain in the repository.

@@ -49,3 +49,18 @@ No contestant exceeded its sampled physical boost ceiling. The stationary-at-rai
 ## Commands and playcheck
 
 Run `npm run check`, then `npm run test:e2e -- tests/browser/phase3.spec.ts tests/browser/featured-race.spec.ts`. In a build, start Time Attack and confirm the ghost identity and gap. Complete a timed lap, then run it again with the personal ghost. Select Drift Attack and verify the score changes only as distance is gained. Enter the duel and compare the named rival on the grid and standings. Takedown Rush shows the number of distinct rivals you have wrecked and the current medal threshold.
+
+## 3.4.0 to 3.5.0 software performance
+
+Chromium 154 ran both releases on SwiftShader with adaptive resolution off, a seven-car Harbor Sprint, 20 Mbps bandwidth, 40 ms latency and 12 measured frame intervals per profile. The reported memory covers the active scene and initialized render targets. Both 3.5 runs matched the pinned replay hash and transferred 17.66 MB of cold race response bodies, as in 3.4.
+
+| Viewport and preset | p95 frame, ms | p95 simulation CPU per frame, ms | Peak draws / cap | GPU estimate, MiB | Cold race, s | Warm race, s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop High | 2,466.5 → 3,216.6 | 2.5 → 1.7 | 655 → 1,123 / 750 | 349.8 → 358.9 | 17.77 → 17.22 | 7.56 → 8.53 |
+| Mobile Low | 583.3 → 1,166.7 | 1.8 → 1.0 | 417 → 763 / 450 | 178.4 → 178.9 | 12.70 → 13.01 | 2.63 → 3.30 |
+
+Both sampled views exceeded the existing draw caps. The identical archived controls put the 3.4 player at 394 m and about 200 km/h, while the 3.5 player was at 306 m and about 12 km/h after contact, angled 27.6° against the road heading. Visibility and speed differ between those samples. Cold race loads exceeded the 8 s target in both software profiles, and 3.5 also exceeded the 3 s warm target in both. Sustained frame pacing and thermals on the physical reference devices remain open.
+
+A separate 1080p High diagnostic set the same player pose, rival positions and chase camera on both versions. At the three matched poses, both versions recorded 966, 1,284 and 1,143 draw calls with identical triangle counts. The 1,284-draw pose faces across the city at 306 m. This reproduces the Harbor rendering cost in 3.4 and isolates the higher recorded-input count to the change in race trajectory for these samples. The raw report includes the pose and pass counts. The draw caps remain open.
+
+Run `npm run perf -- --profile desktop --quality high --frames 12` and `npm run perf -- --profile mobile --quality low --frames 12` to repeat the software checks. The runner reports a failing exit status when an existing draw cap is exceeded. [3.4 raw report](../artifacts/phase2-performance.json) · [3.5 raw report](../artifacts/phase3-performance.json)
