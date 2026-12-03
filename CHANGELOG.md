@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.5.0 Phase 3 preview (2026-12-03)
+
+- Eight rival identities with tactical passing, defending, skid recovery, and difficulty-specific behaviour.
+- Drift Attack, Takedown Rush, and Head-to-Head courses with event results and offline score records.
+- Developer and personal Time Attack ghosts on both circuits.
+- Version 10 race times coexist with older race records and saved progress.
+
 ## 3.4.0 Phase 2 preview (2026-12-03)
 
 - Timed starts, tap and hold drift with chain scoring, and a timed second nitro press.

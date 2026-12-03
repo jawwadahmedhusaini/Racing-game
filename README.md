@@ -16,6 +16,10 @@ Version **2.4.1** fixes sudden slowdown after boost, head-on/reverse contact res
 
 ![APEX RUSH 2.4 garage](artifacts/garage-final.jpg)
 
+## 3.5 Phase 3 preview
+
+The local build adds eight rivals, head-to-head races, Drift Attack, Takedown Rush, and Time Attack ghosts. Set the ghost at race selection. The developer lap runs offline and a faster eligible lap saves a personal ghost. [Phase 3 rules and validation](docs/phase3-rivals.md)
+
 ## 3.4 Phase 2 preview
 
 The local play ZIP contains timed launches, drift chains, perfect nitro, ramp rolls, takedowns and analog driving controls. The matching source ZIP includes the tests, tuning table and performance comparison. [Phase 2 notes](docs/phase2-handling.md)

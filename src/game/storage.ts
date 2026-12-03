@@ -1,10 +1,12 @@
 import {CARS,STARTER_CAR_ID,PIT_FEATURED_CAR_ID,type Quality,type Difficulty} from './content';
+import {ghostChoices,readGhost,type GhostChoice,type GhostLap} from './ghost';
+import type {TrackId} from './content';
 import {inspectVersionedSave} from './save-migrations';
 import {readBindings,steeringPresets,type DriveBindings,type SteeringAssist} from './drive-controls';
-export interface SaveData {version:1;credits:number;owned:string[];selected:string;paints:Record<string,string>;upgrades:Record<string,number>;career:number;stars:number;races:number;wins:number;bestTimes:Record<string,number>;settings:{quality:Quality;difficulty:Difficulty;music:number;engine:number;effects:number;autoAccelerate:boolean;adaptiveResolution:boolean;showPerformance:boolean;reducedMotion:boolean; bindings:DriveBindings; steeringSensitivity:number; steeringAssist:SteeringAssist; haptics:boolean;};}
+export interface SaveData {version:1;credits:number;owned:string[];selected:string;paints:Record<string,string>;upgrades:Record<string,number>;career:number;stars:number;races:number;wins:number;bestTimes:Record<string,number>;bestScores:Record<string,number>;ghosts:Partial<Record<TrackId,GhostLap>>;settings:{quality:Quality;difficulty:Difficulty;music:number;engine:number;effects:number;autoAccelerate:boolean;adaptiveResolution:boolean;showPerformance:boolean;reducedMotion:boolean; bindings:DriveBindings; steeringSensitivity:number; steeringAssist:SteeringAssist; haptics:boolean;ghost:GhostChoice;};}
 export const SAVE_KEY='apex-rush-save-v1';
 const KEY=SAVE_KEY;let loadedRaw:string|null=null;
-export const freshSave=():SaveData=>({version:1,credits:2500,owned:[STARTER_CAR_ID],selected:STARTER_CAR_ID,paints:{},upgrades:{},career:0,stars:0,races:0,wins:0,bestTimes:{},settings:{quality:'high',difficulty:'rookie',music:.15,engine:.5,effects:.55,autoAccelerate:false,adaptiveResolution:true,showPerformance:false,reducedMotion:false,bindings:{},steeringSensitivity:1,steeringAssist:'balanced',haptics:true}});
+export const freshSave=():SaveData=>({version:1,credits:2500,owned:[STARTER_CAR_ID],selected:STARTER_CAR_ID,paints:{},upgrades:{},career:0,stars:0,races:0,wins:0,bestTimes:{},bestScores:{},ghosts:{},settings:{quality:'high',difficulty:'rookie',music:.15,engine:.5,effects:.55,autoAccelerate:false,adaptiveResolution:true,showPerformance:false,reducedMotion:false,bindings:{},steeringSensitivity:1,steeringAssist:'balanced',haptics:true,ghost:'personal'}});
 const fields=(value:unknown):Record<string,unknown>=>value&&typeof value==='object'?value as Record<string,unknown>:{};
 const qualities=['low','medium','high','ultra'] as const;
 const difficulties=['rookie','pro','expert'] as const;
@@ -26,8 +28,17 @@ export function parseSave(raw:string|null,openGarage=false):SaveData {
   base.selected=typeof data.selected==='string'&&canDriveCar(base,data.selected,openGarage)?data.selected:legacy?'vanta':STARTER_CAR_ID;
   const paints=fields(data.paints),upgrades=fields(data.upgrades);
   for(const car of CARS){const paint=paints[car.id];if(typeof paint==='string'&&/^#[0-9a-f]{6}$/i.test(paint))base.paints[car.id]=paint;const up=upgrades[car.id];if(typeof up==='number'&&Number.isInteger(up)&&up>=0&&up<=3)base.upgrades[car.id]=up;}
-  for(const [key,value] of Object.entries(fields(data.bestTimes)))if((/^(coast|city)-(v[23456789]-)?(time|quick|career|elimination)$/.test(key)||/^city-v[89]-sprint$/.test(key))&&typeof value==='number'&&Number.isFinite(value)&&value>0)base.bestTimes[key]=value;
+  for(const [key,value] of Object.entries(fields(data.bestTimes)))if((/^(coast|city)-((?:v[23456789]|v10)-)?(time|quick|career|elimination)$/.test(key)||/^city-v(?:[89]|10)-sprint$/.test(key)||/^(coast|city)-v10-duel$/.test(key))&&typeof value==='number'&&Number.isFinite(value)&&value>0)base.bestTimes[key]=value;
+  for(const [key,value] of Object.entries(fields(data.bestScores))){
+    if(/^(coast|city)-(drift|takedown)$/.test(key)&&typeof value==='number'&&Number.isSafeInteger(value)&&value>=0&&value<=100_000)base.bestScores[key]=value;
+  }
+  const ghosts=fields(data.ghosts);
+  for(const track of ['coast','city'] as const){
+    const lap=readGhost(ghosts[track],track);
+    if(lap)base.ghosts[track]=lap;
+  }
   const settings=fields(data.settings);
+  base.settings.ghost=ghostChoices.find(choice=>choice===settings.ghost)??base.settings.ghost;
   base.settings.quality=qualities.find(quality=>quality===settings.quality)??base.settings.quality;
   base.settings.difficulty=difficulties.find(difficulty=>difficulty===settings.difficulty)??base.settings.difficulty;
   for(const k of ['music','engine','effects'] as const){

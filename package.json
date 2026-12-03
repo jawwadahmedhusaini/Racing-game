@@ -1,6 +1,6 @@
 {
   "name": "apex-rush",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,7 +14,8 @@
     "test:assets": "python3 -m unittest discover -s tests -p 'test_*.py'",
     "check": "npm run lint && npm run build && npm test && npm run test:assets",
     "verify": "npm run check && npm run test:e2e",
-    "perf": "node scripts/benchmark.mjs"
+    "perf": "node scripts/benchmark.mjs",
+    "balance:rivals": "node scripts/rival-lab.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.2.8",

@@ -29,6 +29,9 @@ import {RAMP,surfaceTilt} from './game/ramp';
 import {RaceCamera,type RaceCameraOptions} from './game/camera';
 import {bonnetMount,cameraNames,cockpitMount} from './game/camera-mounts';
 import {groundSpeed} from './game/contact';
+import {rivalLineup} from './game/rivals';
+import {GhostRecorder,ghostChoices,ghostDelta} from './game/ghost';
+import {loadGhost,type RaceGhost} from './game/ghost-view';
 import {featuredRace,readRaceChoice,rememberRaceChoice} from './game/race-choice';
 import {createProfileProbe} from '../scripts/perf/probe';
 
@@ -53,6 +56,9 @@ let game:Game;
 class Game {
   private warmed = new Set<string>();
   private revealedAt=-Infinity;
+  ghost?:RaceGhost;
+  ghostRecorder?:GhostRecorder;
+  private ghostLoad?:AbortController;
   private lastImpactSerial=0;
   private lastWreckCount=0;
   private impactSlowUntil=0;
@@ -178,6 +184,7 @@ class Game {
         }else if(key==='quality'){settings.quality=val as Quality;this.render.setQuality(settings.quality);this.applyQuality();}
         else if(key==='adaptiveResolution'){settings.adaptiveResolution=val==='true';this.render.setAdaptive(settings.adaptiveResolution);}
         else if(key==='difficulty')settings.difficulty=val as Difficulty;
+        else if(key==='ghost')settings.ghost=ghostChoices.find(choice=>choice===val)??'personal';
         else if(key==='steeringAssist')settings.steeringAssist=steeringPresets.find(item=>item===val)??'balanced';
         else if(key==='steeringSensitivity')settings.steeringSensitivity=THREE.MathUtils.clamp(Number(val)||1,.65,1.4);
         else if(key==='reducedMotion'||key==='showPerformance'||key==='autoAccelerate'||key==='haptics')settings[key]=val==='true';
@@ -205,11 +212,12 @@ class Game {
     try{
       await checkpoint('Preparing the circuit…',2);
       const spec=CARS.find(car=>car.id===this.save.selected)!;
+      const seed=benchmark?0:this.save.races;
+      const roster=rivalLineup(mode,trackId,seed);
       const downloadGrid = Promise.all([
         loadVehicleAsset(spec),
         loadVehicleAsset(spec,true),
-        ...((mode==='time'?[]:CARS.slice(0,6))
-          .map(car=>loadVehicleAsset(car,true))),
+        ...roster.map(rival=>loadVehicleAsset(CARS.find(car=>car.id===rival.car)!,true)),
       ]);
       // Surface construction and grid requests proceed independently. Observe
       // failures now and report them when the corresponding stage is awaited.
@@ -228,18 +236,19 @@ class Game {
       this.render.setRaceTrack(trackId);this.render.governor.reset();this.render.resize();this.world=cached.world;this.render.setScene(this.world.scene);this.applyQuality();
       const grid=cached.track.sample(0);this.world.update(0,grid.position,grid.tangent);await this.render.captureEnvironmentStaged(this.world.scene,grid.position.clone().add(new THREE.Vector3(0,2,0)),label=>checkpoint(label,Math.min(69,progress+.5)));
       this.render.camera.clearViewOffset();this.render.renderer.toneMappingExposure=trackId==='city'?.95:.9;
-      this.simulation=new RaceSimulation({car:CARS.find(c=>c.id===this.save.selected)!,track:cached.track,mode,difficulty:this.save.settings.difficulty,upgrade:this.save.upgrades[this.save.selected]??0});
+      this.simulation=new RaceSimulation({car:CARS.find(c=>c.id===this.save.selected)!,track:cached.track,mode,difficulty:this.save.settings.difficulty,upgrade:this.save.upgrades[this.save.selected]??0,seed});
+      if(mode==='time')this.ghostRecorder=new GhostRecorder(this.simulation);
       await checkpoint('Loading the race grid…',69);
       await abortable(downloadGrid,controller.signal);
       for(const [i,d] of this.simulation.drivers.entries()){
         await checkpoint(`Preparing car ${i+1} of ${this.simulation.drivers.length}…`,70+i*3);
-        const car=createCar(d.spec,i===0?(this.save.paints[d.spec.id]??d.spec.color):['#a6bdc7','#e5dcba','#5f73b3','#82cdb9','#ea564b','#287c86'][i-1],i!==0||this.save.settings.quality==='low');
+        const car=createCar(d.spec,i===0?(this.save.paints[d.spec.id]??d.spec.color):d.rival?.color,i!==0||this.save.settings.quality==='low');
         car.group.userData.detailLevel=i===0&&this.save.settings.quality!=='low';car.group.traverse(o=>{if(o instanceof THREE.Mesh&&i!==0)o.castShadow=false;});this.world.scene.add(car.group);this.raceCars.push(car);
       }
       trimVehicleCache([vehicleAssetKey(this.simulation.player.spec),vehicleAssetKey(this.simulation.player.spec,true)]);
       this.effects=new Effects(this.world.scene,this.save.settings.quality);this.updateRaceView(1/60,performance.now()/1000);
       await checkpoint('Warming up the graphics…',90);
-      const warmKey=`${trackId}:${spec.id}:${this.save.settings.quality}:${mode==='time'?'solo':'grid'}`;
+      const warmKey=`${trackId}:${spec.id}:${this.save.settings.quality}:${roster.map(rival=>rival.car).sort().join(',')}`;
       if(!this.warmed.has(warmKey)){
         await abortable(this.render.renderer.compileAsync(this.world.scene,this.render.camera),controller.signal);
         this.warmed.add(warmKey);
@@ -249,6 +258,7 @@ class Game {
       await checkpoint('Ready to race',100);
       if(!benchmark&&mode!=='career')rememberRaceChoice({track:trackId,mode});
       this.lastRace={track:trackId,mode,event};this.ui.hud(this.simulation);this.ui.cameraView(cameraNames[this.cameraMode]);this.ui.updateHUD(this.simulation);
+      if(mode==='time')this.prepareGhost(trackId,this.simulation);
       // Keep keys deliberately pressed during loading; focus loss and pause still clear them.
       this.accumulator=0;this.lastTime=performance.now();this.render.governor.reset();
       if(benchmark)this.manualClock=true;
@@ -287,22 +297,60 @@ class Game {
   recover(){if(this.ui.screen==='racing'&&!this.paused&&!this.raceCompleted){this.simulation?.recover();this.cameraInitialized=false;}}
   pause(){if(this.ui.screen!=='racing')return;this.paused=true;this.input.clear();this.ui.pause();this.audio.update(null,false);}
   resume(){this.paused=false;this.input.clear();this.ui.closeModal();this.accumulator=0;}
-  disposeRace(){this.raceCars.forEach(c=>{c.group.removeFromParent();c.dispose();});this.raceCars=[];this.effects?.dispose();this.effects=undefined;this.simulation=undefined;}
+  prepareGhost(trackId:TrackId,race:RaceSimulation){
+    if(this.save.settings.ghost==='off')return;
+    const controller=new AbortController();
+    this.ghostLoad=controller;
+    const personal=this.save.settings.ghost==='personal'?this.save.ghosts[trackId]:undefined;
+    void loadGhost(trackId,personal,controller.signal).then(ghost=>{
+      if(!ghost){
+        if(!controller.signal.aborted&&this.simulation===race&&!this.raceCompleted)this.ui.ghostGap('GHOST UNAVAILABLE',null);
+        return;
+      }
+      if(controller.signal.aborted||this.simulation!==race||this.raceCompleted||!this.world){ghost.dispose();return;}
+      this.ghost=ghost;
+      this.world.scene.add(ghost.mesh);
+    });
+  }
+  disposeRace(){
+    this.ghostLoad?.abort();this.ghostLoad=undefined;
+    this.ghost?.dispose();this.ghost=undefined;this.ghostRecorder=undefined;
+    this.raceCars.forEach(c=>{c.group.removeFromParent();c.dispose();});this.raceCars=[];this.effects?.dispose();this.effects=undefined;this.simulation=undefined;}
   leaveRace(retryGrid=false){this.cancelVehicleLoad();this.disposeRace();this.paused=false;this.ui.closeModal();this.render.setScene(this.showroom.scene);this.render.setRaceTrack(null);this.render.renderer.toneMappingExposure=.85;void this.selectCar(this.ui.viewed);trimVehicleCache(retryGrid?CARS.map(spec=>vehicleAssetKey(spec,true)):[]);this.input.clear();}
   completeRace(){
     if(!this.simulation||this.raceCompleted)return;this.raceCompleted=true;this.finishStartedAt=performance.now()/1000;const sim=this.simulation,pos=sim.resultPosition;
-    const reward=sim.player.eliminated?Math.max(200,900-pos*90):sim.mode==='time'?1100:[2200,1700,1400,1100,900,750][pos-1]??750;
-    const stars=sim.player.eliminated?0:pos===1?3:pos<=3?2:1;let careerBonus=0;
+    const challenge=sim.challenge;
+    const successful=challenge?challenge.stars>0:pos===1&&!sim.player.eliminated;
+    const stars=challenge?challenge.stars:sim.player.eliminated?0:pos===1?3:pos<=3?2:1;
+    const reward=challenge?[0,550,1000,1600][stars]:
+      sim.player.eliminated?Math.max(200,900-pos*90):sim.mode==='time'?1100:[2200,1700,1400,1100,900,750][pos-1]??750;
+    let careerBonus=0;
     if(sim.mode==='career'){const e=EVENTS[this.lastRace.event];if(this.lastRace.event===this.save.career&&pos<=e.target&&!sim.player.eliminated){careerBonus=e.reward;this.save.career++;this.save.stars+=stars;}}
-    this.save.credits+=reward+careerBonus;this.save.races++;if(pos===1&&!sim.player.eliminated)this.save.wins++;
-    const key=`${sim.track.id}-v9-${sim.mode}`,time=sim.player.finishTime??sim.elapsed,best=!sim.player.eliminated&&(!this.save.bestTimes[key]||time<this.save.bestTimes[key]);if(best)this.save.bestTimes[key]=time;
-    this.persist();this.result={position:pos,reward,careerBonus,stars,time,best,eliminated:sim.player.eliminated};this.audio.finish(pos===1&&!sim.player.eliminated);this.ui.results(sim,this.result,!this.reduceRaceMotion&&!sim.player.eliminated);this.input.clear();
+    this.save.credits+=reward+careerBonus;this.save.races++;if(successful)this.save.wins++;
+    const time=sim.player.finishTime??sim.elapsed;
+    let best=false;
+    if(challenge){
+      const key=`${sim.track.id}-${sim.mode}`;
+      best=challenge.completed&&challenge.score>(this.save.bestScores[key]??0);
+      if(best)this.save.bestScores[key]=challenge.score;
+    }else{
+      const key=`${sim.track.id}-v10-${sim.mode}`;
+      best=!sim.player.eliminated&&(sim.mode!=='time'||sim.recoveries===0)&&(!this.save.bestTimes[key]||time<this.save.bestTimes[key]);
+      if(best)this.save.bestTimes[key]=time;
+    }
+    const lap=this.ghostRecorder?.finish(sim);
+    if(lap&&(!this.save.ghosts[sim.track.id]||lap.duration<this.save.ghosts[sim.track.id]!.duration))this.save.ghosts[sim.track.id]=lap;
+    this.ghost?.dispose();this.ghost=undefined;
+    this.persist();this.result={position:pos,reward,careerBonus,stars,time,best,eliminated:sim.player.eliminated};
+    this.audio.finish(successful);this.ui.results(sim,this.result,!this.reduceRaceMotion&&!sim.player.eliminated);
+    this.input.clear();
   }
   updateRaceView(dt:number,time:number){
     const sim=this.simulation!;
     const moving=!this.preparation&&!this.paused&&!this.raceCompleted;
     for(const d of sim.drivers){const car=this.raceCars[d.id],s=sim.track.sample(d.distance),tilt=surfaceTilt(s.tangent.y,d.heading,d.rampLift>0);car.group.position.copy(s.position).addScaledVector(s.right,d.lateral);car.group.position.y+=d.airborne+d.rampLift+.025;car.group.rotation.set(d.airborne>0?-Math.atan2(d.verticalSpeed,Math.max(12,Math.abs(d.speed)))*.65:tilt.pitch,s.yaw+d.heading,d.airborne>0?d.handling.rollDirection*THREE.MathUtils.smoothstep(d.handling.roll,0,1)*Math.PI*2:tilt.roll,'YXZ');car.group.visible=!d.eliminated;car.update(moving?d.speed:0,d.steer,d.drift,d.boost,d.id===0?this.input.read().brake>0:d.acceleration<-5,time,moving?d.acceleration:0,moving?d.landingImpact:0);}
     const player=sim.player,car=this.raceCars[0],s=sim.track.sample(player.distance);
+    this.ghost?.update(sim.track,sim.elapsed,player.distance);
     const forward=new THREE.Vector3(Math.sin(s.yaw+player.heading),s.tangent.y,Math.cos(s.yaw+player.heading)).normalize();
     const reduced=this.reduceRaceMotion;
     const options:RaceCameraOptions={};
@@ -341,7 +389,7 @@ class Game {
     if(this.graphicsLost||this.preparation){this.lastTime=now;requestAnimationFrame(t=>this.frame(t));return;}
     const rawDelta=(now-this.lastTime)/1000||1/60,dt=Math.min(.1,rawDelta);this.lastTime=now;this.fpsTimer+=rawDelta;this.frames++;if(this.fpsTimer>=1){this.fps=Math.round(this.frames/this.fpsTimer);this.frames=0;this.fpsTimer=0;}
     if(this.simulation){
-      if(!this.paused&&!this.raceCompleted&&!this.manualClock){this.accumulator+=dt*(now/1000<this.impactSlowUntil&&!this.reduceRaceMotion?.58:1);let count=0;while(this.accumulator>=1/60&&count++<8){this.simulation.step(1/60,this.input.read(true));this.accumulator-=1/60;}
+      if(!this.paused&&!this.raceCompleted&&!this.manualClock){this.accumulator+=dt*(now/1000<this.impactSlowUntil&&!this.reduceRaceMotion?.58:1);let count=0;while(this.accumulator>=1/60&&count++<8){this.simulation.step(1/60,this.input.read(true));this.ghostRecorder?.observe(this.simulation);this.accumulator-=1/60;}
         const cd=Math.ceil(this.simulation.countdown);if(cd!==this.lastCountdown&&cd>=0){this.lastCountdown=cd;this.audio.countdown(cd);if(cd===0&&this.simulation.lastEvent==='PERFECT START')this.audio.tone(990,.18,.13);}if(this.simulation.status==='finished')this.completeRace();}
       const player=this.simulation.player;
       const wreckCount=player.handling.wreckSerial+player.handling.takedowns;
@@ -354,7 +402,9 @@ class Game {
         this.lastImpactSerial=player.impactSerial;
         this.input.vibrate(.15+player.impact*.75,90);
       }
-      this.updateRaceView(dt,now/1000);this.hudTime+=dt;if(this.hudTime>.08){this.ui.updateHUD(this.simulation);this.hudTime=0;}
+      this.updateRaceView(dt,now/1000);this.hudTime+=dt;if(this.hudTime>.08){this.ui.updateHUD(this.simulation);
+        if(this.ghost)this.ui.ghostGap(this.ghost.label,ghostDelta(this.ghost.lap,this.simulation.player.distance,this.simulation.elapsed));
+        this.hudTime=0;}
       this.audio.setUnderpass(this.simulation.track.id==='city'&&isHarborUnderpass(this.simulation.player.distance,this.simulation.track.length));
       this.audio.update(this.simulation.player,!this.paused&&this.simulation.status!=='finished',this.simulation.drivers,this.simulation.track.length,this.cameraMode,this.simulation.status==='countdown'?this.input.read().throttle:null);
     }else {
@@ -432,7 +482,7 @@ if(import.meta.env.DEV)Object.defineProperty(window,'__apex',{get:()=>({
   wallScenario:(side:number,kind:'glance'|'head-on'|'slide')=>{const sim=game.simulation!;if(sim.mode!=='time')throw new Error('Wall diagnostics require time attack');sim.recover();const d=sim.player;Object.assign(d,{distance:120,heading:kind==='slide'?0:-Math.sign(side)*(kind==='head-on'?Math.PI/2:.55),speed:kind==='slide'?0:kind==='head-on'?20:35,sideSpeed:kind==='slide'?10:0,impactYaw:0,impactSerial:0});d.lateral=kind==='slide'?0:Math.sign(side)*(sim.roadClearance(d)-.12);game.cameraInitialized=false;game.updateRaceView(1/60,performance.now()/1000);game.ui.updateHUD(sim);},
   rampScenario:(scenario:'edge'|'side'|'back')=>{const sim=game.simulation!;if(sim.mode!=='time')throw new Error('Ramp diagnostics require time attack');sim.recover();const start=sim.track.length*RAMP.fraction;Object.assign(sim.player,{distance:start+(scenario==='edge'?-7:scenario==='side'?7:RAMP.length+3),lateral:scenario==='back'?5.5:RAMP.left-.2,speed:scenario==='edge'?30:scenario==='back'?-10:0});game.cameraInitialized=false;game.updateRaceView(1/60,performance.now()/1000);game.ui.updateHUD(sim);return {start,lip:start+RAMP.length};},
   pose:()=>{const sim=game.simulation!,s=sim.track.sample(sim.player.distance);game.render.camera.updateMatrixWorld();return {position:s.position.addScaledVector(s.right,sim.player.lateral).toArray(),worldYaw:s.yaw+sim.player.heading,roadYaw:s.yaw,cameraRight:new THREE.Vector3(1,0,0).applyQuaternion(game.render.camera.quaternion).toArray(),cameraFov:game.render.camera.fov,cameraPosition:game.render.camera.position.toArray(),cameraDistance:game.render.camera.position.distanceTo(game.raceCars[0].group.position),frontWheelYaw:game.raceCars[0].wheels[2].rotation.y};},
-  state:()=>({vehicleCache:vehicleCacheStats(),vehicleLoading:game.vehicleLoading,viewedCar:game.garageCar.group.name,audio:game.audio.diagnostics(),preparing:!!game.preparation,loadMetrics:game.loadMetrics,sceneryCount:game.world?.roadSpace.placements.length,importedBuildings:game.world?.scene.userData.importedBuildings??0,screen:game.ui.screen,status:game.simulation?.status,paused:game.paused,input:game.input.read(),player:game.simulation?{...game.simulation.player,spec:game.simulation.player.spec.id}:null,elapsed:game.simulation?.elapsed,countdown:game.simulation?.countdown,rank:game.simulation?.rank,credits:game.save.credits,selected:game.save.selected,quality:game.save.settings.quality,reducedMotion:game.save.settings.reducedMotion,opponents:game.simulation?.drivers.length?game.simulation.drivers.length-1:0,cameraMode:game.cameraMode,adaptiveScale:game.render.governor.scale,pixelRatio:game.render.renderer.getPixelRatio(),textures:game.render.renderer.info.memory.textures,skidMarks:game.effects?.skidCursor,vfx:game.effects?.diagnostics(),speedLook:{motion:game.render.speedPass.uniforms.motion.value,boost:game.render.speedPass.uniforms.boost.value,post:game.render.usePost},carBounds:game.garageCar.dimensions.toArray(),invalidCarShadows:game.raceCars[0]?game.raceCars[0].flames.filter(f=>f.castShadow).length:0,fps:game.fps,drawCalls:game.render.renderer.info.render.calls,triangles:game.render.renderer.info.render.triangles,geometries:game.render.renderer.info.memory.geometries}),
-  advance:(seconds:number,input:Partial<Controls>|null={},center:boolean|'race'|number=false)=>{const sim=game.simulation;if(!sim||game.paused||game.preparation)return;for(let t=0;t<seconds;t+=1/60){const controls=input===null?game.input.read(true):{...NO_INPUT,...input};if(center==='race'){const planned=sim.aiInput(sim.player);controls.steer=planned.steer;controls.brake=planned.brake;controls.throttle=planned.throttle;}else if(typeof center==='number'||center)controls.steer=sim.steeringFor(sim.player,typeof center==='number'?center:0);sim.step(1/60,controls);if(sim.status==='finished')break;}game.cameraInitialized=false;game.updateRaceView(1/60,performance.now()/1000);game.ui.updateHUD(sim);if(sim.status==='finished')game.completeRace();},
+  state:()=>({vehicleCache:vehicleCacheStats(),vehicleLoading:game.vehicleLoading,viewedCar:game.garageCar.group.name,audio:game.audio.diagnostics(),preparing:!!game.preparation,loadMetrics:game.loadMetrics,sceneryCount:game.world?.roadSpace.placements.length,importedBuildings:game.world?.scene.userData.importedBuildings??0,screen:game.ui.screen,status:game.simulation?.status,paused:game.paused,input:game.input.read(),player:game.simulation?{...game.simulation.player,spec:game.simulation.player.spec.id}:null,elapsed:game.simulation?.elapsed,countdown:game.simulation?.countdown,rank:game.simulation?.rank,credits:game.save.credits,selected:game.save.selected,quality:game.save.settings.quality,reducedMotion:game.save.settings.reducedMotion,opponents:game.simulation?.drivers.length?game.simulation.drivers.length-1:0,ghost:game.ghost?.label,challenge:game.simulation?.challenge,cameraMode:game.cameraMode,adaptiveScale:game.render.governor.scale,pixelRatio:game.render.renderer.getPixelRatio(),textures:game.render.renderer.info.memory.textures,skidMarks:game.effects?.skidCursor,vfx:game.effects?.diagnostics(),speedLook:{motion:game.render.speedPass.uniforms.motion.value,boost:game.render.speedPass.uniforms.boost.value,post:game.render.usePost},carBounds:game.garageCar.dimensions.toArray(),invalidCarShadows:game.raceCars[0]?game.raceCars[0].flames.filter(f=>f.castShadow).length:0,fps:game.fps,drawCalls:game.render.renderer.info.render.calls,triangles:game.render.renderer.info.render.triangles,geometries:game.render.renderer.info.memory.geometries}),
+  advance:(seconds:number,input:Partial<Controls>|null={},center:boolean|'race'|number=false)=>{const sim=game.simulation;if(!sim||game.paused||game.preparation)return;for(let t=0;t<seconds;t+=1/60){const controls=input===null?game.input.read(true):{...NO_INPUT,...input};if(center==='race'){const planned=sim.aiInput(sim.player);controls.steer=planned.steer;controls.brake=planned.brake;controls.throttle=planned.throttle;}else if(typeof center==='number'||center)controls.steer=sim.steeringFor(sim.player,typeof center==='number'?center:0);sim.step(1/60,controls);game.ghostRecorder?.observe(sim);if(sim.status==='finished')break;}game.cameraInitialized=false;game.updateRaceView(1/60,performance.now()/1000);game.ui.updateHUD(sim);if(sim.status==='finished')game.completeRace();},
   snapshot:()=>{game.render.render();return game.render.renderer.domElement.toDataURL();},
 })});

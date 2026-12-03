@@ -2,26 +2,43 @@ import {CARS,HARBOR_SPRINT,canRaceModeOnTrack,raceLapCount,type CarSpec,type Rac
 import {Track,angleDelta,GUARDRAIL_HEIGHT} from './track';
 import {contactOffset,footprint,resolveContactSpeed,resolveStaticContactSpeed,velocity,setVelocity,groundSpeed} from './contact';
 import {rampSupport,rampContact,RAMP} from './ramp';
-import {planOpponent,rivalProfile} from './opponents';
+import {raceGap} from './opponents';
+import {createRivalState,rivalDifficulty,rivalLineup,seededUnit,type Rival,type RivalState} from './rivals';
+import {driveRival,referenceControl} from './rival-controller';
 import type {SteeringAssist} from './drive-controls';
 import {shiftGear} from './engine-voice';
 import {clearRoll,freshHandling,launchWindow,nitroTuning,rollPoints,takedownPoints,updateBoost,updateDrift,updateRoll} from './handling';
 import {takedownCandidate,tickRecovery,wreckCar} from './takedown';
+import {formatRules,medalCount} from './race-rules';
 
-export interface Controls {throttle:number; brake:number; steer:number; drift:boolean; nitro:boolean; manualThrottle?:number; steeringAssist?:SteeringAssist;}
+export interface Controls {throttle:number; brake:number; steer:number; drift:boolean; nitro:boolean; manualThrottle?:number; recoverReverse?:boolean; steeringAssist?:SteeringAssist;}
 export const NO_INPUT:Controls={throttle:0,brake:0,steer:0,drift:false,nitro:false};
 export interface Driver {
   id:number; name:string; spec:CarSpec; distance:number; lateral:number; speed:number; heading:number; yawVelocity:number; impactYaw:number; sideSpeed:number; brakeInput:number; impact:number; impactSerial:number; impactCooldown:number; scrape:number; landingSerial:number;
   nitro:number; boost:number; drift:number; driftTotal:number; airborne:number; verticalSpeed:number; rampLift:number; jumpRewardPending:boolean; jumpClean:boolean;
   finishTime:number|null; eliminated:boolean; eliminationPosition:number|null; collision:number; steer:number; lap:number;
-  targetLane:number; lastRamp:number; boostPrevious:boolean; jumpTotal:number; reverseHold:number; slipAngle:number; acceleration:number; landingImpact:number; throttle:number; gear:number; handling:ReturnType<typeof freshHandling>;
+  targetLane:number; lastRamp:number; boostPrevious:boolean; jumpTotal:number; reverseHold:number; slipAngle:number; acceleration:number; landingImpact:number; throttle:number; gear:number; handling:ReturnType<typeof freshHandling>; rival?:Rival; strategy?:RivalState;
 }
-export interface RaceOptions {car:CarSpec;track:Track;mode:RaceMode;difficulty:Difficulty;upgrade:number; laps?:number;}
+export interface RaceOptions {car:CarSpec;track:Track;mode:RaceMode;difficulty:Difficulty;upgrade:number; laps?:number; seed?:number; finishField?:boolean;}
 export class RaceSimulation {
   track:Track;drivers:Driver[]=[];mode:RaceMode;difficulty:Difficulty;upgrade:number;
   status:'countdown'|'racing'|'finished'='countdown';countdown=3.5;elapsed=0;laps:number;resultPosition=0;
   eliminatedAt=0;nextElimination=28;bestSpeed=0;lastEvent='';eventTimer=0;rank=1;finishedAt=0;
   bestLap:number|null=null;
+  recoveries=0;
+  private driftProgress=0;
+  private driftPoints=0;
+  private takedownVictims:number[]=[];
+  get challenge(){
+    const rules=formatRules[this.mode].challenge;
+    if(!rules)return null;
+    const score=this.mode==='drift'?Math.floor(this.driftPoints):this.takedownVictims.length;
+    const completed=this.player.finishTime!==null;
+    return {score,completed,stars:completed?medalCount(formatRules[this.mode],score):0,
+      unit:rules.unit,medals:rules.medals,timeLeft:Math.max(0,rules.deadline-this.elapsed)};
+  }
+  readonly seed:number;
+  private readonly finishField:boolean;
   private launchHeld=false;
   private launchArmed=false;
   private lapStart=0;
@@ -31,9 +48,23 @@ export class RaceSimulation {
     if(!canRaceModeOnTrack(options.mode,options.track.id)) throw new Error('The sprint is only available at Neon Harbor.');
     this.track=options.track;this.mode=options.mode;this.difficulty=options.difficulty;this.upgrade=options.upgrade;
     this.laps=options.mode===HARBOR_SPRINT.mode?HARBOR_SPRINT.laps:options.laps??raceLapCount(options.mode);
-    const names=['YOU','M. KOVA','J. SANTOS','R. WOLFF','A. RIVERA','K. MORI','L. COSTA'];
-    const gridSize=this.mode==='time'?1:this.mode===HARBOR_SPRINT.mode?1+HARBOR_SPRINT.rivals:names.length;
-    for(let i=0;i<gridSize;i++)this.drivers.push({id:i,name:names[i],spec:i===0?options.car:CARS[(i-1)%CARS.length],distance:-Math.floor(i/2)*7,lateral:(i%2===0?-1:1)*3,speed:0,heading:0,yawVelocity:0,impactYaw:0,sideSpeed:0,brakeInput:0,impact:0,impactSerial:0,impactCooldown:0,scrape:0,landingSerial:0,nitro:65,boost:0,drift:0,driftTotal:0,airborne:0,verticalSpeed:0,rampLift:0,jumpRewardPending:false,jumpClean:false,finishTime:null,eliminated:false,eliminationPosition:null,collision:0,steer:0,lap:1,targetLane:(i%2===0?-1:1)*3,lastRamp:-1,boostPrevious:false,jumpTotal:0,reverseHold:0,slipAngle:0,acceleration:0,landingImpact:0,throttle:0,gear:1,handling:freshHandling()});
+    this.seed=options.seed??0;
+    this.finishField=options.finishField??false;
+    const roster=rivalLineup(options.mode,options.track.id,this.seed);
+    for(let i=0;i<=roster.length;i++){
+      const rival=roster[i-1];
+      const spec=rival?CARS.find(car=>car.id===rival.car)!:options.car;
+      const lateral=(i%2===0?-1:1)*3;
+      const reaction=seededUnit(this.seed+37*i)*rivalDifficulty[this.difficulty].decision*3;
+      const launchDelay=(rival?.style==='Fast starter'?.02:.08)+reaction;
+      this.drivers.push({id:i,name:rival?.name??'YOU',spec,distance:-Math.floor(i/2)*7,lateral,
+        speed:0,heading:0,yawVelocity:0,impactYaw:0,sideSpeed:0,brakeInput:0,impact:0,impactSerial:0,
+        impactCooldown:0,scrape:0,landingSerial:0,nitro:65,boost:0,drift:0,driftTotal:0,airborne:0,
+        verticalSpeed:0,rampLift:0,jumpRewardPending:false,jumpClean:false,finishTime:null,eliminated:false,
+        eliminationPosition:null,collision:0,steer:0,lap:1,targetLane:lateral,lastRamp:-1,boostPrevious:false,
+        jumpTotal:0,reverseHold:0,slipAngle:0,acceleration:0,landingImpact:0,throttle:0,gear:1,handling:freshHandling(),
+        rival,strategy:rival?createRivalState(launchDelay):undefined});
+    }
     this.updateRank();
   }
   get player(){return this.drivers[0];}
@@ -55,15 +86,9 @@ export class RaceSimulation {
     return clamp(-turn/Math.max(.15,this.turnCapacity(d)),-1,1);
   }
   aiInput(d:Driver):Controls {
-    const {lane,speedLimit,bend}=planOpponent(d,this.drivers,this.track);
-    // A single lap leaves less time to recover from a slow launch. A more
-    // measured sprint pace keeps the field in reach before the chicane.
-    const pace=this.mode===HARBOR_SPRINT.mode?{rookie:.59,pro:.64,expert:.78}:{rookie:.77,pro:.91,expert:1.02};
-    const factor=pace[this.difficulty],personality=.96+(d.id%3)*.025;
-    const profile=rivalProfile(d.id);
-    const targetSpeed=Math.min((d.spec.topSpeed/3.6)*factor*personality,Math.sqrt(36/(bend+.0015))*.83*profile.corner,speedLimit);
-    d.targetLane=lane;
-    return {throttle:targetSpeed<.5?0:d.speed<targetSpeed?1:.15,brake:d.speed>targetSpeed+1?.75:0,steer:this.steeringFor(d,d.targetLane),drift:false,nitro:d.speed<speedLimit-10&&d.nitro>profile.reserve&&bend<profile.boostBend&&d.speed>40&&Math.sin(this.elapsed*.2+d.id)>profile.boostWindow};
+    if(d.rival&&d.strategy)return driveRival(this,d,d.strategy,d.rival);
+    const config=rivalDifficulty[this.difficulty];
+    return referenceControl(this,d,this.mode==='sprint'?config.sprint*.96:config.quick*.96);
   }
   step(dt:number,input:Controls) {
     if(!Number.isFinite(dt)||dt<=0)return;
@@ -91,7 +116,13 @@ export class RaceSimulation {
       if(d.eliminated||d.finishTime!==null)continue;
       const before=d.distance;
       const controls=tickRecovery(d,dt)?NO_INPUT:d.id===0?input:this.aiInput(d);
+      const priorDrift=d===this.player&&this.mode==='drift'?d.handling.driftScore:0;
       this.integrate(d,dt,controls);
+      if(d===this.player&&this.mode==='drift'&&d.distance>this.driftProgress&&!this.railDeparture.has(d)){
+        const gain=Math.min(1,(d.distance-this.driftProgress)/Math.max(.01,d.distance-before));
+        this.driftPoints+=(d.handling.driftScore-priorDrift)*gain;
+        this.driftProgress=d.distance;
+      }
       if(d===this.player&&!this.railDeparture.has(d)&&d.distance>=this.track.length*this.nextLap){
         const line=this.track.length*this.nextLap;
         const fraction=clamp((line-before)/Math.max(1e-9,d.distance-before),0,1);
@@ -111,6 +142,7 @@ export class RaceSimulation {
     for(let i=0;i<this.drivers.length;i++)for(let j=i+1;j<this.drivers.length;j++) {
       const a=this.drivers[i],b=this.drivers[j];if(a.eliminated||b.eliminated||a.finishTime!==null||b.finishTime!==null||Math.abs(a.airborne+a.rampLift-b.airborne-b.rampLift)>1)continue;
       if(a.handling.wreck>0||b.handling.wreck>0)continue;
+      if(Math.abs(a.lateral-b.lateral)>6||Math.abs(raceGap(a.distance,b.distance,this.track.length))>6)continue;
       const aYaw=this.track.sample(a.distance).yaw,bYaw=this.track.sample(b.distance).yaw,roadTurn=angleDelta(aYaw,bYaw);
       const contact=contactOffset(a,b,this.track.length,roadTurn);
       if(contact){
@@ -124,7 +156,11 @@ export class RaceSimulation {
         if(candidate&&closing>=candidate.threshold){
           const {attacker,victim}=candidate;
           wreckCar(attacker,victim);
-          this.event(attacker.id===0?`TAKEDOWN · +22 NITRO · +${takedownPoints} PTS`:'WRECKED · RECOVERING');
+          if(attacker.id===0){
+            if(this.mode==='takedown'&&!this.takedownVictims.includes(victim.id))this.takedownVictims.push(victim.id);
+            this.event(`TAKEDOWN · +22 NITRO · +${takedownPoints} PTS`);
+          }
+          else if(victim.id===0)this.event('WRECKED · RECOVERING');
         }
       }
     }
@@ -136,8 +172,16 @@ export class RaceSimulation {
       if(active.length>1){const last=active[active.length-1];last.eliminationPosition=this.drivers.filter(d=>!d.eliminated).length;last.eliminated=true;last.speed=last.sideSpeed=last.impactYaw=last.yawVelocity=0;last.boost=0;this.event(last.id===0?'ELIMINATED':`${last.name} ELIMINATED`);}
       this.eliminatedAt=this.elapsed;this.nextElimination+=22;
     }
+    if(this.player.finishTime===null&&this.elapsed>=(formatRules[this.mode].challenge?.deadline??Infinity)){
+      this.resultPosition=this.rank;
+      this.status='finished';
+      this.finishedAt=this.elapsed;
+      this.player.speed=this.player.sideSpeed=this.player.boost=0;
+      return;
+    }
     this.updateRank();this.bestSpeed=Math.max(this.bestSpeed,groundSpeed(this.player)*3.6);
     if(this.player.finishTime!==null||this.player.eliminated||(this.mode==='elimination'&&this.drivers.filter(d=>!d.eliminated).length===1)) {
+      if(this.finishField&&this.drivers.some(driver=>driver.finishTime===null&&!driver.eliminated))return;
       this.resultPosition=this.player.eliminated?this.player.eliminationPosition!:this.rank;
       this.player.finishTime??=this.elapsed;this.status='finished';this.finishedAt=this.elapsed;
     }
@@ -164,7 +208,8 @@ export class RaceSimulation {
     // A held brake stops forward travel first, then engages reverse after a deliberate dwell.
     // Opponents use the same brakes but cannot request reverse.
     const throttle=c.brake?0:c.throttle;d.throttle=throttle;
-    if(c.brake&&d.id===0&&d.speed<=.05)d.reverseHold+=dt;else d.reverseHold=0;
+    const reverseEnabled=d.id===0||!!c.recoverReverse;
+    if(c.brake&&reverseEnabled&&d.speed<=.05)d.reverseHold+=dt;else d.reverseHold=0;
     if(inAir){
       // Braking/traction cannot change horizontal momentum while the tires are airborne.
       const thrust=boost.air*nitroRating;
@@ -172,13 +217,13 @@ export class RaceSimulation {
       d.speed=Math.min(d.speed*Math.exp(-dt*.018)+dt*thrust,Math.max(d.speed,ceiling));
     }else if(d.speed<0){
       if(throttle>0)d.speed=Math.min(0,d.speed+dt*39*throttle);
-      else if(c.brake&&d.id===0)d.speed=Math.max(-10,d.speed-dt*8*c.brake);
+      else if(c.brake&&reverseEnabled)d.speed=Math.max(-10,d.speed-dt*8*c.brake);
       else d.speed=Math.min(0,d.speed+dt*(c.brake*39+5.2));
     }else if(d.reverseHold>=.35){d.speed=Math.max(-10,d.speed-dt*8*c.brake);}
     else {
       // A driven tire scrubbing sideways against the rail cannot put full engine
       // power into forward travel. Grip returns as soon as the body unloads.
-      const release=d.id===0?Math.max(0,-steering*Math.sign(d.lateral)*Math.sign(d.speed)):0;
+      const release=Math.max(0,-steering*Math.sign(d.lateral)*Math.sign(d.speed));
       const wallGrip=1/(1+18*d.scrape*(1-release));
       const power=throttle*accel*wallGrip*(1-Math.pow(d.speed/(max+(d.boost?25*nitroRating:0)),2));
       const ceiling=max+boost.headroom*nitroRating;
@@ -190,7 +235,7 @@ export class RaceSimulation {
     const desiredYaw=-steering*this.turnCapacity(d)*(inAir?(d.handling.rollDirection===0?.24:.1):drifting?1.17-.36*edgePressure:1);
     // Countersteering unloads a grounded corner from the rail. Let the tires
     // respond promptly while the player is actively steering into the road.
-    const unloading=d.id===0&&!inAir&&steering*d.lateral*d.speed<0&&this.roadClearance(d)-Math.abs(d.lateral)<.8;
+    const unloading=!inAir&&steering*d.lateral*d.speed<0&&this.roadClearance(d)-Math.abs(d.lateral)<.8;
     d.yawVelocity+=(desiredYaw-d.yawVelocity)*Math.min(1,dt*(d.airborne>.3?1.2:drifting?3.8:unloading?22:7.5));
     d.heading+=d.yawVelocity*dt;
     // A collision turns the body, not its existing world-space momentum.
@@ -316,7 +361,7 @@ export class RaceSimulation {
     while(occupied())d.distance-=8;
     d.lap=Math.floor(Math.max(0,d.distance)/this.track.length)+1;
     d.gear=1;
-    if(d.id===0)this.event('BACK ON TRACK');
+    if(d.id===0){this.recoveries++;this.event('BACK ON TRACK');}
   }
   private resetOnRoad(d:Driver,speed:number){
     Object.assign(d,{lateral:0,heading:0,yawVelocity:0,impactYaw:0,sideSpeed:0,impact:0,scrape:0,collision:0,
@@ -331,6 +376,7 @@ export class RaceSimulation {
     if(d.handling.wreck>0)return;
     const departure=this.railDeparture.get(d);
     if(departure!==undefined){this.recoverDeparture(d,departure);return;}
+    this.recoveries++;
     this.resetOnRoad(d,clamp(d.speed,0,25));
     this.event('BACK ON TRACK');
   }

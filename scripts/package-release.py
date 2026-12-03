@@ -45,7 +45,9 @@ with ZipFile(root/'artifacts'/'apex-rush-source.zip','w',ZIP_DEFLATED,compressle
                  'phase1-captures/phase1-bonnet.png','phase1-captures/phase1-cockpit.png',
                  'phase2-performance.json','phase2-browser.json','phase2-production-smoke.json',
                  'phase2-wall-city.json','phase2-wall-coast.json',
-                 'phase2-perfect-nitro.png','phase2-sprint-results.png']:
+                 'phase2-perfect-nitro.png','phase2-sprint-results.png','phase3-rival-balance.json',
+                 'phase3-browser.json','phase3-performance.json','phase3-production-smoke.json',
+                 'phase3-ghost.png','phase3-duel.png']:
         report=root/'artifacts'/name
         if report.is_file():
             archive.write(report,Path('Racing-game')/report.relative_to(root))

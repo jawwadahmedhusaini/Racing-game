@@ -44,8 +44,8 @@ export function updateBoost(d:Driver,c:Controls,dt:number,blocked:boolean,rating
     if(d.nitro>0){
       if(!d.boostPrevious||d.boost===0){
         const edge=!d.boostPrevious;
-        d.boost=d.nitro>=95?2:d.id===0&&edge&&perfectNitroReady(d)?3:1;
-        if(d.id===0)h.boostAge=d.boost===1?0:-1;
+        d.boost=d.nitro>=95?2:edge&&perfectNitroReady(d)?3:1;
+        h.boostAge=d.boost===1?0:-1;
         started=d.boost;
       }
       d.nitro=Math.max(0,d.nitro-dt*nitroTuning[d.boost].drain/rating);

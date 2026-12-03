@@ -1,7 +1,7 @@
 import {RaceSimulation} from '../../src/game/simulation';
 import type {RenderSystem} from '../../src/game/renderer';
 import tape from '../../tests/fixtures/neon-harbor-sprint-3.2.json';
-import expected from '../../tests/fixtures/neon-harbor-sprint-3.4.expected.json';
+import expected from '../../tests/fixtures/neon-harbor-sprint-3.5.expected.json';
 import {canonicalRaceState} from './race-state';
 import {estimateWorkingSet} from './graphics';
 import {summarize} from './metrics';

@@ -38,7 +38,7 @@ test('a new player can enter, finish and revisit the featured race',async({page}
   await page.screenshot({path:'artifacts/phase2-sprint-results.png',animations:'disabled'});
   await expect(page.getByText('BEST LAP',{exact:true})).toBeVisible();
   const save=await page.evaluate(()=>JSON.parse(localStorage.getItem('apex-rush-save-v1')!));
-  expect(save.bestTimes['city-v9-sprint']).toBeGreaterThan(0);
+  expect(save.bestTimes['city-v10-sprint']).toBeGreaterThan(0);
   await page.getByRole('button',{name:'RACE AGAIN'}).click();
   await expect(page.locator('#countdown')).toBeVisible({timeout:120000});
   await page.goto('/');

@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { CARS } from '../src/game/content';
-import { planOpponent, rivalProfile } from '../src/game/opponents';
+import { planOpponent } from '../src/game/opponents';
+import {rivals} from '../src/game/rivals';
 import { NO_INPUT, RaceSimulation } from '../src/game/simulation';
 import { Track } from '../src/game/track';
 
@@ -32,8 +33,8 @@ it('records only completed laps and counts each forward crossing once', () => {
 });
 
 it('gives the six rivals each an individual line, corner margin and boost policy', () => {
-  const profiles = Array.from({length:6},(_,index)=>rivalProfile(index+1));
-  expect(new Set(profiles.map(profile=>profile.offset)).size).toBe(6);
+  const profiles = rivals.slice(0,6);
+  expect(new Set(profiles.map(profile=>profile.line)).size).toBe(6);
   expect(new Set(profiles.map(profile=>profile.corner)).size).toBe(6);
   expect(new Set(profiles.map(profile=>profile.reserve)).size).toBe(6);
 });

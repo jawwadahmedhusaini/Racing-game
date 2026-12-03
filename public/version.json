@@ -1,10 +1,10 @@
 {
-  "version": "3.4.0",
+  "version": "3.5.0",
   "date": "2026-12-03",
   "changes": [
-    "Timed launch, linked drift scoring and perfect nitro",
-    "Fast-ramp barrel rolls and takedowns with protected recovery",
-    "Analog controller driving, keyboard remaps and calibrated tilt",
-    "New handling records with legacy records preserved"
+    "Eight rivals with individual tactics, pacing and physical recovery",
+    "Drift Attack, Takedown Rush and Head-to-Head",
+    "Time Attack developer and personal ghosts on both circuits",
+    "Version 10 race records and separate technique event scores"
   ]
 }

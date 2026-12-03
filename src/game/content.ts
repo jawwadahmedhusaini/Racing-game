@@ -31,7 +31,7 @@ export const CARS: CarSpec[] = [
 
 export const PAINTS = ['#ff552b', '#b8dce0', '#e7f069', '#f2f1eb', '#7672e8', '#263645'];
 export type TrackId = 'coast' | 'city';
-export type RaceMode = 'quick' | 'career' | 'time' | 'elimination' | 'sprint';
+export type RaceMode = 'quick' | 'career' | 'time' | 'elimination' | 'sprint' | 'drift' | 'takedown' | 'duel';
 
 export const HARBOR_SPRINT = {
   track: 'city',
@@ -43,8 +43,10 @@ export const HARBOR_SPRINT = {
 } as const;
 
 export function raceLapCount(mode: RaceMode) {
-  return mode === HARBOR_SPRINT.mode ? HARBOR_SPRINT.laps : mode === 'time' ? 1 : 2;
+  return mode==='quick'||mode==='career'||mode==='elimination'?2:1;
 }
+
+export const raceFormats=['sprint','quick','time','drift','takedown','duel','elimination'] as const;
 
 export function canRaceModeOnTrack(mode: RaceMode, track: TrackId) {
   return mode !== HARBOR_SPRINT.mode || track === HARBOR_SPRINT.track;

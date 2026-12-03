@@ -5,7 +5,7 @@ export const wreckDuration=.78;
 const recoveryProtection=1.25;
 
 export function takedownCandidate(a:Driver,b:Driver,normal:{x:number;z:number},turn:number){
-  if(a.id!==0&&b.id!==0)return;
+  if(a.id!==0&&b.id!==0&&a.strategy?.intent!=='attacking'&&b.strategy?.intent!=='attacking')return;
   if(a.handling.protection>0||b.handling.protection>0||a.airborne>.12||b.airborne>.12)return;
   if(Math.cos(a.heading-b.heading-turn)<.3||Math.min(a.speed,b.speed)<10)return;
   const av=velocity(a),bv=velocity(b,turn);
@@ -13,6 +13,7 @@ export function takedownCandidate(a:Driver,b:Driver,normal:{x:number;z:number},t
   const aApproach=-(av.x*normal.x+av.z*normal.z)/length;
   const bApproach=(bv.x*normal.x+bv.z*normal.z)/length;
   const [attacker,victim]=aApproach>=bApproach?[a,b]:[b,a];
+  if(a.id!==0&&b.id!==0&&attacker.strategy?.intent!=='attacking')return;
   const threshold=attacker.boost>0?7.5:14;
   if(attacker.speed>=34&&aApproach+bApproach>=threshold)return {attacker,victim,threshold};
 }

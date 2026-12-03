@@ -56,3 +56,22 @@
 @media(max-width:450px){.bindings-grid{grid-template-columns:1fr}.drift-meter{font-size:9px}}
 
 #nitro-timing{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff0b5;transform:translateX(-50%);pointer-events:none}
+
+.mode-block{min-width:0}
+.mode-block .segmented{display:flex;flex-wrap:wrap;gap:5px}
+.mode-block .segmented button{flex:1 1 auto;min-width:max-content}
+.ghost-picker{display:flex;align-items:center;gap:8px;margin-top:10px;font:600 13px var(--display)}
+.ghost-picker select{min-width:0;max-width:100%;padding:7px;color:#e6f4ff;background:#101c24;border:1px solid #495f6e}
+.rival-avatar{width:28px;height:28px;display:inline-grid;place-items:center;flex:none;background:#152330;border:1px solid var(--rival-color);color:var(--rival-color);font:700 11px var(--display);letter-spacing:.05em}
+.briefing-body .briefing-rival{display:flex;gap:8px;align-items:center;margin-top:14px;font:600 14px var(--display)}
+.briefing-rival>span:last-child{color:#b4cad6}
+.result-driver{display:flex;align-items:center;min-width:0;gap:9px}
+.result-driver div{min-width:0}
+.result-driver small{overflow-wrap:anywhere}
+.challenge-place>b{font-size:clamp(38px,6vw,82px);letter-spacing:-.03em}
+.race-objective,.race-ghost-gap{margin-top:6px;letter-spacing:.06em;font:700 clamp(10px,1.3vw,12px) var(--display);color:#c8f1ff}
+.race-ghost-gap.ahead{color:#92f5b8}
+@media(max-width:550px){.rival-avatar{width:23px;height:23px;font-size:9px}.race-objective,.race-ghost-gap{margin-top:3px}}
+
+.race-ghost-gap:not([hidden]){display:block}
+.race-solo .position-box{visibility:hidden}
