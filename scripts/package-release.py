@@ -44,6 +44,7 @@ with ZipFile(root/'artifacts'/'apex-rush-source.zip','w',ZIP_DEFLATED,compressle
                  'phase1-production-smoke.json','phase1-captures/harbor-before-after.jpg',
                  'phase1-captures/phase1-bonnet.png','phase1-captures/phase1-cockpit.png',
                  'phase2-performance.json','phase2-browser.json','phase2-production-smoke.json',
+                 'phase2-wall-city.json','phase2-wall-coast.json',
                  'phase2-perfect-nitro.png','phase2-sprint-results.png']:
         report=root/'artifacts'/name
         if report.is_file():

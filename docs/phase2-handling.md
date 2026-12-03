@@ -29,6 +29,8 @@ Tap Drift gives 0.75 s to establish a slide with steering. Holding it extends th
 
 The ramp roll requires a real fast takeoff, enough upward speed, and a fresh drift press with strong steering. A clean roll landing gives 24 nitro and 300 technique points. Regular clean landings give 12. Firm side or rear contact can wreck a rival at speed. A takedown awards 22 nitro and 500 technique points. The collision threshold is lower while boosting. Wrecked cars skip car-to-car contact during the slide and return to ordinary contact when steering returns. The short slowdown affects the whole race and its simulation clock. Reduced Camera Motion disables the slowdown and associated camera nudge. A cockpit or bonnet view temporarily uses Chase during the stunt.
 
+The original input recording follows the same opening under both builds and takes a different line after extended drift and wall contact. The archived tape remains available for comparison and the current build has its own expected replay hash. During cross-runtime diagnostics, Node and Chromium differed by one unit in the eighth decimal place for final distance and lateral offset. The benchmark now normalizes numeric fields to six decimal places. Gameplay retains its original numerical precision, and the replay test detects a changed brake input and millimeter-scale lateral movement.
+
 ## Per-car tuning
 
 The yaw column is the steady full-lock capacity at 250 km/h before drift, air and release modifiers. The response and recovery entries are exponential rates in inverse seconds. The documented vehicle descriptions are the handling intent. Tests calculate the full-lock band for all eight cars.
@@ -59,3 +61,17 @@ The yaw column is the steady full-lock capacity at 250 km/h before drift, air an
 - `npm run test:e2e -- --grep 'remapping, launch cues|new player can enter|wall'` for browser input, Sprint, and touch-driven barrier checks.
 - `npm run perf -- --frames 12 --output artifacts/phase2-performance.json` for the software comparison. The first 12 seconds use the same earlier input tape, and the remaining replay independently checks the Phase 2 hash.
 - `python3 scripts/package-release.py` for the playable archive and editable source.
+
+## 3.3.0 to 3.4.0 software performance
+
+Chromium 154 used SwiftShader, the seven-car Harbor Sprint and Orion R, the same scripted opening, 12 sampled frame intervals per run, and adaptive resolution off. The runner throttled downloads to 20 Mbps with 40 ms latency. Mobile rows use an emulated landscape viewport. The memory estimator covers active geometry, textures and initialized render targets. These short runs are useful for detecting large rendering changes. Physical frame-rate and load budgets require reference-device measurements.
+
+| Viewport and preset | p95 frame, ms | Peak draw calls | GPU estimate, MiB | Cold race, s | Warm race, s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Desktop High | 2,616.6 → 2,466.5 | 657 → 655 | 349.8 → 349.8 | 16.41 → 17.77 | 9.66 → 7.56 |
+| Mobile Low | 550.0 → 583.3 | 417 → 417 | 178.4 → 178.4 | 14.07 → 12.70 | 2.91 → 2.63 |
+| Mobile Medium | 883.4 → 800.0 | 504 → 504 | 200.0 → 200.0 | 14.64 → 17.55 | 3.00 → 3.04 |
+
+All three runs passed their draw-call caps and matched the 3.4 replay hash. Cold race response bodies totaled 17.66 MB in both builds. Warm desktop High preparation improved in the sampled run and still exceeded the 3 s target. Cold desktop High and mobile Medium took longer. Low mobile p95 frame time rose, while High desktop and Medium mobile p95 frame times fell.
+
+[3.3 raw results](../artifacts/phase1-performance.json) · [3.4 raw results](../artifacts/phase2-performance.json)

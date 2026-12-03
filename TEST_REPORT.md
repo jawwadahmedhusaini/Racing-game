@@ -1,3 +1,12 @@
+# 3.4.0 Phase 2 preview verification
+
+- Strict TypeScript, ESLint, normal and Pages production builds, 360 unit tests, and seven Python asset tests passed. The 60-second archived inputs matched their separate 3.4 state hash in Node and Chromium at micro-unit precision. The 3.2 input fixture and hash remain in the repository.
+- Four Chromium workflows passed with no failed or flaky workflows. They cover the complete Harbor Sprint and re-entry, saved remapping, timed launch, perfect nitro, the simulated controller and tilt paths, and touch-driven wall impacts and recovery on both circuits. [Browser results](artifacts/phase2-browser.json)
+- The angled wall scenarios rotated the Vanta by 30.9–32.6°. Countersteering moved it 1.23–2.06 m inboard from its initial position, and head-on contact followed by held brake reached 36 km/h in reverse. These are controlled scenarios with known starting poses. [Costa report](artifacts/phase2-wall-coast.json) · [Harbor report](artifacts/phase2-wall-city.json)
+- The extracted playable ZIP ran through its Python launcher. Four garage viewport layouts, car selection, all five cameras, acceleration, nitro, pause, resume and reverse passed. There were zero external or failed HTTP requests, and the developer controls were absent. [Offline production check](artifacts/phase2-production-smoke.json)
+- Three SwiftShader benchmark runs matched the pinned replay and met their draw-call caps. Frame-time and loading results varied by tier. [Performance comparison](docs/phase2-handling.md#330-to-340-software-performance)
+- Controller input and orientation events were simulated in Chromium. Physical device frame pacing, thermals, tilt calibration and vibration feel remain unmeasured. [Handling and playcheck](docs/phase2-handling.md)
+
 # 3.3.0 Phase 1 preview verification
 
 - Lint, strict TypeScript, production and Pages builds, 336 TypeScript tests, and seven Python asset tests passed. The race-state hash matched the pinned 3.2 recording.
