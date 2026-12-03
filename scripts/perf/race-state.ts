@@ -6,6 +6,9 @@ export function canonicalRaceState(race:RaceSimulation){
     if(value instanceof Map){
       return value.size?[...value].map(([driver,distance])=>[driver.id,distance]).sort((a,b)=>a[0]-b[0]):undefined;
     }
-    return typeof value==='number'&&Number.isFinite(value)?Number(value.toFixed(8)):value;
+    // Engines can differ in the last bits of trig and exponential results.
+    // Hash at micro-unit precision so tiny numerical differences in contact
+    // resolution do not obscure changes that affect driving.
+    return typeof value==='number'&&Number.isFinite(value)?Number(value.toFixed(6)):value;
   });
 }

@@ -33,3 +33,12 @@ it('detects a changed brake input in the same recording',()=>{
   const braked=replay((controls,tick)=>tick>=500&&tick<620?{...controls,brake:1}:controls);
   expect(braked.hash).not.toBe(expected.sha256);
 });
+
+it('ignores sub-micrometer contact drift while retaining gameplay-relevant differences',()=>{
+  const {race}=replay();
+  const baseline=canonicalRaceState(race);
+  race.player.lateral+=1e-10;
+  expect(canonicalRaceState(race)).toBe(baseline);
+  race.player.lateral+=.001;
+  expect(canonicalRaceState(race)).not.toBe(baseline);
+});
