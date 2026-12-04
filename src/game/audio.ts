@@ -1,5 +1,6 @@
 import type {SaveData} from './storage';
 import type {Driver} from './simulation';
+import type {TrackId} from './content';
 import {EngineVoice,ENGINE_BANKS,engineBank,engineLayers,type EngineBank} from './engine-voice';
 import {publicUrl} from './urls';
 
@@ -53,6 +54,7 @@ export class AudioSystem {
   private scoreRequest?:Promise<void>;
   private scoreWanted=false;
   private scoreRetryAfter=0;
+  private scoreName='slipstream-signal';
   private underpass=false;
   private reflection?:GainNode;
   previewUntil=0;previewId='vanta';
@@ -106,6 +108,13 @@ export class AudioSystem {
     }catch{if(this.context===ctx)this.sampleStatus='fallback';}
   }
   setUnderpass(value:boolean){this.underpass=value;}
+  setCircuit(id:TrackId){
+    const name=id==='coast'||id==='city'?'slipstream-signal':`circuit-${id}`;
+    if(name===this.scoreName)return;
+    this.score?.stop();this.score?.disconnect();this.score=undefined;
+    this.buffers.delete(this.scoreName);
+    this.scoreName=name;this.scoreRetryAfter=0;
+  }
   preview(id:string){this.previewId=id;this.previewUntil=(this.context?.currentTime??0)+2.5;}
   cancelPreview(){this.previewUntil=0;}
   update(driver:Driver|null,playing:boolean,rivals:Driver[]=[],trackLength=1,camera=0,freeRev:number|null=null){
@@ -154,19 +163,20 @@ export class AudioSystem {
     }else if(!this.scoreWanted&&this.score){this.score.stop();this.score.disconnect();this.score=undefined;}
   }
   private async playScore(ctx:AudioContext){
+    const name=this.scoreName;
     try{
-      let buffer=this.buffers.get('score');
+      let buffer=this.buffers.get(name);
       if(!buffer){
-        const response=await fetch(publicUrl('assets/audio/slipstream-signal.ogg'),{signal:AbortSignal.timeout(20000)});
+        const response=await fetch(publicUrl(`assets/audio/${name}.ogg`),{signal:AbortSignal.timeout(20000)});
         if(!response.ok)throw new Error('Score unavailable');
         buffer=await ctx.decodeAudioData(await response.arrayBuffer());
-        if(ctx!==this.context)return;
-        this.buffers.set('score',buffer);
+        if(ctx!==this.context||name!==this.scoreName)return;
+        this.buffers.set(name,buffer);
       }
-      if(!this.scoreWanted||this.muted||ctx!==this.context)return;
+      if(!this.scoreWanted||this.muted||ctx!==this.context||name!==this.scoreName)return;
       const source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;
       source.connect(this.musicGain!);source.start();this.score=source;
-    }catch{this.scoreRetryAfter=ctx.currentTime+60;}
+    }catch{if(name===this.scoreName)this.scoreRetryAfter=ctx.currentTime+60;}
   }
   private track(source:AudioScheduledSourceNode,nodes:AudioNode[]){this.transients.add(source);source.onended=()=>{this.transients.delete(source);source.disconnect();nodes.forEach(n=>n.disconnect());};}
   private burst(name:string,duration:number,gain:number,bus:AudioNode,frequency=18000){

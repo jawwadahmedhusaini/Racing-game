@@ -19,15 +19,34 @@ class ContactAOPass extends GTAOPass {
     super.setSize(Math.max(1,Math.round(width*this.scale)),Math.max(1,Math.round(height*this.scale)));
   }
   override render(renderer:THREE.WebGLRenderer,writeBuffer:THREE.WebGLRenderTarget,readBuffer:THREE.WebGLRenderTarget,deltaTime:number,maskActive:boolean){
-    const hidden:THREE.Object3D[]=[],center=new THREE.Vector3();
+    const hidden:THREE.Object3D[]=[],center=new THREE.Vector3(),box=new THREE.Box3();
+    const lods:{lod:THREE.LOD;autoUpdate:boolean;near:boolean;far:boolean}[]=[];
+    const shadows=renderer.shadowMap.enabled;
     this.scene.traverse(object=>{
+      if(object instanceof THREE.LOD&&object.userData.batchAO){
+        const near=object.levels[0].object,far=object.levels[1].object;
+        lods.push({lod:object,autoUpdate:object.autoUpdate,near:near.visible,far:far.visible});
+        // GTAO uses the original position and normal data in the merged trim, independent of its finish.
+        near.visible=false;far.visible=true;object.autoUpdate=false;
+      }
       if(!(object instanceof THREE.Mesh)||!object.visible)return;
       const materials=Array.isArray(object.material)?object.material:[object.material];
-      const bounds=object instanceof THREE.InstancedMesh?object.boundingSphere:object.geometry.boundingSphere;
-      const distant=bounds&&center.copy(bounds.center).applyMatrix4(object.matrixWorld).distanceTo(this.camera.position)>90+bounds.radius;
+      const bounds=object instanceof THREE.InstancedMesh?object:object.geometry;
+      const sphere=bounds.boundingSphere;
+      const distant=bounds.boundingBox
+        ? box.copy(bounds.boundingBox).applyMatrix4(object.matrixWorld).distanceToPoint(this.camera.position)>90
+        : sphere&&center.copy(sphere.center).applyMatrix4(object.matrixWorld).distanceTo(this.camera.position)>90+sphere.radius*object.matrixWorld.getMaxScaleOnAxis();
       if(object instanceof Sky||object.userData.skipAO||distant||materials.some(m=>m.transparent||m.alphaTest>0)){hidden.push(object);object.visible=false;}
     });
-    try {super.render(renderer,writeBuffer,readBuffer,deltaTime,maskActive);}finally{hidden.forEach(object=>object.visible=true);}
+    // The GTAO normal material does not sample shadow maps. Keep the maps from the color pass.
+    renderer.shadowMap.enabled=false;
+    try {super.render(renderer,writeBuffer,readBuffer,deltaTime,maskActive);}finally{
+      renderer.shadowMap.enabled=shadows;
+      hidden.forEach(object=>object.visible=true);
+      for(const {lod,autoUpdate,near,far} of lods){
+        lod.autoUpdate=autoUpdate;lod.levels[0].object.visible=near;lod.levels[1].object.visible=far;
+      }
+    }
   }
 }
 
@@ -100,6 +119,13 @@ export class RenderSystem {
     this.speedPass.update(this.raceTrack,speedLook(speed,boost,slip,reducedMotion,moving),time);
   }
   setScene(scene:THREE.Scene) {this.scene=scene;scene.environment=this.probes.get(scene)?.texture??this.environment??null;this.renderPass.scene=scene;this.ao.scene=scene;}
+  releaseScene(scene:THREE.Scene){
+    const probe=this.probes.get(scene);
+    if(!probe)return;
+    this.probes.delete(scene);
+    if(scene.environment===probe.texture)scene.environment=this.environment??null;
+    probe.dispose();
+  }
   captureEnvironment(scene:THREE.Scene,position:THREE.Vector3,hidden:THREE.Object3D[]=[]){
     if(!this.hdrPost||this.probes.has(scene))return;
     const target=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType}),camera=new THREE.CubeCamera(.25,1500,target);

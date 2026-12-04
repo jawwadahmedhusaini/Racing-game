@@ -30,7 +30,17 @@ export const CARS: CarSpec[] = [
 ];
 
 export const PAINTS = ['#ff552b', '#b8dce0', '#e7f069', '#f2f1eb', '#7672e8', '#263645'];
-export type TrackId = 'coast' | 'city';
+export const trackIds=['coast','city','alpine','canyon','forest','desert'] as const;
+export type TrackId = typeof trackIds[number];
+export function isTrackId(value:unknown):value is TrackId{return trackIds.some(id=>id===value);}
+export const raceWeather=['default','day','dusk','night','rain'] as const;
+export type RaceWeather=typeof raceWeather[number];
+export function isRaceWeather(value:unknown):value is RaceWeather{return raceWeather.some(item=>item===value);}
+export type CourseKey=TrackId|`${TrackId}-reverse`|`${TrackId}-${Exclude<RaceWeather,'default'>}`|`${TrackId}-reverse-${Exclude<RaceWeather,'default'>}`;
+export function courseKey(id:TrackId,reverse=false,weather:RaceWeather='default'):CourseKey{
+  return `${id}${reverse?'-reverse':''}${weather==='default'?'':`-${weather}`}` as CourseKey;
+}
+export const courseKeys=trackIds.flatMap(id=>[false,true].flatMap(reverse=>raceWeather.map(weather=>courseKey(id,reverse,weather))));
 export type RaceMode = 'quick' | 'career' | 'time' | 'elimination' | 'sprint' | 'drift' | 'takedown' | 'duel';
 
 export const HARBOR_SPRINT = {
@@ -57,6 +67,10 @@ export type Difficulty = 'rookie' | 'pro' | 'expert';
 export const TRACKS = [
   { id: 'coast' as TrackId, name: 'COSTA AURELIA', subtitle: 'THE COASTAL RUN', region: 'ITALIAN RIVIERA', weather: 'GOLDEN HOUR', description: 'Cliffside sweepers. Ocean air. One more corner.', laps: 2 },
   { id: 'city' as TrackId, name: 'NEON HARBOR', subtitle: 'THE BREAKWATER RUN', region: 'PACIFIC METROPOLIS', weather: 'BLUE HOUR', description: 'Dockside launch, freight chicane and the elevated waterfront.', laps: 2 },
+  { id: 'alpine' as TrackId, name: 'GLACIER PASS', subtitle: 'HIGH COUNTRY', region: 'ALPINE RANGE', weather: 'WINTER DAY', description: 'Climb past the quarry and brake before the snow galleries.', laps: 2 },
+  { id: 'canyon' as TrackId, name: 'RED MESA', subtitle: 'CANYON ROAD', region: 'SOUTHWEST BADLANDS', weather: 'LATE SUN', description: 'Sandstone narrows open onto fast bends and the cliffside cut.', laps: 2 },
+  { id: 'forest' as TrackId, name: 'BLACKPINE', subtitle: 'TIMBER COUNTRY', region: 'PACIFIC NORTHWEST', weather: 'RAIN', description: 'Follow the river through evergreens, old logging roads and a covered bridge.', laps: 2 },
+  { id: 'desert' as TrackId, name: 'SALTLINE', subtitle: 'THE LONG STRAIGHT', region: 'SALT BASIN', weather: 'SUNSET', description: 'Build speed across the flats before turning up to the observatory.', laps: 2 },
 ];
 
 export const EVENTS = [

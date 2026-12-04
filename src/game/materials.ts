@@ -26,7 +26,7 @@ export async function loadSurfaceAssets(track:TrackId) {
   }));
 }
 export function surface(name: string) { const texture=surfaces.get(name);if(!texture)throw new Error(`Surface not loaded: ${name}`);return texture; }
-export function tiled(name: string, x: number, y=x) { const texture=surface(name).clone();texture.repeat.set(x,y);return texture; }
+export function tiled(name: string, x: number, y=x) { const texture=surface(name).clone();texture.repeat.set(x,y);texture.userData.worldTexture=true;return texture; }
 export function random(seed: number) {return () => {seed=(Math.imul(1664525,seed)+1013904223)|0;return (seed>>>0)/4294967296;};}
 
 /** Aggregate albedo, relief and patchy roughness share the same physical texel scale. */

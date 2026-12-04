@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.6.0 Phase 4 preview (2026-12-04)
+
+- Four original circuits with shortcuts, jumps, boost pads and landmarks, plus reverse directions and twelve default Time Attack ghosts.
+- Selectable lighting conditions, wet-road grip, rain, spray and Saltline lightning.
+- Original stereo scores for each new circuit, loaded during its race.
+- Batched Harbor scenery and rival LODs, depth work scoped to nearby objects and a bounded scene cache.
+
 ## 3.5.0 Phase 3 preview (2026-12-03)
 
 - Eight rival identities with tactical passing, defending, skid recovery, and difficulty-specific behaviour.

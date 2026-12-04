@@ -1,17 +1,17 @@
-import {CARS,type TrackId} from './content';
+import {CARS,type CourseKey} from './content';
 import type {RaceSimulation} from './simulation';
 
 export const ghostChoices=['personal','developer','off'] as const;
 export type GhostChoice=typeof ghostChoices[number];
 type GhostFrame=[ms:number,centimeters:number,lateral:number,milliradians:number,height:number];
-export interface GhostLap {version:1;track:TrackId;car:string;duration:number;frames:GhostFrame[]}
+export interface GhostLap {version:1;track:CourseKey;car:string;duration:number;frames:GhostFrame[]}
 export interface GhostPose {distance:number;lateral:number;heading:number;height:number}
 
 const maxMs=180_000;
 const maxFrames=1802;
-const ranges=[[-50000,800000],[-1800,1800],[-3143,3143],[-20,3600]] as const;
+const ranges=[[-50000,800000],[-3000,3000],[-3143,3143],[-20,3600]] as const;
 
-export function readGhost(value:unknown,track:TrackId):GhostLap|null{
+export function readGhost(value:unknown,track:CourseKey):GhostLap|null{
   if(!value||typeof value!=='object')return null;
   const ghost=value as Partial<GhostLap>;
   const {car,duration,frames}=ghost;
@@ -84,6 +84,6 @@ export class GhostRecorder {
     const last=this.sample(race,duration,race.track.length);
     const frames=this.frames.filter(frame=>frame[0]<duration);
     frames.push(last);
-    return readGhost({version:1,track:race.track.id,car:race.player.spec.id,duration,frames},race.track.id);
+    return readGhost({version:1,track:race.track.course,car:race.player.spec.id,duration,frames},race.track.course);
   }
 }

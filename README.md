@@ -16,6 +16,10 @@ Version **2.4.1** fixes sudden slowdown after boost, head-on/reverse contact res
 
 ![APEX RUSH 2.4 garage](artifacts/garage-final.jpg)
 
+## 3.6 Phase 4 preview
+
+Six original circuits run in either direction. Glacier Pass, Red Mesa, Blackpine and Saltline each add a shortcut, jumps, nitro pads and a demand-loaded original score. Pick a circuit, direction and weather in Race. [Phase 4 routes and verification](docs/phase4-world.md)
+
 ## 3.5 Phase 3 preview
 
 The local build adds eight rivals, head-to-head races, Drift Attack, Takedown Rush, and Time Attack ghosts. Set the ghost at race selection. The developer lap runs offline and a faster eligible lap saves a personal ghost. [Phase 3 rules and validation](docs/phase3-rivals.md)

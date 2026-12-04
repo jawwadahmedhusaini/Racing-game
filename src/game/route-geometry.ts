@@ -1,0 +1,152 @@
+import * as THREE from 'three';
+import {spatialMesh} from './batching';
+import {signTexture,tiled} from './materials';
+import {rampGeometry,rampHeight} from './ramp';
+import {GUARDRAIL_HEIGHT,type Track,type TrackSample} from './track';
+import type {RouteTheme} from './route-scenery';
+
+export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:number)=>{distance:number;sample:TrackSample;progress:number}){
+  const bounds=new THREE.Box3().setFromPoints(track.samples.map(sample=>sample.position)).expandByScalar(320);
+  const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+  const rocky=track.id==='alpine'||track.id==='canyon';
+  const groundHeight=(x:number,z:number)=>{
+    const near=nearest(x,z);
+    const coarse=Math.sin(x*.011+Math.sin(z*.009)*1.1)*Math.cos(z*.010);
+    const grain=Math.sin(x*.046+z*.018)*Math.cos(z*.035-x*.016);
+    const beyond=Math.max(0,near.distance-25);
+    const fade=1-Math.exp(-beyond*.017);
+    const ridges=Math.pow(Math.abs(Math.sin(x*.0064+z*.0044)+.32*Math.sin(x*.021-z*.01))/1.32,3);
+    const mountains=track.id==='alpine'?Math.min(1,beyond/180)*ridges*192:0;
+    const relief=rocky?coarse*(track.id==='alpine'?47:36)+grain*7+mountains:
+      track.id==='forest'?coarse*19+grain*2.5:coarse*4+grain*.65;
+    const floor=track.id==='desert'?2:near.sample.position.y-(rocky?13:7);
+    return THREE.MathUtils.lerp(near.sample.position.y-.96,floor+relief,fade);
+  };
+  const grid=new THREE.PlaneGeometry(size.x,size.z,155,133);
+  grid.rotateX(-Math.PI/2);
+  const positions=grid.attributes.position,uv=grid.attributes.uv;
+  const light=new THREE.Color(theme.groundLight),dark=new THREE.Color(theme.groundDark),color=new THREE.Color();
+  const colors=new Float32Array(positions.count*3);
+  for(let i=0;i<positions.count;i++){
+    const x=positions.getX(i)+center.x,z=positions.getZ(i)+center.z;
+    positions.setXYZ(i,x,groundHeight(x,z),z);
+    uv.setXY(i,x*.071,z*.071);
+    const blend=.58+Math.sin(x*.014+Math.cos(z*.017))*Math.cos(z*.012)*.28+Math.sin(x*.059+z*.042)*.11;
+    color.copy(dark).lerp(light,blend).toArray(colors,i*3);
+  }
+  grid.setAttribute('color',new THREE.BufferAttribute(colors,3));
+  grid.computeVertexNormals();
+  const material=new THREE.MeshStandardMaterial({map:tiled('ground-color.png',1),normalMap:tiled('ground-normal.png',1),
+    normalScale:new THREE.Vector2(.62,.62),roughness:.97,vertexColors:true});
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 vCircuitGround; varying vec3 vCircuitNormal;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',
+      '#include <worldpos_vertex>\nvCircuitGround=(modelMatrix*vec4(position,1.0)).xyz; vCircuitNormal=mat3(modelMatrix)*normal;');
+    const terrain=track.id==='alpine'?`
+      float snow = smoothstep(.38,.86, normalize(vCircuitNormal).y)*smoothstep(-18.0,56.0,vCircuitGround.y+14.0*sin(vCircuitGround.x*.032+vCircuitGround.z*.018));
+      diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.71,.78,.83)*(tint*.25+.75),snow*.86);
+    `:track.id==='canyon'?`
+      diffuseColor.rgb *= .76+.24*smoothstep(-.77,.8,sin(vCircuitGround.y*1.23+sin(vCircuitGround.x*.029)*1.8));
+    `:'';
+    shader.fragmentShader='varying vec3 vCircuitGround; varying vec3 vCircuitNormal;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      vec3 photograph=texture2D(map,vMapUv).rgb;
+      float tint=dot(photograph,vec3(.2126,.7152,.0722));
+      diffuseColor.rgb *= .59+.72*tint;
+      ${terrain}
+    `);
+  };
+  material.customProgramCacheKey=()=>`apex-ground-${track.id}`;
+  const ground=spatialMesh(grid,material,false,225);
+  ground.name='terrain';
+  return {ground,groundHeight};
+}
+
+export function addRouteFeatures(scene:THREE.Scene,track:Track,driveTrack:Track,night:boolean){
+  const wedge=new THREE.MeshStandardMaterial({color:night?'#37596a':'#7b6751',roughness:.65,metalness:.3});
+  const stripe=new THREE.MeshStandardMaterial({color:'#e1ac55',roughness:.75});
+  const stripeShape=new THREE.BoxGeometry(1,.02,.25);
+  for(const ramp of driveTrack.ramps){
+    const mesh=new THREE.Mesh(rampGeometry(driveTrack,ramp),wedge);
+    mesh.receiveShadow=true;mesh.castShadow=true;mesh.name='jump-ramp';scene.add(mesh);
+    const center=(ramp.left+ramp.right)/2;
+    for(const offset of [1,4,7,10,ramp.length-1]){
+      const distance=driveTrack.length*ramp.fraction+offset,s=driveTrack.sample(distance);
+      const bar=new THREE.Mesh(stripeShape,stripe);
+      bar.scale.x=ramp.right-ramp.left-.3;
+      bar.position.copy(s.position).addScaledVector(s.right,center);
+      bar.position.y+=rampHeight(driveTrack,distance,center,ramp)+.025;
+      bar.rotation.set(-Math.asin(s.tangent.y)-Math.atan(ramp.rise/ramp.length),s.yaw,0,'YXZ');
+      scene.add(bar);
+    }
+  }
+  const padMaterial=new THREE.MeshStandardMaterial({color:'#27615b',emissive:'#225d46',emissiveIntensity:1.1,roughness:.48});
+  const arrowMaterial=new THREE.MeshBasicMaterial({color:'#9ee8b8',side:THREE.DoubleSide});
+  for(const pad of driveTrack.boostPads){
+    const start=driveTrack.length*pad.fraction;
+    const mesh=strip(driveTrack,start,start+pad.length,10,()=>[pad.left,pad.right],.051,padMaterial);
+    mesh.name='boost-pad';scene.add(mesh);
+    const arrows:number[]=[];
+    const middle=(pad.left+pad.right)/2,span=(pad.right-pad.left)*.36;
+    const vertex=(progress:number,lateral:number)=>{
+      const sample=driveTrack.sample(progress),point=sample.position.addScaledVector(sample.right,lateral);
+      arrows.push(point.x,point.y+.057,point.z);
+    };
+    for(const t of [.23,.50,.77]){
+      const at=start+pad.length*t;
+      for(const side of [-1,1]){
+        vertex(at+1.1,middle);vertex(at-.7,middle+side*span);vertex(at-1.2,middle+side*span);
+        vertex(at+1.1,middle);vertex(at-1.2,middle+side*span);vertex(at+.45,middle);
+      }
+    }
+    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(arrows,3));
+    scene.add(new THREE.Mesh(geometry,arrowMaterial));
+  }
+  if(!track.shortcut)return;
+  const fork=track.shortcut;
+  const start=fork.start*track.length,end=fork.end*track.length;
+  const edge=fork.side*track.width/2;
+  const bounds=(d:number)=>[edge,edge+fork.side*track.divider(d)].sort((a,b)=>a-b);
+  const railMaterial=new THREE.MeshStandardMaterial({color:'#adb1a8',roughness:.78,metalness:.35,side:THREE.DoubleSide});
+  const deckMaterial=new THREE.MeshStandardMaterial({color:'#624e3b',roughness:.9,side:THREE.DoubleSide});
+  // The raised divider follows the same active interval as the two collision lanes.
+  const split=start+(end-start)*.28,merge=start+(end-start)*.72;
+  const top=strip(track,split,merge,42,bounds,GUARDRAIL_HEIGHT,railMaterial);
+  top.name='shortcut-rail';scene.add(top);
+  for(const side of [0,1]){
+    const rail=strip(track,split,merge,42,dist=>[bounds(dist)[side],bounds(dist)[side]],GUARDRAIL_HEIGHT,railMaterial,0);
+    rail.name='shortcut-rail-face';scene.add(rail);
+  }
+  const laneMaterial=new THREE.MeshBasicMaterial({color:'#e2b269',side:THREE.DoubleSide});
+  for(const [from,to] of [[start,split],[merge,end]]){
+    scene.add(strip(track,from,to,24,d=>[track.shortcutLane(d)-.055,track.shortcutLane(d)+.055],.045,laneMaterial));
+  }
+  scene.add(strip(track,split,merge,28,bounds,.04,deckMaterial));
+  const entry=driveTrack.shortcut!.start*driveTrack.length;
+  const sign=signTexture('SHORTCUT','#f6c66d',driveTrack.shortcut!.side>0?'KEEP RIGHT':'KEEP LEFT');
+  const signMat=new THREE.MeshStandardMaterial({map:sign,emissiveMap:sign,emissive:'#ddd0ac',emissiveIntensity:night?.56:.2,side:THREE.DoubleSide});
+  const sample=driveTrack.sample(entry-16),board=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.35),signMat);
+  board.position.copy(sample.position).addScaledVector(sample.right,driveTrack.shortcut!.side*(track.width/2+1.7));
+  board.position.y+=2.3;board.rotation.y=sample.yaw+Math.PI;scene.add(board);
+  const postGeometry=new THREE.BoxGeometry(.09,3.2,.09);
+  for(const side of [-1,1]){
+    const post=new THREE.Mesh(postGeometry,railMaterial);
+    post.position.copy(board.position).addScaledVector(sample.right,side*1.7);
+    post.position.y-=1.73;post.rotation.y=sample.yaw;scene.add(post);
+  }
+}
+
+function strip(track:Track,from:number,to:number,steps:number,bounds:(distance:number)=>number[],height:number,material:THREE.Material,low=height){
+  const positions:number[]=[],indices:number[]=[];
+  for(let i=0;i<=steps;i++){
+    const distance=THREE.MathUtils.lerp(from,to,i/steps),sample=track.sample(distance),[left,right]=bounds(distance);
+    for(const [side,level] of [[left,height],[right,low]]){
+      const point=sample.position.clone().addScaledVector(sample.right,side);
+      positions.push(point.x,point.y+level,point.z);
+    }
+    if(i<steps){const a=i*2;indices.push(a,a+1,a+2,a+2,a+1,a+3);}
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setIndex(indices);geometry.computeVertexNormals();
+  const mesh=new THREE.Mesh(geometry,material);
+  mesh.receiveShadow=true;
+  return mesh;
+}

@@ -35,6 +35,27 @@ describe('race road lighting', () => {
     }
   });
 
+  it('adds rain and tire spray to the live road shader without replacing its material', () => {
+    const lighting = new RoadLighting(false);
+    const material = new THREE.MeshPhysicalMaterial();
+    lighting.attach(material);
+    const physical = THREE.ShaderLib.physical;
+    const shader = {...physical, uniforms: THREE.UniformsUtils.clone(physical.uniforms)} as Parameters<typeof material.onBeforeCompile>[0];
+    material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+
+    lighting.setWeather(.65, .24);
+    lighting.setQuality(material, 'high');
+    expect(shader.uniforms.roadWeather.value.toArray()).toEqual([.65, .24]);
+    expect(shader.fragmentShader).toContain('roughnessFactor *= 1.0 - roadSprayFilm');
+    expect(material.defines?.APEX_ROAD_REFLECTIONS).toBe(1);
+    lighting.setQuality(material, 'low');
+    expect(material.defines?.APEX_ROAD_REFLECTIONS).toBeUndefined();
+    lighting.setWeather(0);
+    lighting.setQuality(material, 'high');
+    expect(shader.uniforms.roadWeather.value.toArray()).toEqual([0, 0]);
+    expect(material.defines?.APEX_ROAD_REFLECTIONS).toBeUndefined();
+  });
+
   it('fades nearby fixture slots to zero across the circuit seam', () => {
     const wet = new RoadLighting(true, [
       {distance: 195, position: new THREE.Vector3(2, 8, 3), color: new THREE.Color('#ffc089')},

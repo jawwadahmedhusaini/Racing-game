@@ -6,6 +6,7 @@ import {publicUrl} from './urls';
 import {random} from './materials';
 import {wingGeometry} from './aero';
 import {AssetCache} from './asset-cache';
+import {addVertexSurface,VertexSurfaceMaterial} from './batching';
 import {reshapeGeometry,reshapePoint} from './vehicle-shape';
 export interface CarModel {group:THREE.Group;body:THREE.Group;wheels:THREE.Group[];dimensions:THREE.Vector3;paint:THREE.MeshPhysicalMaterial;brake:THREE.MeshStandardMaterial;headlamps:THREE.MeshStandardMaterial;flames:THREE.Mesh[];setView:(cockpit:boolean,mounted:boolean)=>void;update:(speed:number,steer:number,drift:number,boost:number,braking:boolean,time:number,acceleration?:number,landing?:number)=>void;dispose:()=>void;}
 interface VehicleAsset {template:THREE.Group;prepared:Map<string,CarModel>;}
@@ -22,14 +23,107 @@ export function trimVehicleCache(keep:string[]=[]){assets.trim(2,keep);}
 export function vehicleCacheStats(){return assets.stats();}
 
 const rearSurfaces=new Map<string,number>();
-export function createCar(spec:CarSpec,color=spec.color,racing=false):CarModel {
+export function createCar(spec:CarSpec,color=spec.color,racing=false,rival=false):CarModel {
   const lease=assets.acquire(vehicleAssetKey(spec,racing)),asset=lease.value;let source=asset.prepared.get(spec.id);
-  try{if(!source){source=buildCar(spec,asset.template,spec.color,racing);asset.prepared.set(spec.id,source);}}catch(error){lease.release();throw error;}
+  try{
+    if(!source){source=buildCar(spec,asset.template,spec.color,racing);asset.prepared.set(spec.id,source);}
+    if(rival){
+      const key=`${spec.id}:rival`;
+      let prepared=asset.prepared.get(key);
+      if(!prepared){prepared={...source,group:buildRivalLOD(source)};asset.prepared.set(key,prepared);}
+      source=prepared;
+    }
+  }catch(error){lease.release();throw error;}
   const group=source.group.clone(true),materials=new Map<THREE.Material,THREE.Material>();
   group.traverse(o=>{if(o instanceof THREE.Mesh){const clone=(m:THREE.Material)=>{let own=materials.get(m);if(!own){own=m.clone();materials.set(m,own);}return own;};o.material=Array.isArray(o.material)?o.material.map(clone):clone(o.material);}});
   const paint=materials.get(source.paint) as THREE.MeshPhysicalMaterial;paint.color.set(color);
   for(const [original,own] of materials)if(original.name.startsWith('Interior 3'))(own as THREE.MeshStandardMaterial).color.set(color).multiplyScalar(.55);
   return animateCar(group,group.getObjectByName('vehicle-body') as THREE.Group,source.wheels.map(w=>group.getObjectByName(w.name) as THREE.Group),source.dimensions.clone(),paint,materials.get(source.brake) as THREE.MeshStandardMaterial,materials.get(source.headlamps) as THREE.MeshStandardMaterial,spec.suspension,group.getObjectsByProperty('name','boost-flame') as THREE.Mesh[],()=>{materials.forEach(m=>m.dispose());lease.release();});
+}
+
+/** Preserve the moving parents and silhouettes while combining opaque rival trim at distance. */
+function buildRivalLOD(source:CarModel){
+  const group=source.group.clone(true);
+  const body=group.getObjectByName(source.body.name)!;
+  const wheels=source.wheels.map(wheel=>group.getObjectByName(wheel.name)!);
+  const trimMaterial=new RivalTrimMaterial({side:THREE.DoubleSide});
+  const pixels=new Map<THREE.Texture,ImageData>();
+  for(const parent of [body,...wheels.map(wheel=>wheel.children[0])]){
+    const parts=parent.children.filter((object):object is THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>=>{
+      if(!(object instanceof THREE.Mesh)||!(object.material instanceof THREE.MeshStandardMaterial))return false;
+      const material=object.material,name=material.name;
+      return !material.transparent&&material.depthWrite&&material.alphaTest===0&&object.name!=='reverse-lamp'&&
+        material!==source.brake&&material!==source.headlamps&&name!=='Glass'&&
+        !name.startsWith('Paint 1')&&!name.startsWith('Interior 3');
+    });
+    if(parts.length<2)continue;
+    const geometries=parts.map(mesh=>bakeRivalTrim(mesh,pixels));
+    const merged=mergeGeometries(geometries)!;
+    geometries.forEach(geometry=>geometry.dispose());
+    const lod=new THREE.LOD(),near=new THREE.Group(),far=new THREE.Mesh(merged,trimMaterial);
+    lod.userData.batchAO=true;
+    far.name='rival-trim';far.receiveShadow=true;
+    merged.computeBoundingBox();merged.computeBoundingSphere();
+    near.add(...parts);lod.addLevel(near);lod.addLevel(far,18,.15);
+    parent.add(lod);
+  }
+  return group;
+}
+
+class RivalTrimMaterial extends VertexSurfaceMaterial {
+  override onBeforeCompile(shader: THREE.WebGLProgramParametersWithUniforms){
+    super.onBeforeCompile(shader);
+    shader.vertexShader=`attribute vec3 bakedEmission; varying vec3 vBakedEmission;\n${shader.vertexShader}`.replace(
+      '#include <begin_vertex>','#include <begin_vertex>\nvBakedEmission = bakedEmission;',
+    );
+    shader.fragmentShader=`varying vec3 vBakedEmission;\n${shader.fragmentShader}`.replace(
+      '#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance += vBakedEmission;',
+    );
+  }
+}
+
+function bakeRivalTrim(mesh:THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>,pixels:Map<THREE.Texture,ImageData>){
+  mesh.updateMatrix();
+  const source=mesh.geometry;
+  const geometry=(source.index?source.toNonIndexed():source.clone()).applyMatrix4(mesh.matrix);
+  const material=mesh.material,count=geometry.attributes.position.count;
+  addVertexSurface(geometry,material);
+  const color=geometry.attributes.color,emission=new THREE.Float32BufferAttribute(new Float32Array(count*3),3);
+  const uv=new THREE.Vector2(),sampledColor=new THREE.Color();
+  const sample=(texture:THREE.Texture,index:number)=>{
+    const attribute=geometry.getAttribute(texture.channel?`uv${texture.channel}`:'uv');
+    if(!attribute)return sampledColor.setRGB(1,1,1);
+    let data=pixels.get(texture);
+    if(!data){
+      const image=texture.image as (CanvasImageSource & {width:number;height:number})|null;
+      if(!image?.width||!image.height)return sampledColor.setRGB(1,1,1);
+      const canvas=document.createElement('canvas');canvas.width=Math.min(image.width,128);canvas.height=Math.min(image.height,128);
+      const ctx=canvas.getContext('2d',{willReadFrequently:true})!;
+      ctx.drawImage(image,0,0,canvas.width,canvas.height);
+      data=ctx.getImageData(0,0,canvas.width,canvas.height);
+      pixels.set(texture,data);
+      texture.updateMatrix();
+    }
+    texture.transformUv(uv.set(attribute.getX(index),attribute.getY(index)));
+    const x=Math.min(data.width-1,Math.floor(uv.x*data.width)),y=Math.min(data.height-1,Math.floor(uv.y*data.height));
+    const offset=(y*data.width+x)*4;
+    return sampledColor.setRGB(data.data[offset]/255,data.data[offset+1]/255,data.data[offset+2]/255,texture.colorSpace);
+  };
+  for(let index=0;index<count;index++){
+    if(material.map){
+      const c=sample(material.map,index).multiply(material.color);
+      color.setXYZ(index,c.r,c.g,c.b);
+    }
+    const e=material.emissive;
+    if(e.r>0||e.g>0||e.b>0){
+      const c=material.emissiveMap?sample(material.emissiveMap,index).multiply(e):sampledColor.copy(e);
+      c.multiplyScalar(material.emissiveIntensity);
+      emission.setXYZ(index,c.r,c.g,c.b);
+    }
+  }
+  for(const name of Object.keys(geometry.attributes))if(!['position','normal','color','surfaceFactors'].includes(name))geometry.deleteAttribute(name);
+  geometry.setAttribute('bakedEmission',emission);
+  return geometry;
 }
 
 // Car Concept by Eric Chadwick / DGG (CC BY 4.0), adapted for this game.

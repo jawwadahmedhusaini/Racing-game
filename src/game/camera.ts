@@ -15,7 +15,7 @@ export interface RaceCameraOptions {
   bodyForward?: Vector3;
 }
 
-function keepLensInsideRoad(point: Vector3, track: Track, distance: number, sample: TrackSample, clearance: number) {
+function keepLensInsideRoad(point: Vector3, track: Track, distance: number, sample: TrackSample, clearance: number, driverLateral:number) {
   // Project the final lens onto the nearby road in plan view. This works for chase,
   // mounted, and orbiting views, including when smoothing or shake shifts the lens.
   const offset = new Vector3();
@@ -26,8 +26,9 @@ function keepLensInsideRoad(point: Vector3, track: Track, distance: number, samp
     sample = track.sample(distance);
   }
   const side = offset.copy(point).sub(sample.position).dot(sample.right);
-  const limit = track.width / 2 - .9;
-  const lateral = MathUtils.clamp(side, -limit, limit);
+  const branch=!!track.shortcut&&driverLateral*track.shortcut.side>track.width/2;
+  const road=track.laneBounds(distance,branch);
+  const lateral = MathUtils.clamp(side,road.left+.9,road.right-.9);
   point.addScaledVector(sample.right, lateral - side);
   point.y = Math.max(point.y, sample.position.y + rampHeight(track, distance, lateral) + clearance);
 }
@@ -149,7 +150,7 @@ export class RaceCamera {
     camera.position.copy(desired).addScaledVector(right, Math.sin(time * 57) * shake);
     camera.position.y += Math.cos(time * 71) * shake * .6;
     const clearance = mounted ? MathUtils.lerp(.45, 1.1, cinematic) : 1.1;
-    keepLensInsideRoad(camera.position, track, driver.distance, road, clearance);
+    keepLensInsideRoad(camera.position, track, driver.distance, road, clearance,driver.lateral);
     if (mounted && cinematic === 0) focus.copy(camera.position).addScaledVector(bodyForward, 25);
     camera.lookAt(focus);
     const roll = energy * (1 - cinematic) * MathUtils.clamp(-driver.drift * .018 - driver.yawVelocity * .009, -.025, .025);

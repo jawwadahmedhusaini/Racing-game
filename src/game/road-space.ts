@@ -18,13 +18,16 @@ export class RoadSpace {
   clear(x:number,z:number,radius:number){
     if(this.reserved.some(p=>Math.hypot(p.x-x,p.z-z)<p.radius+radius))return false;
     // Two metres beyond the road edge also protect barriers and provide visual breathing room.
-    const extent=this.track.width/2+2+radius,visited=new Set<number>();
+    const base=this.track.width/2+2+radius,extent=base+(this.track.shortcut?13.5:0),visited=new Set<number>();
     for(let cx=Math.floor((x-extent)/this.cellSize);cx<=Math.floor((x+extent)/this.cellSize);cx++)for(let cz=Math.floor((z-extent)/this.cellSize);cz<=Math.floor((z+extent)/this.cellSize);cz++){
       for(const i of this.cells.get(`${cx},${cz}`)??[]){
         if(visited.has(i))continue;visited.add(i);
         const a=this.track.samples[i].position,b=this.track.samples[(i+1)%this.track.count].position;
         const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz)));
-        if((x-a.x-t*dx)**2+(z-a.z-t*dz)**2<extent*extent)return false;
+        const ox=x-a.x-t*dx,oz=z-a.z-t*dz;
+        const signedRight=ox*-dz+oz*dx;
+        const extension=signedRight*(this.track.shortcut?.side??0)>0?this.track.forkOffset((i+t)*this.track.length/this.track.count):0;
+        if(ox*ox+oz*oz<(base+extension)**2)return false;
       }
     }
     return true;

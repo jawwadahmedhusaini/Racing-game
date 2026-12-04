@@ -1,6 +1,6 @@
 import {parentPort,workerData} from 'node:worker_threads';
 import {mkdirSync,writeFileSync} from 'node:fs';
-import {CARS,type Difficulty} from '../../src/game/content';
+import {CARS,trackIds,type Difficulty} from '../../src/game/content';
 import {GhostRecorder} from '../../src/game/ghost';
 import {referenceControl} from '../../src/game/rival-controller';
 import {seededUnit} from '../../src/game/rivals';
@@ -16,17 +16,18 @@ const simulate=(race:RaceSimulation,tick:number,pace:number)=>{
 
 function authorGhosts(){
   mkdirSync('public/assets/ghosts',{recursive:true});
-  for(const id of ['coast','city'] as const){
-    const race=new RaceSimulation({track:new Track(id),car,mode:'time',difficulty:'pro',upgrade:0});
+  for(const id of trackIds)for(const reverse of [false,true]){
+    const track=new Track(id,reverse);
+    const race=new RaceSimulation({track,car,mode:'time',difficulty:'pro',upgrade:0});
     const recorder=new GhostRecorder(race);
     for(let tick=0;tick<120*60&&race.status!=='finished';tick++){
       race.step(1/60,simulate(race,tick,id==='city'?.67:.72));
       recorder.observe(race);
     }
     const ghost=recorder.finish(race);
-    if(!ghost)throw new Error(`The authored ${id} ghost failed to finish.`);
-    writeFileSync(`public/assets/ghosts/${id}.json`,JSON.stringify(ghost)+'\n');
-    console.log(id,ghost.duration+' ms',ghost.frames.length+' frames');
+    if(!ghost)throw new Error(`The authored ${track.course} ghost failed to finish.`);
+    writeFileSync(`public/assets/ghosts/${track.course}.json`,JSON.stringify(ghost)+'\n');
+    console.log(track.course,ghost.duration+' ms',ghost.frames.length+' frames');
   }
 }
 

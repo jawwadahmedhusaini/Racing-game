@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {spatialMesh} from './batching';
+import {addVertexSurface,spatialMesh,VertexSurfaceMaterial} from './batching';
 import {RoadSpace} from './road-space';
 import {HARBOR_UNDERPASS,Track} from './track';
 import {random,signTexture,tiled} from './materials';
@@ -22,7 +22,18 @@ export function addHarbor(scene:THREE.Scene,track:Track,space:RoadSpace){
   const pink=new THREE.MeshBasicMaterial({color:new THREE.Color(3.4,.15,1.2)});
   const warm=new THREE.MeshBasicMaterial({color:new THREE.Color(3,1.6,.5)});
   const palette=[cyan,pink,warm],cargo=['#247c88','#ba603d','#46648a','#a68d5c'].map(color=>new THREE.MeshStandardMaterial({color,metalness:.25,roughness:.65}));
+  const solid=new VertexSurfaceMaterial(),neon=new THREE.MeshBasicMaterial({vertexColors:true});
+  const solidFinishes=new Set([steel,concrete,orange,...cargo]);
   const add=(g:THREE.BufferGeometry,m:THREE.Material,p=new THREE.Vector3(),yaw=0)=>{
+    if(m instanceof THREE.MeshStandardMaterial&&solidFinishes.has(m)){
+      addVertexSurface(g,m);
+      m=solid;
+    }else if(m instanceof THREE.MeshBasicMaterial){
+      const count=g.attributes.position.count,colors=new THREE.Float32BufferAttribute(new Float32Array(count*3),3);
+      for(let index=0;index<count;index++)colors.setXYZ(index,m.color.r,m.color.g,m.color.b);
+      g.setAttribute('color',colors);
+      m=neon;
+    }
     g.rotateY(yaw);g.translate(p.x,p.y,p.z);const list=buckets.get(m)??[];list.push(g.index?g.toNonIndexed():g);if(g.index)g.dispose();buckets.set(m,list);
   };
   const box=(p:THREE.Vector3,w:number,h:number,d:number,m:THREE.Material,yaw=0)=>add(new THREE.BoxGeometry(w,h,d),m,p,yaw);
@@ -78,6 +89,7 @@ export function addHarbor(scene:THREE.Scene,track:Track,space:RoadSpace){
   roofMaterial.color.set('#46515c');
   const safety = new THREE.MeshStandardMaterial({color:'#eff3e9',roughness:.72});
   const barrierRed = new THREE.MeshStandardMaterial({color:'#a04434',roughness:.74});
+  solidFinishes.add(safety).add(barrierRed);
   const position=(distance:number)=>track.sample(distance);
   addHarborRaceMarkings(scene,track,space);
   // The launch has a visible service apron with setbacks for freight infrastructure.
@@ -210,7 +222,15 @@ export function addHarbor(scene:THREE.Scene,track:Track,space:RoadSpace){
     const light=isHarborWaterfront(d)?cyan:d>=start&&d<end?warm:palette[Math.floor(d/220)%3];
     for(const side of [-1,1])box(s.position.clone().addScaledVector(s.right,side*(half+.35)).add(new THREE.Vector3(0,.9,0)),.055,.045,5,light,s.yaw);
   }
-  for(const [m,parts] of buckets){const merged=mergeGeometries(parts);parts.forEach(g=>g.dispose());if(merged){const group=spatialMesh(merged,m,!(m instanceof THREE.MeshBasicMaterial),110);group.name=m===roofMaterial?'harbor-underpass-roof':'harbor-district';scene.add(group);}}
+  for(const [material,parts] of buckets){
+    const merged=mergeGeometries(parts);
+    parts.forEach(geometry=>geometry.dispose());
+    if(!merged)continue;
+    const roof=material===roofMaterial;
+    const group=spatialMesh(merged,material,material!==neon,roof?110:190);
+    group.name=roof?'harbor-underpass-roof':'harbor-district';
+    scene.add(group);
+  }
 }
 
 /** Distance panels and paint follow the existing spline and stay clear of the racing surface. */
@@ -288,7 +308,7 @@ function addHarborRaceMarkings(scene:THREE.Scene,track:Track,space:RoadSpace){
   }
   const groups:[THREE.Material,THREE.BufferGeometry[]][]=[[face,positions],[backing,posts]];
   const batch=(material:THREE.Material,geometry:THREE.BufferGeometry)=>{
-    const group=spatialMesh(geometry,material,false,72);
+    const group=spatialMesh(geometry,material,false,180);
     group.name='harbor-race-markings';
     scene.add(group);
   };

@@ -1,4 +1,4 @@
-APEX RUSH 3.5.0 — Phase 3 browser racing preview
+APEX RUSH 3.6.0 — Phase 4 browser racing preview
 
 1. Unzip the complete download.
 2. Install Python 3 if it is not already on your computer.
@@ -51,16 +51,22 @@ Close other APEX RUSH tabs before opening another session; this protects saves.
 Race preparation shows progress and can be cancelled with Escape or Cancel.
 The countdown begins only after the first race frame is prepared.
 
+CIRCUITS
+
+Choose from six circuits. Direction can be Forward or Reverse, and Conditions
+can use the circuit default, daylight, dusk, night, or rain. Amber signs mark
+shortcut entrances. Drive over the green pads to charge nitro.
+
 RACE FORMATS
 
 Choose Time Attack and a ghost from the race-selection menu. Personal Best
-uses the developer lap until you finish an eligible lap on that circuit.
+uses a developer lap under default conditions until you finish an eligible lap.
 Drift Attack awards points for linking drifts along new sections of one lap.
 Takedown Rush counts distinct rivals. Finish the lap before the timer expires
 to bank the score. Head-to-Head matches you against one named rival.
 
 EDITABLE SOURCE AND TESTS
-The companion apex-rush-source.zip contains the editable 3.5.0 TypeScript
+The companion apex-rush-source.zip contains the editable 3.6.0 TypeScript
 project, asset-build scripts, automated tests and phase reports.
 Published 3.2.0 baseline source:
 https://github.com/jawwadahmedhusaini/Racing-game/tree/77c1bad3535cc18a52aca704b92761551843bd7c
@@ -95,3 +101,4 @@ ENGINE in the garage. Existing saves remain; handling records now use v5.
 3.3.0: Phase 1 preview with mounted cameras, track lighting and speed effects.
 3.4.0: Timed launch, quality-scored drift, perfect nitro, ramp rolls, takedowns and analog controls.
 3.5.0: Eight rivals, new race modes, offline ghosts and version 10 records.
+3.6.0: Six circuits, twelve directions, shortcuts, authored jumps and weather.

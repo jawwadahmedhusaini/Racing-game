@@ -1,10 +1,10 @@
 {
-  "version": "3.5.0",
-  "date": "2026-12-03",
+  "version": "3.6.0",
+  "date": "2026-12-04",
   "changes": [
-    "Eight rivals with individual tactics, pacing and physical recovery",
-    "Drift Attack, Takedown Rush and Head-to-Head",
-    "Time Attack developer and personal ghosts on both circuits",
-    "Version 10 race records and separate technique event scores"
+    "Glacier Pass, Red Mesa, Blackpine and Saltline",
+    "Forward and reverse routes, shortcuts and authored race features",
+    "Selectable race conditions, wet grip and original circuit music",
+    "Harbor environment batching and reduced rival rendering overhead"
   ]
 }

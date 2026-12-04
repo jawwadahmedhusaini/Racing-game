@@ -28,7 +28,7 @@ export async function addImportedCity(scene:THREE.Scene,track:Track,space:RoadSp
   }
   for(const {material,parts} of buckets.values()){
     const geometry=mergeGeometries(parts);parts.forEach(p=>p.dispose());
-    if(geometry){const group=spatialMesh(geometry,material,true,100);group.name='imported-architecture';scene.add(group);}else material.dispose();
+    if(geometry){const group=spatialMesh(geometry,material,true,190);group.name='imported-architecture';scene.add(group);}else material.dispose();
   }
   scene.userData.importedBuildings=placed;
 }

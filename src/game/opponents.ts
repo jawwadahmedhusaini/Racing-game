@@ -1,6 +1,6 @@
 import type {Driver} from './simulation';
 import type {Track} from './track';
-import {RAMP} from './ramp';
+import {trackFeatureOffset} from './track-features';
 import {footprint,velocity} from './contact';
 const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
 export function raceGap(a:number,b:number,length:number){return ((a-b+length/2)%length+length)%length-length/2;}
@@ -9,9 +9,12 @@ export function raceGap(a:number,b:number,length:number){return ((a-b+length/2)%
 export function planOpponent(driver:Driver,drivers:Driver[],track:Track,offset=0){
   const look=track.sample(driver.distance+Math.max(30,driver.speed*.8));
   const bend=Math.max(Math.abs(look.curvature),Math.abs(track.sample(driver.distance+12).curvature));
-  const rampApproach=raceGap(driver.distance,track.length*RAMP.fraction,track.length);
-  const avoidRamp=rampApproach>-65&&rampApproach<RAMP.length+15;
-  const ideal=avoidRamp?-2:clamp(-look.curvature*220,-2.8,2.8)+(driver.id%3-1)*.4+offset;
+  const ramp=track.ramps.find(item=>{
+    const approach=trackFeatureOffset(track,item,driver.distance);
+    return approach>-65&&approach<item.length+15;
+  });
+  const rampLane=ramp&&(ramp.left+ramp.right<0?2:-2);
+  const ideal=rampLane??(clamp(-look.curvature*220,-2.8,2.8)+(driver.id%3-1)*.4+offset);
   const obstacles=drivers.filter(o=>o.id!==driver.id&&!o.eliminated&&o.finishTime===null&&Math.abs(o.airborne+o.rampLift-driver.airborne-driver.rampLift)<1.5);
   const horizon=Math.max(34,driver.speed*.5+driver.speed*driver.speed/48+9);
   const lateralRadius=(d:Driver)=>{const f=footprint(d);return Math.abs(Math.cos(d.heading))*f.width+Math.abs(Math.sin(d.heading))*f.length;};
@@ -33,9 +36,9 @@ export function planOpponent(driver:Driver,drivers:Driver[],track:Track,offset=0
     if(Math.abs(projected)<clearance||projected*lateralGap<0){lead=other;gap=d;}
   }
   const committed=Math.abs(driver.targetLane)>4&&obstacles.some(other=>{const d=raceGap(other.distance,driver.distance,track.length);return d>-9&&d<horizon&&Math.abs(other.lateral-driver.targetLane)>3;});
-  let lane=committed&&!avoidRamp?driver.targetLane:ideal,speedLimit=Infinity,passing=committed;
+  let lane=committed&&!ramp?driver.targetLane:ideal,speedLimit=Infinity,passing=committed;
   if(lead){
-    const choices=(avoidRamp?[-5,0]:[-5,0,5]).filter(candidate=>Math.abs(candidate-lead.lateral)>=2.8);
+    const choices=(rampLane===undefined?[-5,0,5]:[Math.sign(rampLane)*5,0]).filter(candidate=>Math.abs(candidate-lead.lateral)>=2.8);
     const safe=choices.filter(candidate=>obstacles.every(other=>{
       const d=raceGap(other.distance,driver.distance,track.length);
       const rear=Math.max(9,(other.speed-driver.speed)*1.2+7),front=Math.max(12,(driver.speed-other.speed)*.8+9);

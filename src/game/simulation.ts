@@ -1,7 +1,8 @@
 import {CARS,HARBOR_SPRINT,canRaceModeOnTrack,raceLapCount,type CarSpec,type RaceMode,type Difficulty} from './content';
 import {Track,angleDelta,GUARDRAIL_HEIGHT} from './track';
 import {contactOffset,footprint,resolveContactSpeed,resolveStaticContactSpeed,velocity,setVelocity,groundSpeed} from './contact';
-import {rampSupport,rampContact,RAMP} from './ramp';
+import {rampSupport,rampContact,rampSurface,crossedRampLip} from './ramp';
+import {boostPadCrossings} from './track-features';
 import {raceGap} from './opponents';
 import {createRivalState,rivalDifficulty,rivalLineup,seededUnit,type Rival,type RivalState} from './rivals';
 import {driveRival,referenceControl} from './rival-controller';
@@ -44,6 +45,8 @@ export class RaceSimulation {
   private lapStart=0;
   private nextLap=1;
   private readonly railDeparture=new Map<Driver,number>();
+  private readonly branchChoices=new Map<Driver,boolean>();
+  private readonly claimedPads=new Map<Driver,Map<number,number>>();
   constructor(options:RaceOptions) {
     if(!canRaceModeOnTrack(options.mode,options.track.id)) throw new Error('The sprint is only available at Neon Harbor.');
     this.track=options.track;this.mode=options.mode;this.difficulty=options.difficulty;this.upgrade=options.upgrade;
@@ -194,14 +197,17 @@ export class RaceSimulation {
     const max=d.spec.topSpeed/3.6*(1+up*.024);
     const nitroRating=clamp(d.spec.nitro/90,.8,1.15);
     const accel=(15+d.spec.acceleration*.09)*(1+up*.06);
-    const railGap=this.roadClearance(d)-Math.abs(d.lateral);
-    const pressingWall=d.airborne+d.rampLift<=GUARDRAIL_HEIGHT&&railGap<=.04&&-Math.sin(d.heading+d.slipAngle)*Math.sign(d.lateral)>.15;
+    const rails=this.roadLimits(d);
+    const side=d.lateral-rails.left<rails.right-d.lateral?-1:1;
+    const railGap=side>0?rails.right-d.lateral:d.lateral-rails.left;
+    const pressingWall=d.airborne+d.rampLift<=GUARDRAIL_HEIGHT&&railGap<=.04&&-Math.sin(d.heading+d.slipAngle)*side>.15;
     const boostStarted=updateBoost(d,c,dt,pressingWall||d.impact>.4&&d.collision>0,nitroRating);
     if(d.id===0&&boostStarted)this.event(boostStarted===2?'SHOCKWAVE':boostStarted===3?'PERFECT NITRO':'NITRO');
     const steering=clamp(c.steer,-1,1);d.steer=steering;
     const assist=c.steeringAssist==='stable'?1.5:c.steeringAssist==='direct'?0:1;
-    const edgePressure=steering*d.lateral>0?clamp((1-railGap/2.5)*assist,0,1):0;
-    const grip=d.spec.handling/90;
+    const edgePressure=steering*side>0?clamp((1-railGap/2.5)*assist,0,1):0;
+    const surfaceGrip=this.track.surfaceGrip(this.elapsed);
+    const grip=d.spec.handling/90*surfaceGrip;
     if(inAir)updateRoll(d,dt,c.drift&&!d.handling.driftHeld,steering);
     const drifting=updateDrift(d,c,dt,steering,inAir,edgePressure);
     const boost=nitroTuning[d.boost];
@@ -223,24 +229,26 @@ export class RaceSimulation {
     else {
       // A driven tire scrubbing sideways against the rail cannot put full engine
       // power into forward travel. Grip returns as soon as the body unloads.
-      const release=Math.max(0,-steering*Math.sign(d.lateral)*Math.sign(d.speed));
+      const release=Math.max(0,-steering*side*Math.sign(d.speed));
       const wallGrip=1/(1+18*d.scrape*(1-release));
       const power=throttle*accel*wallGrip*(1-Math.pow(d.speed/(max+(d.boost?25*nitroRating:0)),2));
       const ceiling=max+boost.headroom*nitroRating;
       // Releasing/exhausting boost lowers the power ceiling, not existing momentum.
-      d.speed=clamp(d.speed+dt*(power-c.brake*39-(throttle?1.4:5.2)-Math.abs(d.drift)*5.5+boost.ground*nitroRating),0,Math.max(d.speed,ceiling));
+      d.speed=clamp(d.speed+dt*(power-c.brake*39*surfaceGrip-(throttle?1.4:5.2)-Math.abs(d.drift)*5.5+boost.ground*nitroRating),0,Math.max(d.speed,ceiling));
     }
     // Integrate the car's own world heading. Curved road coordinates never steer it.
     // Positive control means physical right, which is negative world-Y yaw.
-    const desiredYaw=-steering*this.turnCapacity(d)*(inAir?(d.handling.rollDirection===0?.24:.1):drifting?1.17-.36*edgePressure:1);
+    const desiredYaw=-steering*this.turnCapacity(d)*(inAir?(d.handling.rollDirection===0?.24:.1):drifting?(1.17-.36*edgePressure)*surfaceGrip:surfaceGrip);
     // Countersteering unloads a grounded corner from the rail. Let the tires
     // respond promptly while the player is actively steering into the road.
-    const unloading=!inAir&&steering*d.lateral*d.speed<0&&this.roadClearance(d)-Math.abs(d.lateral)<.8;
+    const unloading=!inAir&&steering*side*d.speed<0&&railGap<.8;
     d.yawVelocity+=(desiredYaw-d.yawVelocity)*Math.min(1,dt*(d.airborne>.3?1.2:drifting?3.8:unloading?22:7.5));
     d.heading+=d.yawVelocity*dt;
     // A collision turns the body, not its existing world-space momentum.
     if(Math.abs(d.impactYaw)>1e-9){const motion=velocity(d);d.heading+=d.impactYaw*dt;setVelocity(d,motion);d.impactYaw*=Math.exp(-dt*(inAir?.8:3.5));}else d.impactYaw=0;
     const slip=d.slipAngle;
+    const previousLateral=d.lateral;
+    const previousRamp=previousLift>0?rampSurface(this.track,d,footprint(d)):null;
     d.sideSpeed*=Math.exp(-dt*(inAir?.1:6*grip));
     d.lateral+=(-Math.sin(d.heading+slip)*d.speed+Math.cos(d.heading+slip)*d.sideSpeed)*dt;
     const advance=(d.speed*Math.cos(d.heading+slip)+Math.sin(d.heading+slip)*d.sideSpeed)/Math.max(.5,1+sample.curvature*d.lateral)*dt;
@@ -250,15 +258,17 @@ export class RaceSimulation {
     d.collision=Math.max(0,d.collision-dt);
     if(this.constrainToRoad(d,dt,previousDistance))return;
     this.constrainRamp(d,advance);
+    if(!inAir&&this.track.boostPads.length&&d.speed>8)this.collectPads(d,previousDistance,previousLateral);
     const floor=rampSupport(this.track,d,footprint(d));
     const lap=Math.floor(Math.max(0,d.distance)/this.track.length);
     if(d.airborne===0&&d.verticalSpeed===0){
       if(previousLift>floor+.03){
         d.airborne=previousLift;d.rampLift=0;
-        const lip=this.track.length*RAMP.fraction+RAMP.length+lap*this.track.length,forward=velocity(d).z;
-        const launch=forward>25&&previousLift>1.05&&previousDistance<lip&&d.distance>=lip;
-        d.verticalSpeed=launch?8+forward*.04+sample.tangent.y*forward:0;
-        if(launch&&d.lastRamp!==lap){d.lastRamp=lap;d.jumpTotal++;d.jumpRewardPending=true;d.jumpClean=true;if(d.id===0)this.event('AIR TIME');}
+        const forward=velocity(d).z;
+        const lip=forward>25&&previousLift>1.05&&previousRamp?crossedRampLip(this.track,previousDistance,d.distance,previousRamp.ramp):null;
+        d.verticalSpeed=lip?8+forward*.04+sample.tangent.y*forward:0;
+        const jump=lip&&previousRamp?lip.lap*this.track.ramps.length+previousRamp.index:null;
+        if(jump!==null&&d.lastRamp!==jump){d.lastRamp=jump;d.jumpTotal++;d.jumpRewardPending=true;d.jumpClean=true;if(d.id===0)this.event('AIR TIME');}
       }else d.rampLift=floor;
     }
     if(d.airborne>0||d.verticalSpeed>0){
@@ -290,7 +300,36 @@ export class RaceSimulation {
     d.gear=shiftGear(d.gear,d.speed);
     d.acceleration=(d.speed-previousSpeed)/Math.max(dt,1/600);
   }
+  private collectPads(d:Driver,distance:number,lateral:number){
+    for(const {pad,index,lap} of boostPadCrossings(this.track,{distance,lateral},d)){
+      if(lap<0||lap<=(this.claimedPads.get(d)?.get(index)??-1))continue;
+      const history=this.claimedPads.get(d)??new Map<number,number>();
+      history.set(index,lap);
+      this.claimedPads.set(d,history);
+      d.nitro=Math.min(100,d.nitro+pad.charge);
+      if(d===this.player)this.event(`BOOST PAD · +${pad.charge} NITRO`);
+    }
+  }
+  onShortcut(d:Driver){return this.branchChoices.get(d)===true;}
+  private activeLane(d:Driver){
+    const divider=this.track.divider(d.distance);
+    if(!this.track.shortcut||!divider){
+      this.branchChoices.delete(d);
+      return this.track.roadBounds(d.distance);
+    }
+    let branch=this.branchChoices.get(d);
+    if(branch===undefined){
+      branch=d.lateral*this.track.shortcut.side>this.track.width/2+divider/2;
+      this.branchChoices.set(d,branch);
+      if(branch&&d===this.player)this.event('SHORTCUT');
+    }
+    return this.track.laneBounds(d.distance,branch);
+  }
   roadClearance(d:Driver){
+    const bounds=this.roadLimits(d);
+    return d.lateral<0?-bounds.left:bounds.right;
+  }
+  private roadLimits(d:Driver){
     // Project the full rotated car footprint, including the wider track aero package.
     const {width:halfWidth,length:halfLength}=footprint(d);
     const radius=Math.abs(Math.cos(d.heading))*halfWidth+Math.abs(Math.sin(d.heading))*halfLength;
@@ -298,7 +337,8 @@ export class RaceSimulation {
     // upper metal strip lies 0.405 m outside the road (0.45 m center, 0.09 m wide).
     const height=d.rampLift+d.airborne;
     const faceOffset=-.06+.465*clamp(height/1.07,0,1);
-    return this.track.width/2+faceOffset-radius;
+    const bounds=this.activeLane(d);
+    return {left:bounds.left-faceOffset+radius,right:bounds.right+faceOffset-radius};
   }
   constrainRamp(d:Driver,travel=0){
     const contact=rampContact(this.track,d,footprint(d),d.rampLift+d.airborne,travel);
@@ -315,8 +355,8 @@ export class RaceSimulation {
     if(d.impactCooldown===0){d.impactSerial++;d.impactCooldown=.14;}
   }
   constrainToRoad(d:Driver,_dt:number,previousDistance=d.distance){
-    const bound=this.roadClearance(d),offset=Math.abs(d.lateral);
-    if(offset<=bound){
+    const rails=this.roadLimits(d);
+    if(d.lateral>=rails.left&&d.lateral<=rails.right){
       this.railDeparture.delete(d);
       return;
     }
@@ -325,14 +365,17 @@ export class RaceSimulation {
     const departure=this.railDeparture.get(d);
     // Exterior terrain is scenery. Once the center is outside and drops to the
     // rail, or leaves the short flyover corridor, return to the departure point.
-    if(departure!==undefined&&(offset>this.track.width/2+8||(!above&&offset>this.track.width/2+.45))){
+    const full=this.track.roadBounds(d.distance);
+    const side=d.lateral<rails.left?-1:1;
+    const distanceOutside=side>0?d.lateral-full.right:full.left-d.lateral;
+    if(departure!==undefined&&(distanceOutside>8||(!above&&distanceOutside>.45))){
       this.recoverDeparture(d,departure);
       return true;
     }
     if(above)return;
     this.railDeparture.delete(d);
-    const side=Math.sign(d.lateral),v=velocity(d);
-    d.lateral=side*bound;
+    const v=velocity(d);
+    d.lateral=side>0?rails.right:rails.left;
     let verticalClosing=0;
     if(departure!==undefined&&d.verticalSpeed<0){
       // The center is still inboard. A tire or sill clips the upper strip and
@@ -364,6 +407,7 @@ export class RaceSimulation {
     if(d.id===0){this.recoveries++;this.event('BACK ON TRACK');}
   }
   private resetOnRoad(d:Driver,speed:number){
+    this.branchChoices.delete(d);
     Object.assign(d,{lateral:0,heading:0,yawVelocity:0,impactYaw:0,sideSpeed:0,impact:0,scrape:0,collision:0,
       speed,reverseHold:0,slipAngle:0,drift:0,acceleration:0,landingImpact:0,airborne:0,verticalSpeed:0,
       rampLift:0,jumpRewardPending:false,jumpClean:false,boost:0});

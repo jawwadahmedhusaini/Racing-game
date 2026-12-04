@@ -4,6 +4,7 @@ import {chooseRivalBoost,paceAssist,rivalDifficulty,seededUnit,type Rival,type R
 import {angleDelta,type Track} from './track';
 import type {Difficulty,RaceMode} from './content';
 import type {Controls,Driver} from './simulation';
+import {trackFeatureOffset} from './track-features';
 
 const clamp=(value:number,min:number,max:number)=>Math.max(min,Math.min(max,value));
 
@@ -77,8 +78,31 @@ function planMove(grid:Grid,d:Driver,s:RivalState,profile:Rival){
   const corner=Math.sqrt(36/(s.bend+.0015))*.83*profile.corner;
   s.targetSpeed=Math.min(boostCap*(pace+bias)*correction,corner);
   if(elapsed<s.mistakeUntil&&s.intent==='racing')s.targetSpeed*=.86;
-  if(Math.abs(d.heading)>.55&&d.speed<22||Math.abs(d.lateral)>track.width*.44&&d.speed<11){
+  const road=track.roadBounds(d.distance);
+  const edge=Math.min(d.lateral-road.left,road.right-d.lateral);
+  if(Math.abs(d.heading)>.55&&d.speed<22||edge<track.width*.06&&d.speed<11){
     s.lane=0;s.targetSpeed=Math.min(s.targetSpeed,13);s.intent='recovering';s.attackUntil=0;
+  }
+  s.targetSpeed*=1-.05*track.wetness(elapsed);
+  const fork=track.shortcut;
+  const branch=!!fork&&track.divider(d.distance)>0&&d.lateral*fork.side>track.width/2;
+  const considerCut=!!fork&&(branch||s.intent!=='recovering'&&profile.aggression>.66&&config.risk>=.76);
+  if(considerCut&&fork){
+    const ahead=clamp(d.speed*.22+3,7,19);
+    const courseLane=track.shortcutLane(d.distance+ahead);
+    const range=track.roadBounds(d.distance);
+    if(branch||track.divider(d.distance)===0&&Math.abs(courseLane)>1){
+      s.lane=clamp(courseLane,range.left+2.25,range.right-2.25);
+      s.targetSpeed=Math.min(s.targetSpeed,branch?65:55);
+      if(s.intent!=='recovering')s.intent='racing';
+    }
+  }
+  if(s.intent==='racing'&&s.bend<.011&&d.nitro<66&&plan.leadId<0&&Math.abs(s.lane)<6){
+    const pad=track.boostPads.find(item=>{
+      const approach=trackFeatureOffset(track,item,d.distance);
+      return approach>-52&&approach<-5;
+    });
+    if(pad)s.lane=(pad.left+pad.right)/2;
   }
   d.targetLane=s.lane;
 }
@@ -117,7 +141,14 @@ function recoveryControl(grid:Grid,d:Driver,s:RivalState):Controls|null{
   // Reversing displaces the car in the opposite direction from a forward
   // pass. Back toward the open lane if this is a bumper-to-bumper jam.
   const reverseAround=ahead&&Math.abs(d.heading)<.75;
-  const heading=clamp((d.lateral-lane)*.12*(reverseAround?-1:1),-.55,.55);
+  const bounds=grid.track.roadBounds(d.distance);
+  const leftGap=d.lateral-bounds.left,rightGap=bounds.right-d.lateral;
+  const nearRail=Math.min(leftGap,rightGap)<2.6;
+  const railSide=leftGap<rightGap?-1:1;
+  // A wrong-way car has to bring its rear clear of the rail before turning forward.
+  const heading=nearRail&&Math.abs(d.heading)>Math.PI/2
+    ?railSide*(Math.PI+.65)
+    :clamp((d.lateral-lane)*.12*(reverseAround?-1:1),-.55,.55);
   const steer=clamp(angleDelta(d.heading,heading)*1.9,-1,1);
   return {throttle:0,brake:.85,steer,drift:false,nitro:false,recoverReverse:true};
 }
@@ -159,7 +190,7 @@ export function driveRival(grid:Grid,d:Driver,s:RivalState,profile:Rival):Contro
 /** Reference pace used by diagnostics and developer ghost authoring. */
 export function referenceControl(grid:Grid,d:Driver,pace:number):Controls{
   const {lane,speedLimit,bend}=planOpponent(d,grid.drivers,grid.track);
-  const target=Math.min(d.spec.topSpeed/3.6*pace,Math.sqrt(36/(bend+.0015))*.83,speedLimit);
+  const target=Math.min(d.spec.topSpeed/3.6*pace,Math.sqrt(36/(bend+.0015))*.83*(1-.05*grid.track.wetness(grid.elapsed)),speedLimit);
   d.targetLane=lane;
   return {throttle:target<.5?0:d.speed<target?1:.15,brake:d.speed>target+1?.75:0,
     steer:grid.steeringFor(d,lane),drift:false,

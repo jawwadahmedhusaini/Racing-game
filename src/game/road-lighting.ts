@@ -52,6 +52,7 @@ export class RoadLighting {
     roadLightOrigin: {value: new THREE.Vector3()},
     roadLightShape: {value: new THREE.Vector4()},
     roadLightStrengths: {value: new THREE.Vector4()},
+    roadWeather: {value: new THREE.Vector2()},
     roadFixturePositions: {value: Array.from({length: FIXTURE_LIMIT}, () => new THREE.Vector4())},
     roadFixtureColors: {value: Array.from({length: FIXTURE_LIMIT}, () => new THREE.Color())},
   };
@@ -61,9 +62,10 @@ export class RoadLighting {
   private reflections = false;
 
   constructor(
-    private readonly wet: boolean,
+    private readonly wetPreset: boolean,
     private readonly fixtures: readonly RoadReflectionFixture[] = [],
     private readonly trackLength = 1,
+    private readonly headlampPreset=wetPreset ? 1 : .08,
   ) {}
 
   attach(material: THREE.MeshPhysicalMaterial) {
@@ -73,26 +75,23 @@ export class RoadLighting {
         '#include <worldpos_vertex>',
         '#include <worldpos_vertex>\nvRoadWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;',
       );
-      shader.fragmentShader = (roadLightingShader + shader.fragmentShader).replace(
-        '#include <lights_fragment_end>',
-        '#include <lights_fragment_end>\n' + roadLightingContribution,
-      );
-      if (this.wet) {
-        // Keep the meter-scale grain and broad wet patches on separate spatial scales.
-        shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', /* glsl */`
-          #include <roughnessmap_fragment>
-          float roadVariation = .5 + .23 * sin(vRoadWorld.x * .065 + sin(vRoadWorld.z * .047) * 1.8)
-            + .2 * sin(vRoadWorld.z * .083 + vRoadWorld.x * .029);
-          float roadWetness = 1.0 - smoothstep(.25, .75, roadVariation);
-          roughnessFactor *= mix(.82, .24, roadWetness);
-        `);
-      }
+      shader.fragmentShader = (roadLightingShader + shader.fragmentShader)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + roadWetSurface(this.wetPreset))
+        .replace('#include <normal_fragment_maps>', /* glsl */`
+          #include <normal_fragment_maps>
+          if (roadWeather.x > .0) normal = normalize(mix(normal, nonPerturbedNormal, roadWeather.x * .55));
+        `)
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + roadLightingContribution(this.wetPreset));
     };
-    material.customProgramCacheKey = () => this.wet ? 'apex-lit-wet-road' : 'apex-lit-dry-road';
+    material.customProgramCacheKey = () => this.wetPreset ? 'apex-wet-preset-road' : 'apex-road';
+  }
+
+  setWeather(wetness: number, spray = 0) {
+    this.uniforms.roadWeather.value.set(THREE.MathUtils.clamp(wetness, 0, 1), THREE.MathUtils.clamp(spray, 0, 1));
   }
 
   setQuality(material: THREE.MeshPhysicalMaterial, quality: Quality) {
-    const enabled = this.wet && (quality === 'high' || quality === 'ultra');
+    const enabled = (this.wetPreset || this.uniforms.roadWeather.value.x > 0) && (quality === 'high' || quality === 'ultra');
     if (this.reflections === enabled) return;
     this.reflections = enabled;
     const defines = material.defines ??= {};
@@ -116,7 +115,8 @@ export class RoadLighting {
     const horizontal = Math.hypot(forward.x, forward.z) || 1;
     roadLightOrigin.value.set(position.x, vehicle.roadPosition.y, position.z);
     roadLightShape.value.set(forward.x / horizontal, forward.z / horizontal, vehicle.dimensions.z * .48, vehicle.dimensions.x * .35);
-    roadLightStrengths.value.set(this.brake * contact, contact * (this.wet ? 1 : .08), forward.y / horizontal, contact);
+    const headlamps = THREE.MathUtils.lerp(this.headlampPreset, 1, this.uniforms.roadWeather.value.x);
+    roadLightStrengths.value.set(this.brake * contact, contact * headlamps, forward.y / horizontal, contact);
   }
 
   updateFixtures(progress: number) {
@@ -152,6 +152,7 @@ const roadLightingShader = /* glsl */`
   uniform vec3 roadLightOrigin;
   uniform vec4 roadLightShape;
   uniform vec4 roadLightStrengths;
+  uniform vec2 roadWeather;
 
   float roadBeam(float lateral, float lampSeparation, float width) {
     return 1.0 - smoothstep(.04, width, abs(abs(lateral) - lampSeparation));
@@ -175,7 +176,34 @@ const roadLightingShader = /* glsl */`
   #endif
 `;
 
-const roadLightingContribution = /* glsl */`
+const roadWetSurface = (wetPreset: boolean) => /* glsl */`
+  float roadWetness = 0.0;
+  float roadSprayFilm = 0.0;
+  if (${wetPreset ? 'true' : 'roadWeather.x > 0.0'}) {
+    // Meter-scale grain stays visible through the broader patches of standing water.
+    float variation = .5 + .23 * sin(vRoadWorld.x * .065 + sin(vRoadWorld.z * .047) * 1.8)
+      + .2 * sin(vRoadWorld.z * .083 + vRoadWorld.x * .029);
+    float wetPatches = 1.0 - smoothstep(.25, .75, variation);
+    roadWetness = ${wetPreset ? 'mix(wetPatches, 1.0, roadWeather.x * .68)' : 'wetPatches * roadWeather.x'};
+    float presetRoughness = ${wetPreset ? 'mix(.82, .24, wetPatches)' : '1.0'};
+    roughnessFactor *= mix(presetRoughness, mix(.57, .19, wetPatches), roadWeather.x);
+    diffuseColor.rgb *= mix(1.0, mix(.83, .65, wetPatches), roadWeather.x);
+    if (roadWeather.y > 0.0 && roadLightStrengths.w > 0.0) {
+      vec3 offset = vRoadWorld - roadLightOrigin;
+      float trailing = -dot(offset.xz, roadLightShape.xy) - roadLightShape.z;
+      float lane = abs(dot(offset.xz, vec2(-roadLightShape.y, roadLightShape.x)));
+      roadSprayFilm = roadWeather.y * roadLightStrengths.w * smoothstep(-.4, .75, trailing)
+        * (1.0 - smoothstep(2.5, 9.0, trailing)) * (1.0 - smoothstep(.1, .55, abs(lane - roadLightShape.w)))
+        * (1.0 - smoothstep(.25, .95, abs(offset.y + (trailing + roadLightShape.z) * roadLightStrengths.z)));
+      roughnessFactor *= 1.0 - roadSprayFilm * .18;
+    }
+  }
+`;
+
+const roadLightingContribution = (wetPreset: boolean) => /* glsl */`
+  if (roadWeather.x > 0.0) {
+    reflectedLight.indirectSpecular *= 1.0 + roadWeather.x * .55 + roadSprayFilm * .20;
+  }
   vec3 roadOffset = vRoadWorld - roadLightOrigin;
   vec2 roadForward = roadLightShape.xy;
   vec2 roadAcross = vec2(-roadForward.y, roadForward.x);
@@ -206,7 +234,8 @@ const roadLightingContribution = /* glsl */`
       vec3 rayAlong = cross(roadRay, rayAcross);
       float grazing = 1.0 - max(0.0, dot(roadNormal, roadView));
       float reflectionMask = (1.0 - smoothstep(900.0, 3600.0, roadViewDistance2))
-        * mix(.21, .78, grazing * grazing) * mix(.28, 1.0, roadWetness);
+        * mix(.21, .78, grazing * grazing) * (mix(.28, 1.0, roadWetness) + roadSprayFilm * .20)
+        * ${wetPreset ? '1.0' : 'roadWeather.x'};
       vec3 localReflection = vec3(0.0);
       for (int i = 0; i < ${FIXTURE_LIMIT}; i++) {
         vec4 fixture = roadFixturePositions[i];
