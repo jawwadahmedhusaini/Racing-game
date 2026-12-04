@@ -1,0 +1,1238 @@
+{
+  "browser": "154.0.8037.57",
+  "runtime": "Vite development build without HMR, benchmark settings enabled, stock seven-car Quick Race",
+  "network": {
+    "rttMs": 40,
+    "downloadBytesPerSecond": 2500000,
+    "uploadBytesPerSecond": 2500000
+  },
+  "limitations": "One run per route and profile. Cold uses a fresh browser context against a primed Vite server. Warm is an in-page race restart. Frame timing samples stationary landmark views with a fixed simulation clock, so it omits active driving and does not represent hardware-GPU performance.",
+  "profiles": [
+    {
+      "quality": "low",
+      "viewport": {
+        "width": 851,
+        "height": 393
+      },
+      "deviceScaleFactor": 2.75,
+      "isMobile": true,
+      "hasTouch": true
+    }
+  ],
+  "frameCount": 12,
+  "warmupFrames": 4,
+  "results": [
+    {
+      "track": "alpine",
+      "landmark": "Snowshed",
+      "distanceMeters": 1225,
+      "selectorReadyMs": 11086,
+      "cold": {
+        "appPreparationMs": 10956,
+        "actionToReadyMs": 10972,
+        "resourceCount": 9,
+        "transferBytes": 12969707,
+        "assetCount": 8,
+        "assetTransferBytes": 12946195,
+        "assetBodyBytes": 12943795,
+        "stages": [
+          {
+            "label": "Preparing the circuit…",
+            "elapsedSinceYieldMs": 15.800000000745058
+          },
+          {
+            "label": "Loading track surfaces…",
+            "elapsedSinceYieldMs": 0.19999999925494194
+          },
+          {
+            "label": "Sculpting the landscape…",
+            "elapsedSinceYieldMs": 4759.099999997765
+          },
+          {
+            "label": "Laying the road and barriers…",
+            "elapsedSinceYieldMs": 119.30000000074506
+          },
+          {
+            "label": "Installing circuit lighting…",
+            "elapsedSinceYieldMs": 152.30000000074506
+          },
+          {
+            "label": "Building the surroundings…",
+            "elapsedSinceYieldMs": 16.699999999254942
+          },
+          {
+            "label": "Building the circuit landmarks…",
+            "elapsedSinceYieldMs": 0
+          },
+          {
+            "label": "Finishing the starting grid…",
+            "elapsedSinceYieldMs": 20.600000001490116
+          },
+          {
+            "label": "Optimizing the circuit…",
+            "elapsedSinceYieldMs": 8
+          },
+          {
+            "label": "Setting the light…",
+            "elapsedSinceYieldMs": 28.700000002980232
+          },
+          {
+            "label": "Lighting the circuit · 1 / 6",
+            "elapsedSinceYieldMs": 1.699999999254942
+          },
+          {
+            "label": "Lighting the circuit · 2 / 6",
+            "elapsedSinceYieldMs": 709.3999999985099
+          },
+          {
+            "label": "Lighting the circuit · 3 / 6",
+            "elapsedSinceYieldMs": 892.3000000007451
+          },
+          {
+            "label": "Lighting the circuit · 4 / 6",
+            "elapsedSinceYieldMs": 1.300000000745058
+          },
+          {
+            "label": "Lighting the circuit · 5 / 6",
+            "elapsedSinceYieldMs": 2.100000001490116
+          },
+          {
+            "label": "Lighting the circuit · 6 / 6",
+            "elapsedSinceYieldMs": 508.8999999985099
+          },
+          {
+            "label": "Finishing the reflections…",
+            "elapsedSinceYieldMs": 4.5
+          },
+          {
+            "label": "Loading the race grid…",
+            "elapsedSinceYieldMs": 487.69999999925494
+          },
+          {
+            "label": "Preparing car 1 of 7…",
+            "elapsedSinceYieldMs": 0.5
+          },
+          {
+            "label": "Preparing car 2 of 7…",
+            "elapsedSinceYieldMs": 21.399999998509884
+          },
+          {
+            "label": "Preparing car 3 of 7…",
+            "elapsedSinceYieldMs": 898.5999999977648
+          },
+          {
+            "label": "Preparing car 4 of 7…",
+            "elapsedSinceYieldMs": 112.39999999850988
+          },
+          {
+            "label": "Preparing car 5 of 7…",
+            "elapsedSinceYieldMs": 132.59999999776483
+          },
+          {
+            "label": "Preparing car 6 of 7…",
+            "elapsedSinceYieldMs": 65.10000000149012
+          },
+          {
+            "label": "Preparing car 7 of 7…",
+            "elapsedSinceYieldMs": 18.899999998509884
+          },
+          {
+            "label": "Warming up the graphics…",
+            "elapsedSinceYieldMs": 22.699999999254942
+          },
+          {
+            "label": "Ready at the starting line…",
+            "elapsedSinceYieldMs": 174.60000000149012
+          },
+          {
+            "label": "Ready to race",
+            "elapsedSinceYieldMs": 1002.1000000014901
+          }
+        ]
+      },
+      "warm": {
+        "appPreparationMs": 5242,
+        "actionToReadyMs": 5259,
+        "resourceCount": 1,
+        "transferBytes": 300,
+        "assetCount": 1,
+        "assetTransferBytes": 300,
+        "assetBodyBytes": 19942,
+        "stages": [
+          {
+            "label": "Preparing the circuit…",
+            "elapsedSinceYieldMs": 10.300000000745058
+          },
+          {
+            "label": "Setting the light…",
+            "elapsedSinceYieldMs": 0.19999999925494194
+          },
+          {
+            "label": "Loading the race grid…",
+            "elapsedSinceYieldMs": 1.1000000014901161
+          },
+          {
+            "label": "Preparing car 1 of 7…",
+            "elapsedSinceYieldMs": 0.09999999776482582
+          },
+          {
+            "label": "Preparing car 2 of 7…",
+            "elapsedSinceYieldMs": 0.8000000007450581
+          },
+          {
+            "label": "Preparing car 3 of 7…",
+            "elapsedSinceYieldMs": 0.8000000007450581
+          },
+          {
+            "label": "Preparing car 4 of 7…",
+            "elapsedSinceYieldMs": 1.199999999254942
+          },
+          {
+            "label": "Preparing car 5 of 7…",
+            "elapsedSinceYieldMs": 1.5
+          },
+          {
+            "label": "Preparing car 6 of 7…",
+            "elapsedSinceYieldMs": 20.100000001490116
+          },
+          {
+            "label": "Preparing car 7 of 7…",
+            "elapsedSinceYieldMs": 0.5999999977648258
+          },
+          {
+            "label": "Warming up the graphics…",
+            "elapsedSinceYieldMs": 1.3999999985098839
+          },
+          {
+            "label": "Ready at the starting line…",
+            "elapsedSinceYieldMs": 0.10000000149011612
+          },
+          {
+            "label": "Ready to race",
+            "elapsedSinceYieldMs": 2707.2000000029802
+          }
+        ]
+      },
+      "frames": 12,
+      "course": "alpine",
+      "quality": "low",
+      "opponents": 6,
+      "sceneryCount": 247,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "width": 638,
+      "height": 294,
+      "pixelRatio": 0.75,
+      "actualDistanceMeters": 1225,
+      "geometries": 480,
+      "textures": 81,
+      "jsHeapBytes": 144319844,
+      "frameMs": {
+        "p50": 833.3,
+        "p95": 1466.7,
+        "min": 700,
+        "max": 1466.7
+      },
+      "drawCalls": {
+        "p50": 444,
+        "p95": 444,
+        "min": 444,
+        "max": 444
+      },
+      "triangles": {
+        "p50": 330153,
+        "p95": 330153,
+        "min": 330153,
+        "max": 330153
+      },
+      "rawFrameMs": [
+        700,
+        783.3000000000029,
+        783.2999999999956,
+        833.3000000000029,
+        866.6999999999971,
+        816.6000000000058,
+        816.5999999999985,
+        833.2999999999956,
+        1033.300000000003,
+        866.5999999999985,
+        1133.300000000003,
+        1466.699999999997
+      ]
+    },
+    {
+      "track": "canyon",
+      "landmark": "Stone arch",
+      "distanceMeters": 970,
+      "selectorReadyMs": 13056,
+      "cold": {
+        "appPreparationMs": 12264,
+        "actionToReadyMs": 12282,
+        "resourceCount": 9,
+        "transferBytes": 12969707,
+        "assetCount": 8,
+        "assetTransferBytes": 12946195,
+        "assetBodyBytes": 12943795,
+        "stages": [
+          {
+            "label": "Preparing the circuit…",
+            "elapsedSinceYieldMs": 13
+          },
+          {
+            "label": "Loading track surfaces…",
+            "elapsedSinceYieldMs": 0.30000000074505806
+          },
+          {
+            "label": "Sculpting the landscape…",
+            "elapsedSinceYieldMs": 5096.699999999255
+          },
+          {
+            "label": "Laying the road and barriers…",
+            "elapsedSinceYieldMs": 100.30000000074506
+          },
+          {
+            "label": "Installing circuit lighting…",
+            "elapsedSinceYieldMs": 133.59999999776483
+          },
+          {
+            "label": "Building the surroundings…",
+            "elapsedSinceYieldMs": 11.599999997764826
+          },
+          {
+            "label": "Building the circuit landmarks…",
+            "elapsedSinceYieldMs": 0
+          },
+          {
+            "label": "Finishing the starting grid…",
+            "elapsedSinceYieldMs": 19.199999999254942
+          },
+          {
+            "label": "Optimizing the circuit…",
+            "elapsedSinceYieldMs": 11.199999999254942
+          },
+          {
+            "label": "Setting the light…",
+            "elapsedSinceYieldMs": 34.599999997764826
+          },
+          {
+            "label": "Lighting the circuit · 1 / 6",
+            "elapsedSinceYieldMs": 2
+          },
+          {
+            "label": "Lighting the circuit · 2 / 6",
+            "elapsedSinceYieldMs": 669.3000000007451
+          },
+          {
+            "label": "Lighting the circuit · 3 / 6",
+            "elapsedSinceYieldMs": 975.5
+          },
+          {
+            "label": "Lighting the circuit · 4 / 6",
+            "elapsedSinceYieldMs": 0.8999999985098839
+          },
+          {
+            "label": "Lighting the circuit · 5 / 6",
+            "elapsedSinceYieldMs": 5.800000000745058
+          },
+          {
+            "label": "Lighting the circuit · 6 / 6",
+            "elapsedSinceYieldMs": 7.199999999254942
+          },
+          {
+            "label": "Finishing the reflections…",
+            "elapsedSinceYieldMs": 4
+          },
+          {
+            "label": "Loading the race grid…",
+            "elapsedSinceYieldMs": 512.5
+          },
+          {
+            "label": "Preparing car 1 of 7…",
+            "elapsedSinceYieldMs": 0.10000000149011612
+          },
+          {
+            "label": "Preparing car 2 of 7…",
+            "elapsedSinceYieldMs": 20
+          },
+          {
+            "label": "Preparing car 3 of 7…",
+            "elapsedSinceYieldMs": 775.8000000007451
+          },
+          {
+            "label": "Preparing car 4 of 7…",
+            "elapsedSinceYieldMs": 170.89999999850988
+          },
+          {
+            "label": "Preparing car 5 of 7…",
+            "elapsedSinceYieldMs": 317.3999999985099
+          },
+          {
+            "label": "Preparing car 6 of 7…",
+            "elapsedSinceYieldMs": 53.599999997764826
+          },
+          {
+            "label": "Preparing car 7 of 7…",
+            "elapsedSinceYieldMs": 53.400000002235174
+          },
+          {
+            "label": "Warming up the graphics…",
+            "elapsedSinceYieldMs": 43.80000000074506
+          },
+          {
+            "label": "Ready at the starting line…",
+            "elapsedSinceYieldMs": 98.69999999925494
+          },
+          {
+            "label": "Ready to race",
+            "elapsedSinceYieldMs": 2035
+          }
+        ]
+      },
+      "warm": {
+        "appPreparationMs": 2574,
+        "actionToReadyMs": 2596,
+        "resourceCount": 1,
+        "transferBytes": 300,
+        "assetCount": 1,
+        "assetTransferBytes": 300,
+        "assetBodyBytes": 15968,
+        "stages": [
+          {
+            "label": "Preparing the circuit…",
+            "elapsedSinceYieldMs": 64.69999999925494
+          },
+          {
+            "label": "Setting the light…",
+            "elapsedSinceYieldMs": 0.19999999925494194
+          },
+          {
+            "label": "Loading the race grid…",
+            "elapsedSinceYieldMs": 0.5999999977648258
+          },
+          {
+            "label": "Preparing car 1 of 7…",
+            "elapsedSinceYieldMs": 0
+          },
+          {
+            "label": "Preparing car 2 of 7…",
+            "elapsedSinceYieldMs": 0.8000000007450581
+          },
+          {
+            "label": "Preparing car 3 of 7…",
+            "elapsedSinceYieldMs": 1
+          },
+          {
+            "label": "Preparing car 4 of 7…",
+            "elapsedSinceYieldMs": 1
+          },
+          {
+            "label": "Preparing car 5 of 7…",
+            "elapsedSinceYieldMs": 0.8999999985098839
+          },
+          {
+            "label": "Preparing car 6 of 7…",
+            "elapsedSinceYieldMs": 0.6000000014901161
+          },
+          {
+            "label": "Preparing car 7 of 7…",
+            "elapsedSinceYieldMs": 0.6000000014901161
+          },
+          {
+            "label": "Warming up the graphics…",
+            "elapsedSinceYieldMs": 1
+          },
+          {
+            "label": "Ready at the starting line…",
+            "elapsedSinceYieldMs": 0
+          },
+          {
+            "label": "Ready to race",
+            "elapsedSinceYieldMs": 1677.300000000745
+          }
+        ]
+      },
+      "frames": 12,
+      "course": "canyon",
+      "quality": "low",
+      "opponents": 6,
+      "sceneryCount": 237,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "width": 638,
+      "height": 294,
+      "pixelRatio": 0.75,
+      "actualDistanceMeters": 970,
+      "geometries": 453,
+      "textures": 80,
+      "jsHeapBytes": 151859668,
+      "frameMs": {
+        "p50": 366.7,
+        "p95": 416.7,
+        "min": 316.6,
+        "max": 416.7
+      },
+      "drawCalls": {
+        "p50": 103,
+        "p95": 103,
+        "min": 103,
+        "max": 103
+      },
+      "triangles": {
+        "p50": 60592,
+        "p95": 60592,
+        "min": 60592,
+        "max": 60592
+      },
+      "rawFrameMs": [
+        400,
+        383.29999999999563,
+        316.59999999999854,
+        333.40000000000146,
+        333.20000000000437,
+        366.6999999999971,
+        416.6999999999971,
+        366.70000000000437,
+        316.59999999999854,
+        366.6999999999971,
+        366.6000000000058,
+        383.29999999999563
+      ]
+    },
+    {
+      "track": "forest",
+      "landmark": "Covered bridge",
+      "distanceMeters": 1244,
+      "selectorReadyMs": 9545,
+      "cold": {
+        "appPreparationMs": 16302,
+        "actionToReadyMs": 16347,
+        "resourceCount": 9,
+        "transferBytes": 12969707,
+        "assetCount": 8,
+        "assetTransferBytes": 12946195,
+        "assetBodyBytes": 12943795,
+        "stages": [
+          {
+            "label": "Preparing the circuit…",
+            "elapsedSinceYieldMs": 12.099999997764826
+          },
+          {
+            "label": "Loading track surfaces…",
+            "elapsedSinceYieldMs": 0.20000000298023224
+          },
+          {
+            "label": "Sculpting the landscape…",
+            "elapsedSinceYieldMs": 5326.599999997765
+          },
+          {
+            "label": "Laying the road and barriers…",
+            "elapsedSinceYieldMs": 481.3999999985099
+          },
+          {
+            "label": "Installing circuit lighting…",
+            "elapsedSinceYieldMs": 315.4000000022352
+          },
+          {
+            "label": "Building the surroundings…",
+            "elapsedSinceYieldMs": 41.400000002235174
+          },
+          {
+            "label": "Building the circuit landmarks…",
+            "elapsedSinceYieldMs": 0.10000000149011612
+          },
+          {
+            "label": "Finishing the starting grid…",
+            "elapsedSinceYieldMs": 67.60000000149012
+          },
+          {
+            "label": "Optimizing the circuit…",
+            "elapsedSinceYieldMs": 13.199999999254942
+          },
+          {
+            "label": "Setting the light…",
+            "elapsedSinceYieldMs": 103.30000000074506
+          },
+          {
+            "label": "Lighting the circuit · 1 / 6",
+            "elapsedSinceYieldMs": 2
+          },
+          {
+            "label": "Lighting the circuit · 2 / 6",
+            "elapsedSinceYieldMs": 1122.3999999985099
+          },
+          {
+            "label": "Lighting the circuit · 3 / 6",
+            "elapsedSinceYieldMs": 8.400000002235174
+          },
+          {
+            "label": "Lighting the circuit · 4 / 6",
+            "elapsedSinceYieldMs": 1.300000000745058
+          },
+          {
+            "label": "Lighting the circuit · 5 / 6",
+            "elapsedSinceYieldMs": 1.300000000745058
+          },
+          {
+            "label": "Lighting the circuit · 6 / 6",
+            "elapsedSinceYieldMs": 879.5
+          },
+          {
+            "label": "Finishing the reflections…",
+            "elapsedSinceYieldMs": 4.099999997764826
+          },
+          {
+            "label": "Loading the race grid…",
+            "elapsedSinceYieldMs": 765
+          },
+          {
+            "label": "Preparing car 1 of 7…",
+            "elapsedSinceYieldMs": 0
+          },
+          {
+            "label": "Preparing car 2 of 7…",
+            "elapsedSinceYieldMs": 90.5
+          },
+          {
+            "label": "Preparing car 3 of 7…",
+            "elapsedSinceYieldMs": 1929.6000000014901
+          },
+          {
+            "label": "Preparing car 4 of 7…",
+            "elapsedSinceYieldMs": 167.39999999850988
+          },
+          {
+            "label": "Preparing car 5 of 7…",
+            "elapsedSinceYieldMs": 253.30000000074506
+          },
+          {
+            "label": "Preparing car 6 of 7…",
+            "elapsedSinceYieldMs": 126.69999999925494
+          },
+          {
+            "label": "Preparing car 7 of 7…",
+            "elapsedSinceYieldMs": 44.30000000074506
+          },
+          {
+            "label": "Warming up the graphics…",
+            "elapsedSinceYieldMs": 53.80000000074506
+          },
+          {
+            "label": "Ready at the starting line…",
+            "elapsedSinceYieldMs": 163.60000000149012
+          },
+          {
+            "label": "Ready to race",
+            "elapsedSinceYieldMs": 2974.400000002235
+          }
+        ]
+      },
+      "warm": {
+        "appPreparationMs": 4184,
+        "actionToReadyMs": 4203,
+        "resourceCount": 1,
+        "transferBytes": 300,
+        "assetCount": 1,
+        "assetTransferBytes": 300,
+        "assetBodyBytes": 22878,
+        "stages": [
+          {
+            "label": "Preparing the circuit…",
+            "elapsedSinceYieldMs": 36.80000000074506
+          },
+          {
+            "label": "Setting the light…",
+            "elapsedSinceYieldMs": 0.10000000149011612
+          },
+          {
+            "label": "Loading the race grid…",
+            "elapsedSinceYieldMs": 2.5
+          },
+          {
+            "label": "Preparing car 1 of 7…",
+            "elapsedSinceYieldMs": 0.29999999701976776
+          },
+          {
+            "label": "Preparing car 2 of 7…",
+            "elapsedSinceYieldMs": 1.699999999254942
+          },
+          {
+            "label": "Preparing car 3 of 7…",
+            "elapsedSinceYieldMs": 2.399999998509884
+          },
+          {
+            "label": "Preparing car 4 of 7…",
+            "elapsedSinceYieldMs": 0.6999999992549419
+          },
+          {
+            "label": "Preparing car 5 of 7…",
+            "elapsedSinceYieldMs": 1.6000000014901161
+          },
+          {
+            "label": "Preparing car 6 of 7…",
+            "elapsedSinceYieldMs": 0.9000000022351742
+          },
+          {
+            "label": "Preparing car 7 of 7…",
+            "elapsedSinceYieldMs": 1
+          },
+          {
+            "label": "Warming up the graphics…",
+            "elapsedSinceYieldMs": 2.400000002235174
+          },
+          {
+            "label": "Ready at the starting line…",
+            "elapsedSinceYieldMs": 0.10000000149011612
+          },
+          {
+            "label": "Ready to race",
+            "elapsedSinceYieldMs": 2116.800000000745
+          }
+        ]
+      },
+      "frames": 12,
+      "course": "forest",
+      "quality": "low",
+      "opponents": 6,
+      "sceneryCount": 2155,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "width": 638,
+      "height": 294,
+      "pixelRatio": 0.75,
+      "actualDistanceMeters": 1244,
+      "geometries": 455,
+      "textures": 84,
+      "jsHeapBytes": 144025813,
+      "frameMs": {
+        "p50": 966.6,
+        "p95": 1933.3,
+        "min": 50.1,
+        "max": 1933.3
+      },
+      "drawCalls": {
+        "p50": 104,
+        "p95": 104,
+        "min": 104,
+        "max": 104
+      },
+      "triangles": {
+        "p50": 79849,
+        "p95": 79849,
+        "min": 79849,
+        "max": 79849
+      },
+      "rawFrameMs": [
+        1083.300000000003,
+        1933.2999999999956,
+        1399.9000000000015,
+        100.09999999999854,
+        1683.2000000000044,
+        1066.5999999999985,
+        833.2999999999956,
+        816.7000000000044,
+        966.5999999999985,
+        666.5999999999985,
+        1299.9000000000015,
+        50.099999999998545
+      ]
+    },
+    {
+      "track": "desert",
+      "landmark": "Observatory",
+      "distanceMeters": 1542,
+      "selectorReadyMs": 12721,
+      "cold": {
+        "appPreparationMs": 13722,
+        "actionToReadyMs": 13743,
+        "resourceCount": 9,
+        "transferBytes": 12969707,
+        "assetCount": 8,
+        "assetTransferBytes": 12946195,
+        "assetBodyBytes": 12943795,
+        "stages": [
+          {
+            "label": "Preparing the circuit…",
+            "elapsedSinceYieldMs": 12.399999998509884
+          },
+          {
+            "label": "Loading track surfaces…",
+            "elapsedSinceYieldMs": 0.19999999925494194
+          },
+          {
+            "label": "Sculpting the landscape…",
+            "elapsedSinceYieldMs": 4786.599999997765
+          },
+          {
+            "label": "Laying the road and barriers…",
+            "elapsedSinceYieldMs": 284.9000000022352
+          },
+          {
+            "label": "Installing circuit lighting…",
+            "elapsedSinceYieldMs": 238
+          },
+          {
+            "label": "Building the surroundings…",
+            "elapsedSinceYieldMs": 26.899999998509884
+          },
+          {
+            "label": "Building the circuit landmarks…",
+            "elapsedSinceYieldMs": 0
+          },
+          {
+            "label": "Finishing the starting grid…",
+            "elapsedSinceYieldMs": 17.899999998509884
+          },
+          {
+            "label": "Optimizing the circuit…",
+            "elapsedSinceYieldMs": 8.800000000745058
+          },
+          {
+            "label": "Setting the light…",
+            "elapsedSinceYieldMs": 66.5
+          },
+          {
+            "label": "Lighting the circuit · 1 / 6",
+            "elapsedSinceYieldMs": 2.399999998509884
+          },
+          {
+            "label": "Lighting the circuit · 2 / 6",
+            "elapsedSinceYieldMs": 1188.8999999985099
+          },
+          {
+            "label": "Lighting the circuit · 3 / 6",
+            "elapsedSinceYieldMs": 6.100000001490116
+          },
+          {
+            "label": "Lighting the circuit · 4 / 6",
+            "elapsedSinceYieldMs": 0.8000000007450581
+          },
+          {
+            "label": "Lighting the circuit · 5 / 6",
+            "elapsedSinceYieldMs": 1.300000000745058
+          },
+          {
+            "label": "Lighting the circuit · 6 / 6",
+            "elapsedSinceYieldMs": 6.599999997764826
+          },
+          {
+            "label": "Finishing the reflections…",
+            "elapsedSinceYieldMs": 2.2000000029802322
+          },
+          {
+            "label": "Loading the race grid…",
+            "elapsedSinceYieldMs": 428.80000000074506
+          },
+          {
+            "label": "Preparing car 1 of 7…",
+            "elapsedSinceYieldMs": 0.20000000298023224
+          },
+          {
+            "label": "Preparing car 2 of 7…",
+            "elapsedSinceYieldMs": 69
+          },
+          {
+            "label": "Preparing car 3 of 7…",
+            "elapsedSinceYieldMs": 1272.6000000014901
+          },
+          {
+            "label": "Preparing car 4 of 7…",
+            "elapsedSinceYieldMs": 181.80000000074506
+          },
+          {
+            "label": "Preparing car 5 of 7…",
+            "elapsedSinceYieldMs": 144.69999999925494
+          },
+          {
+            "label": "Preparing car 6 of 7…",
+            "elapsedSinceYieldMs": 98
+          },
+          {
+            "label": "Preparing car 7 of 7…",
+            "elapsedSinceYieldMs": 75.20000000298023
+          },
+          {
+            "label": "Warming up the graphics…",
+            "elapsedSinceYieldMs": 24.5
+          },
+          {
+            "label": "Ready at the starting line…",
+            "elapsedSinceYieldMs": 301.5999999977648
+          },
+          {
+            "label": "Ready to race",
+            "elapsedSinceYieldMs": 2859.5
+          }
+        ]
+      },
+      "warm": {
+        "appPreparationMs": 2531,
+        "actionToReadyMs": 2540,
+        "resourceCount": 1,
+        "transferBytes": 300,
+        "assetCount": 1,
+        "assetTransferBytes": 300,
+        "assetBodyBytes": 11562,
+        "stages": [
+          {
+            "label": "Preparing the circuit…",
+            "elapsedSinceYieldMs": 13.199999999254942
+          },
+          {
+            "label": "Setting the light…",
+            "elapsedSinceYieldMs": 1.199999999254942
+          },
+          {
+            "label": "Loading the race grid…",
+            "elapsedSinceYieldMs": 1.7999999970197678
+          },
+          {
+            "label": "Preparing car 1 of 7…",
+            "elapsedSinceYieldMs": 0
+          },
+          {
+            "label": "Preparing car 2 of 7…",
+            "elapsedSinceYieldMs": 0.8000000007450581
+          },
+          {
+            "label": "Preparing car 3 of 7…",
+            "elapsedSinceYieldMs": 0.7999999970197678
+          },
+          {
+            "label": "Preparing car 4 of 7…",
+            "elapsedSinceYieldMs": 0.6999999992549419
+          },
+          {
+            "label": "Preparing car 5 of 7…",
+            "elapsedSinceYieldMs": 1.4000000022351742
+          },
+          {
+            "label": "Preparing car 6 of 7…",
+            "elapsedSinceYieldMs": 0.5
+          },
+          {
+            "label": "Preparing car 7 of 7…",
+            "elapsedSinceYieldMs": 0.5999999977648258
+          },
+          {
+            "label": "Warming up the graphics…",
+            "elapsedSinceYieldMs": 1
+          },
+          {
+            "label": "Ready at the starting line…",
+            "elapsedSinceYieldMs": 0.10000000149011612
+          },
+          {
+            "label": "Ready to race",
+            "elapsedSinceYieldMs": 1337.5
+          }
+        ]
+      },
+      "frames": 12,
+      "course": "desert",
+      "quality": "low",
+      "opponents": 6,
+      "sceneryCount": 93,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "width": 638,
+      "height": 294,
+      "pixelRatio": 0.75,
+      "actualDistanceMeters": 1542,
+      "geometries": 457,
+      "textures": 66,
+      "jsHeapBytes": 143995025,
+      "frameMs": {
+        "p50": 416.7,
+        "p95": 1016.6,
+        "min": 50,
+        "max": 1016.6
+      },
+      "drawCalls": {
+        "p50": 79,
+        "p95": 79,
+        "min": 79,
+        "max": 79
+      },
+      "triangles": {
+        "p50": 46585,
+        "p95": 46585,
+        "min": 46585,
+        "max": 46585
+      },
+      "rawFrameMs": [
+        1016.5999999999985,
+        50,
+        583.3000000000029,
+        416.6999999999971,
+        499.90000000000146,
+        450,
+        483.40000000000146,
+        583.1999999999971,
+        383.40000000000146,
+        350,
+        283.29999999999563,
+        299.90000000000146
+      ]
+    }
+  ],
+  "confirmation": {
+    "browser": "154.0.8037.57",
+    "runtime": "Vite development build without HMR, benchmark settings enabled, stock seven-car Quick Race",
+    "network": {
+      "rttMs": 40,
+      "downloadBytesPerSecond": 2500000,
+      "uploadBytesPerSecond": 2500000
+    },
+    "limitations": "One run per route and profile. Cold uses a fresh browser context against a primed Vite server. Warm is an in-page race restart. Frame timing samples stationary landmark views with a fixed simulation clock, so it omits active driving and does not represent hardware-GPU performance.",
+    "profiles": [
+      {
+        "quality": "low",
+        "viewport": {
+          "width": 851,
+          "height": 393
+        },
+        "deviceScaleFactor": 2.75,
+        "isMobile": true,
+        "hasTouch": true
+      }
+    ],
+    "frameCount": 12,
+    "warmupFrames": 4,
+    "results": [
+      {
+        "track": "desert",
+        "landmark": "Observatory",
+        "distanceMeters": 1542,
+        "selectorReadyMs": 19000,
+        "cold": {
+          "appPreparationMs": 10788,
+          "actionToReadyMs": 10805,
+          "resourceCount": 9,
+          "transferBytes": 12969707,
+          "assetCount": 8,
+          "assetTransferBytes": 12946195,
+          "assetBodyBytes": 12943795,
+          "stages": [
+            {
+              "label": "Preparing the circuit…",
+              "elapsedSinceYieldMs": 29
+            },
+            {
+              "label": "Loading track surfaces…",
+              "elapsedSinceYieldMs": 0.3999999985098839
+            },
+            {
+              "label": "Sculpting the landscape…",
+              "elapsedSinceYieldMs": 5236.10000000149
+            },
+            {
+              "label": "Laying the road and barriers…",
+              "elapsedSinceYieldMs": 135.70000000298023
+            },
+            {
+              "label": "Installing circuit lighting…",
+              "elapsedSinceYieldMs": 194.60000000149012
+            },
+            {
+              "label": "Building the surroundings…",
+              "elapsedSinceYieldMs": 5.899999998509884
+            },
+            {
+              "label": "Building the circuit landmarks…",
+              "elapsedSinceYieldMs": 0
+            },
+            {
+              "label": "Finishing the starting grid…",
+              "elapsedSinceYieldMs": 11.899999998509884
+            },
+            {
+              "label": "Optimizing the circuit…",
+              "elapsedSinceYieldMs": 5.699999999254942
+            },
+            {
+              "label": "Setting the light…",
+              "elapsedSinceYieldMs": 26.899999998509884
+            },
+            {
+              "label": "Lighting the circuit · 1 / 6",
+              "elapsedSinceYieldMs": 2.599999997764826
+            },
+            {
+              "label": "Lighting the circuit · 2 / 6",
+              "elapsedSinceYieldMs": 1003.3999999985099
+            },
+            {
+              "label": "Lighting the circuit · 3 / 6",
+              "elapsedSinceYieldMs": 5.899999998509884
+            },
+            {
+              "label": "Lighting the circuit · 4 / 6",
+              "elapsedSinceYieldMs": 3.099999997764826
+            },
+            {
+              "label": "Lighting the circuit · 5 / 6",
+              "elapsedSinceYieldMs": 2.300000000745058
+            },
+            {
+              "label": "Lighting the circuit · 6 / 6",
+              "elapsedSinceYieldMs": 8.800000000745058
+            },
+            {
+              "label": "Finishing the reflections…",
+              "elapsedSinceYieldMs": 5.100000001490116
+            },
+            {
+              "label": "Loading the race grid…",
+              "elapsedSinceYieldMs": 416.1000000014901
+            },
+            {
+              "label": "Preparing car 1 of 7…",
+              "elapsedSinceYieldMs": 0.09999999776482582
+            },
+            {
+              "label": "Preparing car 2 of 7…",
+              "elapsedSinceYieldMs": 28.400000002235174
+            },
+            {
+              "label": "Preparing car 3 of 7…",
+              "elapsedSinceYieldMs": 781.1999999992549
+            },
+            {
+              "label": "Preparing car 4 of 7…",
+              "elapsedSinceYieldMs": 142.30000000074506
+            },
+            {
+              "label": "Preparing car 5 of 7…",
+              "elapsedSinceYieldMs": 120.5
+            },
+            {
+              "label": "Preparing car 6 of 7…",
+              "elapsedSinceYieldMs": 62.5
+            },
+            {
+              "label": "Preparing car 7 of 7…",
+              "elapsedSinceYieldMs": 50
+            },
+            {
+              "label": "Warming up the graphics…",
+              "elapsedSinceYieldMs": 56.70000000298023
+            },
+            {
+              "label": "Ready at the starting line…",
+              "elapsedSinceYieldMs": 226.5
+            },
+            {
+              "label": "Ready to race",
+              "elapsedSinceYieldMs": 1022.1999999992549
+            }
+          ]
+        },
+        "warm": {
+          "appPreparationMs": 3977,
+          "actionToReadyMs": 4005,
+          "resourceCount": 1,
+          "transferBytes": 300,
+          "assetCount": 1,
+          "assetTransferBytes": 300,
+          "assetBodyBytes": 11562,
+          "stages": [
+            {
+              "label": "Preparing the circuit…",
+              "elapsedSinceYieldMs": 7.800000000745058
+            },
+            {
+              "label": "Setting the light…",
+              "elapsedSinceYieldMs": 0.09999999776482582
+            },
+            {
+              "label": "Loading the race grid…",
+              "elapsedSinceYieldMs": 1.4000000022351742
+            },
+            {
+              "label": "Preparing car 1 of 7…",
+              "elapsedSinceYieldMs": 0.10000000149011612
+            },
+            {
+              "label": "Preparing car 2 of 7…",
+              "elapsedSinceYieldMs": 1
+            },
+            {
+              "label": "Preparing car 3 of 7…",
+              "elapsedSinceYieldMs": 1.1000000014901161
+            },
+            {
+              "label": "Preparing car 4 of 7…",
+              "elapsedSinceYieldMs": 1.1000000014901161
+            },
+            {
+              "label": "Preparing car 5 of 7…",
+              "elapsedSinceYieldMs": 3
+            },
+            {
+              "label": "Preparing car 6 of 7…",
+              "elapsedSinceYieldMs": 0.7999999970197678
+            },
+            {
+              "label": "Preparing car 7 of 7…",
+              "elapsedSinceYieldMs": 0.8000000007450581
+            },
+            {
+              "label": "Warming up the graphics…",
+              "elapsedSinceYieldMs": 1.3999999985098839
+            },
+            {
+              "label": "Ready at the starting line…",
+              "elapsedSinceYieldMs": 0.09999999776482582
+            },
+            {
+              "label": "Ready to race",
+              "elapsedSinceYieldMs": 1975.199999999255
+            }
+          ]
+        },
+        "frames": 12,
+        "course": "desert",
+        "quality": "low",
+        "opponents": 6,
+        "sceneryCount": 93,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 638,
+        "height": 294,
+        "pixelRatio": 0.75,
+        "actualDistanceMeters": 1542,
+        "geometries": 457,
+        "textures": 66,
+        "jsHeapBytes": 143874697,
+        "frameMs": {
+          "p50": 483.4,
+          "p95": 999.9,
+          "min": 33.3,
+          "max": 999.9
+        },
+        "drawCalls": {
+          "p50": 79,
+          "p95": 79,
+          "min": 79,
+          "max": 79
+        },
+        "triangles": {
+          "p50": 46585,
+          "p95": 46585,
+          "min": 46585,
+          "max": 46585
+        },
+        "rawFrameMs": [
+          483.40000000000146,
+          849.8999999999942,
+          416.6000000000058,
+          66.69999999999709,
+          816.6999999999971,
+          33.30000000000291,
+          999.9000000000015,
+          50.099999999998545,
+          516.5999999999985,
+          516.5999999999985,
+          466.70000000000437,
+          550
+        ]
+      }
+    ],
+    "errors": []
+  }
+}

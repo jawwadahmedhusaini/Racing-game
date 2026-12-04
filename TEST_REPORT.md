@@ -1,3 +1,13 @@
+# 3.6.0 Phase 4 preview verification
+
+- Strict TypeScript, ESLint, the normal and Pages builds, 400 TypeScript tests, and seven Python asset tests passed. The original 60-second Harbor replay still matches its pinned state hash.
+- All six rivals finished in 216 seeded two-lap races spanning six circuits, both directions, three difficulties, and two player behaviors. The lab also recorded 192 completed class Time Attacks and 24 collision-free shortcut runs. [Route audit](artifacts/phase4-route-audit.json)
+- The four new scenes passed 21,468 terrain raycasts and 2,732 registered scenery-footprint checks with zero clearance violations. The sampled minimum clearances at three overhead set pieces were 11.22 m, 20.63 m, and 10.05 m. [Terrain and scenery results](artifacts/phase4-scenes.json)
+- Three Chromium workflows completed. They cover the existing Harbor Sprint, Glacier Pass Reverse with developer and personal ghosts, and JSON preview, validation and mode switching in the development circuit editor. [Browser results](artifacts/phase4-browser.json)
+- The extracted player archive served all twelve developer laps and loaded the Saltline score locally. The rainy reverse preview passed keyboard acceleration, cockpit view, pause, resume and persisted race choice with no external requests. [Production smoke](artifacts/phase4-production-smoke.json)
+- The busiest matched Harbor view went from 1,280 to 660 draws on High and from 862 to 447 on Low. Physical frame pacing and thermals remain open. [Harbor measurements](artifacts/phase4-harbor-performance.json)
+- All four new-circuit Low landmark samples stayed below 450 draws. The software cold preparations took 10.96–16.30 s. The final race-selection layout also passed the 1160×666 launch visibility check. [New-circuit measurements](artifacts/phase4-route-performance.json)
+
 # 3.5.0 Phase 3 preview verification
 
 - Strict TypeScript, ESLint, the normal and Pages builds, 372 TypeScript tests, and seven Python asset tests passed. The archived 60-second input sequence uses a pinned 3.5 state hash alongside the earlier release hashes.

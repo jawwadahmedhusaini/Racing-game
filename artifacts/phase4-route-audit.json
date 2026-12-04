@@ -1,0 +1,6277 @@
+{
+  "schema": 1,
+  "weather": "default",
+  "units": {
+    "time": "seconds",
+    "distance": "meters",
+    "speed": "meters per second"
+  },
+  "twoLapStopRule": "Record all six rival finishes or stop at the race limit. The reference driver may still be on track.",
+  "classTargetBasis": "Round up the slower measured lap from the representative stock cars in each class at each reference pace.",
+  "setup": {
+    "hz": 60,
+    "raceLimit": 215,
+    "trialLimit": 150,
+    "racePace": 0.68,
+    "difficulties": [
+      "rookie",
+      "pro",
+      "expert"
+    ],
+    "seeds": [
+      1,
+      17,
+      42
+    ],
+    "paces": [
+      0.55,
+      0.65,
+      0.75,
+      0.85
+    ],
+    "branchSpeeds": [
+      25,
+      35,
+      43
+    ]
+  },
+  "totals": {
+    "races": 216,
+    "rivalStarts": 1296,
+    "rivalFinishes": 1296,
+    "timeAttacks": 192,
+    "timeAttackFinishes": 192,
+    "shortcutTrials": 24,
+    "shortcutPasses": 24
+  },
+  "courses": [
+    {
+      "course": "coast",
+      "lengthMeters": 2073.105,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              79.87,
+              83.551,
+              78.051,
+              113.725,
+              78.29,
+              81.613
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 76.569,
+            "rivalFinishSeconds": [
+              76.149,
+              80.346,
+              75.487,
+              76.391,
+              76.73,
+              79.112
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              76.989,
+              88.458,
+              74.896,
+              86.079,
+              77.722,
+              81.653
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 76.309,
+            "rivalFinishSeconds": [
+              76.592,
+              78.77,
+              76.259,
+              78.553,
+              75.056,
+              77.737
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              79.033,
+              81.211,
+              77.233,
+              113.941,
+              77.494,
+              84.083
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              79.772,
+              74.381,
+              75.994,
+              76.36,
+              78.254,
+              76.074
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              76.76,
+              83.111,
+              76.234,
+              83.853,
+              74.658,
+              81.38
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 77.539,
+            "rivalFinishSeconds": [
+              76.247,
+              77.82,
+              74.21,
+              76.711,
+              75.77,
+              76.534
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              76.621,
+              87.339,
+              76.713,
+              88.427,
+              74.264,
+              81.355
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 77.985,
+            "rivalFinishSeconds": [
+              77.321,
+              79.009,
+              74.272,
+              75.707,
+              75.717,
+              75.602
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              78.133,
+              80.047,
+              77.278,
+              82.444,
+              74.994,
+              81.937
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 76.852,
+            "rivalFinishSeconds": [
+              78.939,
+              75.808,
+              74.637,
+              75.494,
+              77.524,
+              80.063
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              77.969,
+              82.91,
+              76.01,
+              83.414,
+              74.371,
+              80.989
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 77.746,
+            "rivalFinishSeconds": [
+              78.762,
+              79.332,
+              74.141,
+              75.949,
+              75.631,
+              77.09
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              76.046,
+              83.654,
+              74.545,
+              80.432,
+              75.621,
+              82.241
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              76.49,
+              77.214,
+              75.576,
+              77.041,
+              73.915,
+              76.729
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              77.244,
+              79.838,
+              78.236,
+              81.689,
+              76.729,
+              112.521
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 76.187,
+            "rivalFinishSeconds": [
+              78.463,
+              74.401,
+              76.01,
+              75.798,
+              78.975,
+              77.134
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          73.915,
+          113.941
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 45.52,
+            "maxLateralMeters": 3.498
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 40.873,
+            "maxLateralMeters": 3.508
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 38.862,
+            "maxLateralMeters": 3.508
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 38.389,
+            "maxLateralMeters": 3.508
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 44.457,
+            "maxLateralMeters": 3.501
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 40.256,
+            "maxLateralMeters": 3.507
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 38.628,
+            "maxLateralMeters": 3.506
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 38.289,
+            "maxLateralMeters": 3.511
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 41.938,
+            "maxLateralMeters": 3.51
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 38.913,
+            "maxLateralMeters": 3.511
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 38.21,
+            "maxLateralMeters": 3.507
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 38.122,
+            "maxLateralMeters": 3.508
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 41.53,
+            "maxLateralMeters": 5.574
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 38.771,
+            "maxLateralMeters": 5.499
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 38.2,
+            "maxLateralMeters": 5.5
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 38.137,
+            "maxLateralMeters": 5.491
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 46
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 41
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 39
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 39
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 42
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 39
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 39
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 39
+          }
+        ]
+      },
+      "shortcuts": []
+    },
+    {
+      "course": "coast-reverse",
+      "lengthMeters": 2073.105,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              75.641,
+              82.937,
+              75.996,
+              80.894,
+              76.235,
+              82.478
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 76.571,
+            "rivalFinishSeconds": [
+              75.355,
+              76.826,
+              74.752,
+              75.338,
+              75.797,
+              77.128
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              75.266,
+              86.723,
+              75.67,
+              85.507,
+              75.999,
+              81.42
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 77.551,
+            "rivalFinishSeconds": [
+              75.031,
+              78.266,
+              75.289,
+              75.529,
+              76.227,
+              75.171
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              96.945,
+              80.573,
+              75.447,
+              82.063,
+              77.351,
+              80.686
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 77.525,
+            "rivalFinishSeconds": [
+              77.683,
+              73.994,
+              76.298,
+              74.397,
+              75.552,
+              75.383
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              75.19,
+              81.991,
+              77.086,
+              108.717,
+              96.176,
+              84.002
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 76.874,
+            "rivalFinishSeconds": [
+              74.901,
+              78.912,
+              74.892,
+              76.874,
+              74.365,
+              78.151
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              75.925,
+              86.829,
+              75.179,
+              87.229,
+              74.352,
+              81.186
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 76.655,
+            "rivalFinishSeconds": [
+              74.815,
+              78.278,
+              74.618,
+              74.169,
+              74.727,
+              77.291
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              77.272,
+              96.252,
+              85.883,
+              81.68,
+              74.846,
+              80.07
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 76.519,
+            "rivalFinishSeconds": [
+              78.667,
+              73.794,
+              74.894,
+              74.047,
+              75.444,
+              77.058
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              74.801,
+              82.391,
+              76.26,
+              82.803,
+              75.416,
+              80.198
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 76.085,
+            "rivalFinishSeconds": [
+              75.684,
+              79.433,
+              74.44,
+              76.201,
+              73.585,
+              77.626
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              97.504,
+              87.165,
+              75.861,
+              116.662,
+              74.096,
+              82.655
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 77.262,
+            "rivalFinishSeconds": [
+              74.958,
+              78.183,
+              74.598,
+              75.054,
+              74.072,
+              75.536
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              76.674,
+              79.568,
+              74.885,
+              80.181,
+              75.686,
+              82.175
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              76.93,
+              75.167,
+              74.196,
+              74.519,
+              74.903,
+              76.062
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          73.585,
+          116.662
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 45.407,
+            "maxLateralMeters": 3.215
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 40.538,
+            "maxLateralMeters": 3.443
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 38.412,
+            "maxLateralMeters": 3.483
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 37.899,
+            "maxLateralMeters": 3.496
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 44.301,
+            "maxLateralMeters": 3.28
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 39.904,
+            "maxLateralMeters": 3.451
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 38.146,
+            "maxLateralMeters": 3.491
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 37.822,
+            "maxLateralMeters": 3.497
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 41.663,
+            "maxLateralMeters": 3.448
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 38.519,
+            "maxLateralMeters": 3.482
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 37.705,
+            "maxLateralMeters": 3.497
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 37.642,
+            "maxLateralMeters": 3.497
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 41.274,
+            "maxLateralMeters": 3.516
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 38.366,
+            "maxLateralMeters": 3.512
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 37.677,
+            "maxLateralMeters": 3.512
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 37.655,
+            "maxLateralMeters": 3.512
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 46
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 41
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 39
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 38
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 42
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 39
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 38
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 38
+          }
+        ]
+      },
+      "shortcuts": []
+    },
+    {
+      "course": "city",
+      "lengthMeters": 3189.201,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.62,
+              113.854,
+              111.312,
+              118.533,
+              108.075,
+              114.915
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.889,
+              109.996,
+              112.471,
+              115.441,
+              108.411,
+              107.872
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.639,
+              114.717,
+              111.513,
+              120.56,
+              108.188,
+              115.518
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.241,
+              108.638,
+              109.835,
+              114.833,
+              109.306,
+              109.818
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              108.543,
+              117.491,
+              112.312,
+              113.137,
+              119.445,
+              116.142
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.031,
+              113.077,
+              114.816,
+              108.42,
+              106.62,
+              111.107
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.93,
+              112.561,
+              107.408,
+              115.633,
+              104.345,
+              109.099
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              102.032,
+              108.561,
+              106.803,
+              110.83,
+              104.12,
+              104.931
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              102.752,
+              113.593,
+              107.499,
+              115.204,
+              104.687,
+              111.356
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.589,
+              106.186,
+              107.474,
+              110.481,
+              103.966,
+              107.651
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.449,
+              113.934,
+              109.913,
+              110.697,
+              105.122,
+              113.69
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.973,
+              106.314,
+              109.103,
+              104.103,
+              105.526,
+              109.707
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              100.1,
+              110.182,
+              104.706,
+              114.29,
+              105.263,
+              106.841
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              100.108,
+              104.934,
+              104.007,
+              107.592,
+              101.845,
+              102.091
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.621,
+              109.796,
+              105.617,
+              114.168,
+              102.978,
+              110.98
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              99.694,
+              104.047,
+              107.464,
+              109.921,
+              102.143,
+              105.515
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.423,
+              110.821,
+              108.435,
+              108.951,
+              103.744,
+              110.949
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              103.012,
+              107.744,
+              107.286,
+              105.269,
+              102.496,
+              103.188
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          99.694,
+          120.56
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 68.793,
+            "maxLateralMeters": 3.275
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 61.503,
+            "maxLateralMeters": 3.324
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 57.578,
+            "maxLateralMeters": 3.331
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 55.411,
+            "maxLateralMeters": 3.324
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 67.157,
+            "maxLateralMeters": 3.303
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 60.415,
+            "maxLateralMeters": 3.332
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 56.807,
+            "maxLateralMeters": 3.331
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.872,
+            "maxLateralMeters": 3.349
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 63.329,
+            "maxLateralMeters": 3.329
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 57.926,
+            "maxLateralMeters": 3.321
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 55.071,
+            "maxLateralMeters": 3.329
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 53.608,
+            "maxLateralMeters": 3.411
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 62.618,
+            "maxLateralMeters": 3.334
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 57.477,
+            "maxLateralMeters": 3.324
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.759,
+            "maxLateralMeters": 3.332
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 53.363,
+            "maxLateralMeters": 3.426
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 69
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 62
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 64
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 54
+          }
+        ]
+      },
+      "shortcuts": []
+    },
+    {
+      "course": "city-reverse",
+      "lengthMeters": 3189.201,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.724,
+              114.486,
+              110.14,
+              117.778,
+              107.228,
+              111.517
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.207,
+              108.821,
+              111.409,
+              113.065,
+              107.362,
+              107.527
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              103.925,
+              113.026,
+              110.18,
+              118.326,
+              107.261,
+              113.769
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 112.438,
+            "rivalFinishSeconds": [
+              104.445,
+              108.21,
+              111.042,
+              114.925,
+              107.478,
+              111.396
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              108.195,
+              122.941,
+              113.021,
+              112.89,
+              105.056,
+              115.694
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              108.455,
+              110.669,
+              112.567,
+              107.129,
+              105.495,
+              110.002
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              100.676,
+              109.728,
+              105.726,
+              113.628,
+              102.879,
+              110.478
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 113.072,
+            "rivalFinishSeconds": [
+              100.786,
+              108.386,
+              113.342,
+              109.6,
+              104.49,
+              102.775
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              100.158,
+              109.25,
+              107.208,
+              114.651,
+              102.871,
+              111.148
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              100.377,
+              104.666,
+              106.839,
+              109.179,
+              103.341,
+              102.496
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.039,
+              114.81,
+              108.491,
+              109.072,
+              101.252,
+              113.315
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.363,
+              104.251,
+              108.213,
+              102.879,
+              101.587,
+              108.857
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              98.093,
+              114.666,
+              103.433,
+              113.712,
+              100.4,
+              104.864
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              98.383,
+              102.736,
+              108.068,
+              105.893,
+              100.909,
+              101.146
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              98.25,
+              106.93,
+              101.427,
+              111.49,
+              102.678,
+              108.159
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              98.249,
+              104.487,
+              102.751,
+              108.267,
+              102.608,
+              100.481
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.658,
+              109.849,
+              115.946,
+              106.585,
+              104.84,
+              121.485
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              103.337,
+              101.787,
+              106.506,
+              98.575,
+              103.774,
+              102.813
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          98.093,
+          122.941
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 68.736,
+            "maxLateralMeters": 3.516
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 61.249,
+            "maxLateralMeters": 3.628
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 57.035,
+            "maxLateralMeters": 3.816
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.646,
+            "maxLateralMeters": 3.789
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 67.097,
+            "maxLateralMeters": 3.542
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 60.115,
+            "maxLateralMeters": 3.644
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 56.241,
+            "maxLateralMeters": 3.823
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.05,
+            "maxLateralMeters": 3.823
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 63.188,
+            "maxLateralMeters": 3.572
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 57.438,
+            "maxLateralMeters": 3.763
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.324,
+            "maxLateralMeters": 3.871
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 52.631,
+            "maxLateralMeters": 3.871
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 62.47,
+            "maxLateralMeters": 3.597
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 56.962,
+            "maxLateralMeters": 3.794
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 53.994,
+            "maxLateralMeters": 3.889
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 52.407,
+            "maxLateralMeters": 3.889
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 69
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 62
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 64
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 53
+          }
+        ]
+      },
+      "shortcuts": []
+    },
+    {
+      "course": "alpine",
+      "lengthMeters": 3219.929,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              112.597,
+              120.658,
+              118.715,
+              124.942,
+              114.893,
+              121.678
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 119.943,
+            "rivalFinishSeconds": [
+              112.994,
+              116.953,
+              118.669,
+              120.527,
+              114.786,
+              115.088
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              112.011,
+              121.041,
+              118.545,
+              125.428,
+              114.53,
+              122.274
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 119.288,
+            "rivalFinishSeconds": [
+              112.371,
+              117.637,
+              118.58,
+              121.738,
+              114.679,
+              118.577
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              117.105,
+              124.257,
+              121.164,
+              120.208,
+              113.961,
+              122.904
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 118.187,
+            "rivalFinishSeconds": [
+              116.557,
+              120.27,
+              119.416,
+              113.055,
+              117.004,
+              117.545
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.821,
+              117.782,
+              115.007,
+              122.713,
+              112.228,
+              119.401
+            ],
+            "rivalShortcutUsers": [
+              2
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              110.382,
+              113.048,
+              115.206,
+              117.585,
+              116.195,
+              116.408
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              110.56,
+              118.814,
+              115.303,
+              123.32,
+              112.149,
+              120.247
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              110.036,
+              117.314,
+              114.068,
+              119.096,
+              111.879,
+              115.383
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              114.746,
+              123.533,
+              116.498,
+              118.234,
+              112.906,
+              120.391
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              111.809,
+              115.234,
+              118.294,
+              111.968,
+              112.348,
+              113.195
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              108.71,
+              118.219,
+              114.692,
+              123.921,
+              110.631,
+              116.219
+            ],
+            "rivalShortcutUsers": [
+              2
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.017,
+              112.273,
+              114.525,
+              116.636,
+              110.737,
+              113.167
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.54,
+              117.238,
+              115.684,
+              124.197,
+              111.03,
+              119.408
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 118.18,
+            "rivalFinishSeconds": [
+              108.77,
+              116.262,
+              114.858,
+              118.745,
+              110.529,
+              112.571
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              124.227,
+              121.535,
+              116.246,
+              118.909,
+              112.899,
+              118.765
+            ],
+            "rivalShortcutUsers": [
+              1
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              115.263,
+              115.893,
+              117.76,
+              108.68,
+              115.904,
+              111.456
+            ],
+            "rivalShortcutUsers": [
+              1,
+              2,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          108.68,
+          125.428
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 69.603,
+            "maxLateralMeters": 3.509
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 63.267,
+            "maxLateralMeters": 3.51
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 59.966,
+            "maxLateralMeters": 3.508
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 58.2,
+            "maxLateralMeters": 3.508
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 68.12,
+            "maxLateralMeters": 3.511
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 62.316,
+            "maxLateralMeters": 3.51
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 59.341,
+            "maxLateralMeters": 3.512
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 57.712,
+            "maxLateralMeters": 3.511
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 64.695,
+            "maxLateralMeters": 3.514
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 60.149,
+            "maxLateralMeters": 3.517
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 57.881,
+            "maxLateralMeters": 3.516
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 56.698,
+            "maxLateralMeters": 3.516
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 64.075,
+            "maxLateralMeters": 3.515
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 59.768,
+            "maxLateralMeters": 3.516
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 57.614,
+            "maxLateralMeters": 3.516
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 56.539,
+            "maxLateralMeters": 3.515
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 70
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 64
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 60
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 59
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 65
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 61
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 57
+          }
+        ]
+      },
+      "shortcuts": [
+        {
+          "speedMetersPerSecond": 25,
+          "centerline": {
+            "seconds": 8.467,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 7.783,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.684
+        },
+        {
+          "speedMetersPerSecond": 35,
+          "centerline": {
+            "seconds": 6.067,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 5.583,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.484
+        },
+        {
+          "speedMetersPerSecond": 43,
+          "centerline": {
+            "seconds": 4.95,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 4.567,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.383
+        }
+      ]
+    },
+    {
+      "course": "alpine-reverse",
+      "lengthMeters": 3219.929,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              112.595,
+              120.683,
+              116.878,
+              124.377,
+              118.429,
+              121.788
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 120.212,
+            "rivalFinishSeconds": [
+              115.847,
+              118.289,
+              119.607,
+              120.847,
+              121.172,
+              113.654
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              112.043,
+              121.128,
+              118.62,
+              125.876,
+              114.662,
+              122.319
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 120.607,
+            "rivalFinishSeconds": [
+              115.446,
+              114.897,
+              117.959,
+              122.218,
+              115.832,
+              115.253
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              116.775,
+              124.75,
+              119.2,
+              120.414,
+              114.412,
+              126.42
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 120.555,
+            "rivalFinishSeconds": [
+              119.117,
+              117.61,
+              121.151,
+              112.81,
+              115.445,
+              122.014
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.887,
+              117.94,
+              113.901,
+              122.22,
+              115.32,
+              119.656
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              112.382,
+              114.172,
+              115.66,
+              118.071,
+              113.657,
+              110.404
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.892,
+              119.111,
+              117.088,
+              122.887,
+              113.067,
+              120.418
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              111.886,
+              111.719,
+              113.527,
+              117.063,
+              112.226,
+              114.742
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              112.644,
+              120.204,
+              117.393,
+              117.363,
+              113.927,
+              121.722
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              113.655,
+              114.182,
+              117.762,
+              113.962,
+              115.447,
+              111.399
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              108.577,
+              117.568,
+              113.036,
+              122.991,
+              110.42,
+              114.889
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              111.228,
+              111.523,
+              113.18,
+              117.951,
+              114.679,
+              110.006
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.069,
+              117.198,
+              113.143,
+              121.983,
+              113.135,
+              119.272
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              112.286,
+              113.124,
+              110.857,
+              116.121,
+              113.859,
+              117.555
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              139.418,
+              149.168,
+              148.09,
+              141.521,
+              110.988,
+              133.645
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              110.493,
+              113.509,
+              116.943,
+              115.11,
+              111.82,
+              111.321
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          108.577,
+          149.168
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 69.505,
+            "maxLateralMeters": 3.456
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 63.228,
+            "maxLateralMeters": 3.97
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 60.047,
+            "maxLateralMeters": 4.015
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 58.299,
+            "maxLateralMeters": 4.014
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 67.998,
+            "maxLateralMeters": 3.625
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 62.324,
+            "maxLateralMeters": 4.166
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 59.437,
+            "maxLateralMeters": 4.192
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 57.802,
+            "maxLateralMeters": 4.189
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 64.617,
+            "maxLateralMeters": 3.935
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 60.21,
+            "maxLateralMeters": 4.092
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 57.973,
+            "maxLateralMeters": 4.073
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 56.77,
+            "maxLateralMeters": 4.101
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 64.007,
+            "maxLateralMeters": 4.579
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 59.859,
+            "maxLateralMeters": 4.759
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 57.703,
+            "maxLateralMeters": 4.753
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 56.638,
+            "maxLateralMeters": 4.765
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 70
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 64
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 61
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 59
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 65
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 61
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 57
+          }
+        ]
+      },
+      "shortcuts": [
+        {
+          "speedMetersPerSecond": 25,
+          "centerline": {
+            "seconds": 8.467,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 7.717,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.75
+        },
+        {
+          "speedMetersPerSecond": 35,
+          "centerline": {
+            "seconds": 6.067,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 5.533,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.534
+        },
+        {
+          "speedMetersPerSecond": 43,
+          "centerline": {
+            "seconds": 4.95,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 4.517,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.433
+        }
+      ]
+    },
+    {
+      "course": "canyon",
+      "lengthMeters": 2961.596,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.607,
+              114.431,
+              109.022,
+              117.446,
+              110.006,
+              111.639
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.717,
+              108.946,
+              110.933,
+              113.422,
+              108.766,
+              107.551
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.953,
+              116.31,
+              108.522,
+              119.07,
+              109.88,
+              112.178
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 112.213,
+            "rivalFinishSeconds": [
+              105.149,
+              111.159,
+              110.329,
+              113.759,
+              107.36,
+              109.306
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.948,
+              117.99,
+              111.921,
+              112.826,
+              110.598,
+              115.098
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 112.879,
+            "rivalFinishSeconds": [
+              109.266,
+              110.51,
+              114.466,
+              110.414,
+              106.384,
+              113.055
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              108.891,
+              111.513,
+              106.588,
+              115.434,
+              107.395,
+              113.116
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              103.564,
+              109.621,
+              108.147,
+              111.153,
+              106.393,
+              105.533
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.483,
+              112.039,
+              109.792,
+              118.149,
+              106.452,
+              113.646
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              106.663,
+              106.319,
+              107.046,
+              111.431,
+              104.848,
+              108.402
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.816,
+              114.292,
+              109.985,
+              111.689,
+              107.919,
+              115.198
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.263,
+              108.108,
+              110.928,
+              106.416,
+              104.443,
+              108.955
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.326,
+              114.06,
+              109.355,
+              116.129,
+              105.386,
+              112.482
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.782,
+              106.56,
+              110.296,
+              109.718,
+              103.836,
+              107.052
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.648,
+              112.74,
+              110.299,
+              114.86,
+              105.155,
+              111.435
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.859,
+              107.388,
+              109.102,
+              110.628,
+              103.76,
+              107.643
+            ],
+            "rivalShortcutUsers": [
+              2,
+              3,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.494,
+              111.773,
+              109.525,
+              113.381,
+              105.433,
+              114.889
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              106.632,
+              108.68,
+              110.714,
+              109.56,
+              105.026,
+              106.802
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          103.564,
+          119.07
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 64.119,
+            "maxLateralMeters": 3.593
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 58.336,
+            "maxLateralMeters": 3.614
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 55.893,
+            "maxLateralMeters": 3.604
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.664,
+            "maxLateralMeters": 3.607
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 62.718,
+            "maxLateralMeters": 3.606
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 57.548,
+            "maxLateralMeters": 3.617
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 55.442,
+            "maxLateralMeters": 3.609
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.301,
+            "maxLateralMeters": 3.604
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 59.599,
+            "maxLateralMeters": 3.614
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 55.959,
+            "maxLateralMeters": 3.608
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.308,
+            "maxLateralMeters": 3.611
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 53.461,
+            "maxLateralMeters": 3.619
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 59.057,
+            "maxLateralMeters": 3.612
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 55.684,
+            "maxLateralMeters": 3.613
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.12,
+            "maxLateralMeters": 3.606
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 53.323,
+            "maxLateralMeters": 3.635
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 65
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 59
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 60
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 54
+          }
+        ]
+      },
+      "shortcuts": [
+        {
+          "speedMetersPerSecond": 25,
+          "centerline": {
+            "seconds": 9.8,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 9.117,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.683
+        },
+        {
+          "speedMetersPerSecond": 35,
+          "centerline": {
+            "seconds": 7.017,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 6.55,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.467
+        },
+        {
+          "speedMetersPerSecond": 43,
+          "centerline": {
+            "seconds": 5.733,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 5.367,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.366
+        }
+      ]
+    },
+    {
+      "course": "canyon-reverse",
+      "lengthMeters": 2961.596,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.94,
+              113.959,
+              110.072,
+              117.312,
+              107.424,
+              111.519
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 112.561,
+            "rivalFinishSeconds": [
+              104.907,
+              109.029,
+              110.625,
+              113.99,
+              108.247,
+              107.166
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.594,
+              114.29,
+              108.77,
+              117.675,
+              111.677,
+              112.149
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.433,
+              109.2,
+              107.905,
+              112.525,
+              106.211,
+              106.759
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.816,
+              114.506,
+              111.485,
+              115.828,
+              108.772,
+              116.156
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 111.894,
+            "rivalFinishSeconds": [
+              109.532,
+              109.254,
+              114.185,
+              107.391,
+              105.448,
+              109.993
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              102.804,
+              110.601,
+              107.679,
+              116.833,
+              105.375,
+              112.481
+            ],
+            "rivalShortcutUsers": [
+              2
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              102.474,
+              106.959,
+              109.171,
+              110.951,
+              104.866,
+              106.564
+            ],
+            "rivalShortcutUsers": [
+              2,
+              3
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              102.589,
+              116.839,
+              109.057,
+              114.924,
+              104.8,
+              110.852
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.992,
+              107.255,
+              106.689,
+              110.557,
+              104.314,
+              110.035
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.797,
+              112.689,
+              114.113,
+              109.969,
+              107.16,
+              113.503
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              110.698,
+              109.419,
+              110.936,
+              103.064,
+              106.198,
+              105.618
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.555,
+              111.185,
+              107.384,
+              114.227,
+              103.779,
+              108.908
+            ],
+            "rivalShortcutUsers": [
+              2
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.417,
+              108.681,
+              106.088,
+              110.036,
+              103.643,
+              106.855
+            ],
+            "rivalShortcutUsers": [
+              2,
+              3,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              102.2,
+              110.541,
+              106.995,
+              114.821,
+              104.188,
+              112.333
+            ],
+            "rivalShortcutUsers": [
+              2
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.086,
+              107.26,
+              105.808,
+              109.541,
+              103.354,
+              105.017
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              120.54,
+              114.133,
+              130.173,
+              111.571,
+              103.887,
+              110.032
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 110.845,
+            "rivalFinishSeconds": [
+              106.451,
+              107.895,
+              112.61,
+              107.95,
+              102.145,
+              104.318
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          101.086,
+          130.173
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 64.197,
+            "maxLateralMeters": 3.324
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 58.44,
+            "maxLateralMeters": 3.372
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 55.951,
+            "maxLateralMeters": 3.396
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.614,
+            "maxLateralMeters": 3.415
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 62.868,
+            "maxLateralMeters": 3.326
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 57.619,
+            "maxLateralMeters": 3.399
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 55.429,
+            "maxLateralMeters": 3.414
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.219,
+            "maxLateralMeters": 3.421
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 59.743,
+            "maxLateralMeters": 3.36
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 55.95,
+            "maxLateralMeters": 3.401
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.172,
+            "maxLateralMeters": 3.413
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 53.161,
+            "maxLateralMeters": 3.44
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 59.18,
+            "maxLateralMeters": 3.366
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 55.657,
+            "maxLateralMeters": 3.404
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 53.948,
+            "maxLateralMeters": 3.416
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 53.022,
+            "maxLateralMeters": 3.418
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 65
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 59
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 60
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 54
+          }
+        ]
+      },
+      "shortcuts": [
+        {
+          "speedMetersPerSecond": 25,
+          "centerline": {
+            "seconds": 9.8,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 9.067,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.733
+        },
+        {
+          "speedMetersPerSecond": 35,
+          "centerline": {
+            "seconds": 7.017,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 6.517,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.5
+        },
+        {
+          "speedMetersPerSecond": 43,
+          "centerline": {
+            "seconds": 5.717,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 5.333,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.384
+        }
+      ]
+    },
+    {
+      "course": "forest",
+      "lengthMeters": 2779.392,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.002,
+              119.395,
+              111.416,
+              117.577,
+              109.176,
+              113.461
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 108.519,
+            "rivalFinishSeconds": [
+              108.77,
+              108.472,
+              109.805,
+              112.732,
+              110.997,
+              108.842
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.107,
+              115.281,
+              110.871,
+              118.189,
+              109.257,
+              116.787
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              106.779,
+              110.601,
+              110.566,
+              112.355,
+              108.782,
+              110.187
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              108.89,
+              116.076,
+              112.192,
+              115.14,
+              110.854,
+              113.682
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              110.586,
+              109.899,
+              113.294,
+              110.384,
+              107.963,
+              111.44
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.767,
+              117.692,
+              109.879,
+              121.82,
+              107.594,
+              112.418
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 110.48,
+            "rivalFinishSeconds": [
+              107.671,
+              107.89,
+              111.795,
+              112.114,
+              107.554,
+              107.843
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.789,
+              113.328,
+              109.394,
+              118.402,
+              110.283,
+              115.051
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 111.106,
+            "rivalFinishSeconds": [
+              107.504,
+              110.07,
+              109.728,
+              112.178,
+              105.233,
+              110.159
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.223,
+              116.93,
+              110.769,
+              113.758,
+              108.818,
+              112.63
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 110.458,
+            "rivalFinishSeconds": [
+              108.639,
+              111.646,
+              111.852,
+              105.791,
+              107.553,
+              107.823
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.905,
+              114.374,
+              108.548,
+              126.555,
+              110.135,
+              112.013
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 111.175,
+            "rivalFinishSeconds": [
+              109.654,
+              106.875,
+              109.364,
+              112.561,
+              107.699,
+              107.453
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.915,
+              114.037,
+              108.012,
+              117.088,
+              109.358,
+              115.608
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              111.26,
+              108.618,
+              107.812,
+              111.016,
+              104.894,
+              108.71
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              106.641,
+              113.986,
+              110.805,
+              114.984,
+              108.354,
+              112.154
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 111.165,
+            "rivalFinishSeconds": [
+              112.351,
+              109.383,
+              115.029,
+              105.599,
+              107.603,
+              112.875
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          104.894,
+          126.555
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 61.018,
+            "maxLateralMeters": 3.649
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 57.012,
+            "maxLateralMeters": 3.99
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 55.728,
+            "maxLateralMeters": 4.067
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 55.476,
+            "maxLateralMeters": 4.062
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 59.962,
+            "maxLateralMeters": 3.9
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 56.452,
+            "maxLateralMeters": 4.245
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 55.514,
+            "maxLateralMeters": 4.296
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 55.325,
+            "maxLateralMeters": 4.308
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 57.69,
+            "maxLateralMeters": 3.991
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 55.502,
+            "maxLateralMeters": 4.163
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 55.004,
+            "maxLateralMeters": 4.169
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 54.917,
+            "maxLateralMeters": 4.188
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 57.319,
+            "maxLateralMeters": 4.678
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 55.366,
+            "maxLateralMeters": 4.904
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.928,
+            "maxLateralMeters": 4.891
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 54.859,
+            "maxLateralMeters": 4.889
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 62
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 55
+          }
+        ]
+      },
+      "shortcuts": [
+        {
+          "speedMetersPerSecond": 25,
+          "centerline": {
+            "seconds": 14.05,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 13.283,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.767
+        },
+        {
+          "speedMetersPerSecond": 35,
+          "centerline": {
+            "seconds": 10.05,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 9.517,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.533
+        },
+        {
+          "speedMetersPerSecond": 43,
+          "centerline": {
+            "seconds": 8.2,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 7.75,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.45
+        }
+      ]
+    },
+    {
+      "course": "forest-reverse",
+      "lengthMeters": 2779.392,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.53,
+              116.924,
+              111.358,
+              120.508,
+              109.31,
+              113.802
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 109.59,
+            "rivalFinishSeconds": [
+              107.993,
+              109.664,
+              112.046,
+              114.457,
+              109.364,
+              108.879
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.38,
+              114.877,
+              112.128,
+              118.514,
+              109.611,
+              115.695
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 110.029,
+            "rivalFinishSeconds": [
+              108.035,
+              109.016,
+              112.198,
+              112.927,
+              109.202,
+              109.134
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.259,
+              115.736,
+              111.84,
+              116.569,
+              110.56,
+              115.441
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 109.584,
+            "rivalFinishSeconds": [
+              110.603,
+              110.985,
+              113.1,
+              107.772,
+              109.108,
+              109.079
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              106.284,
+              119.712,
+              109.512,
+              117.038,
+              111.039,
+              112.657
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 110.047,
+            "rivalFinishSeconds": [
+              108.508,
+              108.85,
+              109.503,
+              112.338,
+              106.68,
+              109.141
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              106.344,
+              113.886,
+              110.943,
+              117.771,
+              108.478,
+              115.355
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 110.449,
+            "rivalFinishSeconds": [
+              107.879,
+              108.312,
+              113.177,
+              114.504,
+              106.207,
+              111.245
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.593,
+              114.773,
+              111.79,
+              114.053,
+              109.387,
+              114.794
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 112.06,
+            "rivalFinishSeconds": [
+              109.306,
+              110.518,
+              112.227,
+              109.969,
+              107.138,
+              109.942
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.691,
+              114.739,
+              109.738,
+              118.794,
+              107.516,
+              111.915
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              110.111,
+              108.092,
+              109.26,
+              111.885,
+              106.523,
+              110.268
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.606,
+              115.349,
+              110.15,
+              118.005,
+              107.474,
+              112.539
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 110.234,
+            "rivalFinishSeconds": [
+              106.549,
+              108.211,
+              112.011,
+              111.44,
+              108.834,
+              108.989
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              106.643,
+              117.553,
+              113.456,
+              111.372,
+              108.64,
+              113.558
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 112.158,
+            "rivalFinishSeconds": [
+              107.445,
+              109.356,
+              112.793,
+              110.176,
+              109.834,
+              107.678
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          105.606,
+          120.508
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 61.024,
+            "maxLateralMeters": 3.302
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 57.02,
+            "maxLateralMeters": 3.414
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 55.774,
+            "maxLateralMeters": 3.629
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 55.38,
+            "maxLateralMeters": 3.638
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 59.976,
+            "maxLateralMeters": 3.313
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 56.545,
+            "maxLateralMeters": 3.436
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 55.515,
+            "maxLateralMeters": 3.646
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 55.185,
+            "maxLateralMeters": 3.646
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 57.689,
+            "maxLateralMeters": 3.369
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 55.503,
+            "maxLateralMeters": 3.58
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.866,
+            "maxLateralMeters": 3.66
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 54.647,
+            "maxLateralMeters": 3.66
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 57.318,
+            "maxLateralMeters": 3.382
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 55.333,
+            "maxLateralMeters": 3.608
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.748,
+            "maxLateralMeters": 3.701
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 54.556,
+            "maxLateralMeters": 3.701
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 62
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 56
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 55
+          }
+        ]
+      },
+      "shortcuts": [
+        {
+          "speedMetersPerSecond": 25,
+          "centerline": {
+            "seconds": 14.05,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 13.283,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.767
+        },
+        {
+          "speedMetersPerSecond": 35,
+          "centerline": {
+            "seconds": 10.05,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 9.517,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.533
+        },
+        {
+          "speedMetersPerSecond": 43,
+          "centerline": {
+            "seconds": 8.2,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 7.75,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.45
+        }
+      ]
+    },
+    {
+      "course": "desert",
+      "lengthMeters": 3505.75,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.129,
+              113.767,
+              112.09,
+              119.249,
+              109.171,
+              115.453
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.014,
+              108.9,
+              111.165,
+              115.085,
+              106.426,
+              106.173
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.771,
+              115.171,
+              110.943,
+              118.786,
+              107.717,
+              112.452
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.296,
+              109.092,
+              110.679,
+              114.337,
+              106.649,
+              112.032
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.64,
+              117.844,
+              113.439,
+              113.004,
+              106.604,
+              116.294
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 117.47,
+            "rivalFinishSeconds": [
+              108.422,
+              109.687,
+              119.078,
+              105.183,
+              112.59,
+              112.023
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.177,
+              112.374,
+              107.838,
+              115.029,
+              103.961,
+              109.882
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.253,
+              110.124,
+              106.432,
+              109.229,
+              103.62,
+              108.573
+            ],
+            "rivalShortcutUsers": [
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101,
+              114.706,
+              106.129,
+              114.113,
+              109.625,
+              114.564
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              100.693,
+              105.583,
+              107.155,
+              112.296,
+              103.307,
+              108.459
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.47,
+              117.463,
+              110.33,
+              112.019,
+              103.303,
+              112.594
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              111.138,
+              105.486,
+              108.889,
+              111.625,
+              103.401,
+              106.088
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              99.271,
+              115.414,
+              106.696,
+              113.19,
+              102.11,
+              109.532
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              98.982,
+              107.632,
+              104.771,
+              109.371,
+              101.462,
+              106.607
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              99.423,
+              108.744,
+              106.285,
+              113.827,
+              103.068,
+              111.937
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              98.707,
+              108.383,
+              107.184,
+              110.165,
+              101.519,
+              104.437
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              103.627,
+              113.184,
+              108.731,
+              109.723,
+              105.212,
+              112.284
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              102.189,
+              109.276,
+              108.074,
+              107.35,
+              103.777,
+              106.319
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          98.707,
+          119.249
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 73.421,
+            "maxLateralMeters": 3
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 63.31,
+            "maxLateralMeters": 3.006
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 57.469,
+            "maxLateralMeters": 3.179
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.726,
+            "maxLateralMeters": 3.338
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 71.314,
+            "maxLateralMeters": 3
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 61.752,
+            "maxLateralMeters": 3.042
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 56.481,
+            "maxLateralMeters": 3.221
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.145,
+            "maxLateralMeters": 3.385
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 66.091,
+            "maxLateralMeters": 3
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 58.211,
+            "maxLateralMeters": 3.144
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.415,
+            "maxLateralMeters": 3.325
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 52.769,
+            "maxLateralMeters": 3.512
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 65.114,
+            "maxLateralMeters": 3
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 57.597,
+            "maxLateralMeters": 3.167
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.069,
+            "maxLateralMeters": 3.35
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 52.538,
+            "maxLateralMeters": 3.542
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 74
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 64
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 67
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 59
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 53
+          }
+        ]
+      },
+      "shortcuts": [
+        {
+          "speedMetersPerSecond": 25,
+          "centerline": {
+            "seconds": 14.233,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 13.667,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.566
+        },
+        {
+          "speedMetersPerSecond": 35,
+          "centerline": {
+            "seconds": 10.2,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 9.783,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.417
+        },
+        {
+          "speedMetersPerSecond": 43,
+          "centerline": {
+            "seconds": 8.3,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 7.983,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.317
+        }
+      ]
+    },
+    {
+      "course": "desert-reverse",
+      "lengthMeters": 3505.75,
+      "twoLap": {
+        "races": [
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.125,
+              114.717,
+              110.634,
+              118.223,
+              107.893,
+              111.554
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": 112.913,
+            "rivalFinishSeconds": [
+              105.367,
+              111.659,
+              113.274,
+              112.776,
+              108.975,
+              107.699
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.007,
+              114.886,
+              110.863,
+              118.71,
+              108.118,
+              112.622
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              104.5,
+              109.63,
+              111.034,
+              115.855,
+              109.376,
+              108.891
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.876,
+              116.757,
+              113.575,
+              113.106,
+              107.136,
+              116.012
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "rookie",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              110.908,
+              109.767,
+              114.364,
+              106.698,
+              105.096,
+              111.387
+            ],
+            "rivalShortcutUsers": [],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              100.815,
+              112.224,
+              108.262,
+              115.017,
+              104.478,
+              109.392
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              105.721,
+              110.863,
+              109.507,
+              111.327,
+              102.592,
+              104.758
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              101.01,
+              112.056,
+              108.316,
+              114.493,
+              104.648,
+              109.546
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              100.705,
+              106.921,
+              105.16,
+              110.389,
+              111.794,
+              109.172
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              109.969,
+              115.13,
+              108.573,
+              111.9,
+              104.275,
+              112.913
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "pro",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              106.903,
+              105.029,
+              110.945,
+              108.2,
+              101.761,
+              108.621
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              99.069,
+              108.625,
+              103.843,
+              114.802,
+              101.082,
+              107.843
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 1,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              107.723,
+              101.343,
+              107.332,
+              109.948,
+              102.958,
+              102.464
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              99.18,
+              110.003,
+              105.92,
+              112.013,
+              104.124,
+              110.663
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 17,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              100.916,
+              100.551,
+              103.954,
+              108.983,
+              101.97,
+              105.645
+            ],
+            "rivalShortcutUsers": [
+              2,
+              5
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": false,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              114.07,
+              111.869,
+              122.552,
+              106.33,
+              100.733,
+              109.293
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          },
+          {
+            "difficulty": "expert",
+            "seed": 42,
+            "drivingPlayer": true,
+            "playerFinishSeconds": null,
+            "rivalFinishSeconds": [
+              103.648,
+              107.466,
+              107.81,
+              106.156,
+              107.521,
+              100.543
+            ],
+            "rivalShortcutUsers": [
+              1,
+              4,
+              6
+            ],
+            "didNotFinish": []
+          }
+        ],
+        "rivalFinishes": 108,
+        "finishRangeSeconds": [
+          99.069,
+          122.552
+        ]
+      },
+      "timeAttack": {
+        "measurements": [
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 73.326,
+            "maxLateralMeters": 3.159
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 63.246,
+            "maxLateralMeters": 3.193
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 57.467,
+            "maxLateralMeters": 3.214
+          },
+          {
+            "car": "bmw-m3",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.755,
+            "maxLateralMeters": 3.214
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.55,
+            "seconds": 71.224,
+            "maxLateralMeters": 3.171
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.65,
+            "seconds": 61.683,
+            "maxLateralMeters": 3.207
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.75,
+            "seconds": 56.503,
+            "maxLateralMeters": 3.227
+          },
+          {
+            "car": "vanta",
+            "carClass": "A",
+            "pace": 0.85,
+            "seconds": 54.174,
+            "maxLateralMeters": 3.227
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 66.021,
+            "maxLateralMeters": 3.19
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 58.143,
+            "maxLateralMeters": 3.216
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.362,
+            "maxLateralMeters": 3.226
+          },
+          {
+            "car": "orion-r",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 52.799,
+            "maxLateralMeters": 3.233
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.55,
+            "seconds": 65.057,
+            "maxLateralMeters": 3.162
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.65,
+            "seconds": 57.529,
+            "maxLateralMeters": 3.187
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.75,
+            "seconds": 54.014,
+            "maxLateralMeters": 3.206
+          },
+          {
+            "car": "spectre",
+            "carClass": "S",
+            "pace": 0.85,
+            "seconds": 52.546,
+            "maxLateralMeters": 3.263
+          }
+        ],
+        "classTargets": [
+          {
+            "carClass": "A",
+            "pace": 0.55,
+            "targetSeconds": 74
+          },
+          {
+            "carClass": "A",
+            "pace": 0.65,
+            "targetSeconds": 64
+          },
+          {
+            "carClass": "A",
+            "pace": 0.75,
+            "targetSeconds": 58
+          },
+          {
+            "carClass": "A",
+            "pace": 0.85,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.55,
+            "targetSeconds": 67
+          },
+          {
+            "carClass": "S",
+            "pace": 0.65,
+            "targetSeconds": 59
+          },
+          {
+            "carClass": "S",
+            "pace": 0.75,
+            "targetSeconds": 55
+          },
+          {
+            "carClass": "S",
+            "pace": 0.85,
+            "targetSeconds": 53
+          }
+        ]
+      },
+      "shortcuts": [
+        {
+          "speedMetersPerSecond": 25,
+          "centerline": {
+            "seconds": 14.233,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 13.667,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.566
+        },
+        {
+          "speedMetersPerSecond": 35,
+          "centerline": {
+            "seconds": 10.2,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 9.783,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.417
+        },
+        {
+          "speedMetersPerSecond": 43,
+          "centerline": {
+            "seconds": 8.3,
+            "complete": true,
+            "engaged": false,
+            "impacts": 0
+          },
+          "shortcut": {
+            "seconds": 7.983,
+            "complete": true,
+            "engaged": true,
+            "impacts": 0
+          },
+          "savedSeconds": 0.317
+        }
+      ]
+    }
+  ]
+}

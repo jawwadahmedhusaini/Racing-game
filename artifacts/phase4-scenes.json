@@ -1,0 +1,84 @@
+{
+  "runs": [
+    {
+      "track": "alpine",
+      "samples": 5486,
+      "kinds": {
+        "braking-board": 8,
+        "event-banner": 8,
+        "snow-shed-post": 10,
+        "alpine-quarry": 1,
+        "alpine-overlook": 1,
+        "alpine-trailhead": 1,
+        "alpine-retaining-wall": 31,
+        "alpine-ridge": 18,
+        "roadside-rock": 169
+      },
+      "placements": 247,
+      "minTerrainClearance": 0.8884174693613218,
+      "minSceneryClearance": 2.3504886384712713,
+      "minUnderpassClearance": null,
+      "violations": []
+    },
+    {
+      "track": "canyon",
+      "samples": 5078,
+      "kinds": {
+        "braking-board": 8,
+        "event-banner": 8,
+        "sandstone-arch-foot": 2,
+        "red-mesa-settlement": 2,
+        "sandstone-mesa": 18,
+        "sandstone-hoodoo": 10,
+        "roadside-rock": 189
+      },
+      "placements": 237,
+      "minTerrainClearance": 0.15722461682656075,
+      "minSceneryClearance": 2.3500783224232245,
+      "minUnderpassClearance": null,
+      "violations": []
+    },
+    {
+      "track": "forest",
+      "samples": 4845,
+      "kinds": {
+        "braking-board": 10,
+        "event-banner": 8,
+        "covered-bridge-post": 10,
+        "blackpine-timber-yard": 1,
+        "blackpine-overlook": 1,
+        "blackpine-sawmill": 1,
+        "blackpine-spruce": 1719,
+        "blackpine-grove": 319,
+        "roadside-rock": 86
+      },
+      "placements": 2155,
+      "minTerrainClearance": 0.8924857002345874,
+      "minSceneryClearance": 2.2351131564657463,
+      "minUnderpassClearance": null,
+      "violations": []
+    },
+    {
+      "track": "desert",
+      "samples": 6059,
+      "kinds": {
+        "event-banner": 8,
+        "saltline-observatory": 1,
+        "saltline-solar-field": 6,
+        "saltline-antenna": 5,
+        "roadside-rock": 73
+      },
+      "placements": 93,
+      "minTerrainClearance": 0.8995745343844455,
+      "minSceneryClearance": 2.8026769569020615,
+      "minUnderpassClearance": null,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "serverDiagnostics": [
+    "WebSocket connection to 'ws://127.0.0.1:5389/?token=xzb9QYzOp3DJ' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:5389/ <--[HTTP]--> 127.0.0.1:5389/ (server)\n  (browser) 127.0.0.1:5389/ <--[WebSocket (failing)]--> 127.0.0.1:5389/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.html#server-hmr .",
+    "Failed to send error to Vite server: TypeError: Cannot read properties of undefined (reading 'send')\n    at Object.send (http://127.0.0.1:5389/@vite/client:262:7)\n    at Object.send (http://127.0.0.1:5389/@vite/client:994:16)\n    at Object.send (http://127.0.0.1:5389/@vite/client:121:21)\n    at Object.send (http://127.0.0.1:5389/@vite/client:201:30)\n    at sendError (http://127.0.0.1:5389/@vite/client:329:19)\n    at sendLog (http://127.0.0.1:5389/@vite/client:357:11)"
+  ]
+}

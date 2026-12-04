@@ -1,0 +1,1880 @@
+{
+  "matchedBefore": {
+    "protocol": "The Phase 3 published player poses, with the six opponents 5–30 m ahead in alternating lanes. The same active poses and automated harness are applied on both builds. Chromium SwiftShader with adaptive resolution off.",
+    "phases": [
+      {
+        "quality": "high",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "results": [
+          {
+            "pose": {
+              "distance": 394.31866338760676,
+              "heading": 0.046076692252650306,
+              "lateral": -3.24,
+              "speed": 55.50555555555555
+            },
+            "rivals": [
+              {
+                "distance": 399.31866338760676,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 404.31866338760676,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 409.31866338760676,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 414.31866338760676,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 419.31866338760676,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 424.31866338760676,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              }
+            ],
+            "camera": [
+              183.15006473714638,
+              9.606514025618925,
+              136.42924661091922
+            ],
+            "fov": 61.660666666666664,
+            "drawCalls": 996,
+            "triangles": 749155,
+            "passes": {
+              "shadow": {
+                "instanced props": 42,
+                "harbor-district": 32,
+                "imported-architecture": 1,
+                "static meshes": 10,
+                "body-shell": 2,
+                "vehicle-part": 65,
+                "reverse-lamp": 2
+              },
+              "color": {
+                "static meshes": 71,
+                "terrain": 1,
+                "instanced props": 105,
+                "harbor-district": 90,
+                "harbor-race-markings": 21,
+                "imported-architecture": 20,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 181,
+                "reverse-lamp": 9,
+                "vehicle-body": 37,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1,
+                "track-particles": 1,
+                "post": 14
+              },
+              "ao": {
+                "terrain": 1,
+                "static meshes": 10,
+                "instanced props": 21,
+                "harbor-district": 11,
+                "body-shell": 7,
+                "vehicle-part": 177,
+                "reverse-lamp": 9,
+                "vehicle-body": 37,
+                "post": 4
+              }
+            }
+          },
+          {
+            "pose": {
+              "distance": 305.52407453030224,
+              "heading": -0.4808382089244378,
+              "lateral": 6.74,
+              "speed": 3.327777777777778
+            },
+            "rivals": [
+              {
+                "distance": 310.52407453030224,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 315.52407453030224,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 320.52407453030224,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 325.52407453030224,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 330.52407453030224,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 335.52407453030224,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              }
+            ],
+            "camera": [
+              176.9531806225316,
+              9.611092808038816,
+              48.93648592039829
+            ],
+            "fov": 55.39933333333333,
+            "drawCalls": 1280,
+            "triangles": 830048,
+            "passes": {
+              "shadow": {
+                "instanced props": 46,
+                "harbor-district": 45,
+                "imported-architecture": 8,
+                "static meshes": 10,
+                "body-shell": 2,
+                "vehicle-part": 65,
+                "reverse-lamp": 2
+              },
+              "color": {
+                "static meshes": 150,
+                "terrain": 1,
+                "instanced props": 225,
+                "harbor-district": 150,
+                "harbor-underpass-roof": 2,
+                "harbor-race-markings": 21,
+                "imported-architecture": 33,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 174,
+                "reverse-lamp": 9,
+                "vehicle-body": 33,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1,
+                "track-particles": 1,
+                "post": 14
+              },
+              "ao": {
+                "terrain": 1,
+                "static meshes": 14,
+                "instanced props": 25,
+                "harbor-district": 11,
+                "body-shell": 7,
+                "vehicle-part": 170,
+                "reverse-lamp": 9,
+                "vehicle-body": 33,
+                "post": 4
+              }
+            }
+          },
+          {
+            "pose": {
+              "distance": 314.9,
+              "heading": -0.067,
+              "lateral": 7.59,
+              "speed": 6.683333333333333
+            },
+            "rivals": [
+              {
+                "distance": 319.9,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 324.9,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 329.9,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 334.9,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 339.9,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 344.9,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              }
+            ],
+            "camera": [
+              173.1770765058708,
+              9.608100202601792,
+              57.45963381318434
+            ],
+            "fov": 55.802,
+            "drawCalls": 1130,
+            "triangles": 796289,
+            "passes": {
+              "shadow": {
+                "instanced props": 42,
+                "harbor-district": 43,
+                "imported-architecture": 8,
+                "static meshes": 10,
+                "body-shell": 2,
+                "vehicle-part": 65,
+                "reverse-lamp": 2
+              },
+              "color": {
+                "static meshes": 99,
+                "terrain": 1,
+                "instanced props": 143,
+                "harbor-district": 123,
+                "harbor-underpass-roof": 1,
+                "harbor-race-markings": 21,
+                "imported-architecture": 24,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 181,
+                "reverse-lamp": 9,
+                "vehicle-body": 37,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1,
+                "track-particles": 1,
+                "post": 14
+              },
+              "ao": {
+                "terrain": 1,
+                "static meshes": 14,
+                "instanced props": 24,
+                "harbor-district": 16,
+                "body-shell": 7,
+                "vehicle-part": 177,
+                "reverse-lamp": 9,
+                "vehicle-body": 37,
+                "post": 4
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "quality": "low",
+        "viewport": {
+          "width": 851,
+          "height": 393
+        },
+        "results": [
+          {
+            "pose": {
+              "distance": 394.31866338760676,
+              "heading": 0.046076692252650306,
+              "lateral": -3.24,
+              "speed": 55.50555555555555
+            },
+            "rivals": [
+              {
+                "distance": 399.31866338760676,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 404.31866338760676,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 409.31866338760676,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 414.31866338760676,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 419.31866338760676,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 424.31866338760676,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              }
+            ],
+            "camera": [
+              183.15006473714638,
+              9.606514025618925,
+              136.42924661091922
+            ],
+            "fov": 61.660666666666664,
+            "drawCalls": 602,
+            "triangles": 331460,
+            "passes": {
+              "color": {
+                "static meshes": 86,
+                "terrain": 1,
+                "instanced props": 120,
+                "harbor-district": 112,
+                "harbor-underpass-roof": 1,
+                "harbor-race-markings": 21,
+                "imported-architecture": 24,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 176,
+                "reverse-lamp": 9,
+                "vehicle-body": 37,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1
+              }
+            }
+          },
+          {
+            "pose": {
+              "distance": 305.52407453030224,
+              "heading": -0.4808382089244378,
+              "lateral": 6.74,
+              "speed": 3.327777777777778
+            },
+            "rivals": [
+              {
+                "distance": 310.52407453030224,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 315.52407453030224,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 320.52407453030224,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 325.52407453030224,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 330.52407453030224,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 335.52407453030224,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              }
+            ],
+            "camera": [
+              176.9531806225316,
+              9.611092808038816,
+              48.93648592039829
+            ],
+            "fov": 55.39933333333333,
+            "drawCalls": 862,
+            "triangles": 409452,
+            "passes": {
+              "color": {
+                "static meshes": 154,
+                "terrain": 1,
+                "instanced props": 244,
+                "harbor-district": 165,
+                "harbor-underpass-roof": 2,
+                "harbor-race-markings": 21,
+                "imported-architecture": 37,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 176,
+                "reverse-lamp": 9,
+                "vehicle-body": 37,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1,
+                "track-particles": 1
+              }
+            }
+          },
+          {
+            "pose": {
+              "distance": 314.9,
+              "heading": -0.067,
+              "lateral": 7.59,
+              "speed": 6.683333333333333
+            },
+            "rivals": [
+              {
+                "distance": 319.9,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 324.9,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 329.9,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 334.9,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 339.9,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 344.9,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              }
+            ],
+            "camera": [
+              173.1770765058708,
+              9.608100202601792,
+              57.45963381318434
+            ],
+            "fov": 55.802,
+            "drawCalls": 704,
+            "triangles": 345738,
+            "passes": {
+              "color": {
+                "static meshes": 118,
+                "terrain": 1,
+                "instanced props": 168,
+                "harbor-district": 132,
+                "harbor-underpass-roof": 2,
+                "harbor-race-markings": 21,
+                "imported-architecture": 24,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 176,
+                "reverse-lamp": 9,
+                "vehicle-body": 37,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1,
+                "track-particles": 1
+              }
+            }
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "matchedAfter": {
+    "protocol": "The Phase 3 published player poses, with the six opponents 5–30 m ahead in alternating lanes. The same active poses and automated harness are applied on both builds. Chromium SwiftShader with adaptive resolution off.",
+    "phases": [
+      {
+        "quality": "high",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "results": [
+          {
+            "pose": {
+              "distance": 394.31866338760676,
+              "heading": 0.046076692252650306,
+              "lateral": -3.24,
+              "speed": 55.50555555555555
+            },
+            "rivals": [
+              {
+                "distance": 399.31866338760676,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 404.31866338760676,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 409.31866338760676,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 414.31866338760676,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 419.31866338760676,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 424.31866338760676,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              }
+            ],
+            "camera": [
+              183.15006473714638,
+              9.606514025618925,
+              136.42924661091922
+            ],
+            "fov": 61.660666666666664,
+            "drawCalls": 594,
+            "triangles": 712368,
+            "passes": {
+              "shadow": {
+                "instanced props": 23,
+                "harbor-district": 7,
+                "static meshes": 7,
+                "body-shell": 1,
+                "vehicle-part": 33,
+                "reverse-lamp": 1
+              },
+              "color": {
+                "static meshes": 57,
+                "terrain": 1,
+                "instanced props": 68,
+                "harbor-district": 31,
+                "harbor-race-markings": 10,
+                "imported-architecture": 12,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 109,
+                "reverse-lamp": 9,
+                "vehicle-body": 3,
+                "rival-trim": 16,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1,
+                "track-particles": 1,
+                "post": 14
+              },
+              "ao": {
+                "terrain": 1,
+                "static meshes": 11,
+                "instanced props": 33,
+                "harbor-district": 7,
+                "body-shell": 7,
+                "vehicle-part": 80,
+                "reverse-lamp": 9,
+                "vehicle-body": 3,
+                "rival-trim": 21,
+                "post": 4
+              }
+            }
+          },
+          {
+            "pose": {
+              "distance": 305.52407453030224,
+              "heading": -0.4808382089244378,
+              "lateral": 6.74,
+              "speed": 3.327777777777778
+            },
+            "rivals": [
+              {
+                "distance": 310.52407453030224,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 315.52407453030224,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 320.52407453030224,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 325.52407453030224,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 330.52407453030224,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 335.52407453030224,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              }
+            ],
+            "camera": [
+              176.9531806225316,
+              9.611092808038816,
+              48.93648592039829
+            ],
+            "fov": 55.39933333333333,
+            "drawCalls": 660,
+            "triangles": 780454,
+            "passes": {
+              "shadow": {
+                "instanced props": 17,
+                "harbor-district": 9,
+                "imported-architecture": 4,
+                "static meshes": 6,
+                "body-shell": 1,
+                "vehicle-part": 33,
+                "reverse-lamp": 1
+              },
+              "color": {
+                "static meshes": 87,
+                "terrain": 1,
+                "instanced props": 107,
+                "harbor-district": 43,
+                "harbor-underpass-roof": 2,
+                "harbor-race-markings": 12,
+                "imported-architecture": 20,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 104,
+                "reverse-lamp": 9,
+                "vehicle-body": 3,
+                "rival-trim": 16,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1,
+                "track-particles": 1,
+                "post": 14
+              },
+              "ao": {
+                "terrain": 1,
+                "static meshes": 6,
+                "instanced props": 19,
+                "harbor-district": 6,
+                "body-shell": 7,
+                "vehicle-part": 79,
+                "reverse-lamp": 9,
+                "vehicle-body": 3,
+                "rival-trim": 21,
+                "post": 4
+              }
+            }
+          },
+          {
+            "pose": {
+              "distance": 314.9,
+              "heading": -0.067,
+              "lateral": 7.59,
+              "speed": 6.683333333333333
+            },
+            "rivals": [
+              {
+                "distance": 319.9,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 324.9,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 329.9,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 334.9,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 339.9,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 344.9,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              }
+            ],
+            "camera": [
+              173.1770765058708,
+              9.608100202601792,
+              57.45963381318434
+            ],
+            "fov": 55.802,
+            "drawCalls": 601,
+            "triangles": 738252,
+            "passes": {
+              "shadow": {
+                "instanced props": 16,
+                "harbor-district": 8,
+                "imported-architecture": 4,
+                "static meshes": 6,
+                "body-shell": 1,
+                "vehicle-part": 33,
+                "reverse-lamp": 1
+              },
+              "color": {
+                "static meshes": 68,
+                "terrain": 1,
+                "instanced props": 75,
+                "harbor-district": 34,
+                "harbor-underpass-roof": 1,
+                "harbor-race-markings": 12,
+                "imported-architecture": 16,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 109,
+                "reverse-lamp": 9,
+                "vehicle-body": 3,
+                "rival-trim": 16,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1,
+                "track-particles": 1,
+                "post": 14
+              },
+              "ao": {
+                "terrain": 1,
+                "static meshes": 7,
+                "instanced props": 19,
+                "harbor-district": 7,
+                "body-shell": 7,
+                "vehicle-part": 80,
+                "reverse-lamp": 9,
+                "vehicle-body": 3,
+                "rival-trim": 21,
+                "post": 4
+              }
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "quality": "low",
+        "viewport": {
+          "width": 851,
+          "height": 393
+        },
+        "results": [
+          {
+            "pose": {
+              "distance": 394.31866338760676,
+              "heading": 0.046076692252650306,
+              "lateral": -3.24,
+              "speed": 55.50555555555555
+            },
+            "rivals": [
+              {
+                "distance": 399.31866338760676,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 404.31866338760676,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 409.31866338760676,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 414.31866338760676,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 419.31866338760676,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              },
+              {
+                "distance": 424.31866338760676,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 55.50555555555555
+              }
+            ],
+            "camera": [
+              183.15006473714638,
+              9.606514025618925,
+              136.42924661091922
+            ],
+            "fov": 61.660666666666664,
+            "drawCalls": 344,
+            "triangles": 346833,
+            "passes": {
+              "color": {
+                "static meshes": 63,
+                "terrain": 1,
+                "instanced props": 72,
+                "harbor-district": 32,
+                "harbor-underpass-roof": 1,
+                "harbor-race-markings": 12,
+                "imported-architecture": 16,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 104,
+                "reverse-lamp": 9,
+                "vehicle-body": 3,
+                "rival-trim": 16,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1
+              }
+            }
+          },
+          {
+            "pose": {
+              "distance": 305.52407453030224,
+              "heading": -0.4808382089244378,
+              "lateral": 6.74,
+              "speed": 3.327777777777778
+            },
+            "rivals": [
+              {
+                "distance": 310.52407453030224,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 315.52407453030224,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 320.52407453030224,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 325.52407453030224,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 330.52407453030224,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              },
+              {
+                "distance": 335.52407453030224,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 3.327777777777778
+              }
+            ],
+            "camera": [
+              176.9531806225316,
+              9.611092808038816,
+              48.93648592039829
+            ],
+            "fov": 55.39933333333333,
+            "drawCalls": 447,
+            "triangles": 399473,
+            "passes": {
+              "color": {
+                "static meshes": 91,
+                "terrain": 1,
+                "instanced props": 127,
+                "harbor-district": 46,
+                "harbor-underpass-roof": 2,
+                "harbor-race-markings": 12,
+                "imported-architecture": 20,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 104,
+                "reverse-lamp": 9,
+                "vehicle-body": 3,
+                "rival-trim": 16,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1,
+                "track-particles": 1
+              }
+            }
+          },
+          {
+            "pose": {
+              "distance": 314.9,
+              "heading": -0.067,
+              "lateral": 7.59,
+              "speed": 6.683333333333333
+            },
+            "rivals": [
+              {
+                "distance": 319.9,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 324.9,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 329.9,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 334.9,
+                "lateral": 0,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 339.9,
+                "lateral": 3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              },
+              {
+                "distance": 344.9,
+                "lateral": -3.25,
+                "heading": 0,
+                "speed": 6.683333333333333
+              }
+            ],
+            "camera": [
+              173.1770765058708,
+              9.608100202601792,
+              57.45963381318434
+            ],
+            "fov": 55.802,
+            "drawCalls": 379,
+            "triangles": 356712,
+            "passes": {
+              "color": {
+                "static meshes": 73,
+                "terrain": 1,
+                "instanced props": 90,
+                "harbor-district": 37,
+                "harbor-underpass-roof": 2,
+                "harbor-race-markings": 12,
+                "imported-architecture": 16,
+                "jump-ramp": 1,
+                "body-shell": 7,
+                "vehicle-part": 104,
+                "reverse-lamp": 9,
+                "vehicle-body": 3,
+                "rival-trim": 16,
+                "LF GT": 1,
+                "M3 GTR": 1,
+                "SOLSTICE GT": 1,
+                "STRATOS R": 1,
+                "SPECTRE S": 1,
+                "VANTA GT": 1,
+                "ORION R": 1,
+                "track-particles": 1
+              }
+            }
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "optimizedMobileReplay": {
+    "date": "2026-12-04T15:04:57.789Z",
+    "version": "3.5.0",
+    "source": {
+      "head": "98c38fb5864af3f986f7d58ca98d0921379f1d75",
+      "dirty": true
+    },
+    "buildEntrySha256": "2c58095ebc4df56db56561d4c865400818c3825acd6c1246aad37f7832a8f5f8",
+    "inputBaseline": "77c1bad3535cc18a52aca704b92761551843bd7c",
+    "handlingVersion": "3.5",
+    "build": "Production-optimized benchmark entry. Orion R, seven-car Neon Harbor Sprint, audio off.",
+    "network": "Chromium CDP: 20 Mbps down/up, 40 ms latency",
+    "runs": [
+      {
+        "profile": "mobile",
+        "preset": "low",
+        "adaptive": false,
+        "network": "Chromium CDP: 20 Mbps down/up, 40 ms latency",
+        "timestamp": "2026-12-04T15:08:13.804Z",
+        "viewport": {
+          "width": 851,
+          "height": 393,
+          "devicePixelRatio": 2.75
+        },
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+        "frames": {
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "adapterReported": true,
+          "software": true,
+          "gpuTimingsValid": true,
+          "gpuMs": {
+            "count": 8,
+            "mean": 5578.604,
+            "p50": 5411.593,
+            "p95": 8266.353,
+            "p99": 8266.353,
+            "max": 8266.353
+          },
+          "requestedFrames": 12,
+          "frames": 12,
+          "frameMs": {
+            "count": 12,
+            "mean": 5345.617,
+            "p50": 5466.4,
+            "p95": 8299.6,
+            "p99": 8299.6,
+            "max": 8299.6
+          },
+          "frameCpuMs": {
+            "count": 12,
+            "mean": 18.783,
+            "p50": 15.4,
+            "p95": 30.3,
+            "p99": 30.3,
+            "max": 30.3
+          },
+          "simCpuMs": {
+            "count": 12,
+            "mean": 1.042,
+            "p50": 0.5,
+            "p95": 3.9,
+            "p99": 3.9,
+            "max": 3.9
+          },
+          "renderSubmitCpuMs": {
+            "count": 12,
+            "mean": 14.983,
+            "p50": 13.9,
+            "p95": 23.9,
+            "p99": 23.9,
+            "max": 23.9
+          },
+          "simTicks": 72,
+          "drawCalls": {
+            "count": 12,
+            "mean": 356.25,
+            "p50": 354,
+            "p95": 371,
+            "p99": 371,
+            "max": 371
+          },
+          "triangles": {
+            "count": 12,
+            "mean": 361630.917,
+            "p50": 351818,
+            "p95": 383802,
+            "p99": 383802,
+            "max": 383802
+          },
+          "heapBytes": {
+            "count": 12,
+            "mean": 153141954.583,
+            "p50": 153073987,
+            "p95": 153550916,
+            "p99": 153550916,
+            "max": 153550916
+          },
+          "rendererInfo": {
+            "textures": 91,
+            "geometries": 681
+          },
+          "gpuEstimate": {
+            "bytes": 203721215,
+            "geometryBytes": 71306672,
+            "textureBytes": 123338799,
+            "targetBytes": 1572864,
+            "framebufferBytes": 7502880,
+            "scope": "Active scene and initialized renderer targets, estimated. Excludes inactive caches, driver overhead, and browser compositor."
+          },
+          "startRenderSize": {
+            "width": 638,
+            "height": 294,
+            "dpr": 0.75
+          },
+          "endRenderSize": {
+            "width": 638,
+            "height": 294,
+            "dpr": 0.75
+          },
+          "startDistance": 305.52407453030224,
+          "endDistance": 314.8139669703214,
+          "raceSeconds": 9.99166666666674,
+          "finished": false
+        },
+        "replay": {
+          "actual": "9e148550dfee5f1b1ef963433f0e66f5e34d7cb3ec49c6307be3fc50474322c3",
+          "expected": "9e148550dfee5f1b1ef963433f0e66f5e34d7cb3ec49c6307be3fc50474322c3",
+          "match": true
+        },
+        "drawCallBudget": {
+          "max": 450,
+          "passed": true
+        },
+        "loading": {
+          "coldTitle": {
+            "millis": 154,
+            "count": 11,
+            "transferBytes": 372179,
+            "encodedBodyBytes": 369104,
+            "decodedBodyBytes": 380069,
+            "cachedEntries": 0,
+            "resources": [
+              {
+                "file": "/index.html",
+                "ms": 354,
+                "bytes": 1731,
+                "encodedBodyBytes": 1431
+              },
+              {
+                "file": "/assets/title-CfujwqEi.js",
+                "ms": 70,
+                "bytes": 812,
+                "encodedBodyBytes": 512
+              },
+              {
+                "file": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+                "ms": 69,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/race-choice-DANosD7z.js",
+                "ms": 72,
+                "bytes": 2546,
+                "encodedBodyBytes": 2246
+              },
+              {
+                "file": "/assets/title-dCzrj3qx.css",
+                "ms": 67,
+                "bytes": 2987,
+                "encodedBodyBytes": 2687
+              },
+              {
+                "file": "/favicon.svg",
+                "ms": 118,
+                "bytes": 300,
+                "encodedBodyBytes": 225
+              },
+              {
+                "file": "/assets/coast-preview.jpg",
+                "ms": 219,
+                "bytes": 183569,
+                "encodedBodyBytes": 183269
+              },
+              {
+                "file": "/assets/harbor-cover.webp",
+                "ms": 187,
+                "bytes": 109106,
+                "encodedBodyBytes": 108806
+              },
+              {
+                "file": "/assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2",
+                "ms": 91,
+                "bytes": 23512,
+                "encodedBodyBytes": 23212
+              },
+              {
+                "file": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+                "ms": 92,
+                "bytes": 24572,
+                "encodedBodyBytes": 24272
+              },
+              {
+                "file": "/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+                "ms": 91,
+                "bytes": 22744,
+                "encodedBodyBytes": 22444
+              }
+            ],
+            "settledMillis": 405
+          },
+          "warmTitle": {
+            "millis": 6427,
+            "count": 11,
+            "transferBytes": 3300,
+            "encodedBodyBytes": 7546,
+            "decodedBodyBytes": 18511,
+            "cachedEntries": 0,
+            "resources": [
+              {
+                "file": "/index.html",
+                "ms": 6442,
+                "bytes": 300,
+                "encodedBodyBytes": 1431
+              },
+              {
+                "file": "/assets/title-CfujwqEi.js",
+                "ms": 45,
+                "bytes": 300,
+                "encodedBodyBytes": 512
+              },
+              {
+                "file": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+                "ms": 45,
+                "bytes": 300,
+                "encodedBodyBytes": 670
+              },
+              {
+                "file": "/assets/race-choice-DANosD7z.js",
+                "ms": 67,
+                "bytes": 300,
+                "encodedBodyBytes": 2246
+              },
+              {
+                "file": "/assets/title-dCzrj3qx.css",
+                "ms": 63,
+                "bytes": 300,
+                "encodedBodyBytes": 2687
+              },
+              {
+                "file": "/assets/harbor-cover.webp",
+                "ms": 63,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/coast-preview.jpg",
+                "ms": 65,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/favicon.svg",
+                "ms": 88,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2",
+                "ms": 51,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+                "ms": 51,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+                "ms": 54,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              }
+            ],
+            "settledMillis": 6477
+          },
+          "coldGarage": {
+            "millis": 21906,
+            "count": 16,
+            "transferBytes": 3446408,
+            "encodedBodyBytes": 3441608,
+            "decodedBodyBytes": 4548536,
+            "cachedEntries": 0,
+            "resources": [
+              {
+                "file": "/drive.html",
+                "ms": 954,
+                "bytes": 840,
+                "encodedBodyBytes": 540
+              },
+              {
+                "file": "/assets/drive-CSYUVJWn.js",
+                "ms": 144,
+                "bytes": 117162,
+                "encodedBodyBytes": 116862
+              },
+              {
+                "file": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+                "ms": 46,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/race-choice-DANosD7z.js",
+                "ms": 46,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/metrics-DeL_FxxS.js",
+                "ms": 47,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/drive-DqOuraAB.css",
+                "ms": 62,
+                "bytes": 13586,
+                "encodedBodyBytes": 13286
+              },
+              {
+                "file": "/assets/three-BUDLHPhD.js",
+                "ms": 183,
+                "bytes": 184092,
+                "encodedBodyBytes": 183792
+              },
+              {
+                "file": "/assets/orion-r.glb",
+                "ms": 1029,
+                "bytes": 1945060,
+                "encodedBodyBytes": 1944760
+              },
+              {
+                "file": "/assets/rajdhani-latin-700-normal-BPDUZo87.woff2",
+                "ms": 73,
+                "bytes": 15988,
+                "encodedBodyBytes": 15688
+              },
+              {
+                "file": "/assets/rajdhani-latin-500-normal-ByNUCHrt.woff2",
+                "ms": 77,
+                "bytes": 15384,
+                "encodedBodyBytes": 15084
+              },
+              {
+                "file": "/assets/inter-latin-400-normal-C38fXH4l.woff2",
+                "ms": 66,
+                "bytes": 23964,
+                "encodedBodyBytes": 23664
+              },
+              {
+                "file": "/assets/venice_sunset_1k.hdr",
+                "ms": 508,
+                "bytes": 1112500,
+                "encodedBodyBytes": 1112200
+              },
+              {
+                "file": "/assets/rajdhani-latin-600-normal-CXCVEoA9.woff2",
+                "ms": 81,
+                "bytes": 16032,
+                "encodedBodyBytes": 15732
+              },
+              {
+                "file": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+                "ms": 48,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2",
+                "ms": 48,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+                "ms": 50,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              }
+            ],
+            "settledMillis": 21906
+          },
+          "warmGarage": {
+            "millis": 31613,
+            "count": 16,
+            "transferBytes": 4800,
+            "encodedBodyBytes": 3371999,
+            "decodedBodyBytes": 4478927,
+            "cachedEntries": 0,
+            "resources": [
+              {
+                "file": "/drive.html",
+                "ms": 224,
+                "bytes": 300,
+                "encodedBodyBytes": 540
+              },
+              {
+                "file": "/assets/drive-CSYUVJWn.js",
+                "ms": 57,
+                "bytes": 300,
+                "encodedBodyBytes": 116862
+              },
+              {
+                "file": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+                "ms": 46,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/race-choice-DANosD7z.js",
+                "ms": 52,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/metrics-DeL_FxxS.js",
+                "ms": 56,
+                "bytes": 300,
+                "encodedBodyBytes": 559
+              },
+              {
+                "file": "/assets/three-BUDLHPhD.js",
+                "ms": 65,
+                "bytes": 300,
+                "encodedBodyBytes": 183792
+              },
+              {
+                "file": "/assets/drive-DqOuraAB.css",
+                "ms": 52,
+                "bytes": 300,
+                "encodedBodyBytes": 13286
+              },
+              {
+                "file": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+                "ms": 51,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/inter-latin-400-normal-C38fXH4l.woff2",
+                "ms": 47,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/orion-r.glb",
+                "ms": 49,
+                "bytes": 300,
+                "encodedBodyBytes": 1944760
+              },
+              {
+                "file": "/assets/rajdhani-latin-700-normal-BPDUZo87.woff2",
+                "ms": 44,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/rajdhani-latin-500-normal-ByNUCHrt.woff2",
+                "ms": 45,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/venice_sunset_1k.hdr",
+                "ms": 65,
+                "bytes": 300,
+                "encodedBodyBytes": 1112200
+              },
+              {
+                "file": "/assets/rajdhani-latin-600-normal-CXCVEoA9.woff2",
+                "ms": 44,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2",
+                "ms": 49,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+                "ms": 56,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              }
+            ],
+            "settledMillis": 31613
+          },
+          "coldRace": {
+            "millis": 23734,
+            "count": 10,
+            "transferBytes": 17660115,
+            "encodedBodyBytes": 17657115,
+            "decodedBodyBytes": 17657115,
+            "cachedEntries": 0,
+            "resources": [
+              {
+                "file": "/assets/harbor-cover.webp",
+                "ms": 71,
+                "bytes": 300,
+                "encodedBodyBytes": 0
+              },
+              {
+                "file": "/assets/orion-r-lod.glb",
+                "ms": 1898,
+                "bytes": 941388,
+                "encodedBodyBytes": 941088
+              },
+              {
+                "file": "/assets/concept-car-lod.glb",
+                "ms": 4634,
+                "bytes": 2578468,
+                "encodedBodyBytes": 2578168
+              },
+              {
+                "file": "/assets/solstice-gt-lod.glb",
+                "ms": 1775,
+                "bytes": 860052,
+                "encodedBodyBytes": 859752
+              },
+              {
+                "file": "/assets/bmw-m3-lod.glb",
+                "ms": 2443,
+                "bytes": 1218612,
+                "encodedBodyBytes": 1218312
+              },
+              {
+                "file": "/assets/lf-gt-lod.glb",
+                "ms": 5069,
+                "bytes": 2978656,
+                "encodedBodyBytes": 2978356
+              },
+              {
+                "file": "/assets/surfaces/ground-color.png",
+                "ms": 3019,
+                "bytes": 1819856,
+                "encodedBodyBytes": 1819556
+              },
+              {
+                "file": "/assets/surfaces/water-normal.png",
+                "ms": 205,
+                "bytes": 60652,
+                "encodedBodyBytes": 60352
+              },
+              {
+                "file": "/assets/surfaces/ground-normal.png",
+                "ms": 3363,
+                "bytes": 2488511,
+                "encodedBodyBytes": 2488211
+              },
+              {
+                "file": "/assets/harbor-architecture.glb",
+                "ms": 2081,
+                "bytes": 4713620,
+                "encodedBodyBytes": 4713320
+              }
+            ],
+            "observedMillis": 23778,
+            "stages": [
+              {
+                "label": "Preparing the circuit…",
+                "elapsedSinceYieldMs": 75.30000000074506
+              },
+              {
+                "label": "Loading track surfaces…",
+                "elapsedSinceYieldMs": 0.2000000011175871
+              },
+              {
+                "label": "Sculpting the landscape…",
+                "elapsedSinceYieldMs": 3395.9000000003725
+              },
+              {
+                "label": "Laying the road and barriers…",
+                "elapsedSinceYieldMs": 0.8000000007450581
+              },
+              {
+                "label": "Installing circuit lighting…",
+                "elapsedSinceYieldMs": 573.1999999992549
+              },
+              {
+                "label": "Building the surroundings…",
+                "elapsedSinceYieldMs": 34.09999999962747
+              },
+              {
+                "label": "Loading harbor architecture…",
+                "elapsedSinceYieldMs": 0
+              },
+              {
+                "label": "Dressing the waterfront…",
+                "elapsedSinceYieldMs": 3088.300000000745
+              },
+              {
+                "label": "Finishing the starting grid…",
+                "elapsedSinceYieldMs": 83.19999999925494
+              },
+              {
+                "label": "Optimizing the circuit…",
+                "elapsedSinceYieldMs": 62.5
+              },
+              {
+                "label": "Setting the light…",
+                "elapsedSinceYieldMs": 104.20000000111759
+              },
+              {
+                "label": "Lighting the circuit · 1 / 6",
+                "elapsedSinceYieldMs": 13
+              },
+              {
+                "label": "Lighting the circuit · 2 / 6",
+                "elapsedSinceYieldMs": 3490.9000000003725
+              },
+              {
+                "label": "Lighting the circuit · 3 / 6",
+                "elapsedSinceYieldMs": 570.5999999996275
+              },
+              {
+                "label": "Lighting the circuit · 4 / 6",
+                "elapsedSinceYieldMs": 7
+              },
+              {
+                "label": "Lighting the circuit · 5 / 6",
+                "elapsedSinceYieldMs": 2
+              },
+              {
+                "label": "Lighting the circuit · 6 / 6",
+                "elapsedSinceYieldMs": 90.5
+              },
+              {
+                "label": "Finishing the reflections…",
+                "elapsedSinceYieldMs": 12.599999999627471
+              },
+              {
+                "label": "Loading the race grid…",
+                "elapsedSinceYieldMs": 81.09999999962747
+              },
+              {
+                "label": "Preparing car 1 of 7…",
+                "elapsedSinceYieldMs": 0.10000000149011612
+              },
+              {
+                "label": "Preparing car 2 of 7…",
+                "elapsedSinceYieldMs": 82.09999999962747
+              },
+              {
+                "label": "Preparing car 3 of 7…",
+                "elapsedSinceYieldMs": 4789.700000001118
+              },
+              {
+                "label": "Preparing car 4 of 7…",
+                "elapsedSinceYieldMs": 581.5
+              },
+              {
+                "label": "Preparing car 5 of 7…",
+                "elapsedSinceYieldMs": 355.5
+              },
+              {
+                "label": "Preparing car 6 of 7…",
+                "elapsedSinceYieldMs": 56.80000000074506
+              },
+              {
+                "label": "Preparing car 7 of 7…",
+                "elapsedSinceYieldMs": 32.59999999962747
+              },
+              {
+                "label": "Warming up the graphics…",
+                "elapsedSinceYieldMs": 48
+              },
+              {
+                "label": "Ready at the starting line…",
+                "elapsedSinceYieldMs": 194.7999999988824
+              },
+              {
+                "label": "Ready to race",
+                "elapsedSinceYieldMs": 3628.7000000011176
+              }
+            ]
+          },
+          "warmRace": {
+            "millis": 21853,
+            "count": 0,
+            "transferBytes": 0,
+            "encodedBodyBytes": 0,
+            "decodedBodyBytes": 0,
+            "cachedEntries": 0,
+            "resources": [],
+            "observedMillis": 21918,
+            "stages": [
+              {
+                "label": "Preparing the circuit…",
+                "elapsedSinceYieldMs": 51
+              },
+              {
+                "label": "Setting the light…",
+                "elapsedSinceYieldMs": 0.09999999962747097
+              },
+              {
+                "label": "Loading the race grid…",
+                "elapsedSinceYieldMs": 1.5
+              },
+              {
+                "label": "Preparing car 1 of 7…",
+                "elapsedSinceYieldMs": 0.10000000149011612
+              },
+              {
+                "label": "Preparing car 2 of 7…",
+                "elapsedSinceYieldMs": 0.900000000372529
+              },
+              {
+                "label": "Preparing car 3 of 7…",
+                "elapsedSinceYieldMs": 2
+              },
+              {
+                "label": "Preparing car 4 of 7…",
+                "elapsedSinceYieldMs": 4
+              },
+              {
+                "label": "Preparing car 5 of 7…",
+                "elapsedSinceYieldMs": 9.700000001117587
+              },
+              {
+                "label": "Preparing car 6 of 7…",
+                "elapsedSinceYieldMs": 1
+              },
+              {
+                "label": "Preparing car 7 of 7…",
+                "elapsedSinceYieldMs": 7.299999998882413
+              },
+              {
+                "label": "Warming up the graphics…",
+                "elapsedSinceYieldMs": 30.09999999962747
+              },
+              {
+                "label": "Ready at the starting line…",
+                "elapsedSinceYieldMs": 0
+              },
+              {
+                "label": "Ready to race",
+                "elapsedSinceYieldMs": 5455.5
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "errors": [],
+    "browser": "154.0.8037.57"
+  },
+  "notes": "Software WebGL. The matched views verify rendering work at the same race poses. The optimized mobile replay was gathered during parallel development and before the final version metadata edit, so its elapsed timing is diagnostic."
+}
