@@ -1,10 +1,10 @@
 {
-  "version": "3.2.0",
-  "date": "2026-11-28",
+  "version": "3.7.0",
+  "date": "2026-12-05",
   "changes": [
-    "Full-screen Neon Harbor pit bay with a live car view, vehicle picker and tuning sheets",
-    "Refined BMW M3 GTR details and reflections, with a smaller race model",
-    "One-lap Neon Harbor Sprint against six rivals, with its own best time",
-    "New braking references, apex markings and practical lighting on the Harbor route"
+    "Fourteen available cars across five classes, including six original vehicles",
+    "Live garage comparisons, five-stage performance parts and saved liveries",
+    "Pit Loop test drives, race replays and photo mode with PNG export",
+    "Save migration retains legacy upgrades, paints, credits and records"
   ]
 }
