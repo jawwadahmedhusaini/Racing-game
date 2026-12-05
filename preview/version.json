@@ -1,10 +1,10 @@
 {
-  "version": "3.7.0",
-  "date": "2026-12-05",
+  "version": "3.8.0",
+  "date": "2026-12-06",
   "changes": [
-    "Fourteen available cars across five classes, including six original vehicles",
-    "Live garage comparisons, five-stage performance parts and saved liveries",
-    "Pit Loop test drives, race replays and photo mode with PNG export",
-    "Save migration retains legacy upgrades, paints, credits and records"
+    "Five career seasons with 40 rounds and named rivals",
+    "Driver XP, car mastery and two career editions",
+    "Daily and weekly challenges, streaks, cosmetic tokens and achievements",
+    "Class-filtered local lap records and progress export"
   ]
 }
