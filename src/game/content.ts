@@ -1,5 +1,8 @@
 import {garageCars} from './garage-cars';
 
+declare const __APEX_PUBLIC_PREVIEW__: boolean;
+export const PUBLIC_PREVIEW = typeof __APEX_PUBLIC_PREVIEW__ !== 'undefined' && __APEX_PUBLIC_PREVIEW__;
+
 export interface CarSpec {
   id: string; name: string; maker: string; class: string; tagline: string;
   color: string; topSpeed: number; acceleration: number; handling: number;
@@ -13,7 +16,7 @@ export const OPEN_GARAGE = true;
 export const STARTER_CAR_ID = 'orion-r';
 export const PIT_FEATURED_CAR_ID = 'bmw-m3';
 
-export const CARS: CarSpec[] = [
+const cars: CarSpec[] = [
   { id: 'vanta', name: 'VANTA GT', maker: 'AUREL', class: 'A', tagline: 'Precision, without compromise.', color: '#ff552b', topSpeed: 322, acceleration: 88, handling: 91, nitro: 82, price: 1800, shape: 'wedge' },
   { id: 'spectre', name: 'SPECTRE S', maker: 'NOVARA', class: 'S', tagline: 'A long nose. A low horizon.', color: '#b8dce0', topSpeed: 356, acceleration: 93, handling: 83, nitro: 94, price: 6000, shape: 'flow' },
   { id: 'stratos', name: 'STRATOS R', maker: 'KAIROS', class: 'S', tagline: 'Wide stance. Built for the apex.', color: '#e7f069', topSpeed: 338, acceleration: 96, handling: 98, nitro: 88, price: 10000, shape: 'track' },
@@ -32,6 +35,19 @@ export const CARS: CarSpec[] = [
     exhaust: [.93,.148,-.49], suspension: {wheelRadius:.337,travel:.045} },
   ...garageCars,
 ];
+
+// Retain the original save keys for upgrades, colors and active selections.
+const publicModels: Record<string, { asset: 'argent' | 'peregrine'; name: string; tagline: string }> = {
+  'bmw-m3': {asset: 'argent', name: 'ARGENT TOURING', tagline: 'An endurance-tuned touring fastback.'},
+  'cavallo-575': {asset: 'peregrine', name: 'PEREGRINE ENDURANCE', tagline: 'A long-distance track car with a V12 voice.'},
+};
+export const CARS = PUBLIC_PREVIEW ? cars.map(spec => {
+  const model = publicModels[spec.id];
+  if (!model) return spec;
+  const chassis = garageCars.find(car => car.id === model.asset)!;
+  return {...spec, ...model, maker: chassis.maker, collision: chassis.collision,
+    suspension: chassis.suspension, exhaust: chassis.exhaust};
+}) : cars;
 
 export const PAINTS = ['#ff552b', '#b8dce0', '#e7f069', '#f2f1eb', '#7672e8', '#263645'];
 export const trackIds=['coast','city','alpine','canyon','forest','desert'] as const;

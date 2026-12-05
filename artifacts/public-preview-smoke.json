@@ -1,0 +1,10 @@
+{
+  "version": "3.7.0",
+  "route": "/Racing-game/preview/",
+  "roster": 14,
+  "legacySaveMigrated": true,
+  "directAssetPaths": true,
+  "keyboardAcceleration": true,
+  "pause": true,
+  "errors": []
+}

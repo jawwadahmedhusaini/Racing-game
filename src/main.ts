@@ -518,8 +518,8 @@ class Game {
     if(viewMode>=3){
       car.body.updateWorldMatrix(true,false);
       options.bodyForward=this.mountedLook.set(0,0,1).transformDirection(car.body.matrixWorld);
-      if(viewMode===3)options.bonnet=car.body.localToWorld(this.mountedEye.set(...bonnetMount(player.spec.id,car.dimensions)));
-      else options.cockpit=car.body.localToWorld(this.mountedEye.set(...cockpitMount(player.spec.id)));
+      if(viewMode===3)options.bonnet=car.body.localToWorld(this.mountedEye.set(...bonnetMount(player.spec.asset??player.spec.id,car.dimensions)));
+      else options.cockpit=car.body.localToWorld(this.mountedEye.set(...cockpitMount(player.spec.asset??player.spec.id)));
     }
     if(!this.cameraInitialized){this.raceCamera.reset();this.cameraInitialized=true;}
     this.raceCamera.update(this.render.camera,sim.track,player,car.group.position,dt,time,viewMode,moving,reduced,options);

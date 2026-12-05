@@ -152,7 +152,7 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
       if(source.name==='Paint 1 BMW'){mat.metalness=.59;mat.roughness=racing?.275:.242;mat.clearcoatRoughness=.15;}
       if(source.name.startsWith('Paint 2')){mat.color.set('#222a30');mat.metalness=.45;mat.roughness=.32;}
       if(source.name==='Glass'){mat.color.set(racing?'#1c2c35':'#455c66');mat.metalness=.22;mat.roughness=.075;mat.transmission=0;mat.transparent=!racing;mat.opacity=racing ? 1 : spec.id===STARTER_CAR_ID ? .62 : .73;mat.depthWrite=racing;mat.envMapIntensity=1.25;mat.aoMap=null;mat.normalMap=null;}
-      if(spec.id==='bmw-m3'&&source.name==='Glass'){
+      if(!spec.asset&&spec.id==='bmw-m3'&&source.name==='Glass'){
         mat.color.set(racing?'#232b31':'#52636b');mat.metalness=.12;mat.roughness=.11;mat.opacity=racing?1:.66;
       }
       if(source.name==='BMW headlamp cover')mat.depthWrite=false;
@@ -160,7 +160,7 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
       if(source.name==='Reverse'){mat.emissive.set('#deefff');mat.emissiveIntensity=0;}
       if(source.name==='Brakelight'){
         mat.emissive.set('#ff1733');mat.emissiveIntensity=2.8;brake=mat;
-        if(spec.id==='bmw-m3'){mat.userData.tailIntensity=1.35;mat.userData.stopIntensity=4.8;mat.emissiveIntensity=1.35;}
+        if(!spec.asset&&spec.id==='bmw-m3'){mat.userData.tailIntensity=1.35;mat.userData.stopIntensity=4.8;mat.emissiveIntensity=1.35;}
       }
       if(source.name==='Headlight'){mat.emissive.set('#cbebff');mat.emissiveIntensity=3.5;headlamps=mat;}
       if(source.name==='Rim2'){if(spec.id!==STARTER_CAR_ID)mat.color.set(spec.shape==='track'?'#b9a273':'#98a8b7');mat.roughness=.24;}

@@ -1,4 +1,4 @@
-import {CARS, OPEN_GARAGE, PAINTS, type CarSpec} from '../game/content';
+import {CARS, OPEN_GARAGE, PAINTS, PUBLIC_PREVIEW, type CarSpec} from '../game/content';
 import {describeCar, emptyStages, garageStats, upgradePrice, upgradeStageLimit, upgradeStats, type UpgradeStat} from '../game/garage-tuning';
 import {defaultLivery, liveryDecals, liveryFinishes, liveryStripes, type Livery} from '../game/livery';
 import {canDriveCar, type SaveData} from '../game/storage';
@@ -117,9 +117,9 @@ export function vehicleRoster(save: SaveData, viewed: number, filter: string, co
           if (filter !== 'all' && car.class !== filter) return '';
           const available = canDriveCar(save, car.id, OPEN_GARAGE);
           return `<button class="pit-car" data-action="car" data-value="${index}"
-            aria-label="View ${car.id === 'bmw-m3' ? 'BMW ' : ''}${car.name}" aria-pressed="${index === viewed}">
+            aria-label="View ${!PUBLIC_PREVIEW && car.id === 'bmw-m3' ? 'BMW ' : ''}${car.name}" aria-pressed="${index === viewed}">
             <span class="pit-car-meta">${pill(car)} <span><abbr title="Performance rating">PR</abbr> ${carStats(save, car).pr}</span></span>
-            <img src="${publicUrl(`assets/garage/${car.id}.webp`)}" alt="" width="150" height="64" decoding="async">
+            <img src="${publicUrl(`assets/garage/${car.asset ?? car.id}.webp`)}" alt="" width="150" height="64" decoding="async">
             <span class="pit-car-name"><small>${car.maker}</small><strong>${car.name}</strong></span>
             ${available ? '' : icon('lock', 13)}
           </button>`;

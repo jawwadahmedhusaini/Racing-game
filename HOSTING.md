@@ -15,6 +15,12 @@ The expected address is **https://jawwadahmedhusaini.github.io/Racing-game/**. I
 
 The connection used to prepare the site supports Git pushes but cannot access the GitHub Pages settings API. The repository owner must perform the activation step above. Uploading the branch by itself does not prove the site is live.
 
+## Update the public preview
+
+The shared preview sits at `/Racing-game/preview/` on the existing Pages branch. Build that route with `npm run build:public-preview`. It keeps the 14-slot garage and existing saves. Argent Touring and Peregrine Endurance fill the two community-car slots using original CC0 geometry. Their previous save keys retain paints, parts and selection.
+
+Publish the contents of `dist-pages/` inside the existing `preview/` directory on `gh-pages`. Keep the branch root intact. Serve the build at `/Racing-game/preview/` locally and run `node scripts/verify-public-preview.mjs` to check the nested paths, save migration and keyboard racing.
+
 ## Rebuild
 
 From the editable source:
