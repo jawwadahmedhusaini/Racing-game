@@ -23,10 +23,10 @@ async function loadGeometry(file: string) {
   return scene;
 }
 
-const stratos = CARS.find(car => car.id === 'stratos')!;
+const verifiedCars = CARS.filter(car => car.id === 'stratos' || car.dynamics);
 
-for (const file of [vehicleAssetKey(stratos), vehicleAssetKey(stratos, true)]) {
-  it(`keeps the Stratos mounted-camera horizon clear in ${file}`, async () => {
+for (const spec of verifiedCars) for (const file of [vehicleAssetKey(spec), vehicleAssetKey(spec, true)]) {
+  it(`keeps the ${spec.name} mounted-camera horizon clear in ${file}`, async () => {
     const scene = await loadGeometry(file);
     const parts: Mesh[] = [];
     let paint: Mesh['material'];
@@ -34,7 +34,7 @@ for (const file of [vehicleAssetKey(stratos), vehicleAssetKey(stratos, true)]) {
     scene.traverse(source => {
       if (!(source instanceof Mesh) || Array.isArray(source.material)) return;
       const geometry = source.geometry.clone().applyMatrix4(source.matrixWorld);
-      reshapeGeometry(geometry, stratos.shape);
+      reshapeGeometry(geometry, spec.shape);
       const part = new Mesh(geometry, source.material);
       part.name = source.name;
       parts.push(part);
@@ -48,14 +48,16 @@ for (const file of [vehicleAssetKey(stratos), vehicleAssetKey(stratos, true)]) {
     for (const part of parts.filter(part => part.material === paint)) shell.expandByObject(part, true);
     const dimensions = shell.getSize(new Vector3());
     const views = [
-      {name: 'bonnet', eye: bonnetMount(stratos.id, dimensions), fov: 60, parts},
-      {name: 'cockpit', eye: cockpitMount(stratos.id), fov: 55,
+      {name: 'bonnet', eye: bonnetMount(spec.id, dimensions), fov: 60, parts},
+      {name: 'cockpit', eye: cockpitMount(spec.id), fov: 55,
         parts: parts.filter(part => !Array.isArray(part.material) && part.material.name !== 'Glass')},
     ];
     for (const view of views) {
       const eye = new Vector3(...view.eye);
       const halfHeight = Math.tan(MathUtils.degToRad(view.fov / 2));
-      for (const x of [-.5, 0, .5]) {
+      // Check the cockpit's central road view, with space for the A-pillars at the sides.
+      const horizonWidth = view.name === 'cockpit' && spec.dynamics ? .25 : .5;
+      for (const x of [-horizonWidth, 0, horizonWidth]) {
         for (const y of [0, .08]) {
           const direction = new Vector3(x * halfHeight * 16 / 9, y * halfHeight, 1).normalize();
           const hits = new Raycaster(eye, direction, .1, 5).intersectObjects(view.parts, false);

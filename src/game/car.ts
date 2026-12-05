@@ -132,6 +132,7 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
   const original=!!spec.asset||spec.shape==='grandtourer';
   const group=new THREE.Group(),body=new THREE.Group();group.name=spec.name;body.name='vehicle-body';group.add(body);
   const materials=new Map<THREE.Material,THREE.Material>();
+  const wheelMaterials=new Map<THREE.Material,THREE.Material>();
   let paint!:THREE.MeshPhysicalMaterial,brake!:THREE.MeshStandardMaterial,headlamps!:THREE.MeshStandardMaterial;
   const wheelNames=['WheelRearL','WheelRearR','WheelFrontL','WheelFrontR'];
   const wheels=wheelNames.map(name=>{const source=template!.getObjectByName(name)!;const g=new THREE.Group();g.name=name;source.getWorldPosition(g.position);const spin=new THREE.Group();g.add(spin);group.add(g);return g;});
@@ -142,8 +143,11 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
     const wheelIndex=wheelParent?wheelNames.indexOf(wheelParent.name):-1;
     const sourceMaterials=Array.isArray(o.material)?o.material:[o.material];
     // glTF material primitives are separate meshes in this loader.
-    const source=sourceMaterials[0];let mat=materials.get(source) as THREE.MeshPhysicalMaterial|undefined;
-    if(!mat){mat=source.clone() as THREE.MeshPhysicalMaterial;materials.set(source,mat);mat.envMapIntensity=1;mat.aoMapIntensity=.7;
+    const source=sourceMaterials[0];
+    // Orion also uses its alloy material on the exhaust. A wheel accent should leave the body trim alone.
+    const copies=wheelIndex>=0&&source.name==='Rim2'?wheelMaterials:materials;
+    let mat=copies.get(source) as THREE.MeshPhysicalMaterial|undefined;
+    if(!mat){mat=source.clone() as THREE.MeshPhysicalMaterial;copies.set(source,mat);mat.envMapIntensity=1;mat.aoMapIntensity=.7;
       if(source.name.startsWith('Paint 1')){mat.color.set(color);mat.metalness=.72;mat.roughness=.27;mat.clearcoat=1;mat.clearcoatRoughness=.09;mat.normalScale?.setScalar(.065);paint=mat;}
       if(source.name==='Paint 1 BMW'){mat.metalness=.59;mat.roughness=racing?.275:.242;mat.clearcoatRoughness=.15;}
       if(source.name.startsWith('Paint 2')){mat.color.set('#222a30');mat.metalness=.45;mat.roughness=.32;}

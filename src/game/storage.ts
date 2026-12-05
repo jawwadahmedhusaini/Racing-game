@@ -2,18 +2,21 @@ import {CARS,STARTER_CAR_ID,PIT_FEATURED_CAR_ID,courseKeys,type CourseKey,type Q
 import {ghostChoices,readGhost,type GhostChoice,type GhostLap} from './ghost';
 import {inspectVersionedSave} from './save-migrations';
 import {readBindings,steeringPresets,type DriveBindings,type SteeringAssist} from './drive-controls';
-export interface SaveData {version:1;credits:number;owned:string[];selected:string;paints:Record<string,string>;upgrades:Record<string,number>;career:number;stars:number;races:number;wins:number;bestTimes:Record<string,number>;bestScores:Record<string,number>;ghosts:Partial<Record<CourseKey,GhostLap>>;settings:{quality:Quality;difficulty:Difficulty;music:number;engine:number;effects:number;autoAccelerate:boolean;adaptiveResolution:boolean;showPerformance:boolean;reducedMotion:boolean; bindings:DriveBindings; steeringSensitivity:number; steeringAssist:SteeringAssist; haptics:boolean;ghost:GhostChoice;};}
+import {emptyStages,readUpgradeStages,upgradePrice,type UpgradeStages,type UpgradeStat} from './garage-tuning';
+import {readLivery,type Livery} from './livery';
+export interface SaveData {version:2;credits:number;owned:string[];selected:string;paints:Record<string,string>;upgrades:Record<string,number>;upgradeStages:Partial<Record<string,UpgradeStages>>;liveries:Partial<Record<string,Livery>>;career:number;stars:number;races:number;wins:number;bestTimes:Record<string,number>;bestScores:Record<string,number>;ghosts:Partial<Record<CourseKey,GhostLap>>;settings:{quality:Quality;difficulty:Difficulty;music:number;engine:number;effects:number;autoAccelerate:boolean;adaptiveResolution:boolean;showPerformance:boolean;reducedMotion:boolean; bindings:DriveBindings; steeringSensitivity:number; steeringAssist:SteeringAssist; haptics:boolean;ghost:GhostChoice;};}
 export const SAVE_KEY='apex-rush-save-v1';
-const KEY=SAVE_KEY;let loadedRaw:string|null=null;
-export const freshSave=():SaveData=>({version:1,credits:2500,owned:[STARTER_CAR_ID],selected:STARTER_CAR_ID,paints:{},upgrades:{},career:0,stars:0,races:0,wins:0,bestTimes:{},bestScores:{},ghosts:{},settings:{quality:'high',difficulty:'rookie',music:.15,engine:.5,effects:.55,autoAccelerate:false,adaptiveResolution:true,showPerformance:false,reducedMotion:false,bindings:{},steeringSensitivity:1,steeringAssist:'balanced',haptics:true,ghost:'personal'}});
+const KEY=SAVE_KEY;let loadedRaw:string|null=null,readOnlySave=false;
+export const freshSave=():SaveData=>({version:2,credits:2500,owned:[STARTER_CAR_ID],selected:STARTER_CAR_ID,paints:{},upgrades:{},upgradeStages:{},liveries:{},career:0,stars:0,races:0,wins:0,bestTimes:{},bestScores:{},ghosts:{},settings:{quality:'high',difficulty:'rookie',music:.15,engine:.5,effects:.55,autoAccelerate:false,adaptiveResolution:true,showPerformance:false,reducedMotion:false,bindings:{},steeringSensitivity:1,steeringAssist:'balanced',haptics:true,ghost:'personal'}});
 const fields=(value:unknown):Record<string,unknown>=>value&&typeof value==='object'?value as Record<string,unknown>:{};
 const qualities=['low','medium','high','ultra'] as const;
 const difficulties=['rookie','pro','expert'] as const;
 const validCourses=new Set<string>(courseKeys);
+const migrate={1:(previous:Readonly<Record<string,unknown>>)=>({...previous,version:2})};
 export function parseSave(raw:string|null,openGarage=false):SaveData {
   const base=freshSave();
   if(openGarage)base.selected=PIT_FEATURED_CAR_ID;
-  const inspection=inspectVersionedSave(raw,base.version);
+  const inspection=inspectVersionedSave(raw,base.version,migrate);
   if(inspection.status!=='ready')return base;
   const data=inspection.data;
   for(const key of ['credits','career','stars','races','wins'] as const){
@@ -26,10 +29,16 @@ export function parseSave(raw:string|null,openGarage=false):SaveData {
   // Old saves always owned the free Vanta, even when ownership was left implicit.
   base.owned=[...new Set([...(legacy?['vanta']:[]),...owned.filter((id):id is string=>typeof id==='string'&&valid.has(id)),STARTER_CAR_ID])];
   base.selected=typeof data.selected==='string'&&canDriveCar(base,data.selected,openGarage)?data.selected:legacy?'vanta':STARTER_CAR_ID;
-  const paints=fields(data.paints),upgrades=fields(data.upgrades);
-  for(const car of CARS){const paint=paints[car.id];if(typeof paint==='string'&&/^#[0-9a-f]{6}$/i.test(paint))base.paints[car.id]=paint;const up=upgrades[car.id];if(typeof up==='number'&&Number.isInteger(up)&&up>=0&&up<=3)base.upgrades[car.id]=up;}
+  const paints=fields(data.paints),upgrades=fields(data.upgrades),stages=fields(data.upgradeStages),liveries=fields(data.liveries);
+  for(const car of CARS){
+    const id=car.id,paint=paints[id],legacyStage=upgrades[id],parts=readUpgradeStages(stages[id]),livery=readLivery(liveries[id]);
+    if(typeof paint==='string'&&/^#[0-9a-f]{6}$/i.test(paint))base.paints[id]=paint;
+    if(typeof legacyStage==='number'&&Number.isInteger(legacyStage)&&legacyStage>=0&&legacyStage<=3)base.upgrades[id]=legacyStage;
+    if(parts)base.upgradeStages[id]=parts;
+    if(livery)base.liveries[id]=livery;
+  }
   for(const [key,value] of Object.entries(fields(data.bestTimes))){
-    const record=/^(.+)-v(?:10|11)-(time|quick|career|elimination|sprint|duel)$/.exec(key);
+    const record=/^(.+)-v(?:10|11|12)-(time|quick|career|elimination|sprint|duel)$/.exec(key);
     const legacyKey=/^(coast|city)-((?:v[23456789])-)?(time|quick|career|elimination)$/.test(key)||/^city-v[89]-sprint$/.test(key);
     const validRecord=record&&validCourses.has(record[1])&&(record[2]!=='sprint'||record[1]==='city'||record[1].startsWith('city-'));
     if((legacyKey||validRecord)&&typeof value==='number'&&Number.isFinite(value)&&value>0)base.bestTimes[key]=value;
@@ -65,7 +74,21 @@ export function parseSave(raw:string|null,openGarage=false):SaveData {
 export function canDriveCar(data:SaveData,id:string,openGarage=false){
   return CARS.some(car=>car.id===id)&&(openGarage||data.owned.includes(id));
 }
-export function loadSave(openGarage=false){try{loadedRaw=localStorage.getItem(KEY);return parseSave(loadedRaw,openGarage);}catch{return parseSave(null,openGarage);}}
-export function saveProgress(data:SaveData){try{if(localStorage.getItem(KEY)!==loadedRaw)return 'conflict' as const;const raw=JSON.stringify(data);localStorage.setItem(KEY,raw);loadedRaw=raw;return 'saved' as const;}catch{return 'unavailable' as const;}}
+export function loadSave(openGarage=false){
+  try{
+    loadedRaw=localStorage.getItem(KEY);
+    readOnlySave=inspectVersionedSave(loadedRaw,2,migrate).status==='future';
+    return parseSave(loadedRaw,openGarage);
+  }catch{readOnlySave=false;return parseSave(null,openGarage);}
+}
+export function saveProgress(data:SaveData){try{if(readOnlySave)return 'unavailable' as const;if(localStorage.getItem(KEY)!==loadedRaw)return 'conflict' as const;const raw=JSON.stringify(data);localStorage.setItem(KEY,raw);loadedRaw=raw;return 'saved' as const;}catch{return 'unavailable' as const;}}
 export function buyCar(data:SaveData,id:string){const car=CARS.find(c=>c.id===id);if(!car||data.owned.includes(id)||data.credits<car.price)return false;data.credits-=car.price;data.owned.push(id);data.selected=id;return true;}
 export function upgradeCar(data:SaveData,id:string,openGarage=false){const level=data.upgrades[id]??0,cost=(level+1)*1800;if(!canDriveCar(data,id,openGarage)||level>=3||data.credits<cost)return false;data.credits-=cost;data.upgrades[id]=level+1;return true;}
+export function upgradeVehicleStat(data:SaveData,id:string,stat:UpgradeStat,openGarage=false){
+  const stage=data.upgradeStages[id]??emptyStages;
+  const price=upgradePrice(stat,stage[stat]);
+  if(!price||!canDriveCar(data,id,openGarage)||data.credits<price)return false;
+  data.upgradeStages[id]={...stage,[stat]:stage[stat]+1};
+  data.credits-=price;
+  return true;
+}

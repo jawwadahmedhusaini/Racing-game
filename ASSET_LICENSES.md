@@ -29,6 +29,14 @@ Body panels, cabin glazing, seats, wheel rig, tire/rim/caliper assemblies, light
 - `assets/solstice-gt.glb`: 65,844 triangles, 2,419,544 bytes; SHA-256 `af20f5d4d20a523b6adde5be04abe39ad556ecd6cb8475f4b1f252489c29e619`.
 - `assets/solstice-gt-lod.glb`: 24,436 triangles, 859,752 bytes; SHA-256 `c696efd875c24e6718a07882faeccc51e5ce45e3d4c97c86c801dfb72a959e7a`.
 
+## Phase 5 original vehicles
+
+Rill, Sirocco, Ember RS, Argent C, Tempest R and Peregrine RR are original APEX RUSH designs released under CC0 1.0. Their manifests include the authorship, GLB checksums and model specifications. [Road cars](public/licenses/phase5-road-cars.json) · [Grand touring and track cars](public/licenses/phase5-gt-cars.json)
+
+The Blender scripts build separate showroom and racing variants. The garage cards are captures of those models. The audio families reuse the credited, simulated engine samples described below.
+
+The existing community BMW and Ferrari-derived Cavallo are carried in this local preview. Their asset licences and the clearance of manufacturer rights for a public release are documented separately. [BMW manifest](public/licenses/bmw-m3.json) · [Cavallo manifest](public/licenses/cavallo-575.json)
+
 ## Venice Sunset HDR
 
 - Source: Poly Haven, https://polyhaven.com/a/venice_sunset

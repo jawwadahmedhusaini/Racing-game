@@ -1,0 +1,19 @@
+{
+  "browser": "Chromium / SwiftShader",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "method": "Wall time from requesting the Playwright click to the saved selection and completed garage model swap, including browser automation scheduling.",
+  "rillColdMs": 1733,
+  "rillWarmMs": 1615,
+  "photo": {
+    "width": 720,
+    "height": 450,
+    "bytes": 393842
+  },
+  "earlierRun": {
+    "rillColdMs": 856,
+    "rillWarmMs": 667
+  }
+}

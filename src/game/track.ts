@@ -15,7 +15,7 @@ export interface TrackSample { position:THREE.Vector3; tangent:THREE.Vector3; ri
 export interface RouteShortcut {start:number;end:number;side:-1|1;}
 export interface AuthoredLayout {
   points:readonly (readonly number[])[];tension:number;setPieces:readonly number[];
-  ramps:readonly RampSpec[];boostPads:readonly BoostPadSpec[];shortcut:RouteShortcut;
+  ramps:readonly RampSpec[];boostPads:readonly BoostPadSpec[];shortcut?:RouteShortcut;
 }
 export const authoredLayouts=routeLayouts as unknown as Partial<Record<TrackId,AuthoredLayout>>;
 const defaultBounds={left:-9,right:9};
@@ -31,7 +31,7 @@ export class Track {
   readonly shortcut?:RouteShortcut;
   readonly course;
   private maps=new Map<string,{path:string;shortcut:string;point:(distance:number,lateral?:number)=>{x:number;y:number}}>();
-  constructor(id:TrackId,readonly reverse=false,readonly weather:RaceWeather='default',layout=authoredLayouts[id]) {
+  constructor(id:TrackId,readonly reverse=false,readonly weather:RaceWeather='default',layout=authoredLayouts[id],readonly practice=false) {
     this.id=id;
     this.course=courseKey(id,reverse,weather);
     const points=layout?.points??(id==='coast'?[

@@ -1,6 +1,9 @@
+import {garageCars} from './garage-cars';
+
 export interface CarSpec {
   id: string; name: string; maker: string; class: string; tagline: string;
   color: string; topSpeed: number; acceleration: number; handling: number;
+  dynamics?: {yaw:number;response:number;grip:number;braking:number;drive:number;drift:number};
   nitro: number; price: number; asset?: string; collision?: {halfWidth:number;halfLength:number}; exhaust?: [number,number,number]; suspension?: {wheelRadius:number;travel:number}; shape: 'wedge' | 'flow' | 'track' | 'grandtourer';
 }
 
@@ -27,6 +30,7 @@ export const CARS: CarSpec[] = [
     topSpeed: 324, acceleration: 89, handling: 94, nitro: 86, price: 3800,
     shape: 'grandtourer', asset: 'cavallo-575', collision: {halfWidth:1.04,halfLength:2.44},
     exhaust: [.93,.148,-.49], suspension: {wheelRadius:.337,travel:.045} },
+  ...garageCars,
 ];
 
 export const PAINTS = ['#ff552b', '#b8dce0', '#e7f069', '#f2f1eb', '#7672e8', '#263645'];

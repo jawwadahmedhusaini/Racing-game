@@ -1,3 +1,11 @@
+# 3.7.0 Phase 5 preview verification
+
+- Strict TypeScript, ESLint, production and Pages builds, 500 TypeScript tests, and seven Python asset tests passed. The archived 60-second Harbor input still matches its pinned race-state hash. Both mesh detail levels passed camera-visibility checks for each new car.
+- The vehicle lab completed 52 collision-free test laps, 42 PR-matched grids, and all 252 rival finishes. Each car collected the practice pad, completed the jump and earned the clean-landing reward. [Vehicle audit](artifacts/phase5-vehicle-audit.json)
+- Three targeted Chromium workflows covered Harbor Sprint re-entry, an older save migrated through vehicle comparison, tuning, photo export and a reward-free practice lap, and a timed race recorded and scrubbed without making a second credit payment. The garage workflow was rerun with an assertion that the credit display updates when a part is installed. [Browser results](artifacts/phase5-browser.json) · [Credit counter retest](artifacts/phase5-credit-browser.json) · [Garage timing and PNG](artifacts/phase5-garage-timing.json)
+- The extracted ZIP ran through the Python launcher, served the new vehicle files locally, and started the Pit Loop using keyboard acceleration and pause. [Launcher smoke](artifacts/phase5-production-smoke.json)
+- The matched Low mobile-viewport replay peaked at 373 draw calls against the 450-call budget. Its estimated active GPU memory was 194.3 MiB. Physical-device frame pacing and thermals remain unmeasured. [Performance results](artifacts/phase5-performance.json)
+
 # 3.6.0 Phase 4 preview verification
 
 - Strict TypeScript, ESLint, the normal and Pages builds, 400 TypeScript tests, and seven Python asset tests passed. The original 60-second Harbor replay still matches its pinned state hash.

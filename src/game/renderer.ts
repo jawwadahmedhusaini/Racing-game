@@ -10,6 +10,7 @@ import type { Quality, TrackId } from './content';
 import { publicUrl } from './urls';
 import {ResolutionGovernor} from './performance';
 import {SpeedPass} from './speed-pass';
+import {PhotoLensPass,type PhotoLensSettings} from './photo-lens';
 import {postTiers,speedLook} from './speed-look';
 
 // Transparent effects and leaf cards should not become solid silhouettes in the AO buffer.
@@ -59,6 +60,7 @@ export class RenderSystem {
   bloom: UnrealBloomPass;
   ao: ContactAOPass;
   speedPass: SpeedPass;
+  private readonly photoLens=new PhotoLensPass(this.camera);
   quality: Quality='high';
   private raceTrack:TrackId|null=null;
   private readonly hdrPost:boolean;
@@ -83,6 +85,7 @@ export class RenderSystem {
     this.ao.updatePdMaterial({radius:3,rings:2,samples:8});this.composer.addPass(this.ao);
     this.bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.19,.52,1.72);
     this.composer.addPass(this.bloom);
+    this.composer.addPass(this.photoLens);
     this.speedPass=new SpeedPass();
     this.composer.addPass(this.speedPass);
     this.ready=this.hdrPost?this.loadEnvironment():Promise.resolve();
@@ -90,7 +93,7 @@ export class RenderSystem {
   }
   get usePost(){
     const tier=postTiers[this.quality];
-    return this.hdrPost&&tier.compose&&(this.raceTrack!==null||this.bloom.enabled);
+    return this.photoLens.enabled||this.hdrPost&&tier.compose&&(this.raceTrack!==null||this.bloom.enabled);
   }
   private async loadEnvironment(){
     const pmrem=new THREE.PMREMGenerator(this.renderer);
@@ -182,8 +185,14 @@ export class RenderSystem {
     const ratio=this.renderer.getPixelRatio();
     this.composer.setSize(this.usePost?Math.round(this.width*ratio):1,this.usePost?Math.round(this.height*ratio):1);
   }
+  setPhotoLens(settings:PhotoLensSettings|null){
+    const enabled=this.photoLens.enabled;
+    this.photoLens.setLens(settings);
+    if(enabled!==this.photoLens.enabled)this.resize();
+  }
   render() {
     this.renderer.info.reset();
+    if(this.photoLens.enabled)this.photoLens.prepare(this.composer.readBuffer);
     if(this.usePost)this.composer.render();
     else this.renderer.render(this.scene,this.camera);
   }

@@ -126,13 +126,21 @@ it('links sustained drifts and rejects a one-tick score chain',()=>{
   expect(p.handling.driftChain).toBe(2);
 });
 
+// Stock calibration at 250 km/h. The six original Phase 5 chassis have their
+// own yaw response, while the archived roster keeps its original formula.
+const highSpeedTurnCapacity: Readonly<Record<string, number>> = {
+  rill: .910, sirocco: .832, ember: .939, argent: .761, tempest: .933, peregrine: .863,
+};
+
 it.each(CARS)('keeps high-speed full lock in the $name tuning band',spec=>{
   const sim=new RaceSimulation({car:spec,track,mode:'time',difficulty:'rookie',upgrade:0});
   const d=sim.player;
   d.distance=50;d.lateral=0;d.speed=250/3.6;
-  expect(sim.turnCapacity(d)).toBeCloseTo(1.75/2.25*spec.handling/90,8);
+  const expected = highSpeedTurnCapacity[spec.id];
+  if (expected === undefined) expect(sim.turnCapacity(d)).toBeCloseTo(1.75/2.25*spec.handling/90,8);
+  else expect(sim.turnCapacity(d)).toBeCloseTo(expected, 3);
   sim.integrate(d,1/120,{...NO_INPUT,steer:1});
-  expect(d.yawVelocity).toBeLessThan(-.038);expect(d.yawVelocity).toBeGreaterThan(-.06);
+  expect(d.yawVelocity).toBeLessThan(-.038);expect(d.yawVelocity).toBeGreaterThan(expected === undefined ? -.06 : -.075);
 });
 
 it('retains analog throttle and treats brake as an override for a launch',()=>{

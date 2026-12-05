@@ -151,7 +151,7 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   await checkpoint('Building the surroundings…');
   if(theme){
     await checkpoint('Building the circuit landmarks…');
-    addRouteScenery(scene,track,roadSpace,groundHeight);
+    if(!track.practice)addRouteScenery(scene,track,roadSpace,groundHeight);
   }else if(night){await checkpoint('Loading harbor architecture…');addHarbor(scene,track,roadSpace);await addImportedCity(scene,track,roadSpace,signal);await checkpoint('Dressing the waterfront…');addCity(scene,track,rng,roadSpace);}else{
     addVillas(scene,track,groundHeight,rng,roadSpace);
     await checkpoint('Planting roadside scenery…');

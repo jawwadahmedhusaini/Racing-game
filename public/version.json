@@ -1,10 +1,10 @@
 {
-  "version": "3.6.0",
-  "date": "2026-12-04",
+  "version": "3.7.0",
+  "date": "2026-12-05",
   "changes": [
-    "Glacier Pass, Red Mesa, Blackpine and Saltline",
-    "Forward and reverse routes, shortcuts and authored race features",
-    "Selectable race conditions, wet grip and original circuit music",
-    "Harbor environment batching and reduced rival rendering overhead"
+    "Fourteen available cars across five classes, including six original vehicles",
+    "Live garage comparisons, five-stage performance parts and saved liveries",
+    "Pit Loop test drives, race replays and photo mode with PNG export",
+    "Save migration retains legacy upgrades, paints, credits and records"
   ]
 }

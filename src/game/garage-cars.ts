@@ -1,0 +1,28 @@
+import type {CarSpec} from './content';
+
+export const garageCars = [
+  {id:'rill',name:'RILL',maker:'VELORA',class:'D',tagline:'A short-wheelbase hot hatch with sharp turn-in and dependable front grip.',
+    color:'#f57737',topSpeed:228,acceleration:62,handling:94,nitro:71,price:1400,asset:'rill',shape:'grandtourer',
+    collision:{halfWidth:.90,halfLength:2.10},suspension:{wheelRadius:.319,travel:.067},exhaust:[.56,.285,-2.07],
+    dynamics:{yaw:1.12,response:1.19,grip:1.13,braking:1.02,drive:.79,drift:.90}},
+  {id:'sirocco',name:'SIROCCO',maker:'NOVARA',class:'D',tagline:'A lightweight roadster that rotates early and carries speed through a clean exit.',
+    color:'#4c9cc9',topSpeed:241,acceleration:67,handling:90,nitro:75,price:1650,asset:'sirocco',shape:'grandtourer',
+    collision:{halfWidth:.94,halfLength:2.035},suspension:{wheelRadius:.315,travel:.055},exhaust:[.62,.25,-1.99],
+    dynamics:{yaw:1.07,response:1.26,grip:.96,braking:.99,drive:.81,drift:1.15}},
+  {id:'ember',name:'EMBER RS',maker:'KAIROS',class:'C',tagline:'A compact homologation coupe with progressive rear slip and strong trail braking.',
+    color:'#e6d8bc',topSpeed:267,acceleration:74,handling:97,nitro:78,price:2400,asset:'ember',shape:'grandtourer',
+    collision:{halfWidth:.94,halfLength:2.22},suspension:{wheelRadius:.344,travel:.058},exhaust:[.64,.255,-2.17],
+    dynamics:{yaw:1.12,response:1.08,grip:1.02,braking:1.08,drive:.89,drift:1.13}},
+  {id:'argent',name:'ARGENT C',maker:'AUREL',class:'C',tagline:'An all-wheel-drive fastback with steady weight transfer and firm braking.',
+    color:'#596773',topSpeed:278,acceleration:79,handling:89,nitro:82,price:2850,asset:'argent',shape:'grandtourer',
+    collision:{halfWidth:.97,halfLength:2.32},suspension:{wheelRadius:.349,travel:.071},exhaust:[.65,.276,-2.30],
+    dynamics:{yaw:.99,response:.92,grip:1.18,braking:1.12,drive:.94,drift:.84}},
+  {id:'tempest',name:'TEMPEST R',maker:'VELORA',class:'B',tagline:'A rally-derived coupe with short gearing and quick recovery from a slide.',
+    color:'#d0d64d',topSpeed:290,acceleration:87,handling:99,nitro:81,price:3850,asset:'tempest',shape:'grandtourer',
+    collision:{halfWidth:.98,halfLength:2.24},suspension:{wheelRadius:.349,travel:.075},exhaust:[.61,.253,-2.20],
+    dynamics:{yaw:1.09,response:1.10,grip:1.24,braking:1.05,drive:1.04,drift:1.03}},
+  {id:'peregrine',name:'PEREGRINE RR',maker:'NOVARA',class:'B',tagline:'A mid-engine track car that rewards smooth inputs and a late apex.',
+    color:'#a73851',topSpeed:304,acceleration:83,handling:96,nitro:87,price:4300,asset:'peregrine',shape:'grandtourer',
+    collision:{halfWidth:1.02,halfLength:2.29},suspension:{wheelRadius:.356,travel:.048},exhaust:[.31,.438,-2.28],
+    dynamics:{yaw:1.04,response:1.18,grip:1.08,braking:1.15,drive:1.00,drift:.97}},
+] satisfies CarSpec[];

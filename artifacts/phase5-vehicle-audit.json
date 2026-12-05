@@ -1,0 +1,6056 @@
+{
+  "schema": 1,
+  "hz": 60,
+  "lapLimitSeconds": 140,
+  "gridLimitSeconds": 155,
+  "method": {
+    "laps": "Fixed-step deterministic reference driver. Both common circuits use stock cars and class-specific acceptance windows. Every car also runs the practice loop and a course suited to its driving profile. The common Saltline lap is reused when it is also the relevant course.",
+    "bench": "Individual part stages are compared on Saltline’s flat straight at equal initial speeds. Sprint launches start without boost, braking starts at 144 km/h, and steering response uses the same 250 ms input.",
+    "grids": "All grids opt in to same-class PR matching via explicit part stages, including level zero for stock cars. The public legacy roster can still apply when no stages are supplied. Active-player simulations use finishField, and idle-player cases stop after six rival finishes without ending the player race."
+  },
+  "totals": {
+    "cars": 14,
+    "newChassis": 6,
+    "classes": 5,
+    "timedLaps": 52,
+    "timedLapPasses": 52,
+    "grids": 42,
+    "gridPasses": 42,
+    "rivalStarts": 252,
+    "rivalFinishes": 252,
+    "practiceFeaturePasses": 14
+  },
+  "features": {
+    "practice": true,
+    "courseKey": "desert-day",
+    "meters": 788.401,
+    "ramps": 1,
+    "boostPads": 1
+  },
+  "distinctNewChassis": 6,
+  "classPaceOrdering": true,
+  "classTimes": [
+    {
+      "carClass": "D",
+      "cars": 2,
+      "ranges": [
+        {
+          "course": "coast",
+          "targetSeconds": [
+            42,
+            55
+          ],
+          "finished": 2,
+          "fastestSeconds": 44.95,
+          "medianSeconds": 45.915,
+          "slowestSeconds": 46.879
+        },
+        {
+          "course": "desert",
+          "targetSeconds": [
+            59,
+            78
+          ],
+          "finished": 2,
+          "fastestSeconds": 63.931,
+          "medianSeconds": 65.461,
+          "slowestSeconds": 66.991
+        },
+        {
+          "course": "pit-loop",
+          "targetSeconds": [
+            18,
+            28
+          ],
+          "finished": 2,
+          "fastestSeconds": 20.992,
+          "medianSeconds": 21.318,
+          "slowestSeconds": 21.643
+        }
+      ]
+    },
+    {
+      "carClass": "C",
+      "cars": 2,
+      "ranges": [
+        {
+          "course": "coast",
+          "targetSeconds": [
+            37,
+            50
+          ],
+          "finished": 2,
+          "fastestSeconds": 40.86,
+          "medianSeconds": 41.346,
+          "slowestSeconds": 41.831
+        },
+        {
+          "course": "desert",
+          "targetSeconds": [
+            53,
+            70
+          ],
+          "finished": 2,
+          "fastestSeconds": 57.857,
+          "medianSeconds": 58.59,
+          "slowestSeconds": 59.322
+        },
+        {
+          "course": "pit-loop",
+          "targetSeconds": [
+            16,
+            25
+          ],
+          "finished": 2,
+          "fastestSeconds": 19.524,
+          "medianSeconds": 19.725,
+          "slowestSeconds": 19.926
+        }
+      ]
+    },
+    {
+      "carClass": "B",
+      "cars": 2,
+      "ranges": [
+        {
+          "course": "coast",
+          "targetSeconds": [
+            35,
+            48
+          ],
+          "finished": 2,
+          "fastestSeconds": 39.166,
+          "medianSeconds": 39.404,
+          "slowestSeconds": 39.642
+        },
+        {
+          "course": "desert",
+          "targetSeconds": [
+            50,
+            66
+          ],
+          "finished": 2,
+          "fastestSeconds": 55.321,
+          "medianSeconds": 55.786,
+          "slowestSeconds": 56.251
+        },
+        {
+          "course": "pit-loop",
+          "targetSeconds": [
+            15,
+            24
+          ],
+          "finished": 2,
+          "fastestSeconds": 18.848,
+          "medianSeconds": 18.922,
+          "slowestSeconds": 18.996
+        }
+      ]
+    },
+    {
+      "carClass": "A",
+      "cars": 4,
+      "ranges": [
+        {
+          "course": "coast",
+          "targetSeconds": [
+            34,
+            46
+          ],
+          "finished": 4,
+          "fastestSeconds": 38.51,
+          "medianSeconds": 38.603,
+          "slowestSeconds": 38.862
+        },
+        {
+          "course": "desert",
+          "targetSeconds": [
+            48,
+            64
+          ],
+          "finished": 4,
+          "fastestSeconds": 53.817,
+          "medianSeconds": 54.09,
+          "slowestSeconds": 54.726
+        },
+        {
+          "course": "pit-loop",
+          "targetSeconds": [
+            15,
+            24
+          ],
+          "finished": 4,
+          "fastestSeconds": 18.436,
+          "medianSeconds": 18.513,
+          "slowestSeconds": 18.673
+        }
+      ]
+    },
+    {
+      "carClass": "S",
+      "cars": 4,
+      "ranges": [
+        {
+          "course": "coast",
+          "targetSeconds": [
+            33,
+            45
+          ],
+          "finished": 4,
+          "fastestSeconds": 38.2,
+          "medianSeconds": 38.23,
+          "slowestSeconds": 38.332
+        },
+        {
+          "course": "desert",
+          "targetSeconds": [
+            46,
+            62
+          ],
+          "finished": 4,
+          "fastestSeconds": 52.538,
+          "medianSeconds": 52.809,
+          "slowestSeconds": 53.271
+        },
+        {
+          "course": "pit-loop",
+          "targetSeconds": [
+            14,
+            23
+          ],
+          "finished": 4,
+          "fastestSeconds": 18.105,
+          "medianSeconds": 18.163,
+          "slowestSeconds": 18.256
+        }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "vanta",
+      "name": "VANTA GT",
+      "carClass": "A",
+      "stock": {
+        "topSpeed": 322,
+        "acceleration": 88,
+        "handling": 91,
+        "nitro": 82,
+        "pr": 773
+      },
+      "hasAuthoredDynamics": false,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            34,
+            46
+          ],
+          "seconds": 38.628,
+          "peakSpeedKmh": 242.521,
+          "maxLateralMeters": 3.506,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            48,
+            64
+          ],
+          "seconds": 54.145,
+          "peakSpeedKmh": 278.472,
+          "maxLateralMeters": 3.385,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            15,
+            24
+          ],
+          "seconds": 18.527,
+          "peakSpeedKmh": 206.492,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "canyon",
+          "runtimeCourse": "canyon",
+          "meters": 2961.596,
+          "pace": 0.72,
+          "bandSeconds": [
+            25,
+            95
+          ],
+          "seconds": 55.927,
+          "peakSpeedKmh": 237.188,
+          "maxLateralMeters": 3.611,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.722
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.173,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.917,
+          "distanceMeters": 17.933,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 309.889,
+            "launchZeroTo100": 1.35,
+            "corner": {
+              "yawRateRadPerSecond": 0.447,
+              "lateralMeters": 0.217
+            },
+            "boost": {
+              "speedKmh": 253.202,
+              "spent": 18.659
+            },
+            "combinedRating": 773
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 312.949,
+            "launchZeroTo100": 1.3,
+            "corner": {
+              "yawRateRadPerSecond": 0.455,
+              "lateralMeters": 0.221
+            },
+            "boost": {
+              "speedKmh": 255.069,
+              "spent": 18.168
+            },
+            "combinedRating": 780
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 315.965,
+            "launchZeroTo100": 1.25,
+            "corner": {
+              "yawRateRadPerSecond": 0.463,
+              "lateralMeters": 0.225
+            },
+            "boost": {
+              "speedKmh": 256.936,
+              "spent": 17.703
+            },
+            "combinedRating": 786
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 318.936,
+            "launchZeroTo100": 1.217,
+            "corner": {
+              "yawRateRadPerSecond": 0.471,
+              "lateralMeters": 0.229
+            },
+            "boost": {
+              "speedKmh": 258.803,
+              "spent": 17.26
+            },
+            "combinedRating": 793
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 321.863,
+            "launchZeroTo100": 1.167,
+            "corner": {
+              "yawRateRadPerSecond": 0.479,
+              "lateralMeters": 0.233
+            },
+            "boost": {
+              "speedKmh": 260.67,
+              "spent": 16.84
+            },
+            "combinedRating": 800
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 324.747,
+            "launchZeroTo100": 1.133,
+            "corner": {
+              "yawRateRadPerSecond": 0.487,
+              "lateralMeters": 0.237
+            },
+            "boost": {
+              "speedKmh": 262.536,
+              "spent": 16.439
+            },
+            "combinedRating": 807
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 322.829,
+          "launchZeroTo100": 1.183,
+          "combinedTopSpeedKmh": 334.403,
+          "combinedLaunchZeroTo100": 1.067
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 60.183,
+          "playerRating": 773,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 56.552,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 58.304,
+              "meters": 3189.46,
+              "impacts": 8
+            },
+            {
+              "id": "rivera",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 60.181,
+              "meters": 3189.34,
+              "impacts": 15
+            },
+            {
+              "id": "mori",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 58.951,
+              "meters": 3189.635,
+              "impacts": 13
+            },
+            {
+              "id": "costa",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 57.021,
+              "meters": 3189.437,
+              "impacts": 9
+            },
+            {
+              "id": "chen",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 57.882,
+              "meters": 3189.259,
+              "impacts": 4
+            },
+            {
+              "id": "dakar",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 59.594,
+              "meters": 3189.559,
+              "impacts": 13
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 57.525,
+          "playerRating": 793,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 55.666,
+          "playerRank": 2,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 53.47,
+              "meters": 2961.991,
+              "impacts": 0
+            },
+            {
+              "id": "wolff",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 56.988,
+              "meters": 2961.869,
+              "impacts": 6
+            },
+            {
+              "id": "rivera",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 56.265,
+              "meters": 2961.713,
+              "impacts": 7
+            },
+            {
+              "id": "mori",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 57.52,
+              "meters": 2961.979,
+              "impacts": 17
+            },
+            {
+              "id": "costa",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 55.7,
+              "meters": 2961.623,
+              "impacts": 6
+            },
+            {
+              "id": "chen",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 56.766,
+              "meters": 2961.688,
+              "impacts": 16
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 47.592,
+          "playerRating": 773,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 39.7,
+              "meters": 2073.108,
+              "impacts": 4
+            },
+            {
+              "id": "mori",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 45.116,
+              "meters": 2073.162,
+              "impacts": 12
+            },
+            {
+              "id": "costa",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 41.878,
+              "meters": 2073.115,
+              "impacts": 1
+            },
+            {
+              "id": "chen",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 47.581,
+              "meters": 2073.11,
+              "impacts": 12
+            },
+            {
+              "id": "dakar",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 39.155,
+              "meters": 2073.195,
+              "impacts": 3
+            },
+            {
+              "id": "kova",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 44.482,
+              "meters": 2073.171,
+              "impacts": 3
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "spectre",
+      "name": "SPECTRE S",
+      "carClass": "S",
+      "stock": {
+        "topSpeed": 356,
+        "acceleration": 93,
+        "handling": 83,
+        "nitro": 94,
+        "pr": 931
+      },
+      "hasAuthoredDynamics": false,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            33,
+            45
+          ],
+          "seconds": 38.2,
+          "peakSpeedKmh": 267.683,
+          "maxLateralMeters": 5.5,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            46,
+            62
+          ],
+          "seconds": 52.538,
+          "peakSpeedKmh": 307.539,
+          "maxLateralMeters": 3.542,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            14,
+            23
+          ],
+          "seconds": 18.105,
+          "peakSpeedKmh": 227.296,
+          "maxLateralMeters": 3.07,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            46,
+            62
+          ],
+          "seconds": 52.538,
+          "peakSpeedKmh": 307.539,
+          "maxLateralMeters": 3.542,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.722
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.183,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.917,
+          "distanceMeters": 17.933,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 342.485,
+            "launchZeroTo100": 1.317,
+            "corner": {
+              "yawRateRadPerSecond": 0.408,
+              "lateralMeters": 0.198
+            },
+            "boost": {
+              "speedKmh": 267.09,
+              "spent": 16.277
+            },
+            "combinedRating": 931
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 345.741,
+            "launchZeroTo100": 1.267,
+            "corner": {
+              "yawRateRadPerSecond": 0.415,
+              "lateralMeters": 0.202
+            },
+            "boost": {
+              "speedKmh": 269.216,
+              "spent": 15.849
+            },
+            "combinedRating": 938
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 348.945,
+            "launchZeroTo100": 1.217,
+            "corner": {
+              "yawRateRadPerSecond": 0.422,
+              "lateralMeters": 0.205
+            },
+            "boost": {
+              "speedKmh": 271.342,
+              "spent": 15.443
+            },
+            "combinedRating": 945
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 352.099,
+            "launchZeroTo100": 1.183,
+            "corner": {
+              "yawRateRadPerSecond": 0.43,
+              "lateralMeters": 0.209
+            },
+            "boost": {
+              "speedKmh": 273.468,
+              "spent": 15.057
+            },
+            "combinedRating": 952
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 355.203,
+            "launchZeroTo100": 1.133,
+            "corner": {
+              "yawRateRadPerSecond": 0.437,
+              "lateralMeters": 0.212
+            },
+            "boost": {
+              "speedKmh": 275.594,
+              "spent": 14.69
+            },
+            "combinedRating": 959
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 358.257,
+            "launchZeroTo100": 1.1,
+            "corner": {
+              "yawRateRadPerSecond": 0.444,
+              "lateralMeters": 0.216
+            },
+            "boost": {
+              "speedKmh": 277.72,
+              "spent": 14.341
+            },
+            "combinedRating": 966
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 356.304,
+          "launchZeroTo100": 1.167,
+          "combinedTopSpeedKmh": 368.709,
+          "combinedLaunchZeroTo100": 1.05
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 56.867,
+          "playerRating": 931,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 54.615,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 56.156,
+              "meters": 3189.394,
+              "impacts": 0
+            },
+            {
+              "id": "rivera",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 56.401,
+              "meters": 3189.744,
+              "impacts": 8
+            },
+            {
+              "id": "mori",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 56.863,
+              "meters": 3189.471,
+              "impacts": 14
+            },
+            {
+              "id": "costa",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 56.08,
+              "meters": 3189.447,
+              "impacts": 4
+            },
+            {
+              "id": "chen",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 54.947,
+              "meters": 3189.449,
+              "impacts": 10
+            },
+            {
+              "id": "dakar",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 55.913,
+              "meters": 3189.476,
+              "impacts": 6
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 57.167,
+          "playerRating": 952,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 54.267,
+          "playerRank": 3,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 56.684,
+              "meters": 2962.194,
+              "impacts": 16
+            },
+            {
+              "id": "wolff",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 57.163,
+              "meters": 2961.872,
+              "impacts": 18
+            },
+            {
+              "id": "rivera",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 54.684,
+              "meters": 2962.216,
+              "impacts": 7
+            },
+            {
+              "id": "mori",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 55.764,
+              "meters": 2961.869,
+              "impacts": 15
+            },
+            {
+              "id": "costa",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 53.646,
+              "meters": 2961.902,
+              "impacts": 10
+            },
+            {
+              "id": "chen",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 54.066,
+              "meters": 2961.647,
+              "impacts": 6
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 47.675,
+          "playerRating": 931,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 39.208,
+              "meters": 2073.125,
+              "impacts": 3
+            },
+            {
+              "id": "mori",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 46.389,
+              "meters": 2073.266,
+              "impacts": 2
+            },
+            {
+              "id": "costa",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 45.555,
+              "meters": 2073.12,
+              "impacts": 5
+            },
+            {
+              "id": "chen",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 47.45,
+              "meters": 2073.106,
+              "impacts": 5
+            },
+            {
+              "id": "dakar",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 46.561,
+              "meters": 2073.109,
+              "impacts": 1
+            },
+            {
+              "id": "kova",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 47.662,
+              "meters": 2073.343,
+              "impacts": 6
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "stratos",
+      "name": "STRATOS R",
+      "carClass": "S",
+      "stock": {
+        "topSpeed": 338,
+        "acceleration": 96,
+        "handling": 98,
+        "nitro": 88,
+        "pr": 939
+      },
+      "hasAuthoredDynamics": false,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            33,
+            45
+          ],
+          "seconds": 38.332,
+          "peakSpeedKmh": 254.533,
+          "maxLateralMeters": 3.508,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            46,
+            62
+          ],
+          "seconds": 53.271,
+          "peakSpeedKmh": 292.148,
+          "maxLateralMeters": 3.457,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            14,
+            23
+          ],
+          "seconds": 18.256,
+          "peakSpeedKmh": 216.579,
+          "maxLateralMeters": 3.017,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "alpine",
+          "runtimeCourse": "alpine",
+          "meters": 3219.929,
+          "pace": 0.72,
+          "bandSeconds": [
+            25,
+            95
+          ],
+          "seconds": 58.993,
+          "peakSpeedKmh": 248.761,
+          "maxLateralMeters": 3.514,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.722
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.183,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.917,
+          "distanceMeters": 17.933,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 325.48,
+            "launchZeroTo100": 1.3,
+            "corner": {
+              "yawRateRadPerSecond": 0.481,
+              "lateralMeters": 0.234
+            },
+            "boost": {
+              "speedKmh": 261.396,
+              "spent": 17.386
+            },
+            "combinedRating": 939
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 328.668,
+            "launchZeroTo100": 1.25,
+            "corner": {
+              "yawRateRadPerSecond": 0.49,
+              "lateralMeters": 0.238
+            },
+            "boost": {
+              "speedKmh": 263.393,
+              "spent": 16.929
+            },
+            "combinedRating": 947
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 331.809,
+            "launchZeroTo100": 1.217,
+            "corner": {
+              "yawRateRadPerSecond": 0.499,
+              "lateralMeters": 0.242
+            },
+            "boost": {
+              "speedKmh": 265.391,
+              "spent": 16.496
+            },
+            "combinedRating": 954
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 334.904,
+            "launchZeroTo100": 1.167,
+            "corner": {
+              "yawRateRadPerSecond": 0.507,
+              "lateralMeters": 0.247
+            },
+            "boost": {
+              "speedKmh": 267.388,
+              "spent": 16.084
+            },
+            "combinedRating": 961
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 337.951,
+            "launchZeroTo100": 1.133,
+            "corner": {
+              "yawRateRadPerSecond": 0.516,
+              "lateralMeters": 0.251
+            },
+            "boost": {
+              "speedKmh": 269.385,
+              "spent": 15.692
+            },
+            "combinedRating": 969
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 340.953,
+            "launchZeroTo100": 1.1,
+            "corner": {
+              "yawRateRadPerSecond": 0.525,
+              "lateralMeters": 0.255
+            },
+            "boost": {
+              "speedKmh": 271.382,
+              "spent": 15.318
+            },
+            "combinedRating": 976
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 338.958,
+          "launchZeroTo100": 1.15,
+          "combinedTopSpeedKmh": 351.022,
+          "combinedLaunchZeroTo100": 1.033
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 57.625,
+          "playerRating": 939,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 55.436,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 57.618,
+              "meters": 3189.695,
+              "impacts": 10
+            },
+            {
+              "id": "rivera",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 55.443,
+              "meters": 3189.699,
+              "impacts": 0
+            },
+            {
+              "id": "mori",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 56.602,
+              "meters": 3189.649,
+              "impacts": 2
+            },
+            {
+              "id": "costa",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 55.579,
+              "meters": 3189.5,
+              "impacts": 9
+            },
+            {
+              "id": "chen",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 56.433,
+              "meters": 3189.751,
+              "impacts": 9
+            },
+            {
+              "id": "dakar",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 55.74,
+              "meters": 3189.304,
+              "impacts": 5
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 57.083,
+          "playerRating": 961,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 56.218,
+          "playerRank": 4,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 52.922,
+              "meters": 2961.812,
+              "impacts": 3
+            },
+            {
+              "id": "wolff",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 56.643,
+              "meters": 2962.209,
+              "impacts": 7
+            },
+            {
+              "id": "rivera",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 54.675,
+              "meters": 2961.634,
+              "impacts": 6
+            },
+            {
+              "id": "mori",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 56.536,
+              "meters": 2962.12,
+              "impacts": 20
+            },
+            {
+              "id": "costa",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 54.35,
+              "meters": 2962.237,
+              "impacts": 11
+            },
+            {
+              "id": "chen",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 57.082,
+              "meters": 2961.711,
+              "impacts": 8
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 54.458,
+          "playerRating": 939,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 39.631,
+              "meters": 2073.268,
+              "impacts": 1
+            },
+            {
+              "id": "mori",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 53.687,
+              "meters": 2073.395,
+              "impacts": 9
+            },
+            {
+              "id": "costa",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 38.646,
+              "meters": 2073.313,
+              "impacts": 6
+            },
+            {
+              "id": "chen",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 54.451,
+              "meters": 2073.535,
+              "impacts": 14
+            },
+            {
+              "id": "dakar",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 40.451,
+              "meters": 2073.342,
+              "impacts": 4
+            },
+            {
+              "id": "kova",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 48.067,
+              "meters": 2073.477,
+              "impacts": 4
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "solstice",
+      "name": "SOLSTICE GT",
+      "carClass": "A",
+      "stock": {
+        "topSpeed": 328,
+        "acceleration": 90,
+        "handling": 94,
+        "nitro": 87,
+        "pr": 782
+      },
+      "hasAuthoredDynamics": false,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            34,
+            46
+          ],
+          "seconds": 38.51,
+          "peakSpeedKmh": 246.996,
+          "maxLateralMeters": 3.505,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            48,
+            64
+          ],
+          "seconds": 53.817,
+          "peakSpeedKmh": 283.632,
+          "maxLateralMeters": 3.415,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            15,
+            24
+          ],
+          "seconds": 18.436,
+          "peakSpeedKmh": 210.261,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "alpine",
+          "runtimeCourse": "alpine",
+          "meters": 3219.929,
+          "pace": 0.72,
+          "bandSeconds": [
+            25,
+            95
+          ],
+          "seconds": 59.633,
+          "peakSpeedKmh": 241.643,
+          "maxLateralMeters": 3.511,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.722
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.176,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.917,
+          "distanceMeters": 17.933,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 315.692,
+            "launchZeroTo100": 1.333,
+            "corner": {
+              "yawRateRadPerSecond": 0.462,
+              "lateralMeters": 0.224
+            },
+            "boost": {
+              "speedKmh": 258.375,
+              "spent": 17.586
+            },
+            "combinedRating": 782
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 318.794,
+            "launchZeroTo100": 1.283,
+            "corner": {
+              "yawRateRadPerSecond": 0.47,
+              "lateralMeters": 0.229
+            },
+            "boost": {
+              "speedKmh": 260.354,
+              "spent": 17.124
+            },
+            "combinedRating": 789
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 321.851,
+            "launchZeroTo100": 1.233,
+            "corner": {
+              "yawRateRadPerSecond": 0.478,
+              "lateralMeters": 0.233
+            },
+            "boost": {
+              "speedKmh": 262.332,
+              "spent": 16.685
+            },
+            "combinedRating": 796
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 324.862,
+            "launchZeroTo100": 1.2,
+            "corner": {
+              "yawRateRadPerSecond": 0.487,
+              "lateralMeters": 0.237
+            },
+            "boost": {
+              "speedKmh": 264.31,
+              "spent": 16.268
+            },
+            "combinedRating": 803
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 327.828,
+            "launchZeroTo100": 1.167,
+            "corner": {
+              "yawRateRadPerSecond": 0.495,
+              "lateralMeters": 0.241
+            },
+            "boost": {
+              "speedKmh": 266.287,
+              "spent": 15.872
+            },
+            "combinedRating": 810
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 330.75,
+            "launchZeroTo100": 1.117,
+            "corner": {
+              "yawRateRadPerSecond": 0.503,
+              "lateralMeters": 0.245
+            },
+            "boost": {
+              "speedKmh": 268.265,
+              "spent": 15.494
+            },
+            "combinedRating": 816
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 328.814,
+          "launchZeroTo100": 1.183,
+          "combinedTopSpeedKmh": 340.556,
+          "combinedLaunchZeroTo100": 1.067
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 59.258,
+          "playerRating": 782,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 56.147,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 57.135,
+              "meters": 3189.652,
+              "impacts": 0
+            },
+            {
+              "id": "rivera",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 57.635,
+              "meters": 3189.606,
+              "impacts": 3
+            },
+            {
+              "id": "mori",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 59.257,
+              "meters": 3189.3,
+              "impacts": 11
+            },
+            {
+              "id": "costa",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 58.878,
+              "meters": 3189.528,
+              "impacts": 11
+            },
+            {
+              "id": "chen",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 58.443,
+              "meters": 3189.7,
+              "impacts": 11
+            },
+            {
+              "id": "dakar",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 57.755,
+              "meters": 3189.389,
+              "impacts": 4
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 57.858,
+          "playerRating": 803,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 57.737,
+          "playerRank": 6,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 57.486,
+              "meters": 2962.055,
+              "impacts": 4
+            },
+            {
+              "id": "wolff",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 53.961,
+              "meters": 2962.08,
+              "impacts": 2
+            },
+            {
+              "id": "rivera",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 55.059,
+              "meters": 2962.164,
+              "impacts": 5
+            },
+            {
+              "id": "mori",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 57.445,
+              "meters": 2961.957,
+              "impacts": 4
+            },
+            {
+              "id": "costa",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 54.929,
+              "meters": 2961.93,
+              "impacts": 6
+            },
+            {
+              "id": "chen",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 57.851,
+              "meters": 2962.145,
+              "impacts": 5
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 47.442,
+          "playerRating": 782,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 39.726,
+              "meters": 2073.538,
+              "impacts": 1
+            },
+            {
+              "id": "mori",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 45.165,
+              "meters": 2073.21,
+              "impacts": 13
+            },
+            {
+              "id": "costa",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 39.999,
+              "meters": 2073.144,
+              "impacts": 1
+            },
+            {
+              "id": "chen",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 47.425,
+              "meters": 2073.126,
+              "impacts": 14
+            },
+            {
+              "id": "dakar",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 38.751,
+              "meters": 2073.478,
+              "impacts": 3
+            },
+            {
+              "id": "kova",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 44.516,
+              "meters": 2073.137,
+              "impacts": 4
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "bmw-m3",
+      "name": "M3 GTR",
+      "carClass": "A",
+      "stock": {
+        "topSpeed": 312,
+        "acceleration": 87,
+        "handling": 96,
+        "nitro": 85,
+        "pr": 775
+      },
+      "hasAuthoredDynamics": false,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            34,
+            46
+          ],
+          "seconds": 38.862,
+          "peakSpeedKmh": 235.62,
+          "maxLateralMeters": 3.508,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            48,
+            64
+          ],
+          "seconds": 54.726,
+          "peakSpeedKmh": 270.001,
+          "maxLateralMeters": 3.338,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            15,
+            24
+          ],
+          "seconds": 18.673,
+          "peakSpeedKmh": 200.197,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "city",
+          "runtimeCourse": "city",
+          "meters": 3189.201,
+          "pace": 0.72,
+          "bandSeconds": [
+            25,
+            95
+          ],
+          "seconds": 58.513,
+          "peakSpeedKmh": 229.632,
+          "maxLateralMeters": 3.323,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.722
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.17,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.917,
+          "distanceMeters": 17.933,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 300.319,
+            "launchZeroTo100": 1.35,
+            "corner": {
+              "yawRateRadPerSecond": 0.472,
+              "lateralMeters": 0.229
+            },
+            "boost": {
+              "speedKmh": 254.619,
+              "spent": 18
+            },
+            "combinedRating": 775
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 303.321,
+            "launchZeroTo100": 1.3,
+            "corner": {
+              "yawRateRadPerSecond": 0.48,
+              "lateralMeters": 0.233
+            },
+            "boost": {
+              "speedKmh": 256.559,
+              "spent": 17.527
+            },
+            "combinedRating": 782
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 306.281,
+            "launchZeroTo100": 1.267,
+            "corner": {
+              "yawRateRadPerSecond": 0.489,
+              "lateralMeters": 0.237
+            },
+            "boost": {
+              "speedKmh": 258.499,
+              "spent": 17.078
+            },
+            "combinedRating": 789
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 309.199,
+            "launchZeroTo100": 1.217,
+            "corner": {
+              "yawRateRadPerSecond": 0.497,
+              "lateralMeters": 0.242
+            },
+            "boost": {
+              "speedKmh": 260.439,
+              "spent": 16.651
+            },
+            "combinedRating": 795
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 312.074,
+            "launchZeroTo100": 1.183,
+            "corner": {
+              "yawRateRadPerSecond": 0.506,
+              "lateralMeters": 0.246
+            },
+            "boost": {
+              "speedKmh": 262.378,
+              "spent": 16.245
+            },
+            "combinedRating": 802
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 314.908,
+            "launchZeroTo100": 1.15,
+            "corner": {
+              "yawRateRadPerSecond": 0.514,
+              "lateralMeters": 0.25
+            },
+            "boost": {
+              "speedKmh": 264.317,
+              "spent": 15.859
+            },
+            "combinedRating": 809
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 312.998,
+          "launchZeroTo100": 1.2,
+          "combinedTopSpeedKmh": 324.324,
+          "combinedLaunchZeroTo100": 1.083
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 59.95,
+          "playerRating": 775,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 57.274,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 59.629,
+              "meters": 3189.445,
+              "impacts": 11
+            },
+            {
+              "id": "rivera",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 59.944,
+              "meters": 3189.587,
+              "impacts": 8
+            },
+            {
+              "id": "mori",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 57.421,
+              "meters": 3189.484,
+              "impacts": 2
+            },
+            {
+              "id": "costa",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 57.533,
+              "meters": 3189.212,
+              "impacts": 5
+            },
+            {
+              "id": "chen",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 58.921,
+              "meters": 3189.446,
+              "impacts": 4
+            },
+            {
+              "id": "dakar",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 57.766,
+              "meters": 3189.231,
+              "impacts": 2
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 57.092,
+          "playerRating": 795,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 56.882,
+          "playerRank": 5,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 53.403,
+              "meters": 2962.025,
+              "impacts": 0
+            },
+            {
+              "id": "wolff",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 54.842,
+              "meters": 2962.188,
+              "impacts": 6
+            },
+            {
+              "id": "rivera",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 55.947,
+              "meters": 2961.825,
+              "impacts": 8
+            },
+            {
+              "id": "mori",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 57.014,
+              "meters": 2961.812,
+              "impacts": 7
+            },
+            {
+              "id": "costa",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 54.282,
+              "meters": 2961.683,
+              "impacts": 9
+            },
+            {
+              "id": "chen",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 57.087,
+              "meters": 2961.915,
+              "impacts": 7
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 49.875,
+          "playerRating": 775,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 39.861,
+              "meters": 2073.46,
+              "impacts": 0
+            },
+            {
+              "id": "mori",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 49.869,
+              "meters": 2073.441,
+              "impacts": 1
+            },
+            {
+              "id": "costa",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 40.046,
+              "meters": 2073.316,
+              "impacts": 1
+            },
+            {
+              "id": "chen",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 46.209,
+              "meters": 2073.482,
+              "impacts": 5
+            },
+            {
+              "id": "dakar",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 38.913,
+              "meters": 2073.323,
+              "impacts": 3
+            },
+            {
+              "id": "kova",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 44.707,
+              "meters": 2073.162,
+              "impacts": 3
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "lf-gt",
+      "name": "LF GT",
+      "carClass": "S",
+      "stock": {
+        "topSpeed": 348,
+        "acceleration": 94,
+        "handling": 88,
+        "nitro": 92,
+        "pr": 933
+      },
+      "hasAuthoredDynamics": false,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            33,
+            45
+          ],
+          "seconds": 38.25,
+          "peakSpeedKmh": 261.967,
+          "maxLateralMeters": 4.237,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            46,
+            62
+          ],
+          "seconds": 52.849,
+          "peakSpeedKmh": 300.717,
+          "maxLateralMeters": 3.505,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            14,
+            23
+          ],
+          "seconds": 18.167,
+          "peakSpeedKmh": 222.852,
+          "maxLateralMeters": 3.045,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            46,
+            62
+          ],
+          "seconds": 52.849,
+          "peakSpeedKmh": 300.717,
+          "maxLateralMeters": 3.505,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.722
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.183,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.917,
+          "distanceMeters": 17.933,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 334.916,
+            "launchZeroTo100": 1.3,
+            "corner": {
+              "yawRateRadPerSecond": 0.432,
+              "lateralMeters": 0.21
+            },
+            "boost": {
+              "speedKmh": 265.069,
+              "spent": 16.63
+            },
+            "combinedRating": 933
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 338.14,
+            "launchZeroTo100": 1.267,
+            "corner": {
+              "yawRateRadPerSecond": 0.44,
+              "lateralMeters": 0.214
+            },
+            "boost": {
+              "speedKmh": 267.153,
+              "spent": 16.193
+            },
+            "combinedRating": 940
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 341.315,
+            "launchZeroTo100": 1.217,
+            "corner": {
+              "yawRateRadPerSecond": 0.448,
+              "lateralMeters": 0.218
+            },
+            "boost": {
+              "speedKmh": 269.237,
+              "spent": 15.778
+            },
+            "combinedRating": 948
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 344.442,
+            "launchZeroTo100": 1.183,
+            "corner": {
+              "yawRateRadPerSecond": 0.456,
+              "lateralMeters": 0.221
+            },
+            "boost": {
+              "speedKmh": 271.32,
+              "spent": 15.384
+            },
+            "combinedRating": 955
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 347.519,
+            "launchZeroTo100": 1.133,
+            "corner": {
+              "yawRateRadPerSecond": 0.463,
+              "lateralMeters": 0.225
+            },
+            "boost": {
+              "speedKmh": 273.404,
+              "spent": 15.009
+            },
+            "combinedRating": 962
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 350.549,
+            "launchZeroTo100": 1.1,
+            "corner": {
+              "yawRateRadPerSecond": 0.471,
+              "lateralMeters": 0.229
+            },
+            "boost": {
+              "speedKmh": 275.488,
+              "spent": 14.652
+            },
+            "combinedRating": 969
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 348.581,
+          "launchZeroTo100": 1.15,
+          "combinedTopSpeedKmh": 360.832,
+          "combinedLaunchZeroTo100": 1.033
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 61.133,
+          "playerRating": 933,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 54.959,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 61.128,
+              "meters": 3189.566,
+              "impacts": 3
+            },
+            {
+              "id": "rivera",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 55.879,
+              "meters": 3189.534,
+              "impacts": 5
+            },
+            {
+              "id": "mori",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 56.931,
+              "meters": 3189.372,
+              "impacts": 4
+            },
+            {
+              "id": "costa",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 55.194,
+              "meters": 3189.6,
+              "impacts": 5
+            },
+            {
+              "id": "chen",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 59.867,
+              "meters": 3189.743,
+              "impacts": 11
+            },
+            {
+              "id": "dakar",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 60.487,
+              "meters": 3189.542,
+              "impacts": 9
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 57.408,
+          "playerRating": 955,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 57.406,
+          "playerRank": 7,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 54.151,
+              "meters": 2962.236,
+              "impacts": 5
+            },
+            {
+              "id": "wolff",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 53.284,
+              "meters": 2962.219,
+              "impacts": 3
+            },
+            {
+              "id": "rivera",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 53.582,
+              "meters": 2961.715,
+              "impacts": 5
+            },
+            {
+              "id": "mori",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 55.489,
+              "meters": 2961.789,
+              "impacts": 9
+            },
+            {
+              "id": "costa",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 53.883,
+              "meters": 2961.66,
+              "impacts": 4
+            },
+            {
+              "id": "chen",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 53.993,
+              "meters": 2962.23,
+              "impacts": 1
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 45.642,
+          "playerRating": 933,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 39.595,
+              "meters": 2073.376,
+              "impacts": 2
+            },
+            {
+              "id": "mori",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 44.736,
+              "meters": 2073.412,
+              "impacts": 13
+            },
+            {
+              "id": "costa",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 39.346,
+              "meters": 2073.359,
+              "impacts": 6
+            },
+            {
+              "id": "chen",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 45.637,
+              "meters": 2073.242,
+              "impacts": 14
+            },
+            {
+              "id": "dakar",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 38.332,
+              "meters": 2073.171,
+              "impacts": 2
+            },
+            {
+              "id": "kova",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 43.906,
+              "meters": 2073.219,
+              "impacts": 3
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "orion-r",
+      "name": "ORION R",
+      "carClass": "S",
+      "stock": {
+        "topSpeed": 350,
+        "acceleration": 93,
+        "handling": 96,
+        "nitro": 90,
+        "pr": 939
+      },
+      "hasAuthoredDynamics": false,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            33,
+            45
+          ],
+          "seconds": 38.21,
+          "peakSpeedKmh": 263.507,
+          "maxLateralMeters": 3.507,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            46,
+            62
+          ],
+          "seconds": 52.769,
+          "peakSpeedKmh": 302.387,
+          "maxLateralMeters": 3.512,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            14,
+            23
+          ],
+          "seconds": 18.159,
+          "peakSpeedKmh": 224.121,
+          "maxLateralMeters": 3.052,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "canyon",
+          "runtimeCourse": "canyon",
+          "meters": 2961.596,
+          "pace": 0.72,
+          "bandSeconds": [
+            25,
+            95
+          ],
+          "seconds": 54.71,
+          "peakSpeedKmh": 257.547,
+          "maxLateralMeters": 3.603,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.722
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.182,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.917,
+          "distanceMeters": 17.933,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 336.774,
+            "launchZeroTo100": 1.317,
+            "corner": {
+              "yawRateRadPerSecond": 0.472,
+              "lateralMeters": 0.229
+            },
+            "boost": {
+              "speedKmh": 263.307,
+              "spent": 17
+            },
+            "combinedRating": 939
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 340.002,
+            "launchZeroTo100": 1.267,
+            "corner": {
+              "yawRateRadPerSecond": 0.48,
+              "lateralMeters": 0.233
+            },
+            "boost": {
+              "speedKmh": 265.345,
+              "spent": 16.553
+            },
+            "combinedRating": 946
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 343.18,
+            "launchZeroTo100": 1.217,
+            "corner": {
+              "yawRateRadPerSecond": 0.489,
+              "lateralMeters": 0.237
+            },
+            "boost": {
+              "speedKmh": 267.382,
+              "spent": 16.129
+            },
+            "combinedRating": 953
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 346.308,
+            "launchZeroTo100": 1.183,
+            "corner": {
+              "yawRateRadPerSecond": 0.497,
+              "lateralMeters": 0.242
+            },
+            "boost": {
+              "speedKmh": 269.42,
+              "spent": 15.726
+            },
+            "combinedRating": 960
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 349.388,
+            "launchZeroTo100": 1.15,
+            "corner": {
+              "yawRateRadPerSecond": 0.506,
+              "lateralMeters": 0.246
+            },
+            "boost": {
+              "speedKmh": 271.458,
+              "spent": 15.343
+            },
+            "combinedRating": 968
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 352.418,
+            "launchZeroTo100": 1.1,
+            "corner": {
+              "yawRateRadPerSecond": 0.514,
+              "lateralMeters": 0.25
+            },
+            "boost": {
+              "speedKmh": 273.495,
+              "spent": 14.978
+            },
+            "combinedRating": 975
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 350.462,
+          "launchZeroTo100": 1.167,
+          "combinedTopSpeedKmh": 362.739,
+          "combinedLaunchZeroTo100": 1.05
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 58.883,
+          "playerRating": 939,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 54.869,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 57.641,
+              "meters": 3189.224,
+              "impacts": 10
+            },
+            {
+              "id": "rivera",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 55.251,
+              "meters": 3189.705,
+              "impacts": 0
+            },
+            {
+              "id": "mori",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 56.76,
+              "meters": 3189.645,
+              "impacts": 9
+            },
+            {
+              "id": "costa",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 55.494,
+              "meters": 3189.623,
+              "impacts": 9
+            },
+            {
+              "id": "chen",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 58.878,
+              "meters": 3189.586,
+              "impacts": 15
+            },
+            {
+              "id": "dakar",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 55.589,
+              "meters": 3189.383,
+              "impacts": 4
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 56.825,
+          "playerRating": 960,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 56.823,
+          "playerRank": 7,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 54.155,
+              "meters": 2961.869,
+              "impacts": 7
+            },
+            {
+              "id": "wolff",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 53.317,
+              "meters": 2961.608,
+              "impacts": 2
+            },
+            {
+              "id": "rivera",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 54.012,
+              "meters": 2962.027,
+              "impacts": 6
+            },
+            {
+              "id": "mori",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 54.846,
+              "meters": 2961.911,
+              "impacts": 5
+            },
+            {
+              "id": "costa",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 54.134,
+              "meters": 2962.207,
+              "impacts": 6
+            },
+            {
+              "id": "chen",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 53.855,
+              "meters": 2961.894,
+              "impacts": 4
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 66.508,
+          "playerRating": 939,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 39.631,
+              "meters": 2073.268,
+              "impacts": 1
+            },
+            {
+              "id": "mori",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 66.496,
+              "meters": 2073.126,
+              "impacts": 10
+            },
+            {
+              "id": "costa",
+              "car": "lf-gt",
+              "pr": 933,
+              "finishSeconds": 39.547,
+              "meters": 2073.123,
+              "impacts": 6
+            },
+            {
+              "id": "chen",
+              "car": "spectre",
+              "pr": 931,
+              "finishSeconds": 63.452,
+              "meters": 2073.144,
+              "impacts": 10
+            },
+            {
+              "id": "dakar",
+              "car": "stratos",
+              "pr": 939,
+              "finishSeconds": 41.025,
+              "meters": 2073.253,
+              "impacts": 4
+            },
+            {
+              "id": "kova",
+              "car": "orion-r",
+              "pr": 939,
+              "finishSeconds": 51.895,
+              "meters": 2073.191,
+              "impacts": 5
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "cavallo-575",
+      "name": "575 GTC",
+      "carClass": "A",
+      "stock": {
+        "topSpeed": 324,
+        "acceleration": 89,
+        "handling": 94,
+        "nitro": 86,
+        "pr": 779
+      },
+      "hasAuthoredDynamics": false,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            34,
+            46
+          ],
+          "seconds": 38.577,
+          "peakSpeedKmh": 244.032,
+          "maxLateralMeters": 3.51,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            48,
+            64
+          ],
+          "seconds": 54.034,
+          "peakSpeedKmh": 280.204,
+          "maxLateralMeters": 3.395,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            15,
+            24
+          ],
+          "seconds": 18.499,
+          "peakSpeedKmh": 207.755,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            48,
+            64
+          ],
+          "seconds": 54.034,
+          "peakSpeedKmh": 280.204,
+          "maxLateralMeters": 3.395,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.722
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.174,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.917,
+          "distanceMeters": 17.933,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 311.838,
+            "launchZeroTo100": 1.333,
+            "corner": {
+              "yawRateRadPerSecond": 0.462,
+              "lateralMeters": 0.224
+            },
+            "boost": {
+              "speedKmh": 256.97,
+              "spent": 17.791
+            },
+            "combinedRating": 779
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 314.914,
+            "launchZeroTo100": 1.283,
+            "corner": {
+              "yawRateRadPerSecond": 0.47,
+              "lateralMeters": 0.229
+            },
+            "boost": {
+              "speedKmh": 258.927,
+              "spent": 17.323
+            },
+            "combinedRating": 786
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 317.945,
+            "launchZeroTo100": 1.25,
+            "corner": {
+              "yawRateRadPerSecond": 0.478,
+              "lateralMeters": 0.233
+            },
+            "boost": {
+              "speedKmh": 260.884,
+              "spent": 16.879
+            },
+            "combinedRating": 793
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 320.932,
+            "launchZeroTo100": 1.2,
+            "corner": {
+              "yawRateRadPerSecond": 0.487,
+              "lateralMeters": 0.237
+            },
+            "boost": {
+              "speedKmh": 262.841,
+              "spent": 16.458
+            },
+            "combinedRating": 800
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 323.874,
+            "launchZeroTo100": 1.167,
+            "corner": {
+              "yawRateRadPerSecond": 0.495,
+              "lateralMeters": 0.241
+            },
+            "boost": {
+              "speedKmh": 264.798,
+              "spent": 16.057
+            },
+            "combinedRating": 807
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 326.772,
+            "launchZeroTo100": 1.133,
+            "corner": {
+              "yawRateRadPerSecond": 0.503,
+              "lateralMeters": 0.245
+            },
+            "boost": {
+              "speedKmh": 266.755,
+              "spent": 15.675
+            },
+            "combinedRating": 814
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 324.846,
+          "launchZeroTo100": 1.183,
+          "combinedTopSpeedKmh": 336.481,
+          "combinedLaunchZeroTo100": 1.067
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 60.008,
+          "playerRating": 779,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 56.399,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 57.02,
+              "meters": 3189.501,
+              "impacts": 0
+            },
+            {
+              "id": "rivera",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 57.347,
+              "meters": 3189.417,
+              "impacts": 1
+            },
+            {
+              "id": "mori",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 60.004,
+              "meters": 3189.491,
+              "impacts": 14
+            },
+            {
+              "id": "costa",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 58.525,
+              "meters": 3189.208,
+              "impacts": 11
+            },
+            {
+              "id": "chen",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 58.323,
+              "meters": 3189.326,
+              "impacts": 24
+            },
+            {
+              "id": "dakar",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 57.293,
+              "meters": 3189.659,
+              "impacts": 2
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 58.017,
+          "playerRating": 800,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 57.883,
+          "playerRank": 6,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 53.405,
+              "meters": 2961.86,
+              "impacts": 0
+            },
+            {
+              "id": "wolff",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 56.652,
+              "meters": 2962.057,
+              "impacts": 8
+            },
+            {
+              "id": "rivera",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 55.179,
+              "meters": 2961.9,
+              "impacts": 3
+            },
+            {
+              "id": "mori",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 58.015,
+              "meters": 2961.751,
+              "impacts": 14
+            },
+            {
+              "id": "costa",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 54.397,
+              "meters": 2961.817,
+              "impacts": 4
+            },
+            {
+              "id": "chen",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 55.801,
+              "meters": 2962.13,
+              "impacts": 9
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 47.425,
+          "playerRating": 779,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 39.832,
+              "meters": 2073.203,
+              "impacts": 1
+            },
+            {
+              "id": "mori",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 45.214,
+              "meters": 2073.288,
+              "impacts": 13
+            },
+            {
+              "id": "costa",
+              "car": "bmw-m3",
+              "pr": 775,
+              "finishSeconds": 39.974,
+              "meters": 2073.174,
+              "impacts": 1
+            },
+            {
+              "id": "chen",
+              "car": "vanta",
+              "pr": 773,
+              "finishSeconds": 47.421,
+              "meters": 2073.115,
+              "impacts": 15
+            },
+            {
+              "id": "dakar",
+              "car": "cavallo-575",
+              "pr": 779,
+              "finishSeconds": 38.69,
+              "meters": 2073.221,
+              "impacts": 3
+            },
+            {
+              "id": "kova",
+              "car": "solstice",
+              "pr": 782,
+              "finishSeconds": 44.534,
+              "meters": 2073.528,
+              "impacts": 3
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "rill",
+      "name": "RILL",
+      "carClass": "D",
+      "stock": {
+        "topSpeed": 228,
+        "acceleration": 62,
+        "handling": 94,
+        "nitro": 71,
+        "pr": 273
+      },
+      "hasAuthoredDynamics": true,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            42,
+            55
+          ],
+          "seconds": 46.879,
+          "peakSpeedKmh": 176.125,
+          "maxLateralMeters": 3.431,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            59,
+            78
+          ],
+          "seconds": 66.991,
+          "peakSpeedKmh": 198.384,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            18,
+            28
+          ],
+          "seconds": 21.643,
+          "peakSpeedKmh": 145.306,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "canyon",
+          "runtimeCourse": "canyon",
+          "meters": 2961.596,
+          "pace": 0.72,
+          "bandSeconds": [
+            25,
+            95
+          ],
+          "seconds": 67.713,
+          "peakSpeedKmh": 169.222,
+          "maxLateralMeters": 3.451,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.837
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.14,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.9,
+          "distanceMeters": 17.619,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 217.124,
+            "launchZeroTo100": 2.033,
+            "corner": {
+              "yawRateRadPerSecond": 0.545,
+              "lateralMeters": 0.28
+            },
+            "boost": {
+              "speedKmh": 218.878,
+              "spent": 21.549
+            },
+            "combinedRating": 273
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 219.269,
+            "launchZeroTo100": 1.95,
+            "corner": {
+              "yawRateRadPerSecond": 0.555,
+              "lateralMeters": 0.285
+            },
+            "boost": {
+              "speedKmh": 220.54,
+              "spent": 20.983
+            },
+            "combinedRating": 279
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 221.384,
+            "launchZeroTo100": 1.883,
+            "corner": {
+              "yawRateRadPerSecond": 0.565,
+              "lateralMeters": 0.29
+            },
+            "boost": {
+              "speedKmh": 222.2,
+              "spent": 20.445
+            },
+            "combinedRating": 284
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 223.467,
+            "launchZeroTo100": 1.817,
+            "corner": {
+              "yawRateRadPerSecond": 0.575,
+              "lateralMeters": 0.295
+            },
+            "boost": {
+              "speedKmh": 223.86,
+              "spent": 19.935
+            },
+            "combinedRating": 290
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 225.519,
+            "launchZeroTo100": 1.75,
+            "corner": {
+              "yawRateRadPerSecond": 0.584,
+              "lateralMeters": 0.3
+            },
+            "boost": {
+              "speedKmh": 225.519,
+              "spent": 19.449
+            },
+            "combinedRating": 295
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 227.54,
+            "launchZeroTo100": 1.7,
+            "corner": {
+              "yawRateRadPerSecond": 0.594,
+              "lateralMeters": 0.305
+            },
+            "boost": {
+              "speedKmh": 227.178,
+              "spent": 18.986
+            },
+            "combinedRating": 300
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 226.363,
+          "launchZeroTo100": 1.783,
+          "combinedTopSpeedKmh": 234.633,
+          "combinedLaunchZeroTo100": 1.583
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 72.675,
+          "playerRating": 273,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 70.141,
+          "playerRank": 4,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 72.672,
+              "meters": 3189.351,
+              "impacts": 2
+            },
+            {
+              "id": "rivera",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 69.494,
+              "meters": 3189.47,
+              "impacts": 2
+            },
+            {
+              "id": "mori",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 72.544,
+              "meters": 3189.498,
+              "impacts": 0
+            },
+            {
+              "id": "costa",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 69.952,
+              "meters": 3189.532,
+              "impacts": 2
+            },
+            {
+              "id": "chen",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 71.803,
+              "meters": 3189.429,
+              "impacts": 0
+            },
+            {
+              "id": "dakar",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 69.787,
+              "meters": 3189.429,
+              "impacts": 2
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 68.158,
+          "playerRating": 290,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 68.155,
+          "playerRank": 7,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 59.187,
+              "meters": 2961.905,
+              "impacts": 0
+            },
+            {
+              "id": "wolff",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 61.934,
+              "meters": 2962.02,
+              "impacts": 1
+            },
+            {
+              "id": "rivera",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 60.784,
+              "meters": 2962.046,
+              "impacts": 0
+            },
+            {
+              "id": "mori",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 63.547,
+              "meters": 2961.751,
+              "impacts": 0
+            },
+            {
+              "id": "costa",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 60.485,
+              "meters": 2961.979,
+              "impacts": 3
+            },
+            {
+              "id": "chen",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 62.636,
+              "meters": 2961.899,
+              "impacts": 0
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 55.658,
+          "playerRating": 273,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 47.477,
+              "meters": 2073.406,
+              "impacts": 1
+            },
+            {
+              "id": "mori",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 52.176,
+              "meters": 2073.51,
+              "impacts": 3
+            },
+            {
+              "id": "costa",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 46.913,
+              "meters": 2073.282,
+              "impacts": 1
+            },
+            {
+              "id": "chen",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 54.028,
+              "meters": 2073.228,
+              "impacts": 1
+            },
+            {
+              "id": "dakar",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 53.976,
+              "meters": 2073.148,
+              "impacts": 0
+            },
+            {
+              "id": "kova",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 55.654,
+              "meters": 2073.117,
+              "impacts": 2
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "sirocco",
+      "name": "SIROCCO",
+      "carClass": "D",
+      "stock": {
+        "topSpeed": 241,
+        "acceleration": 67,
+        "handling": 90,
+        "nitro": 75,
+        "pr": 280
+      },
+      "hasAuthoredDynamics": true,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            42,
+            55
+          ],
+          "seconds": 44.95,
+          "peakSpeedKmh": 185.963,
+          "maxLateralMeters": 3.415,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            59,
+            78
+          ],
+          "seconds": 63.931,
+          "peakSpeedKmh": 209.501,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            18,
+            28
+          ],
+          "seconds": 20.992,
+          "peakSpeedKmh": 154.416,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "alpine-reverse",
+          "runtimeCourse": "alpine-reverse",
+          "meters": 3219.929,
+          "pace": 0.72,
+          "bandSeconds": [
+            25,
+            95
+          ],
+          "seconds": 70.445,
+          "peakSpeedKmh": 178.723,
+          "maxLateralMeters": 3.322,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.798
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.152,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.917,
+          "distanceMeters": 18.094,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 229.874,
+            "launchZeroTo100": 1.917,
+            "corner": {
+              "yawRateRadPerSecond": 0.506,
+              "lateralMeters": 0.265
+            },
+            "boost": {
+              "speedKmh": 225.504,
+              "spent": 20.4
+            },
+            "combinedRating": 280
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 232.136,
+            "launchZeroTo100": 1.833,
+            "corner": {
+              "yawRateRadPerSecond": 0.515,
+              "lateralMeters": 0.27
+            },
+            "boost": {
+              "speedKmh": 227.249,
+              "spent": 19.864
+            },
+            "combinedRating": 286
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 234.365,
+            "launchZeroTo100": 1.767,
+            "corner": {
+              "yawRateRadPerSecond": 0.524,
+              "lateralMeters": 0.275
+            },
+            "boost": {
+              "speedKmh": 228.992,
+              "spent": 19.355
+            },
+            "combinedRating": 292
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 236.561,
+            "launchZeroTo100": 1.717,
+            "corner": {
+              "yawRateRadPerSecond": 0.533,
+              "lateralMeters": 0.279
+            },
+            "boost": {
+              "speedKmh": 230.736,
+              "spent": 18.871
+            },
+            "combinedRating": 297
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 238.724,
+            "launchZeroTo100": 1.65,
+            "corner": {
+              "yawRateRadPerSecond": 0.542,
+              "lateralMeters": 0.284
+            },
+            "boost": {
+              "speedKmh": 232.478,
+              "spent": 18.412
+            },
+            "combinedRating": 303
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 240.855,
+            "launchZeroTo100": 1.6,
+            "corner": {
+              "yawRateRadPerSecond": 0.551,
+              "lateralMeters": 0.289
+            },
+            "boost": {
+              "speedKmh": 234.22,
+              "spent": 17.974
+            },
+            "combinedRating": 309
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 239.592,
+          "launchZeroTo100": 1.683,
+          "combinedTopSpeedKmh": 248.294,
+          "combinedLaunchZeroTo100": 1.5
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 73.333,
+          "playerRating": 280,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 66.965,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 69.205,
+              "meters": 3189.38,
+              "impacts": 1
+            },
+            {
+              "id": "rivera",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 72.466,
+              "meters": 3189.249,
+              "impacts": 0
+            },
+            {
+              "id": "mori",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 68.831,
+              "meters": 3189.335,
+              "impacts": 0
+            },
+            {
+              "id": "costa",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 72.893,
+              "meters": 3189.512,
+              "impacts": 1
+            },
+            {
+              "id": "chen",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 69.202,
+              "meters": 3189.518,
+              "impacts": 2
+            },
+            {
+              "id": "dakar",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 73.328,
+              "meters": 3189.445,
+              "impacts": 0
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 65.192,
+          "playerRating": 297,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 65.186,
+          "playerRank": 7,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 59.183,
+              "meters": 2961.635,
+              "impacts": 2
+            },
+            {
+              "id": "wolff",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 62.426,
+              "meters": 2961.993,
+              "impacts": 3
+            },
+            {
+              "id": "rivera",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 60.518,
+              "meters": 2961.999,
+              "impacts": 3
+            },
+            {
+              "id": "mori",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 63.34,
+              "meters": 2961.678,
+              "impacts": 2
+            },
+            {
+              "id": "costa",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 60.458,
+              "meters": 2961.638,
+              "impacts": 3
+            },
+            {
+              "id": "chen",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 62.628,
+              "meters": 2961.876,
+              "impacts": 1
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 54.608,
+          "playerRating": 280,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 48.622,
+              "meters": 2073.126,
+              "impacts": 0
+            },
+            {
+              "id": "mori",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 53.028,
+              "meters": 2073.356,
+              "impacts": 1
+            },
+            {
+              "id": "costa",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 45.691,
+              "meters": 2073.153,
+              "impacts": 0
+            },
+            {
+              "id": "chen",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 54.559,
+              "meters": 2073.387,
+              "impacts": 0
+            },
+            {
+              "id": "dakar",
+              "car": "sirocco",
+              "pr": 280,
+              "finishSeconds": 44.921,
+              "meters": 2073.311,
+              "impacts": 0
+            },
+            {
+              "id": "kova",
+              "car": "rill",
+              "pr": 273,
+              "finishSeconds": 54.599,
+              "meters": 2073.138,
+              "impacts": 0
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "ember",
+      "name": "EMBER RS",
+      "carClass": "C",
+      "stock": {
+        "topSpeed": 267,
+        "acceleration": 74,
+        "handling": 97,
+        "nitro": 78,
+        "pr": 462
+      },
+      "hasAuthoredDynamics": true,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            37,
+            50
+          ],
+          "seconds": 41.831,
+          "peakSpeedKmh": 205.151,
+          "maxLateralMeters": 3.472,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            53,
+            70
+          ],
+          "seconds": 59.322,
+          "peakSpeedKmh": 231.523,
+          "maxLateralMeters": 3.082,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            16,
+            25
+          ],
+          "seconds": 19.926,
+          "peakSpeedKmh": 171.816,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "alpine",
+          "runtimeCourse": "alpine",
+          "meters": 3219.929,
+          "pace": 0.72,
+          "bandSeconds": [
+            25,
+            95
+          ],
+          "seconds": 65.846,
+          "peakSpeedKmh": 197.529,
+          "maxLateralMeters": 3.455,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.798
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.153,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.85,
+          "distanceMeters": 16.74,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 255.745,
+            "launchZeroTo100": 1.65,
+            "corner": {
+              "yawRateRadPerSecond": 0.547,
+              "lateralMeters": 0.272
+            },
+            "boost": {
+              "speedKmh": 235.885,
+              "spent": 19.615
+            },
+            "combinedRating": 462
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 258.287,
+            "launchZeroTo100": 1.583,
+            "corner": {
+              "yawRateRadPerSecond": 0.557,
+              "lateralMeters": 0.277
+            },
+            "boost": {
+              "speedKmh": 237.685,
+              "spent": 19.1
+            },
+            "combinedRating": 468
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 260.792,
+            "launchZeroTo100": 1.533,
+            "corner": {
+              "yawRateRadPerSecond": 0.567,
+              "lateralMeters": 0.282
+            },
+            "boost": {
+              "speedKmh": 239.484,
+              "spent": 18.61
+            },
+            "combinedRating": 474
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 263.26,
+            "launchZeroTo100": 1.483,
+            "corner": {
+              "yawRateRadPerSecond": 0.577,
+              "lateralMeters": 0.287
+            },
+            "boost": {
+              "speedKmh": 241.283,
+              "spent": 18.146
+            },
+            "combinedRating": 480
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 265.693,
+            "launchZeroTo100": 1.433,
+            "corner": {
+              "yawRateRadPerSecond": 0.586,
+              "lateralMeters": 0.292
+            },
+            "boost": {
+              "speedKmh": 243.082,
+              "spent": 17.703
+            },
+            "combinedRating": 487
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 268.089,
+            "launchZeroTo100": 1.383,
+            "corner": {
+              "yawRateRadPerSecond": 0.596,
+              "lateralMeters": 0.297
+            },
+            "boost": {
+              "speedKmh": 244.88,
+              "spent": 17.282
+            },
+            "combinedRating": 493
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 266.576,
+          "launchZeroTo100": 1.45,
+          "combinedTopSpeedKmh": 276.26,
+          "combinedLaunchZeroTo100": 1.3
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 64.608,
+          "playerRating": 462,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 62.616,
+          "playerRank": 2,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 64.414,
+              "meters": 3189.373,
+              "impacts": 5
+            },
+            {
+              "id": "rivera",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 62.377,
+              "meters": 3189.562,
+              "impacts": 3
+            },
+            {
+              "id": "mori",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 64.603,
+              "meters": 3189.493,
+              "impacts": 6
+            },
+            {
+              "id": "costa",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 62.967,
+              "meters": 3189.648,
+              "impacts": 1
+            },
+            {
+              "id": "chen",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 64.44,
+              "meters": 3189.318,
+              "impacts": 6
+            },
+            {
+              "id": "dakar",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 63.184,
+              "meters": 3189.617,
+              "impacts": 11
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 61.7,
+          "playerRating": 480,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 61.696,
+          "playerRank": 7,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 60.149,
+              "meters": 2961.677,
+              "impacts": 10
+            },
+            {
+              "id": "wolff",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 58.378,
+              "meters": 2961.956,
+              "impacts": 1
+            },
+            {
+              "id": "rivera",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 56.69,
+              "meters": 2961.711,
+              "impacts": 0
+            },
+            {
+              "id": "mori",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 59.708,
+              "meters": 2961.61,
+              "impacts": 5
+            },
+            {
+              "id": "costa",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 57.573,
+              "meters": 2961.746,
+              "impacts": 6
+            },
+            {
+              "id": "chen",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 58.589,
+              "meters": 2961.747,
+              "impacts": 2
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 51.525,
+          "playerRating": 462,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 42.727,
+              "meters": 2073.436,
+              "impacts": 0
+            },
+            {
+              "id": "mori",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 51.509,
+              "meters": 2073.531,
+              "impacts": 2
+            },
+            {
+              "id": "costa",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 42.407,
+              "meters": 2073.192,
+              "impacts": 0
+            },
+            {
+              "id": "chen",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 45.344,
+              "meters": 2073.444,
+              "impacts": 2
+            },
+            {
+              "id": "dakar",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 41.762,
+              "meters": 2073.382,
+              "impacts": 0
+            },
+            {
+              "id": "kova",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 47.395,
+              "meters": 2073.144,
+              "impacts": 2
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "argent",
+      "name": "ARGENT C",
+      "carClass": "C",
+      "stock": {
+        "topSpeed": 278,
+        "acceleration": 79,
+        "handling": 89,
+        "nitro": 82,
+        "pr": 465
+      },
+      "hasAuthoredDynamics": true,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            37,
+            50
+          ],
+          "seconds": 40.86,
+          "peakSpeedKmh": 213.649,
+          "maxLateralMeters": 3.547,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            53,
+            70
+          ],
+          "seconds": 57.857,
+          "peakSpeedKmh": 241.049,
+          "maxLateralMeters": 3.261,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            16,
+            25
+          ],
+          "seconds": 19.524,
+          "peakSpeedKmh": 178.751,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "forest",
+          "runtimeCourse": "forest",
+          "meters": 2779.392,
+          "pace": 0.72,
+          "bandSeconds": [
+            25,
+            95
+          ],
+          "seconds": 57.857,
+          "peakSpeedKmh": 204.942,
+          "maxLateralMeters": 4.358,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.76
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.169,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.833,
+          "distanceMeters": 16.2,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 266.959,
+            "launchZeroTo100": 1.517,
+            "corner": {
+              "yawRateRadPerSecond": 0.42,
+              "lateralMeters": 0.199
+            },
+            "boost": {
+              "speedKmh": 243.893,
+              "spent": 18.659
+            },
+            "combinedRating": 465
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 269.653,
+            "launchZeroTo100": 1.467,
+            "corner": {
+              "yawRateRadPerSecond": 0.428,
+              "lateralMeters": 0.203
+            },
+            "boost": {
+              "speedKmh": 245.781,
+              "spent": 18.168
+            },
+            "combinedRating": 471
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 272.309,
+            "launchZeroTo100": 1.4,
+            "corner": {
+              "yawRateRadPerSecond": 0.435,
+              "lateralMeters": 0.206
+            },
+            "boost": {
+              "speedKmh": 247.668,
+              "spent": 17.703
+            },
+            "combinedRating": 478
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 274.929,
+            "launchZeroTo100": 1.367,
+            "corner": {
+              "yawRateRadPerSecond": 0.443,
+              "lateralMeters": 0.21
+            },
+            "boost": {
+              "speedKmh": 249.555,
+              "spent": 17.26
+            },
+            "combinedRating": 484
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 277.511,
+            "launchZeroTo100": 1.317,
+            "corner": {
+              "yawRateRadPerSecond": 0.45,
+              "lateralMeters": 0.214
+            },
+            "boost": {
+              "speedKmh": 251.442,
+              "spent": 16.84
+            },
+            "combinedRating": 490
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 280.057,
+            "launchZeroTo100": 1.267,
+            "corner": {
+              "yawRateRadPerSecond": 0.458,
+              "lateralMeters": 0.217
+            },
+            "boost": {
+              "speedKmh": 253.328,
+              "spent": 16.439
+            },
+            "combinedRating": 496
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 278.373,
+          "launchZeroTo100": 1.333,
+          "combinedTopSpeedKmh": 288.561,
+          "combinedLaunchZeroTo100": 1.2
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 66.392,
+          "playerRating": 465,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 60.864,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 62.781,
+              "meters": 3189.328,
+              "impacts": 0
+            },
+            {
+              "id": "rivera",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 65.75,
+              "meters": 3189.224,
+              "impacts": 7
+            },
+            {
+              "id": "mori",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 62.916,
+              "meters": 3189.235,
+              "impacts": 1
+            },
+            {
+              "id": "costa",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 66.385,
+              "meters": 3189.561,
+              "impacts": 2
+            },
+            {
+              "id": "chen",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 61.989,
+              "meters": 3189.361,
+              "impacts": 1
+            },
+            {
+              "id": "dakar",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 64.952,
+              "meters": 3189.57,
+              "impacts": 0
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 61.7,
+          "playerRating": 484,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 61.647,
+          "playerRank": 6,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 55.896,
+              "meters": 2961.855,
+              "impacts": 3
+            },
+            {
+              "id": "wolff",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 61.699,
+              "meters": 2961.678,
+              "impacts": 5
+            },
+            {
+              "id": "rivera",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 57.442,
+              "meters": 2962.124,
+              "impacts": 9
+            },
+            {
+              "id": "mori",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 58.611,
+              "meters": 2961.982,
+              "impacts": 1
+            },
+            {
+              "id": "costa",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 56.858,
+              "meters": 2961.614,
+              "impacts": 5
+            },
+            {
+              "id": "chen",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 58.863,
+              "meters": 2961.827,
+              "impacts": 1
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 52.258,
+          "playerRating": 465,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 41.572,
+              "meters": 2073.281,
+              "impacts": 4
+            },
+            {
+              "id": "mori",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 52.242,
+              "meters": 2073.529,
+              "impacts": 5
+            },
+            {
+              "id": "costa",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 40.785,
+              "meters": 2073.463,
+              "impacts": 2
+            },
+            {
+              "id": "chen",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 50.529,
+              "meters": 2073.325,
+              "impacts": 6
+            },
+            {
+              "id": "dakar",
+              "car": "argent",
+              "pr": 465,
+              "finishSeconds": 43.717,
+              "meters": 2073.242,
+              "impacts": 1
+            },
+            {
+              "id": "kova",
+              "car": "ember",
+              "pr": 462,
+              "finishSeconds": 46.951,
+              "meters": 2073.486,
+              "impacts": 3
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "tempest",
+      "name": "TEMPEST R",
+      "carClass": "B",
+      "stock": {
+        "topSpeed": 290,
+        "acceleration": 87,
+        "handling": 99,
+        "nitro": 81,
+        "pr": 630
+      },
+      "hasAuthoredDynamics": true,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            35,
+            48
+          ],
+          "seconds": 39.642,
+          "peakSpeedKmh": 222.874,
+          "maxLateralMeters": 3.466,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            50,
+            66
+          ],
+          "seconds": 56.251,
+          "peakSpeedKmh": 251.26,
+          "maxLateralMeters": 3.168,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            15,
+            24
+          ],
+          "seconds": 18.996,
+          "peakSpeedKmh": 186.333,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "city",
+          "runtimeCourse": "city",
+          "meters": 3189.201,
+          "pace": 0.72,
+          "bandSeconds": [
+            25,
+            95
+          ],
+          "seconds": 60.56,
+          "peakSpeedKmh": 213.593,
+          "maxLateralMeters": 3.326,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.722
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.172,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.867,
+          "distanceMeters": 17.168,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 279.738,
+            "launchZeroTo100": 1.3,
+            "corner": {
+              "yawRateRadPerSecond": 0.546,
+              "lateralMeters": 0.274
+            },
+            "boost": {
+              "speedKmh": 251.124,
+              "spent": 18.889
+            },
+            "combinedRating": 630
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 282.67,
+            "launchZeroTo100": 1.267,
+            "corner": {
+              "yawRateRadPerSecond": 0.556,
+              "lateralMeters": 0.279
+            },
+            "boost": {
+              "speedKmh": 252.988,
+              "spent": 18.392
+            },
+            "combinedRating": 637
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 285.564,
+            "launchZeroTo100": 1.217,
+            "corner": {
+              "yawRateRadPerSecond": 0.566,
+              "lateralMeters": 0.284
+            },
+            "boost": {
+              "speedKmh": 254.852,
+              "spent": 17.921
+            },
+            "combinedRating": 643
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 288.423,
+            "launchZeroTo100": 1.183,
+            "corner": {
+              "yawRateRadPerSecond": 0.576,
+              "lateralMeters": 0.288
+            },
+            "boost": {
+              "speedKmh": 256.716,
+              "spent": 17.474
+            },
+            "combinedRating": 650
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 291.244,
+            "launchZeroTo100": 1.133,
+            "corner": {
+              "yawRateRadPerSecond": 0.586,
+              "lateralMeters": 0.293
+            },
+            "boost": {
+              "speedKmh": 258.579,
+              "spent": 17.048
+            },
+            "combinedRating": 657
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 294.03,
+            "launchZeroTo100": 1.1,
+            "corner": {
+              "yawRateRadPerSecond": 0.596,
+              "lateralMeters": 0.298
+            },
+            "boost": {
+              "speedKmh": 260.442,
+              "spent": 16.642
+            },
+            "combinedRating": 663
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 292.015,
+          "launchZeroTo100": 1.15,
+          "combinedTopSpeedKmh": 302.923,
+          "combinedLaunchZeroTo100": 1.033
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 60.867,
+          "playerRating": 630,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 59.064,
+          "playerRank": 2,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 60.522,
+              "meters": 3189.358,
+              "impacts": 11
+            },
+            {
+              "id": "rivera",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 59.917,
+              "meters": 3189.684,
+              "impacts": 6
+            },
+            {
+              "id": "mori",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 60.859,
+              "meters": 3189.646,
+              "impacts": 7
+            },
+            {
+              "id": "costa",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 58.784,
+              "meters": 3189.696,
+              "impacts": 5
+            },
+            {
+              "id": "chen",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 60.837,
+              "meters": 3189.428,
+              "impacts": 10
+            },
+            {
+              "id": "dakar",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 59.628,
+              "meters": 3189.496,
+              "impacts": 7
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 58.725,
+          "playerRating": 650,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 58.524,
+          "playerRank": 6,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 55.728,
+              "meters": 2961.958,
+              "impacts": 5
+            },
+            {
+              "id": "wolff",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 54.936,
+              "meters": 2962.014,
+              "impacts": 2
+            },
+            {
+              "id": "rivera",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 55.9,
+              "meters": 2961.621,
+              "impacts": 4
+            },
+            {
+              "id": "mori",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 58.721,
+              "meters": 2961.903,
+              "impacts": 8
+            },
+            {
+              "id": "costa",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 55.499,
+              "meters": 2961.654,
+              "impacts": 5
+            },
+            {
+              "id": "chen",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 56.243,
+              "meters": 2962.146,
+              "impacts": 4
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 47.242,
+          "playerRating": 630,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 40.468,
+              "meters": 2073.49,
+              "impacts": 0
+            },
+            {
+              "id": "mori",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 47.231,
+              "meters": 2073.23,
+              "impacts": 4
+            },
+            {
+              "id": "costa",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 40.799,
+              "meters": 2073.162,
+              "impacts": 0
+            },
+            {
+              "id": "chen",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 45.762,
+              "meters": 2073.377,
+              "impacts": 2
+            },
+            {
+              "id": "dakar",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 39.568,
+              "meters": 2073.499,
+              "impacts": 1
+            },
+            {
+              "id": "kova",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 43.812,
+              "meters": 2073.396,
+              "impacts": 0
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "peregrine",
+      "name": "PEREGRINE RR",
+      "carClass": "B",
+      "stock": {
+        "topSpeed": 304,
+        "acceleration": 83,
+        "handling": 96,
+        "nitro": 87,
+        "pr": 630
+      },
+      "hasAuthoredDynamics": true,
+      "laps": {
+        "coast": {
+          "course": "coast",
+          "runtimeCourse": "coast",
+          "meters": 2073.105,
+          "pace": 0.75,
+          "bandSeconds": [
+            35,
+            48
+          ],
+          "seconds": 39.166,
+          "peakSpeedKmh": 229.779,
+          "maxLateralMeters": 3.44,
+          "impacts": 0,
+          "passed": true
+        },
+        "desert": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            50,
+            66
+          ],
+          "seconds": 55.321,
+          "peakSpeedKmh": 263.244,
+          "maxLateralMeters": 3.17,
+          "impacts": 0,
+          "passed": true
+        },
+        "practice": {
+          "course": "pit-loop",
+          "runtimeCourse": "desert-day",
+          "meters": 788.401,
+          "pace": 0.63,
+          "bandSeconds": [
+            15,
+            24
+          ],
+          "seconds": 18.848,
+          "peakSpeedKmh": 195.14,
+          "maxLateralMeters": 3,
+          "impacts": 0,
+          "passed": true
+        },
+        "relevant": {
+          "course": "desert",
+          "runtimeCourse": "desert",
+          "meters": 3505.75,
+          "pace": 0.85,
+          "bandSeconds": [
+            50,
+            66
+          ],
+          "seconds": 55.321,
+          "peakSpeedKmh": 263.244,
+          "maxLateralMeters": 3.17,
+          "impacts": 0,
+          "passed": true
+        }
+      },
+      "practiceFeatures": {
+        "pad": {
+          "collected": true,
+          "nominalCharge": 20,
+          "nitroAfter": 57.76
+        },
+        "ramp": {
+          "jumped": true,
+          "landed": true,
+          "cleanLanding": true,
+          "peakHeightMeters": 4.165,
+          "outcome": "CLEAN LANDING · +12 NITRO"
+        },
+        "passed": true
+      },
+      "bench": {
+        "factoryBrakes": {
+          "fromKmh": 144,
+          "seconds": 0.8,
+          "distanceMeters": 15.818,
+          "stopped": true,
+          "impacts": 0
+        },
+        "stages": [
+          {
+            "stage": 0,
+            "rollingSpeedKmh": 292.526,
+            "launchZeroTo100": 1.383,
+            "corner": {
+              "yawRateRadPerSecond": 0.516,
+              "lateralMeters": 0.264
+            },
+            "boost": {
+              "speedKmh": 254.695,
+              "spent": 17.586
+            },
+            "combinedRating": 630
+          },
+          {
+            "stage": 1,
+            "rollingSpeedKmh": 295.463,
+            "launchZeroTo100": 1.333,
+            "corner": {
+              "yawRateRadPerSecond": 0.525,
+              "lateralMeters": 0.269
+            },
+            "boost": {
+              "speedKmh": 256.684,
+              "spent": 17.124
+            },
+            "combinedRating": 636
+          },
+          {
+            "stage": 2,
+            "rollingSpeedKmh": 298.359,
+            "launchZeroTo100": 1.283,
+            "corner": {
+              "yawRateRadPerSecond": 0.534,
+              "lateralMeters": 0.274
+            },
+            "boost": {
+              "speedKmh": 258.673,
+              "spent": 16.685
+            },
+            "combinedRating": 643
+          },
+          {
+            "stage": 3,
+            "rollingSpeedKmh": 301.215,
+            "launchZeroTo100": 1.25,
+            "corner": {
+              "yawRateRadPerSecond": 0.544,
+              "lateralMeters": 0.279
+            },
+            "boost": {
+              "speedKmh": 260.662,
+              "spent": 16.268
+            },
+            "combinedRating": 650
+          },
+          {
+            "stage": 4,
+            "rollingSpeedKmh": 304.029,
+            "launchZeroTo100": 1.2,
+            "corner": {
+              "yawRateRadPerSecond": 0.553,
+              "lateralMeters": 0.283
+            },
+            "boost": {
+              "speedKmh": 262.651,
+              "spent": 15.872
+            },
+            "combinedRating": 656
+          },
+          {
+            "stage": 5,
+            "rollingSpeedKmh": 306.803,
+            "launchZeroTo100": 1.167,
+            "corner": {
+              "yawRateRadPerSecond": 0.562,
+              "lateralMeters": 0.288
+            },
+            "boost": {
+              "speedKmh": 264.639,
+              "spent": 15.494
+            },
+            "combinedRating": 663
+          }
+        ],
+        "legacy": {
+          "stages": 2,
+          "topSpeedKmh": 304.932,
+          "launchZeroTo100": 1.217,
+          "combinedTopSpeedKmh": 316.01,
+          "combinedLaunchZeroTo100": 1.1
+        },
+        "passing": {
+          "braking": true,
+          "speed": true,
+          "acceleration": true,
+          "handling": true,
+          "nitro": true,
+          "rating": true,
+          "legacyStacking": true
+        }
+      },
+      "grids": [
+        {
+          "course": "city",
+          "mode": "sprint",
+          "difficulty": "expert",
+          "seed": 42,
+          "pace": 0.76,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 62.05,
+          "playerRating": 630,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 57.999,
+          "playerRank": 1,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "wolff",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 62.042,
+              "meters": 3189.655,
+              "impacts": 8
+            },
+            {
+              "id": "rivera",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 59.825,
+              "meters": 3189.69,
+              "impacts": 1
+            },
+            {
+              "id": "mori",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 61.443,
+              "meters": 3189.583,
+              "impacts": 3
+            },
+            {
+              "id": "costa",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 58.707,
+              "meters": 3189.265,
+              "impacts": 2
+            },
+            {
+              "id": "chen",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 60.399,
+              "meters": 3189.27,
+              "impacts": 3
+            },
+            {
+              "id": "dakar",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 61.373,
+              "meters": 3189.329,
+              "impacts": 5
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "canyon",
+          "mode": "quick",
+          "difficulty": "pro",
+          "seed": 17,
+          "pace": 0.72,
+          "stages": {
+            "speed": 3,
+            "acceleration": 3,
+            "handling": 3,
+            "nitro": 3
+          },
+          "elapsed": 59.725,
+          "playerRating": 650,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": 58.424,
+          "playerRank": 6,
+          "status": "finished",
+          "rivals": [
+            {
+              "id": "santos",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 56.499,
+              "meters": 2961.673,
+              "impacts": 6
+            },
+            {
+              "id": "wolff",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 59.718,
+              "meters": 2962.147,
+              "impacts": 3
+            },
+            {
+              "id": "rivera",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 55.647,
+              "meters": 2961.798,
+              "impacts": 1
+            },
+            {
+              "id": "mori",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 57.668,
+              "meters": 2962.14,
+              "impacts": 7
+            },
+            {
+              "id": "costa",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 55.505,
+              "meters": 2961.858,
+              "impacts": 1
+            },
+            {
+              "id": "chen",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 56.121,
+              "meters": 2961.856,
+              "impacts": 1
+            }
+          ],
+          "passed": true
+        },
+        {
+          "course": "coast",
+          "mode": "quick",
+          "difficulty": "rookie",
+          "seed": 1,
+          "pace": null,
+          "stages": {
+            "speed": 0,
+            "acceleration": 0,
+            "handling": 0,
+            "nitro": 0
+          },
+          "elapsed": 48.225,
+          "playerRating": 630,
+          "sameClass": true,
+          "nearestFirst": true,
+          "playerTime": null,
+          "playerRank": 0,
+          "status": "racing",
+          "rivals": [
+            {
+              "id": "rivera",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 40.468,
+              "meters": 2073.49,
+              "impacts": 0
+            },
+            {
+              "id": "mori",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 47.228,
+              "meters": 2073.397,
+              "impacts": 2
+            },
+            {
+              "id": "costa",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 40.987,
+              "meters": 2073.313,
+              "impacts": 0
+            },
+            {
+              "id": "chen",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 48.225,
+              "meters": 2073.134,
+              "impacts": 1
+            },
+            {
+              "id": "dakar",
+              "car": "tempest",
+              "pr": 630,
+              "finishSeconds": 39.564,
+              "meters": 2073.267,
+              "impacts": 1
+            },
+            {
+              "id": "kova",
+              "car": "peregrine",
+              "pr": 630,
+              "finishSeconds": 44.183,
+              "meters": 2073.118,
+              "impacts": 0
+            }
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

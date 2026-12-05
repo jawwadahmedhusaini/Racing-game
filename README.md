@@ -16,6 +16,10 @@ Version **2.4.1** fixes sudden slowdown after boost, head-on/reverse contact res
 
 ![APEX RUSH 2.4 garage](artifacts/garage-final.jpg)
 
+## 3.7 Phase 5 preview
+
+Fourteen cars are available across classes D through S. Use **Vehicles** to filter and compare, **Tune** to install performance parts or personalize the car, and **Test drive** to run the Pit Loop. Completed races have a session replay with scrubbing and camera controls. Save a PNG from Photo mode in the garage or after a race. [Phase 5 garage and verification](docs/phase5-garage.md)
+
 ## 3.6 Phase 4 preview
 
 Six original circuits run in either direction. Glacier Pass, Red Mesa, Blackpine and Saltline each add a shortcut, jumps, nitro pads and a demand-loaded original score. Pick a circuit, direction and weather in Race. [Phase 4 routes and verification](docs/phase4-world.md)

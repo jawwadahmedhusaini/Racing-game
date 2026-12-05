@@ -1,16 +1,17 @@
-import {CARS,HARBOR_SPRINT,canRaceModeOnTrack,raceLapCount,type CarSpec,type RaceMode,type Difficulty} from './content';
+import {HARBOR_SPRINT,canRaceModeOnTrack,raceLapCount,type CarSpec,type RaceMode,type Difficulty} from './content';
 import {Track,angleDelta,GUARDRAIL_HEIGHT} from './track';
 import {contactOffset,footprint,resolveContactSpeed,resolveStaticContactSpeed,velocity,setVelocity,groundSpeed} from './contact';
 import {rampSupport,rampContact,rampSurface,crossedRampLip} from './ramp';
 import {boostPadCrossings} from './track-features';
 import {raceGap} from './opponents';
-import {createRivalState,rivalDifficulty,rivalLineup,seededUnit,type Rival,type RivalState} from './rivals';
+import {createRivalState,rivalDifficulty,seededUnit,type Rival,type RivalState} from './rivals';
 import {driveRival,referenceControl} from './rival-controller';
 import type {SteeringAssist} from './drive-controls';
 import {shiftGear} from './engine-voice';
 import {clearRoll,freshHandling,launchWindow,nitroTuning,rollPoints,takedownPoints,updateBoost,updateDrift,updateRoll} from './handling';
 import {takedownCandidate,tickRecovery,wreckCar} from './takedown';
 import {formatRules,medalCount} from './race-rules';
+import {emptyStages,partMultiplier,raceGrid,type UpgradeStages} from './garage-tuning';
 
 export interface Controls {throttle:number; brake:number; steer:number; drift:boolean; nitro:boolean; manualThrottle?:number; recoverReverse?:boolean; steeringAssist?:SteeringAssist;}
 export const NO_INPUT:Controls={throttle:0,brake:0,steer:0,drift:false,nitro:false};
@@ -20,7 +21,7 @@ export interface Driver {
   finishTime:number|null; eliminated:boolean; eliminationPosition:number|null; collision:number; steer:number; lap:number;
   targetLane:number; lastRamp:number; boostPrevious:boolean; jumpTotal:number; reverseHold:number; slipAngle:number; acceleration:number; landingImpact:number; throttle:number; gear:number; handling:ReturnType<typeof freshHandling>; rival?:Rival; strategy?:RivalState;
 }
-export interface RaceOptions {car:CarSpec;track:Track;mode:RaceMode;difficulty:Difficulty;upgrade:number; laps?:number; seed?:number; finishField?:boolean;}
+export interface RaceOptions {car:CarSpec;track:Track;mode:RaceMode;difficulty:Difficulty;upgrade:number;upgradeStages?:UpgradeStages; laps?:number; seed?:number; finishField?:boolean;}
 export class RaceSimulation {
   track:Track;drivers:Driver[]=[];mode:RaceMode;difficulty:Difficulty;upgrade:number;
   status:'countdown'|'racing'|'finished'='countdown';countdown=3.5;elapsed=0;laps:number;resultPosition=0;
@@ -39,6 +40,7 @@ export class RaceSimulation {
       unit:rules.unit,medals:rules.medals,timeLeft:Math.max(0,rules.deadline-this.elapsed)};
   }
   readonly seed:number;
+  readonly upgradeStages?:UpgradeStages;
   private readonly finishField:boolean;
   private launchHeld=false;
   private launchArmed=false;
@@ -50,13 +52,14 @@ export class RaceSimulation {
   constructor(options:RaceOptions) {
     if(!canRaceModeOnTrack(options.mode,options.track.id)) throw new Error('The sprint is only available at Neon Harbor.');
     this.track=options.track;this.mode=options.mode;this.difficulty=options.difficulty;this.upgrade=options.upgrade;
+    this.upgradeStages=options.upgradeStages;
     this.laps=options.mode===HARBOR_SPRINT.mode?HARBOR_SPRINT.laps:options.laps??raceLapCount(options.mode);
     this.seed=options.seed??0;
     this.finishField=options.finishField??false;
-    const roster=rivalLineup(options.mode,options.track.id,this.seed);
+    const roster=raceGrid(options.car,options.mode,options.track.id,this.seed,this.upgrade,this.upgradeStages);
     for(let i=0;i<=roster.length;i++){
-      const rival=roster[i-1];
-      const spec=rival?CARS.find(car=>car.id===rival.car)!:options.car;
+      const rival=roster[i-1]?.rival;
+      const spec=roster[i-1]?.spec??options.car;
       const lateral=(i%2===0?-1:1)*3;
       const reaction=seededUnit(this.seed+37*i)*rivalDifficulty[this.difficulty].decision*3;
       const launchDelay=(rival?.style==='Fast starter'?.02:.08)+reaction;
@@ -79,7 +82,11 @@ export class RaceSimulation {
   });}
   updateRank(){this.rank=this.ordered.findIndex(d=>d.id===0)+1;}
   event(text:string){this.lastEvent=text;this.eventTimer=2.1;}
-  turnCapacity(d:Driver){return Math.sign(d.speed)*Math.min(Math.abs(d.speed)/9,1)*1.75/(1+Math.abs(d.speed)*.018)*(d.spec.handling/90);}
+  turnCapacity(d:Driver){
+    const stage=d.id===0?this.upgradeStages?.handling??0:0;
+    const base=Math.sign(d.speed)*Math.min(Math.abs(d.speed)/9,1)*1.75/(1+Math.abs(d.speed)*.018)*(d.spec.handling/90);
+    return base*(d.spec.dynamics?.yaw??1)*partMultiplier('handling',stage);
+  }
   // Explicit driver steering controller for rivals and deterministic race diagnostics.
   // The player never receives this input unless a diagnostic explicitly supplies it.
   steeringFor(d:Driver,lane=0){
@@ -194,9 +201,11 @@ export class RaceSimulation {
     d.landingImpact=Math.max(0,d.landingImpact-dt*3);d.impact=Math.max(0,d.impact-dt*2);d.impactCooldown=Math.max(0,d.impactCooldown-dt);d.scrape=Math.max(0,d.scrape-dt*5);d.brakeInput=clamp(c.brake,0,1);
     const inAir=d.airborne>0||d.verticalSpeed>0;
     const sample=this.track.sample(d.distance),up=d.id===0?this.upgrade:0;
-    const max=d.spec.topSpeed/3.6*(1+up*.024);
-    const nitroRating=clamp(d.spec.nitro/90,.8,1.15);
-    const accel=(15+d.spec.acceleration*.09)*(1+up*.06);
+    const stages=d.id===0?this.upgradeStages??emptyStages:emptyStages;
+    const dynamics=d.spec.dynamics;
+    const max=d.spec.topSpeed/3.6*(1+up*.024)*partMultiplier('speed',stages.speed);
+    const nitroRating=clamp(d.spec.nitro/90*partMultiplier('nitro',stages.nitro),.78,stages.nitro?1.31:1.15);
+    const accel=(15+d.spec.acceleration*.09)*(1+up*.06)*partMultiplier('acceleration',stages.acceleration)*(dynamics?.drive??1);
     const rails=this.roadLimits(d);
     const side=d.lateral-rails.left<rails.right-d.lateral?-1:1;
     const railGap=side>0?rails.right-d.lateral:d.lateral-rails.left;
@@ -207,7 +216,7 @@ export class RaceSimulation {
     const assist=c.steeringAssist==='stable'?1.5:c.steeringAssist==='direct'?0:1;
     const edgePressure=steering*side>0?clamp((1-railGap/2.5)*assist,0,1):0;
     const surfaceGrip=this.track.surfaceGrip(this.elapsed);
-    const grip=d.spec.handling/90*surfaceGrip;
+    const grip=d.spec.handling/90*surfaceGrip*(dynamics?.grip??1)*partMultiplier('handling',stages.handling);
     if(inAir)updateRoll(d,dt,c.drift&&!d.handling.driftHeld,steering);
     const drifting=updateDrift(d,c,dt,steering,inAir,edgePressure);
     const boost=nitroTuning[d.boost];
@@ -234,15 +243,15 @@ export class RaceSimulation {
       const power=throttle*accel*wallGrip*(1-Math.pow(d.speed/(max+(d.boost?25*nitroRating:0)),2));
       const ceiling=max+boost.headroom*nitroRating;
       // Releasing/exhausting boost lowers the power ceiling, not existing momentum.
-      d.speed=clamp(d.speed+dt*(power-c.brake*39*surfaceGrip-(throttle?1.4:5.2)-Math.abs(d.drift)*5.5+boost.ground*nitroRating),0,Math.max(d.speed,ceiling));
+      d.speed=clamp(d.speed+dt*(power-c.brake*39*surfaceGrip*(dynamics?.braking??1)-(throttle?1.4:5.2)-Math.abs(d.drift)*5.5+boost.ground*nitroRating),0,Math.max(d.speed,ceiling));
     }
     // Integrate the car's own world heading. Curved road coordinates never steer it.
     // Positive control means physical right, which is negative world-Y yaw.
-    const desiredYaw=-steering*this.turnCapacity(d)*(inAir?(d.handling.rollDirection===0?.24:.1):drifting?(1.17-.36*edgePressure)*surfaceGrip:surfaceGrip);
+    const desiredYaw=-steering*this.turnCapacity(d)*(inAir?(d.handling.rollDirection===0?.24:.1):drifting?(1.17-.36*edgePressure)*surfaceGrip*(dynamics?.drift??1):surfaceGrip);
     // Countersteering unloads a grounded corner from the rail. Let the tires
     // respond promptly while the player is actively steering into the road.
     const unloading=!inAir&&steering*side*d.speed<0&&railGap<.8;
-    d.yawVelocity+=(desiredYaw-d.yawVelocity)*Math.min(1,dt*(d.airborne>.3?1.2:drifting?3.8:unloading?22:7.5));
+    d.yawVelocity+=(desiredYaw-d.yawVelocity)*Math.min(1,dt*(d.airborne>.3?1.2:drifting?3.8:unloading?22:7.5)*(dynamics?.response??1));
     d.heading+=d.yawVelocity*dt;
     // A collision turns the body, not its existing world-space momentum.
     if(Math.abs(d.impactYaw)>1e-9){const motion=velocity(d);d.heading+=d.impactYaw*dt;setVelocity(d,motion);d.impactYaw*=Math.exp(-dt*(inAir?.8:3.5));}else d.impactYaw=0;

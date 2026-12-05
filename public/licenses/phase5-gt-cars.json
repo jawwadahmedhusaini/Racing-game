@@ -1,0 +1,267 @@
+{
+  "name": "APEX RUSH Phase 5 GT cars",
+  "author": "APEX RUSH project",
+  "license": "CC0-1.0",
+  "source": "scripts/build-phase5-gt-cars.py",
+  "description": "Original body, cabin and wheel geometry and materials. All variants use four wheel pivots, fixed brake calipers, emissive lamps, and separate showroom and race meshes.",
+  "vehicles": [
+    {
+      "id": "argent",
+      "name": "Aurel Argent C",
+      "description": "Rounded AWD fastback with satin brightwork, sloping full-width hatch glass and twin front light blades.",
+      "paint": "#596773",
+      "cockpitMount": [
+        -0.36,
+        1.12,
+        -0.25
+      ],
+      "bonnetMount": [
+        0,
+        0.918,
+        1.12
+      ],
+      "exhaust": [
+        0.65,
+        0.276,
+        -2.291
+      ],
+      "wheelRadius": 0.349,
+      "frontAxle": 1.402,
+      "rearAxle": -1.354,
+      "assets": [
+        {
+          "file": "assets/argent.glb",
+          "bytes": 2234300,
+          "triangles": 84224,
+          "sha256": "c0bf8e66056d47b0c011897f61677d421913d1965e02b5c061d4cc7f2159ad0c",
+          "bounds": [
+            [
+              -0.9545,
+              -0.0027,
+              -2.291
+            ],
+            [
+              0.9545,
+              1.357,
+              2.317
+            ]
+          ],
+          "paintBounds": [
+            [
+              -0.953,
+              0.1769,
+              -2.2609
+            ],
+            [
+              0.953,
+              1.348,
+              2.2909
+            ]
+          ]
+        },
+        {
+          "file": "assets/argent-lod.glb",
+          "bytes": 851480,
+          "triangles": 28468,
+          "sha256": "628cb413ff760b8bb289f5274bb3ceb7e2217dae8bb0833872665c86059beddd",
+          "bounds": [
+            [
+              -0.9545,
+              0.0,
+              -2.291
+            ],
+            [
+              0.9545,
+              1.3558,
+              2.317
+            ]
+          ],
+          "paintBounds": [
+            [
+              -0.953,
+              0.181,
+              -2.261
+            ],
+            [
+              0.953,
+              1.348,
+              2.291
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tempest",
+      "name": "Velora Tempest R",
+      "description": "Squared rally-derived coupe with chamfered wheel flares, upright glass, a vented hood and a deck-mounted foil.",
+      "paint": "#d0d64d",
+      "cockpitMount": [
+        -0.35,
+        1.065,
+        -0.19
+      ],
+      "bonnetMount": [
+        0,
+        0.867,
+        1.1
+      ],
+      "exhaust": [
+        0.61,
+        0.253,
+        -2.199
+      ],
+      "wheelRadius": 0.349,
+      "frontAxle": 1.323,
+      "rearAxle": -1.311,
+      "assets": [
+        {
+          "file": "assets/tempest.glb",
+          "bytes": 2108860,
+          "triangles": 79958,
+          "sha256": "e12e8c9d240ee8b572a03cef084c552d2c16dea41814fd866ab52836c6ec2d52",
+          "bounds": [
+            [
+              -0.9828,
+              -0.0027,
+              -2.199
+            ],
+            [
+              0.9828,
+              1.265,
+              2.233
+            ]
+          ],
+          "paintBounds": [
+            [
+              -0.9828,
+              0.192,
+              -2.1609
+            ],
+            [
+              0.9828,
+              1.2629,
+              2.1859
+            ]
+          ]
+        },
+        {
+          "file": "assets/tempest-lod.glb",
+          "bytes": 859288,
+          "triangles": 27614,
+          "sha256": "f2071c6cc41ce5af7862687eb0ac603c7e5768df0d7fa13c2b58afe5c20c682d",
+          "bounds": [
+            [
+              -0.9828,
+              0.0,
+              -2.199
+            ],
+            [
+              0.9828,
+              1.2638,
+              2.233
+            ]
+          ],
+          "paintBounds": [
+            [
+              -0.9828,
+              0.192,
+              -2.161
+            ],
+            [
+              0.9828,
+              1.2599,
+              2.186
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peregrine",
+      "name": "Novara Peregrine RR",
+      "description": "Low mid-engine track body with bowed front fenders, cooling channels, an elevated aerofoil and a deep diffuser.",
+      "paint": "#a73851",
+      "cockpitMount": [
+        -0.34,
+        1.025,
+        0.02
+      ],
+      "bonnetMount": [
+        0,
+        0.805,
+        1.22
+      ],
+      "exhaust": [
+        0.31,
+        0.438,
+        -2.279
+      ],
+      "wheelRadius": 0.356,
+      "frontAxle": 1.389,
+      "rearAxle": -1.405,
+      "assets": [
+        {
+          "file": "assets/peregrine.glb",
+          "bytes": 2332296,
+          "triangles": 87560,
+          "sha256": "c52c26b0d615deaffc500abac67d8fb25e8263022436d70d5de835851d32f964",
+          "bounds": [
+            [
+              -1.0,
+              -0.0027,
+              -2.2955
+            ],
+            [
+              1.0,
+              1.209,
+              2.2885
+            ]
+          ],
+          "paintBounds": [
+            [
+              -0.9909,
+              0.151,
+              -2.2599
+            ],
+            [
+              0.9909,
+              1.2,
+              2.2659
+            ]
+          ]
+        },
+        {
+          "file": "assets/peregrine-lod.glb",
+          "bytes": 873224,
+          "triangles": 29260,
+          "sha256": "65e3605e8963f37ef2ed639ac35addbbe747c915657b31bc082d7e93dbbc05c2",
+          "bounds": [
+            [
+              -1.0,
+              0.0,
+              -2.2955
+            ],
+            [
+              1.0,
+              1.2078,
+              2.2885
+            ]
+          ],
+          "paintBounds": [
+            [
+              -0.991,
+              0.151,
+              -2.26
+            ],
+            [
+              0.991,
+              1.2,
+              2.266
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

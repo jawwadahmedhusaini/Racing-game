@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.7.0 Phase 5 preview (2026-12-05)
+
+- Six original cars with distinct handling profiles, bringing the open roster to 14 cars across five performance classes.
+- A live showroom with a turntable, class filters, comparisons, five performance stages per stat, and saved liveries.
+- A timed Pit Loop test drive with a jump and boost pad.
+- Fixed-step race replay with scrubbing and playback speeds, plus photo controls and PNG export.
+- Save v2 migration retains credits, ownership, previous upgrades, paint and records.
+
 ## 3.6.0 Phase 4 preview (2026-12-04)
 
 - Four original circuits with shortcuts, jumps, boost pads and landmarks, plus reverse directions and twelve default Time Attack ghosts.

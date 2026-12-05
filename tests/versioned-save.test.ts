@@ -14,7 +14,7 @@ it('walks migrations in sequence and retains version-one progress and source tex
     version:3,credits:1200,owned:['vanta'],selected:'vanta',upgrades:{vanta:2},
     bestTimes:{'coast-quick':145,'coast-v7-time':81,'city-v8-sprint':70},mastery:{},revision:0,
   }});
-  expect(parseSave(original,true)).toMatchObject({version:1,credits:1200,selected:'vanta',owned:['vanta','orion-r']});
+  expect(parseSave(original,true)).toMatchObject({version:2,credits:1200,selected:'vanta',owned:['vanta','orion-r']});
 });
 
 it('returns the untouched source on missing, failing, or wrong-version migrations',()=>{
@@ -31,5 +31,5 @@ it('distinguishes missing, invalid, and future-version saves for recovery tools'
   }
   const raw='{"version":99,"credits":4200}';
   expect(inspectVersionedSave(raw,1)).toEqual({status:'future',raw,sourceVersion:99});
-  expect(parseSave(raw,true)).toMatchObject({version:1,selected:'bmw-m3'});
+  expect(parseSave(raw,true)).toMatchObject({version:2,selected:'bmw-m3'});
 });

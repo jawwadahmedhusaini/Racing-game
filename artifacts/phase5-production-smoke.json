@@ -1,0 +1,22 @@
+{
+  "version": "3.7.0",
+  "render": "Chromium / SwiftShader",
+  "viewport": {
+    "width": 848,
+    "height": 534
+  },
+  "entry": "Extracted player ZIP through start-game.py",
+  "verified": [
+    "title to garage",
+    "default Rill visible",
+    "livery persists from Tune",
+    "upgrade cost and live credit counter",
+    "Pit Loop one-lap HUD",
+    "keyboard acceleration and pause",
+    "production has no development hooks"
+  ],
+  "vehicleFilesServed": 18,
+  "externalRequests": [],
+  "failedRequestsOrErrors": [],
+  "zipBytes": 46377191
+}
