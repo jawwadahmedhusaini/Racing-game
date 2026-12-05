@@ -28,9 +28,9 @@ export function seededUnit(seed:number){
   return ((n^(n>>>16))>>>0)/4294967296;
 }
 
-export function rivalLineup(mode:RaceMode,track:TrackId,seed=0):Rival[]{
+export function rivalLineup(mode:RaceMode,track:TrackId,seed=0,boss?:Rival['id']):Rival[]{
   if(mode==='time'||mode==='drift')return [];
-  if(mode==='duel')return [rivals[track==='coast'?0:2]];
+  if(mode==='duel')return [rivals.find(rival=>rival.id===boss)??rivals[track==='coast'?0:2]];
   if(!seed&&track==='city')return rivals.slice(0,6);
   const start=(Math.abs(seed|0)+(track==='coast'?2:0))%rivals.length;
   return Array.from({length:6},(_,i)=>rivals[(start+i)%rivals.length]);

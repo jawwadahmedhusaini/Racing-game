@@ -1,0 +1,1005 @@
+{
+  "method": "60 Hz Rookie simulation with authored circuit conditions, stock Orion R, traffic-aware scripted steering and 30 assumed seconds per round for menus.",
+  "limitations": "The pilot does not attempt deliberate drift chains or takedowns. Menu and retry behavior are modeled. Hardware and human playtime are unmeasured.",
+  "allRounds": [
+    {
+      "id": "first-light",
+      "track": "coast",
+      "mode": "career",
+      "stars": 2,
+      "time": 38.69,
+      "position": 3,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "midnight-club",
+      "track": "city",
+      "mode": "career",
+      "stars": 3,
+      "time": 53.7,
+      "position": 1,
+      "finished": true,
+      "impacts": 4
+    },
+    {
+      "id": "chasing-gold",
+      "track": "coast",
+      "mode": "career",
+      "stars": 2,
+      "time": 38.86,
+      "position": 2,
+      "finished": true,
+      "impacts": 2
+    },
+    {
+      "id": "city-champion",
+      "track": "city",
+      "mode": "career",
+      "stars": 3,
+      "time": 53.6,
+      "position": 1,
+      "finished": true,
+      "impacts": 1
+    },
+    {
+      "id": "coast-clock",
+      "track": "coast",
+      "mode": "time",
+      "stars": 3,
+      "time": 37.85,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "timber-control",
+      "track": "forest",
+      "mode": "time",
+      "stars": 3,
+      "time": 55.12,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "salt-shift",
+      "track": "desert",
+      "mode": "career",
+      "stars": 3,
+      "time": 52.75,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "kova",
+      "track": "coast",
+      "mode": "duel",
+      "rival": "kova",
+      "stars": 3,
+      "time": 38.33,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "rain-check",
+      "track": "city",
+      "mode": "time",
+      "stars": 3,
+      "time": 55.14,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "red-slide",
+      "track": "canyon",
+      "mode": "drift",
+      "stars": 1,
+      "time": 53.58,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "switchback",
+      "track": "alpine",
+      "mode": "career",
+      "stars": 3,
+      "time": 56.88,
+      "position": 1,
+      "finished": true,
+      "impacts": 1
+    },
+    {
+      "id": "basin-timer",
+      "track": "desert",
+      "mode": "time",
+      "stars": 3,
+      "time": 52.74,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "pine-pressure",
+      "track": "forest",
+      "mode": "elimination",
+      "stars": 2,
+      "time": 105.09,
+      "position": 2,
+      "finished": true,
+      "impacts": 5
+    },
+    {
+      "id": "red-line",
+      "track": "canyon",
+      "mode": "career",
+      "stars": 1,
+      "time": 104.7,
+      "position": 1,
+      "finished": true,
+      "impacts": 3
+    },
+    {
+      "id": "freight-rush",
+      "track": "city",
+      "mode": "takedown",
+      "stars": 1,
+      "time": 52.57,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "mori",
+      "track": "city",
+      "mode": "duel",
+      "rival": "mori",
+      "stars": 3,
+      "time": 54.08,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "high-pass",
+      "track": "alpine",
+      "mode": "career",
+      "stars": 1,
+      "time": 112.01,
+      "position": 1,
+      "finished": true,
+      "impacts": 8
+    },
+    {
+      "id": "forest-clock",
+      "track": "forest",
+      "mode": "time",
+      "stars": 3,
+      "time": 53.02,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "ocean-after-dark",
+      "track": "coast",
+      "mode": "career",
+      "stars": 2,
+      "time": 76.06,
+      "position": 3,
+      "finished": true,
+      "impacts": 1
+    },
+    {
+      "id": "dust-line",
+      "track": "canyon",
+      "mode": "time",
+      "stars": 3,
+      "time": 53.58,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "glacier-slide",
+      "track": "alpine",
+      "mode": "drift",
+      "stars": 1,
+      "time": 58.79,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "salt-rush",
+      "track": "desert",
+      "mode": "takedown",
+      "stars": 1,
+      "time": 52.75,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "blackpine-cut",
+      "track": "forest",
+      "mode": "elimination",
+      "stars": 1,
+      "time": 72,
+      "position": 5,
+      "finished": false,
+      "impacts": 14
+    },
+    {
+      "id": "rivera",
+      "track": "canyon",
+      "mode": "duel",
+      "rival": "rivera",
+      "stars": 3,
+      "time": 53.26,
+      "position": 1,
+      "finished": true,
+      "impacts": 1
+    },
+    {
+      "id": "blue-shift",
+      "track": "city",
+      "mode": "career",
+      "stars": 3,
+      "time": 105.06,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "rain-window",
+      "track": "desert",
+      "mode": "time",
+      "stars": 3,
+      "time": 54.19,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "edge-of-grip",
+      "track": "coast",
+      "mode": "drift",
+      "stars": 1,
+      "time": 39.27,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "pine-contact",
+      "track": "forest",
+      "mode": "takedown",
+      "stars": 1,
+      "time": 53.13,
+      "position": 1,
+      "finished": true,
+      "impacts": 1
+    },
+    {
+      "id": "high-country",
+      "track": "alpine",
+      "mode": "career",
+      "stars": 2,
+      "time": 111.68,
+      "position": 1,
+      "finished": true,
+      "impacts": 1
+    },
+    {
+      "id": "basin-launch",
+      "track": "desert",
+      "mode": "career",
+      "stars": 1,
+      "time": 105.81,
+      "position": 3,
+      "finished": true,
+      "impacts": 9
+    },
+    {
+      "id": "dock-elimination",
+      "track": "city",
+      "mode": "elimination",
+      "stars": 3,
+      "time": 106,
+      "position": 1,
+      "finished": true,
+      "impacts": 1
+    },
+    {
+      "id": "wolff",
+      "track": "forest",
+      "mode": "duel",
+      "rival": "wolff",
+      "stars": 3,
+      "time": 54.73,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "coast-final",
+      "track": "coast",
+      "mode": "career",
+      "stars": 1,
+      "time": 75.06,
+      "position": 3,
+      "finished": true,
+      "impacts": 18
+    },
+    {
+      "id": "harbor-final",
+      "track": "city",
+      "mode": "takedown",
+      "stars": 1,
+      "time": 52.57,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "glacier-final",
+      "track": "alpine",
+      "mode": "time",
+      "stars": 3,
+      "time": 58.59,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "mesa-final",
+      "track": "canyon",
+      "mode": "drift",
+      "stars": 1,
+      "time": 53.26,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "timber-final",
+      "track": "forest",
+      "mode": "elimination",
+      "stars": 1,
+      "time": 94,
+      "position": 4,
+      "finished": false,
+      "impacts": 7
+    },
+    {
+      "id": "salt-final",
+      "track": "desert",
+      "mode": "career",
+      "stars": 3,
+      "time": 103.19,
+      "position": 1,
+      "finished": true,
+      "impacts": 4
+    },
+    {
+      "id": "precision-final",
+      "track": "coast",
+      "mode": "time",
+      "stars": 3,
+      "time": 38.33,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    },
+    {
+      "id": "chen",
+      "track": "desert",
+      "mode": "duel",
+      "rival": "chen",
+      "stars": 3,
+      "time": 52.75,
+      "position": 1,
+      "finished": true,
+      "impacts": 0
+    }
+  ],
+  "campaigns": [
+    {
+      "label": "Casual",
+      "pace": 0.83,
+      "raceCount": 42,
+      "roundsCleared": 40,
+      "seasonTwoMinutes": 10.64,
+      "minutes": 69.4,
+      "starTotal": 82,
+      "credits": 169640,
+      "tokens": 41,
+      "unlocks": [
+        {
+          "car": "sirocco-cup",
+          "minutes": 25.28,
+          "events": 16,
+          "stars": 35
+        },
+        {
+          "car": "tempest-works",
+          "minutes": 53.68,
+          "events": 32,
+          "stars": 66
+        }
+      ],
+      "rounds": [
+        {
+          "id": "first-light",
+          "stars": 2,
+          "time": 42.34,
+          "minutes": 1.21
+        },
+        {
+          "id": "midnight-club",
+          "stars": 2,
+          "time": 57.54,
+          "minutes": 2.66
+        },
+        {
+          "id": "chasing-gold",
+          "stars": 2,
+          "time": 42.25,
+          "minutes": 3.87
+        },
+        {
+          "id": "city-champion",
+          "stars": 1,
+          "time": 57.84,
+          "minutes": 5.33
+        },
+        {
+          "id": "coast-clock",
+          "stars": 3,
+          "time": 41.36,
+          "minutes": 6.52
+        },
+        {
+          "id": "timber-control",
+          "stars": 3,
+          "time": 58.64,
+          "minutes": 8
+        },
+        {
+          "id": "salt-shift",
+          "stars": 3,
+          "time": 56.75,
+          "minutes": 9.45
+        },
+        {
+          "id": "kova",
+          "stars": 3,
+          "time": 41.83,
+          "minutes": 10.64
+        },
+        {
+          "id": "rain-check",
+          "stars": 3,
+          "time": 59.07,
+          "minutes": 12.13
+        },
+        {
+          "id": "red-slide",
+          "stars": 1,
+          "time": 57.29,
+          "minutes": 13.58
+        },
+        {
+          "id": "switchback",
+          "stars": 3,
+          "time": 60.64,
+          "minutes": 15.09
+        },
+        {
+          "id": "basin-timer",
+          "stars": 3,
+          "time": 56.74,
+          "minutes": 16.54
+        },
+        {
+          "id": "pine-pressure",
+          "stars": 0,
+          "time": 53.51,
+          "minutes": 17.93
+        },
+        {
+          "id": "pine-pressure",
+          "stars": 1,
+          "time": 97.5,
+          "minutes": 20.06
+        },
+        {
+          "id": "red-line",
+          "stars": 1,
+          "time": 108.75,
+          "minutes": 22.37
+        },
+        {
+          "id": "freight-rush",
+          "stars": 1,
+          "time": 56.59,
+          "minutes": 23.81
+        },
+        {
+          "id": "mori",
+          "stars": 3,
+          "time": 58.05,
+          "minutes": 25.28
+        },
+        {
+          "id": "high-pass",
+          "stars": 1,
+          "time": 115.93,
+          "minutes": 27.71
+        },
+        {
+          "id": "forest-clock",
+          "stars": 3,
+          "time": 56.57,
+          "minutes": 29.15
+        },
+        {
+          "id": "ocean-after-dark",
+          "stars": 2,
+          "time": 80.16,
+          "minutes": 30.99
+        },
+        {
+          "id": "dust-line",
+          "stars": 3,
+          "time": 57.29,
+          "minutes": 32.44
+        },
+        {
+          "id": "glacier-slide",
+          "stars": 1,
+          "time": 62.48,
+          "minutes": 33.99
+        },
+        {
+          "id": "salt-rush",
+          "stars": 1,
+          "time": 56.75,
+          "minutes": 35.43
+        },
+        {
+          "id": "blackpine-cut",
+          "stars": 1,
+          "time": 75.5,
+          "minutes": 37.19
+        },
+        {
+          "id": "rivera",
+          "stars": 3,
+          "time": 57.02,
+          "minutes": 38.64
+        },
+        {
+          "id": "blue-shift",
+          "stars": 3,
+          "time": 109.46,
+          "minutes": 40.96
+        },
+        {
+          "id": "rain-window",
+          "stars": 3,
+          "time": 58.19,
+          "minutes": 42.43
+        },
+        {
+          "id": "edge-of-grip",
+          "stars": 1,
+          "time": 42.77,
+          "minutes": 43.65
+        },
+        {
+          "id": "pine-contact",
+          "stars": 1,
+          "time": 56.67,
+          "minutes": 45.09
+        },
+        {
+          "id": "high-country",
+          "stars": 1,
+          "time": 116.03,
+          "minutes": 47.53
+        },
+        {
+          "id": "basin-launch",
+          "stars": 1,
+          "time": 110.45,
+          "minutes": 49.87
+        },
+        {
+          "id": "dock-elimination",
+          "stars": 3,
+          "time": 110.58,
+          "minutes": 52.21
+        },
+        {
+          "id": "wolff",
+          "stars": 3,
+          "time": 58.27,
+          "minutes": 53.68
+        },
+        {
+          "id": "coast-final",
+          "stars": 1,
+          "time": 78.61,
+          "minutes": 55.49
+        },
+        {
+          "id": "harbor-final",
+          "stars": 1,
+          "time": 56.59,
+          "minutes": 56.93
+        },
+        {
+          "id": "glacier-final",
+          "stars": 3,
+          "time": 62.38,
+          "minutes": 58.47
+        },
+        {
+          "id": "mesa-final",
+          "stars": 1,
+          "time": 57.03,
+          "minutes": 59.92
+        },
+        {
+          "id": "timber-final",
+          "stars": 1,
+          "time": 97.5,
+          "minutes": 62.05
+        },
+        {
+          "id": "salt-final",
+          "stars": 0,
+          "time": 116.38,
+          "minutes": 64.49
+        },
+        {
+          "id": "salt-final",
+          "stars": 3,
+          "time": 106.38,
+          "minutes": 66.76
+        },
+        {
+          "id": "precision-final",
+          "stars": 3,
+          "time": 41.83,
+          "minutes": 67.96
+        },
+        {
+          "id": "chen",
+          "stars": 3,
+          "time": 56.74,
+          "minutes": 69.4
+        }
+      ]
+    },
+    {
+      "label": "Confident",
+      "pace": 0.92,
+      "raceCount": 42,
+      "roundsCleared": 40,
+      "seasonTwoMinutes": 10.59,
+      "minutes": 68.29,
+      "starTotal": 86,
+      "credits": 172440,
+      "tokens": 41,
+      "unlocks": [
+        {
+          "car": "sirocco-cup",
+          "minutes": 25.13,
+          "events": 16,
+          "stars": 38
+        },
+        {
+          "car": "tempest-works",
+          "minutes": 53.31,
+          "events": 32,
+          "stars": 70
+        }
+      ],
+      "rounds": [
+        {
+          "id": "first-light",
+          "stars": 2,
+          "time": 42.34,
+          "minutes": 1.21
+        },
+        {
+          "id": "midnight-club",
+          "stars": 3,
+          "time": 56.7,
+          "minutes": 2.65
+        },
+        {
+          "id": "chasing-gold",
+          "stars": 2,
+          "time": 42.25,
+          "minutes": 3.85
+        },
+        {
+          "id": "city-champion",
+          "stars": 3,
+          "time": 56.7,
+          "minutes": 5.3
+        },
+        {
+          "id": "coast-clock",
+          "stars": 3,
+          "time": 41.36,
+          "minutes": 6.49
+        },
+        {
+          "id": "timber-control",
+          "stars": 3,
+          "time": 58.6,
+          "minutes": 7.97
+        },
+        {
+          "id": "salt-shift",
+          "stars": 3,
+          "time": 55.77,
+          "minutes": 9.4
+        },
+        {
+          "id": "kova",
+          "stars": 3,
+          "time": 41.83,
+          "minutes": 10.59
+        },
+        {
+          "id": "rain-check",
+          "stars": 3,
+          "time": 58.27,
+          "minutes": 12.06
+        },
+        {
+          "id": "red-slide",
+          "stars": 1,
+          "time": 56.93,
+          "minutes": 13.51
+        },
+        {
+          "id": "switchback",
+          "stars": 3,
+          "time": 60.22,
+          "minutes": 15.02
+        },
+        {
+          "id": "basin-timer",
+          "stars": 3,
+          "time": 55.69,
+          "minutes": 16.44
+        },
+        {
+          "id": "pine-pressure",
+          "stars": 0,
+          "time": 53.51,
+          "minutes": 17.84
+        },
+        {
+          "id": "pine-pressure",
+          "stars": 1,
+          "time": 97.5,
+          "minutes": 19.96
+        },
+        {
+          "id": "red-line",
+          "stars": 1,
+          "time": 107.78,
+          "minutes": 22.26
+        },
+        {
+          "id": "freight-rush",
+          "stars": 1,
+          "time": 55.53,
+          "minutes": 23.68
+        },
+        {
+          "id": "mori",
+          "stars": 3,
+          "time": 57.04,
+          "minutes": 25.13
+        },
+        {
+          "id": "high-pass",
+          "stars": 1,
+          "time": 114.8,
+          "minutes": 27.55
+        },
+        {
+          "id": "forest-clock",
+          "stars": 3,
+          "time": 56.52,
+          "minutes": 28.99
+        },
+        {
+          "id": "ocean-after-dark",
+          "stars": 2,
+          "time": 80.16,
+          "minutes": 30.83
+        },
+        {
+          "id": "dust-line",
+          "stars": 3,
+          "time": 56.93,
+          "minutes": 32.27
+        },
+        {
+          "id": "glacier-slide",
+          "stars": 1,
+          "time": 62.17,
+          "minutes": 33.81
+        },
+        {
+          "id": "salt-rush",
+          "stars": 1,
+          "time": 55.77,
+          "minutes": 35.24
+        },
+        {
+          "id": "blackpine-cut",
+          "stars": 1,
+          "time": 75.5,
+          "minutes": 37
+        },
+        {
+          "id": "rivera",
+          "stars": 3,
+          "time": 56.66,
+          "minutes": 38.44
+        },
+        {
+          "id": "blue-shift",
+          "stars": 3,
+          "time": 107.77,
+          "minutes": 40.74
+        },
+        {
+          "id": "rain-window",
+          "stars": 3,
+          "time": 57.14,
+          "minutes": 42.19
+        },
+        {
+          "id": "edge-of-grip",
+          "stars": 1,
+          "time": 42.77,
+          "minutes": 43.4
+        },
+        {
+          "id": "pine-contact",
+          "stars": 1,
+          "time": 56.64,
+          "minutes": 44.85
+        },
+        {
+          "id": "high-country",
+          "stars": 2,
+          "time": 114.74,
+          "minutes": 47.26
+        },
+        {
+          "id": "basin-launch",
+          "stars": 1,
+          "time": 106.28,
+          "minutes": 49.53
+        },
+        {
+          "id": "dock-elimination",
+          "stars": 3,
+          "time": 108.48,
+          "minutes": 51.84
+        },
+        {
+          "id": "wolff",
+          "stars": 3,
+          "time": 58.23,
+          "minutes": 53.31
+        },
+        {
+          "id": "coast-final",
+          "stars": 1,
+          "time": 78.61,
+          "minutes": 55.12
+        },
+        {
+          "id": "harbor-final",
+          "stars": 1,
+          "time": 55.53,
+          "minutes": 56.55
+        },
+        {
+          "id": "glacier-final",
+          "stars": 3,
+          "time": 61.88,
+          "minutes": 58.08
+        },
+        {
+          "id": "mesa-final",
+          "stars": 1,
+          "time": 56.66,
+          "minutes": 59.52
+        },
+        {
+          "id": "timber-final",
+          "stars": 0,
+          "time": 75.5,
+          "minutes": 61.28
+        },
+        {
+          "id": "timber-final",
+          "stars": 1,
+          "time": 97.5,
+          "minutes": 63.4
+        },
+        {
+          "id": "salt-final",
+          "stars": 3,
+          "time": 105.66,
+          "minutes": 65.67
+        },
+        {
+          "id": "precision-final",
+          "stars": 3,
+          "time": 41.83,
+          "minutes": 66.86
+        },
+        {
+          "id": "chen",
+          "stars": 3,
+          "time": 55.77,
+          "minutes": 68.29
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "allRoundsClear": true,
+    "seasonTwo": true,
+    "firstCar": true,
+    "secondCarInterval": true
+  },
+  "passed": true,
+  "seasons": [
+    {
+      "name": "Street licence",
+      "gate": 0,
+      "rounds": 8
+    },
+    {
+      "name": "After hours",
+      "gate": 13,
+      "rounds": 8
+    },
+    {
+      "name": "Cross country",
+      "gate": 14,
+      "rounds": 8
+    },
+    {
+      "name": "Pro circuit",
+      "gate": 15,
+      "rounds": 8
+    },
+    {
+      "name": "Apex masters",
+      "gate": 16,
+      "rounds": 8
+    }
+  ]
+}

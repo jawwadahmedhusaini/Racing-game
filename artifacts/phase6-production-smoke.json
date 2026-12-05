@@ -1,0 +1,12 @@
+{
+  "version": "3.8.0",
+  "launcher": "Extracted user ZIP and Python local server",
+  "verified": [
+    "title to Career",
+    "legacy first-round migration",
+    "Career tabs on desktop and mobile",
+    "production has no debugging controls"
+  ],
+  "externalRequests": [],
+  "errors": []
+}

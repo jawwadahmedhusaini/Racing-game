@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.8.0 Phase 6 preview (2026-12-06)
+
+- Five seasons with 40 rounds, three-star objectives and five named rival finales.
+- Career-earned Sirocco Cup and Tempest Works editions, driver XP, car mastery and cosmetic profiles.
+- Offline daily and weekly goals, streaks and milestone awards.
+- Ranked local lap records by circuit, class, direction and weather, plus save export.
+
 ## 3.7.0 Phase 5 preview (2026-12-05)
 
 - Six original cars with distinct handling profiles, bringing the open roster to 14 cars across five performance classes.

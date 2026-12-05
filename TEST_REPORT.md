@@ -1,3 +1,11 @@
+# 3.8.0 Phase 6 preview verification
+
+- Strict TypeScript, ESLint, the offline and public builds, 538 TypeScript tests and seven Python asset tests passed. The pinned Harbor replay still matches.
+- The 60 Hz economy lab completed two 40-round campaigns. With 30 seconds of modeled menu time per round, the casual driver reached Season 2 in 10.64 minutes and earned Sirocco Cup and Tempest Works at 25.28 and 53.68 minutes. [Economy report](artifacts/phase6-career-economy.json)
+- Chromium covered featured-race re-entry, the first career round, old record preservation, desktop and mobile boards, named rival racing, a car unlock, color spending, local lap ranking and save export. A separate replay check confirmed that playback leaves saved rewards untouched. [Browser results](artifacts/phase6-browser.json) · [Replay regression](artifacts/phase6-replay-browser.json)
+- The extracted ZIP passed its offline launcher check with an imported v1 save and responsive Career tabs. The exact Pages path passed a separate browser smoke test through Garage, Career and Neon Harbor Sprint. [Offline launch](artifacts/phase6-production-smoke.json) · [Public build smoke](artifacts/public-preview-smoke.json)
+- The matched Low software run peaked at 362 draw calls, with the same 194.3 MiB active GPU allocation estimate as Phase 5. Frame times varied under shared Cloud load. Physical desktop and mobile frame pacing remain unmeasured. [Performance results](artifacts/phase6-performance.json)
+
 # 3.7.0 Phase 5 preview verification
 
 - Strict TypeScript, ESLint, production and Pages builds, 500 TypeScript tests, and seven Python asset tests passed. The archived 60-second Harbor input still matches its pinned race-state hash. Both mesh detail levels passed camera-visibility checks for each new car.

@@ -6,6 +6,7 @@ export const PUBLIC_PREVIEW = typeof __APEX_PUBLIC_PREVIEW__ !== 'undefined' && 
 export interface CarSpec {
   id: string; name: string; maker: string; class: string; tagline: string;
   color: string; topSpeed: number; acceleration: number; handling: number;
+  careerUnlock?: {events: number; stars: number};
   dynamics?: {yaw:number;response:number;grip:number;braking:number;drive:number;drift:number};
   nitro: number; price: number; asset?: string; collision?: {halfWidth:number;halfLength:number}; exhaust?: [number,number,number]; suspension?: {wheelRadius:number;travel:number}; shape: 'wedge' | 'flow' | 'track' | 'grandtourer';
 }
@@ -34,6 +35,12 @@ const cars: CarSpec[] = [
     shape: 'grandtourer', asset: 'cavallo-575', collision: {halfWidth:1.04,halfLength:2.44},
     exhaust: [.93,.148,-.49], suspension: {wheelRadius:.337,travel:.045} },
   ...garageCars,
+  {...garageCars[1],id:'sirocco-cup',name:'SIROCCO CUP',class:'C',color:'#df6542',price:0,
+    tagline:'Cup trim with shorter gearing and a quicker turn-in.',topSpeed:252,acceleration:74,handling:94,
+    careerUnlock:{events:16,stars:30}},
+  {...garageCars[4],id:'tempest-works',name:'TEMPEST WORKS',class:'A',color:'#8dcad8',price:0,
+    tagline:'Works trim prepared for wet-weather championship rounds.',topSpeed:315,acceleration:91,handling:100,
+    careerUnlock:{events:32,stars:64}},
 ];
 
 // Retain the original save keys for upgrades, colors and active selections.
@@ -91,11 +98,4 @@ export const TRACKS = [
   { id: 'canyon' as TrackId, name: 'RED MESA', subtitle: 'CANYON ROAD', region: 'SOUTHWEST BADLANDS', weather: 'LATE SUN', description: 'Sandstone narrows open onto fast bends and the cliffside cut.', laps: 2 },
   { id: 'forest' as TrackId, name: 'BLACKPINE', subtitle: 'TIMBER COUNTRY', region: 'PACIFIC NORTHWEST', weather: 'RAIN', description: 'Follow the river through evergreens, old logging roads and a covered bridge.', laps: 2 },
   { id: 'desert' as TrackId, name: 'SALTLINE', subtitle: 'THE LONG STRAIGHT', region: 'SALT BASIN', weather: 'SUNSET', description: 'Build speed across the flats before turning up to the observatory.', laps: 2 },
-];
-
-export const EVENTS = [
-  { name: 'First light', track: 'coast' as TrackId, mode: 'career' as RaceMode, target: 5, reward: 1500, text: 'Finish in the top five.' },
-  { name: 'Midnight club', track: 'city' as TrackId, mode: 'career' as RaceMode, target: 4, reward: 2000, text: 'Finish in the top four.' },
-  { name: 'Chasing gold', track: 'coast' as TrackId, mode: 'career' as RaceMode, target: 3, reward: 2500, text: 'Reach the podium.' },
-  { name: 'City champion', track: 'city' as TrackId, mode: 'career' as RaceMode, target: 1, reward: 4000, text: 'Take the win.' },
 ];

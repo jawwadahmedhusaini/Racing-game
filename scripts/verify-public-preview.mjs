@@ -1,9 +1,9 @@
 import {chromium, expect} from '@playwright/test';
-import {mkdir, writeFile} from 'node:fs/promises';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
 const url = new URL(process.env.GAME_URL ?? 'http://127.0.0.1:5381/Racing-game/preview/');
-const version = '3.7.0';
+const {version} = JSON.parse(await readFile('package.json', 'utf8'));
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium',
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -38,7 +38,8 @@ try {
   await expect(page.locator('.loading')).toHaveCount(0, {timeout: 90000});
   expect(await page.evaluate(() => '__apex' in window)).toBe(false);
   await page.getByRole('button', {name: 'Vehicles', exact: true}).click();
-  await expect(page.locator('.pit-car')).toHaveCount(14);
+  await expect(page.locator('.pit-car')).toHaveCount(16);
+  await expect(page.getByText('14 / 16 available')).toBeVisible();
   await page.getByRole('button', {name: 'View PEREGRINE ENDURANCE'}).click();
   await expect(page.getByRole('heading', {name: 'NOVARA PEREGRINE ENDURANCE'})).toBeVisible({timeout: 90000});
   const save = await page.evaluate(() => JSON.parse(localStorage.getItem('apex-rush-save-v1')));
@@ -46,6 +47,11 @@ try {
     version: 2, selected: 'cavallo-575', credits: 10000, upgrades: {'bmw-m3': 2},
     paints: {'cavallo-575': '#453390'}, bestTimes: {'city-v8-sprint': 70},
   });
+
+  await page.getByRole('button',{name:'CAREER',exact:true}).click();
+  await expect(page.locator('.champ-seasons button')).toHaveCount(5);
+  await expect(page.getByRole('button',{name:'Start First Light'})).toBeEnabled();
+  await page.getByRole('button',{name:'GARAGE',exact:true}).click();
 
   for (const file of ['assets/bmw-m3.glb', 'assets/cavallo-575.glb', 'licenses/bmw-m3.json', 'licenses/cavallo-575.json']) {
     expect((await page.request.get(new URL(file, url).href)).status(), file).toBe(404);
@@ -77,7 +83,7 @@ try {
   }
 
   await writeFile('artifacts/public-preview-smoke.json', JSON.stringify({
-    version, route: url.pathname, roster: 14, legacySaveMigrated: true,
+    version, route: url.pathname, roster: 16, legacySaveMigrated: true, careerSeasons: 5,
     directAssetPaths: true, keyboardAcceleration: true, pause: true, errors,
   }, null, 2) + '\n');
   console.log(`Verified ${version} on ${url.pathname}, including legacy saves, both replacement models and keyboard racing.`);

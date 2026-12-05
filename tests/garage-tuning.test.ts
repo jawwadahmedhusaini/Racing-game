@@ -2,8 +2,9 @@ import {expect,it} from 'vitest';
 import {CARS} from '../src/game/content';
 import {garageStats,readUpgradeStages,upgradePrice} from '../src/game/garage-tuning';
 
-it('covers fourteen vehicles in five classes',()=>{
-  expect(CARS).toHaveLength(14);
+it('covers fourteen open cars and two career editions in five classes',()=>{
+  expect(CARS).toHaveLength(16);
+  expect(CARS.filter(car=>car.careerUnlock)).toHaveLength(2);
   expect(new Set(CARS.map(car=>car.class))).toEqual(new Set(['D','C','B','A','S']));
   const extra=CARS.slice(8);
   expect(new Set(extra.map(car=>car.asset)).size).toBe(6);

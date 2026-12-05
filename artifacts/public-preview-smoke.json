@@ -1,8 +1,9 @@
 {
-  "version": "3.7.0",
+  "version": "3.8.0",
   "route": "/Racing-game/preview/",
-  "roster": 14,
+  "roster": 16,
   "legacySaveMigrated": true,
+  "careerSeasons": 5,
   "directAssetPaths": true,
   "keyboardAcceleration": true,
   "pause": true,

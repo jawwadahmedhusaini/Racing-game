@@ -4,7 +4,7 @@ A complete, independent single-player browser arcade racer: pick a car, choose a
 
 ## Play online or download
 
-[Play the published 3.2 preview](https://jawwadahmedhusaini.github.io/Racing-game/preview/) · [Download the 3.2 play ZIP](https://jawwadahmedhusaini.github.io/Racing-game/preview/APEX-RUSH.zip)
+[Play the public preview](https://jawwadahmedhusaini.github.io/Racing-game/preview/) · [Download the public play ZIP](https://jawwadahmedhusaini.github.io/Racing-game/preview/APEX-RUSH.zip)
 
 [Download the 3.2 editable source and tests](https://github.com/jawwadahmedhusaini/Racing-game/archive/refs/heads/apex-32-neon-pit-bay.zip) · [Audit response and remaining targets](AUDIT_RESPONSE.md)
 
@@ -15,6 +15,10 @@ The online link requires the repository's GitHub Pages deployment to be enabled;
 Version **2.4.1** fixes sudden slowdown after boost, head-on/reverse contact response, close-finish timing, elimination standings and keyboard navigation. Older records remain saved; corrected handling uses separate v4 records. See [DEEP_AUDIT.md](DEEP_AUDIT.md) for reproduced defects, validation and remaining limits.
 
 ![APEX RUSH 2.4 garage](artifacts/garage-final.jpg)
+
+## 3.8 Phase 6 preview
+
+Career now has 40 rounds across five seasons, named rivals, daily and weekly challenges, two milestone cars, a driver profile, and filterable local lap records. Tokens earned through play buy profile colors. Existing saves carry forward. [Career and economy verification](docs/phase6-career.md)
 
 ## 3.7 Phase 5 preview
 

@@ -52,7 +52,10 @@ with ZipFile(root/'artifacts'/'apex-rush-source.zip','w',ZIP_DEFLATED,compressle
                  'phase4-production-smoke.json','phase4-saltline-rain.png','phase4-race-selection.png',
                  'phase5-vehicle-audit.json','phase5-browser.json','phase5-credit-browser.json','phase5-garage-timing.json',
                  'phase5-performance.json','phase5-production-smoke.json',
-                 'phase5-garage.png','phase5-photo.png']:
+                 'phase5-garage.png','phase5-photo.png',
+                 'phase6-career-economy.json','phase6-browser.json','phase6-replay-browser.json','phase6-performance.json',
+                 'phase6-production-smoke.json','public-preview-smoke.json',
+                 'phase6-career.png','phase6-mobile-career.png']:
         report=root/'artifacts'/name
         if report.is_file():
             archive.write(report,Path('Racing-game')/report.relative_to(root))

@@ -1,4 +1,4 @@
-APEX RUSH 3.7.0 — Phase 5 browser racing preview
+APEX RUSH 3.8.0 — Phase 6 browser racing preview
 
 1. Unzip the complete download.
 2. Install Python 3 if it is not already on your computer.
@@ -10,12 +10,13 @@ The launcher only serves files on your own computer. No game account, backend,
 API key, additional package download or internet connection is needed to play.
 The first Python installation, if needed, is a separate prerequisite.
 
-All cars are available during the preview. The gallery shows the BMW M3 GTR
+Fourteen cars are available at the start. Two more unlock through Career. The gallery shows the BMW M3 GTR
 and the Ferrari 575 GTC-derived Cavallo 575 GTC by make and model. Selecting
 a car costs no credits. Car upgrades still use earned credits.
 
 Vehicles filters the roster by class and compares two builds. Tune previews
 the next performance stage and saves paint, finish, stripes, wheels and decals.
+Career contains five seasons, challenges, driver milestones and lap records.
 Choose Test drive for Pit Loop. After a completed race, Watch Replay opens
 the recording for the current session. Photo mode exports a PNG.
 
@@ -71,7 +72,7 @@ Takedown Rush counts distinct rivals. Finish the lap before the timer expires
 to bank the score. Head-to-Head matches you against one named rival.
 
 EDITABLE SOURCE AND TESTS
-The companion apex-rush-source.zip contains the editable 3.7.0 TypeScript
+The companion apex-rush-source.zip contains the editable 3.8.0 TypeScript
 project, asset-build scripts, automated tests and phase reports.
 Published 3.2.0 baseline source:
 https://github.com/jawwadahmedhusaini/Racing-game/tree/77c1bad3535cc18a52aca704b92761551843bd7c
@@ -106,5 +107,6 @@ ENGINE in the garage. Existing saves remain; handling records now use v5.
 3.3.0: Phase 1 preview with mounted cameras, track lighting and speed effects.
 3.4.0: Timed launch, quality-scored drift, perfect nitro, ramp rolls, takedowns and analog controls.
 3.5.0: Eight rivals, new race modes, offline ghosts and version 10 records.
+3.8.0: Forty career rounds, two career cars, offline challenges and local records.
 3.7.0: Fourteen cars, saved liveries, five-stage parts, test drives and replays.
 3.6.0: Six circuits, twelve directions, shortcuts, authored jumps and weather.

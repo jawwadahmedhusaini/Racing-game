@@ -1,7 +1,7 @@
 import {actionLabels,bindingCodes,canBind,codeLabel,driveActions,effectiveCodes,steeringPresets,type DriveAction} from '../game/drive-controls';
 import {launchWindow,perfectNitroReady,perfectWindow,techniqueScore} from '../game/handling';
 import {groundSpeed} from '../game/contact';
-import {CARS,PUBLIC_PREVIEW,TRACKS,EVENTS,HARBOR_SPRINT,canRaceModeOnTrack,raceFormats,raceLapCount,raceWeather,type RaceMode,type TrackId,type RaceWeather} from '../game/content';
+import {CARS,PUBLIC_PREVIEW,TRACKS,HARBOR_SPRINT,canRaceModeOnTrack,raceFormats,raceLapCount,raceWeather,type RaceMode,type TrackId,type RaceWeather} from '../game/content';
 import {formatTime,type RaceSimulation} from '../game/simulation';
 import type {SaveData} from '../game/storage';
 import {Track} from '../game/track';
@@ -10,6 +10,9 @@ import {icon,logo} from './icons';
 import {publicUrl} from '../game/urls';
 import {formatRules} from '../game/race-rules';
 import {rivalLineup,type Rival} from '../game/rivals';
+import {careerEvents,careerStage,goalLabel,type CareerEvent} from '../game/career';
+import {refreshChallenges,type ProgressAward} from '../game/progression';
+import {careerBoard,nextRoundButton,type BoardOptions} from './career-board';
 import {ghostChoices} from '../game/ghost';
 import {garageConsole,garageStage,tuningSheet,updateGarageConsole,vehicleRoster,type TunePage} from './garage-studio';
 
@@ -25,9 +28,11 @@ const ghostLabel={personal:'Personal best · developer fallback',developer:'Deve
 const rivalBadge=(r:Rival)=>`<span class="rival-avatar" style="--rival-color:${r.color}" aria-hidden="true">${r.avatar}</span>`;
 
 export type Screen='garage'|'race-select'|'career'|'racing'|'results'|'preparing';
-export interface Result {position:number;reward:number;careerBonus:number;stars:number;time:number;best:boolean;eliminated:boolean;}
+export interface Result {position:number;reward:number;careerBonus:number;stars:number;time:number;best:boolean;eliminated:boolean;careerRound:number|null;progress?:ProgressAward;}
 export class UI {
-  root:HTMLElement;save:SaveData;screen:Screen='garage';viewed=0;selectedTrack:TrackId='coast';reverse=false;weather:RaceWeather='default';mode:RaceMode='quick';careerIndex=0;
+  root:HTMLElement;save:SaveData;screen:Screen='garage';viewed=0;selectedTrack:TrackId='coast';reverse=false;weather:RaceWeather='default';mode:RaceMode='quick';
+  readonly board:BoardOptions={view:'seasons',season:0,track:'coast',reverse:false,weather:'default',className:'all'};
+  private careerRace?:CareerEvent;
   onAction:(action:string,value:string)=>void=()=>{};
   stage:HTMLElement|null=null;
   private modalReturnFocus:HTMLElement|null=null;
@@ -36,7 +41,7 @@ export class UI {
   private turntable=false;
   private tunePage:TunePage='livery';
   constructor(root:HTMLElement,save:SaveData){
-    this.root=root;this.save=save;
+    this.root=root;this.save=save;this.board.season=careerStage(save.progression.eventStars);
     root.addEventListener('click',e=>{
       const target=(e.target as Element).closest<HTMLButtonElement>('[data-action]');
       if(!target||target.disabled)return;
@@ -142,19 +147,34 @@ export class UI {
       ${ghostChoices.map(choice=>`<option value="${choice}" ${this.save.settings.ghost===choice?'selected':''}>${ghostLabel[choice]}</option>`).join('')}
       </select></div>`;
   }
-  career(){this.screen='career';this.root.innerHTML=`<div class="screen career-screen">${this.header('career')}<main class="career-content"><div class="section-heading"><div><span class="eyebrow"><i></i> THE ROAD TO LEGEND</span><h1>MAKE YOUR <em>MARK.</em></h1><p>Four events. Two worlds. A reputation to build.</p></div><div class="career-summary">${icon('star',28)}<b>${this.save.stars}</b><span>CAREER STARS</span></div></div><div class="career-grid">${EVENTS.map((e,i)=>`<button data-action="event" data-value="${i}" class="event-card ${i<=this.save.career?'available':'locked'}" ${i>this.save.career?'disabled':''}><span class="event-number">0${i+1}</span><div class="event-status">${i<this.save.career?`${icon('check',18)} COMPLETED`:i===this.save.career?'UP NEXT':`${icon('lock',16)} LOCKED`}</div><small>${e.track==='coast'?'COSTA AURELIA':'NEON HARBOR'}</small><h2>${e.name}</h2><p>${e.text}</p><div class="event-reward"><span>+${e.reward.toLocaleString()} C</span>${icon(i>this.save.career?'lock':'arrow')}</div></button>`).join('')}</div><div class="career-note">${icon('trophy',22)}<div><b>${this.save.career>=4?'A LEGEND IN THE MAKING':'EVERY FINISH TAKES YOU FURTHER'}</b><p>${this.save.career>=4?'All chapters complete. Replay events, unlock your collection, and chase your best times.':'Complete an event’s goal to unlock the next chapter. Career bonuses are awarded once.'}</p></div><span>${this.save.races} RACES <em>/</em> ${this.save.wins} WINS</span></div></main>${this.footer()}</div>`;}
-  preparing(track:TrackId,mode:RaceMode,target?:number,reverse=false,weather:RaceWeather='default',practice=false){
+  career(){
+    const active=this.root.contains(document.activeElement)?document.activeElement as HTMLElement:null;
+    const scroll=this.screen==='career'?(this.root.querySelector('.champ-layout')?.scrollTop??0):0;
+    refreshChallenges(this.save.progression);
+    this.screen='career';
+    this.root.innerHTML=`<div class="screen career-screen champ-screen">${this.header('career')}
+      ${careerBoard(this.save,this.board)}${this.footer()}</div>`;
+    const screen=this.root.querySelector<HTMLElement>('.champ-screen')!;
+    screen.querySelector<HTMLElement>('.champ-layout')!.scrollTop=scroll;
+    if(active?.id)document.getElementById(active.id)?.focus({preventScroll:true});
+    else if(active?.dataset.action){
+      const target=[...screen.querySelectorAll<HTMLButtonElement>('button[data-action]')].find(button=>
+        button.dataset.action===active.dataset.action&&button.dataset.value===active.dataset.value);
+      target?.focus({preventScroll:true});
+    }
+  }
+  preparing(track:TrackId,mode:RaceMode,career?:CareerEvent,reverse=false,weather:RaceWeather='default',practice=false){
     this.screen='preparing';
     const circuit=TRACKS.find(item=>item.id===track)!;
     const map=practice?createTestDrive().mapPath(180):routeMap(track,reverse);
-    const objective=practice?'Test your current setup':mode==='career'?`Finish in the top ${target}`:formatRules[mode].objective;
-    const lineup=mode==='duel'?rivalLineup(mode,track,this.save.races):[];
+    const objective=practice?'Test your current setup':career?goalLabel(career.goals[0]):formatRules[mode].objective;
+    const lineup=mode==='duel'?rivalLineup(mode,track,this.save.races,career?.boss):[];
     const art=circuitPhotos[track];
     this.root.innerHTML=`<section class="race-loading race-briefing" aria-label="Preparing race" aria-busy="true">
       <div class="race-loading-art" style="background-image:url('${publicUrl('assets/'+art)}')"></div>
       <header class="briefing-header"><span class="brand">${logo} APEX RUSH</span>
         <button class="secondary" data-action="cancel-load">${icon('close',16)} Cancel</button></header>
-      <div class="briefing-body"><div><p>${practice?'TEST DRIVE':circuit.region}</p><h1>${practice?'PIT LOOP':mode==='quick'||mode==='career'?circuit.name:formatRules[mode].name}</h1><p>${raceLapCount(mode)===1?'One lap':'Two laps'} · ${reverse?'Reverse':'Forward'}${weather==='default'?'':` · ${weatherLabel[weather]}`} · ${objective}</p>
+      <div class="briefing-body"><div><p>${practice?'TEST DRIVE':circuit.region}</p><h1>${practice?'PIT LOOP':career?.name??(mode==='quick'||mode==='career'?circuit.name:formatRules[mode].name)}</h1><p>${(career?.laps??raceLapCount(mode))===1?'One lap':'Two laps'} · ${reverse?'Reverse':'Forward'}${weather==='default'?'':` · ${weatherLabel[weather]}`} · ${objective}</p>
         ${lineup.map(r=>`<div class="briefing-rival">${rivalBadge(r)} <strong>${r.name}</strong> <span>${r.style}</span></div>`).join('')}</div>
         <svg viewBox="0 0 180 180" aria-label="Circuit map" role="img"><path d="${map.path}"/>${branchTrace(map.shortcut)}</svg></div>
       <div class="briefing-status"><p id="race-load-stage" role="status">Preparing the circuit…</p>
@@ -163,7 +183,7 @@ export class UI {
   }
   loadProgress(label:string,percent:number){const stage=document.getElementById('race-load-stage'),bar=document.getElementById('race-load-progress') as HTMLProgressElement|null;if(stage)stage.textContent=label;if(bar)bar.value=percent;}
   private bindingLabel(action:DriveAction){return effectiveCodes(this.save.settings.bindings,action).map(codeLabel).join(' / ');}
-  hud(sim:RaceSimulation){this.screen='racing';const map=sim.track.mapPath(180);this.root.innerHTML=`<div class="race-ui${sim.drivers.length===1?' race-solo':''}"><div class="race-top"><div class="position-box"><span>POSITION</span><div><strong id="position">1</strong><em>/ ${sim.drivers.length}</em></div></div><div class="race-progress"><div><span id="lap">LAP 1 / ${sim.laps}</span><span id="race-percent">0%</span></div><div class="progress-track"><i id="race-bar"></i></div><small>${sim.track.practice?'PIT LOOP':TRACKS.find(t=>t.id===sim.track.id)!.name}${sim.track.reverse?' · REVERSE':''}</small><div class="race-objective" id="race-objective" hidden></div><output class="race-ghost-gap" id="ghost-gap" hidden></output></div><div class="timer-box"><span>RACE TIME</span><b id="timer">0:00.00</b><button class="icon-button" data-action="pause" aria-label="Pause race">${icon('pause')}</button><button class="icon-button race-camera-button" data-action="camera" aria-label="Change camera">${icon('camera')}</button><output id="camera-view" class="camera-view" aria-live="polite"></output></div></div><div class="race-notice" id="race-notice" aria-live="polite"></div><div class="countdown" id="countdown"></div><div id="launch-hint" class="launch-hint" hidden></div><div class="minimap-wrap"><svg viewBox="0 0 180 180" id="minimap" aria-label="Race minimap"><path d="${map.path}" class="map-outline"/><path d="${map.path}" class="map-line"/>${branchTrace(map.shortcut)}${sim.drivers.map(d=>`<circle id="map-${d.id}" r="${d.id===0?4.5:3}" class="${d.id===0?'map-player':'map-ai'}"/>`).join('')}</svg><span id="elimination-timer">${sim.track.practice?'TEST DRIVE':formatRules[sim.mode].label.toUpperCase()}</span><small id="race-subtext">${this.save.settings.difficulty.toUpperCase()}</small></div><div class="speedometer"><div class="speed-numbers"><span id="gear">N</span><b id="speed">000</b><span>KM/H</span></div><div class="speed-ticks">${Array.from({length:22},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="nitro-label"><span>${icon('bolt',14)} NITRO</span><b id="nitro-label">65%</b></div><div class="nitro-track"><i id="nitro-bar"></i><span></span><b id="nitro-timing" aria-hidden="true" hidden></b></div><small id="boost-hint">DRIFT TO CHARGE</small><div id="drift-meter" class="drift-meter" hidden><b id="drift-score"></b><progress id="drift-quality" max="1" value="0" aria-label="Drift quality"></progress></div></div><div class="race-bottom-center"><span><kbd>${this.bindingLabel('brake')}</kbd> BRAKE / REVERSE</span><span><kbd>${this.bindingLabel('camera')}</kbd> CAMERA</span><span><kbd>${this.bindingLabel('recover')}</kbd> RECOVER</span></div><div class="touch-controls"><div class="touch-steer"><button class="touch-recover" data-action="recover" aria-label="Recover car">RECOVER</button><button data-hold="left" aria-label="Steer left">${icon('back',28)}</button><button data-hold="right" aria-label="Steer right">${icon('arrow',28)}</button></div><div class="touch-pedals"><button data-hold="brake" aria-label="Brake and reverse">BRAKE<br>REV</button><button data-hold="drift" aria-label="Drift">DRIFT</button><button data-hold="throttle" class="touch-go" aria-label="Accelerate">GO</button><button data-hold="nitro" class="touch-nitro" aria-label="Nitro">${icon('bolt',22)}</button></div></div></div>`;}
+  hud(sim:RaceSimulation,career?:CareerEvent){this.screen='racing';this.careerRace=career;const map=sim.track.mapPath(180);this.root.innerHTML=`<div class="race-ui${sim.drivers.length===1?' race-solo':''}"><div class="race-top"><div class="position-box"><span>POSITION</span><div><strong id="position">1</strong><em>/ ${sim.drivers.length}</em></div></div><div class="race-progress"><div><span id="lap">LAP 1 / ${sim.laps}</span><span id="race-percent">0%</span></div><div class="progress-track"><i id="race-bar"></i></div><small>${sim.track.practice?'PIT LOOP':TRACKS.find(t=>t.id===sim.track.id)!.name}${sim.track.reverse?' · REVERSE':''}</small><div class="race-objective" id="race-objective" hidden></div><output class="race-ghost-gap" id="ghost-gap" hidden></output></div><div class="timer-box"><span>RACE TIME</span><b id="timer">0:00.00</b><button class="icon-button" data-action="pause" aria-label="Pause race">${icon('pause')}</button><button class="icon-button race-camera-button" data-action="camera" aria-label="Change camera">${icon('camera')}</button><output id="camera-view" class="camera-view" aria-live="polite"></output></div></div><div class="race-notice" id="race-notice" aria-live="polite"></div><div class="countdown" id="countdown"></div><div id="launch-hint" class="launch-hint" hidden></div><div class="minimap-wrap"><svg viewBox="0 0 180 180" id="minimap" aria-label="Race minimap"><path d="${map.path}" class="map-outline"/><path d="${map.path}" class="map-line"/>${branchTrace(map.shortcut)}${sim.drivers.map(d=>`<circle id="map-${d.id}" r="${d.id===0?4.5:3}" class="${d.id===0?'map-player':'map-ai'}"/>`).join('')}</svg><span id="elimination-timer">${sim.track.practice?'TEST DRIVE':formatRules[sim.mode].label.toUpperCase()}</span><small id="race-subtext">${this.save.settings.difficulty.toUpperCase()}</small></div><div class="speedometer"><div class="speed-numbers"><span id="gear">N</span><b id="speed">000</b><span>KM/H</span></div><div class="speed-ticks">${Array.from({length:22},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="nitro-label"><span>${icon('bolt',14)} NITRO</span><b id="nitro-label">65%</b></div><div class="nitro-track"><i id="nitro-bar"></i><span></span><b id="nitro-timing" aria-hidden="true" hidden></b></div><small id="boost-hint">DRIFT TO CHARGE</small><div id="drift-meter" class="drift-meter" hidden><b id="drift-score"></b><progress id="drift-quality" max="1" value="0" aria-label="Drift quality"></progress></div></div><div class="race-bottom-center"><span><kbd>${this.bindingLabel('brake')}</kbd> BRAKE / REVERSE</span><span><kbd>${this.bindingLabel('camera')}</kbd> CAMERA</span><span><kbd>${this.bindingLabel('recover')}</kbd> RECOVER</span></div><div class="touch-controls"><div class="touch-steer"><button class="touch-recover" data-action="recover" aria-label="Recover car">RECOVER</button><button data-hold="left" aria-label="Steer left">${icon('back',28)}</button><button data-hold="right" aria-label="Steer right">${icon('arrow',28)}</button></div><div class="touch-pedals"><button data-hold="brake" aria-label="Brake and reverse">BRAKE<br>REV</button><button data-hold="drift" aria-label="Drift">DRIFT</button><button data-hold="throttle" class="touch-go" aria-label="Accelerate">GO</button><button data-hold="nitro" class="touch-nitro" aria-label="Nitro">${icon('bolt',22)}</button></div></div></div>`;}
   updateHUD(sim:RaceSimulation){if(this.screen!=='racing')return;const p=sim.player;
     const set=(id:string,text:string)=>{const el=document.getElementById(id);if(el&&el.textContent!==text)el.textContent=text;};
     set('speed',String(Math.round(groundSpeed(p)*3.6)).padStart(3,'0'));set('gear',p.speed<-.1?'R':p.speed>1?String(p.gear):'N');set('position',String(sim.rank));set('timer',formatTime(sim.elapsed));set('lap',`LAP ${Math.min(p.lap,sim.laps)} / ${sim.laps}`);
@@ -198,9 +218,14 @@ export class UI {
     const map=sim.track.mapPath(180);for(const d of sim.drivers){const point=map.point(d.distance,sim.track.shortcut?d.lateral:0),dot=document.getElementById(`map-${d.id}`);dot?.setAttribute('cx',point.x.toFixed(1));dot?.setAttribute('cy',point.y.toFixed(1));dot?.setAttribute('opacity',d.eliminated?'.15':'1');}
     const challenge=sim.challenge;
     const objective=document.getElementById('race-objective')!;
+    if(this.careerRace&&!challenge){
+      objective.hidden=false;
+      set('race-objective',goalLabel(this.careerRace.goals[0]));
+    }
     if(challenge){
       objective.hidden=false;
-      const goal=challenge.medals.find(target=>challenge.score<target);
+      const goals=this.careerRace?.goals.map(item=>item[1])??challenge.medals;
+      const goal=goals.find(target=>challenge.score<target);
       const score=`${challenge.score.toLocaleString()} ${challenge.unit}`;
       set('race-objective',goal?`${score} / ${goal.toLocaleString()} · ${Math.ceil(challenge.timeLeft)}s`:`${score} · GOLD TARGET · ${Math.ceil(challenge.timeLeft)}s`);
     }
@@ -231,13 +256,22 @@ export class UI {
   }
   results(sim:RaceSimulation,result:Result,cinematic=false,replayAvailable=false){
     this.screen='results';
+    const career=result.careerRound===null?undefined:careerEvents[result.careerRound];
     const challenge=sim.challenge;
     const won=challenge?challenge.stars>0:result.position===1&&!result.eliminated;
     const medal=challenge?['—','BRONZE','SILVER','GOLD'][challenge.stars]:null;
     const title=challenge?(challenge.completed?(won?'TARGET MET.':'KEEP PUSHING.'):'TIME EXPIRED.'):
       won?'VICTORY.':result.position<=3&&!result.eliminated&&sim.mode!=='duel'?'PODIUM.':'NEXT TIME.';
+    const progress=result.progress;
+    const progressCard=progress&&(progress.experience||career)?`<aside class="champ-result" aria-label="Driver progression">
+      <h2>${career?.name??'Driver progression'}</h2>
+      <p>${career?`${progress.earnedStars} / 3 stars this run · Best ${progress.bestStars} / 3 · `:''}+${progress.experience} XP
+        ${progress.tokens?` · +${progress.tokens} tokens`:''}</p>
+      ${progress.messages.length?`<ul>${progress.messages.map(message=>`<li>${message}</li>`).join('')}</ul>`:''}</aside>`:'';
     const best=result.best?'<small>NEW PERSONAL BEST</small>':'';
-    const resultsRows=challenge?challenge.medals.map((target,i)=>`<div class="leaderboard-row">
+    const resultsRows=career?career.goals.map((goal,i)=>`<div class="leaderboard-row">
+      <span>${i+1}</span><div><b>${goalLabel(goal)}</b></div>
+      <strong>${result.stars>i?'EARNED':'—'}</strong></div>`).join(''):challenge?challenge.medals.map((target,i)=>`<div class="leaderboard-row">
       <span>${['I','II','III'][i]}</span><div><b>${['Bronze','Silver','Gold'][i]}</b>
       <small>${target.toLocaleString()} ${challenge.unit.toLowerCase()}</small></div>
       <strong>${challenge.stars>i?'EARNED':'—'}</strong></div>`).join(''):
@@ -247,7 +281,7 @@ export class UI {
       <strong>${d.eliminated?'OUT':d.finishTime!==null?formatTime(d.finishTime):`${Math.max(0,Math.floor(d.distance/(sim.track.length*sim.laps)*100))}%`}</strong></div>`).join('');
     this.root.innerHTML=`<div class="screen results-screen${cinematic?' cinematic-finish':''}">
       <header class="results-header"><span class="brand">${logo}<span>APEX<span class="brand-small">RUSH</span></span></span>
-      <span>${TRACKS.find(t=>t.id===sim.track.id)!.name}${sim.track.reverse?' · REVERSE':''} <em>/</em> ${formatRules[sim.mode].label.toUpperCase()}</span></header>
+      <span>${TRACKS.find(t=>t.id===sim.track.id)!.name}${sim.track.reverse?' · REVERSE':''} <em>/</em> ${career?'CAREER':formatRules[sim.mode].label.toUpperCase()}</span></header>
       <main class="results-content"><section class="result-hero"><span class="eyebrow">Race results</span>
       <div class="result-place ${challenge?'challenge-place':''}"><b>${medal??String(result.position).padStart(2,'0')}</b><span>${title}</span></div>
       <div class="result-stars">${[0,1,2].map(i=>`<span class="${i<result.stars?'earned':''}">${icon('star',25)}</span>`).join('')}</div>
@@ -258,11 +292,11 @@ export class UI {
         <div><span>TECHNIQUE SCORE</span><b>${techniqueScore(sim.player).toLocaleString()}<small> PTS</small></b></div>`}
       </div>
       <div class="reward-card"><span class="credit-icon">C</span><div><small>RACE REWARD${result.careerBonus?' + CAREER BONUS':''}</small>
-      <b>+${(result.reward+result.careerBonus).toLocaleString()}</b></div><span>TOTAL BALANCE <strong>${this.save.credits.toLocaleString()}</strong></span></div>
-      </section><section class="leaderboard"><div class="leaderboard-title"><h2>${challenge?'MEDAL TARGETS':'FINAL STANDINGS'}</h2>${icon('flag',20)}</div>
+      <b>+${(result.reward+result.careerBonus).toLocaleString()}</b></div><span>TOTAL BALANCE <strong>${this.save.credits.toLocaleString()}</strong></span></div>${progressCard}
+      </section><section class="leaderboard"><div class="leaderboard-title"><h2>${career?'ROUND TARGETS':challenge?'MEDAL TARGETS':'FINAL STANDINGS'}</h2>${icon('flag',20)}</div>
       ${resultsRows}</section></main>
       <div class="results-actions"><button class="secondary" data-action="garage">${icon('back')} BACK TO GARAGE</button>
-      ${sim.mode==='career'&&this.save.career<EVENTS.length?`<button class="secondary" data-action="event" data-value="${this.save.career}">${this.save.career>0?'NEXT EVENT':'TRY CAREER AGAIN'} ${icon('arrow',16)}</button>`:''}
+      ${result.careerRound===null?'':nextRoundButton(this.save,result.careerRound)}
       <button class="secondary" data-action="photo">${icon('camera',16)} PHOTO MODE</button>
       ${replayAvailable?'<button class="secondary" data-action="watch-replay">WATCH REPLAY</button>':''}
       <button class="primary" data-action="replay"><span>RACE AGAIN</span>${icon('reset',22)}</button></div></div>`;

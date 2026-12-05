@@ -62,9 +62,9 @@ export function garageConsole(save: SaveData, car: CarSpec) {
     <div class="pit-actions">
       <button class="pit-secondary" data-action="vehicles" aria-haspopup="dialog">Vehicles</button>
       <button class="pit-secondary" data-action="tune" aria-haspopup="dialog">Tune</button>
-      <button class="pit-secondary pit-test" data-action="test-drive">${icon('play', 15)} Test drive</button>
-      <button class="pit-primary" data-action="${available ? 'featured-race' : 'buy'}" data-value="${car.id}">
-        <span>${available ? 'Race Neon Harbor sprint' : `Unlock · ${car.price.toLocaleString()} C`}</span>${icon(available ? 'arrow' : 'lock', 19)}
+      <button class="pit-secondary pit-test" data-action="test-drive" ${available?'':'disabled'}>${icon('play', 15)} Test drive</button>
+      <button class="pit-primary" data-action="${available ? 'featured-race' : car.careerUnlock ? 'career' : 'buy'}" data-value="${car.id}">
+        <span>${available ? 'Race Neon Harbor sprint' : car.careerUnlock ? 'View career unlock' : `Unlock · ${car.price.toLocaleString()} C`}</span>${icon(available ? 'arrow' : 'lock', 19)}
       </button>
     </div>
   </div>`;
@@ -106,7 +106,7 @@ function comparison(save: SaveData, car: CarSpec, candidate?: CarSpec) {
 export function vehicleRoster(save: SaveData, viewed: number, filter: string, compareId: string) {
   const current = CARS[viewed];
   const compare = CARS.find(car => car.id === compareId && car !== current);
-  return `${sheetHeading('Vehicles', OPEN_GARAGE ? 'All cars available' : `${save.owned.length} / ${CARS.length} owned`, 'Close vehicles')}
+  return `${sheetHeading('Vehicles', `${CARS.filter(car=>canDriveCar(save,car.id,OPEN_GARAGE)).length} / ${CARS.length} available`, 'Close vehicles')}
     <div class="pit-sheet-content">
       <div class="pit-segments" role="group" aria-label="Vehicle class">
         ${classFilters.map(value => `<button data-action="garage-filter" data-value="${value}" aria-pressed="${filter === value}">${value === 'all' ? 'All classes' : `Class ${value}`}</button>`).join('')}
@@ -179,7 +179,7 @@ function performancePanel(save: SaveData, car: CarSpec) {
         </div></div>
         <div class="pit-upgrade-delta" aria-label="Current ${statsValue(current, stat)}${unit(stat)}${max ? '' : `, next ${nextStat}${unit(stat)}`}>
           <span>${statsValue(current, stat)}${unit(stat)}</span>${max ? '' : `${icon('arrow', 13)} <strong>${nextStat}${unit(stat)}</strong>`}</div>
-        <button class="pit-install" data-action="upgrade-stat" data-value="${stat}" ${max ? 'disabled' : ''}
+        <button class="pit-install" data-action="upgrade-stat" data-value="${stat}" ${max || !canDriveCar(save,car.id,OPEN_GARAGE) ? 'disabled' : ''}
           aria-label="${max ? `${statLabel} maxed` : `Install ${statLabel.toLowerCase()} stage ${stage + 1} for ${costLabel}`}">
           ${max ? 'Maxed' : `${icon('bolt', 14)} ${costLabel}`}</button>
       </div>`;
@@ -197,7 +197,7 @@ export function tuningSheet(save: SaveData, car: CarSpec, page: TunePage) {
       ${page === 'livery' ? liveryPanel(save, car) : performancePanel(save, car)}
       <div class="pit-tools">
         <button data-action="rev" aria-label="Rev selected car">${icon('sound', 17)} Hear engine</button>
-        <button data-action="test-drive" aria-label="Test drive selected car">${icon('play', 17)} Test drive</button>
+        <button data-action="test-drive" aria-label="Test drive selected car" ${canDriveCar(save,car.id,OPEN_GARAGE)?'':'disabled'}>${icon('play', 17)} Test drive</button>
       </div>
     </div>`;
 }

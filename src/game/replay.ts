@@ -1,4 +1,5 @@
 import {canRaceModeOnTrack, isRaceWeather, isTrackId, raceFormats} from './content';
+import {rivals} from './rivals';
 import {steeringPresets} from './drive-controls';
 import {upgradeStageLimit, upgradeStats} from './garage-tuning';
 import {RaceSimulation, type Controls, type RaceOptions} from './simulation';
@@ -9,7 +10,7 @@ export const MAX_REPLAY_TICKS = 5 * 60 * REPLAY_RATE_HZ;
 const checkpointTicks = 2 * REPLAY_RATE_HZ;
 const stepSeconds = 1 / REPLAY_RATE_HZ;
 
-type ReplayOptions = Readonly<Omit<Required<RaceOptions>, 'track' | 'upgradeStages'> & Pick<RaceOptions, 'upgradeStages'> & {
+type ReplayOptions = Readonly<Omit<Required<RaceOptions>, 'track' | 'upgradeStages' | 'boss'> & Pick<RaceOptions, 'upgradeStages' | 'boss'> & {
   track: Readonly<Pick<Track, 'id' | 'reverse' | 'weather'>>;
 }>;
 
@@ -72,6 +73,7 @@ export class RaceReplayRecorder {
       car: structuredClone(options.car), track: {id, reverse, weather},
       mode: race.mode, difficulty: race.difficulty, upgrade: race.upgrade,
       laps: race.laps, seed: race.seed, finishField: options.finishField ?? false,
+      ...(options.boss && {boss: options.boss}),
       ...(options.upgradeStages && {upgradeStages: {...options.upgradeStages}}),
     };
     this.checkpoints.push(captureRace(race));
@@ -144,7 +146,8 @@ function assertReplay(replay: RaceReplay) {
     !canRaceModeOnTrack(options.mode, options.track.id) ||
     !['rookie', 'pro', 'expert'].includes(options.difficulty) ||
     !Number.isFinite(options.seed) || !Number.isFinite(options.upgrade) ||
-    !Number.isInteger(options.laps) || options.laps < 1 || typeof options.finishField !== 'boolean') {
+    !Number.isInteger(options.laps) || options.laps < 1 || typeof options.finishField !== 'boolean' ||
+    (options.boss !== undefined && !rivals.some(rival => rival.id === options.boss))) {
     throw new Error('Invalid race replay options.');
   }
   const stages = options.upgradeStages;

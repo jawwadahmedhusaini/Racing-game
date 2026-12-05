@@ -25,3 +25,10 @@ export const formatRules:Record<RaceMode,FormatRules>={
 export function medalCount(format:FormatRules,score:number){
   return format.challenge?.medals.filter(goal=>score>=goal).length??0;
 }
+
+export function raceCredits(mode:RaceMode,position:number,eliminated:boolean,medal?:number){
+  if(medal!==undefined)return [0,550,1000,1600][medal]??0;
+  if(eliminated)return Math.max(200,900-position*90);
+  if(mode==='time')return 1100;
+  return [2200,1700,1400,1100,900,750][position-1]??750;
+}

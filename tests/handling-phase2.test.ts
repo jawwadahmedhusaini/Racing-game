@@ -130,6 +130,7 @@ it('links sustained drifts and rejects a one-tick score chain',()=>{
 // own yaw response, while the archived roster keeps its original formula.
 const highSpeedTurnCapacity: Readonly<Record<string, number>> = {
   rill: .910, sirocco: .832, ember: .939, argent: .761, tempest: .933, peregrine: .863,
+  'sirocco-cup': .869, 'tempest-works': .942,
 };
 
 it.each(CARS)('keeps high-speed full lock in the $name tuning band',spec=>{

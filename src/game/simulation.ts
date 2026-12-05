@@ -21,7 +21,7 @@ export interface Driver {
   finishTime:number|null; eliminated:boolean; eliminationPosition:number|null; collision:number; steer:number; lap:number;
   targetLane:number; lastRamp:number; boostPrevious:boolean; jumpTotal:number; reverseHold:number; slipAngle:number; acceleration:number; landingImpact:number; throttle:number; gear:number; handling:ReturnType<typeof freshHandling>; rival?:Rival; strategy?:RivalState;
 }
-export interface RaceOptions {car:CarSpec;track:Track;mode:RaceMode;difficulty:Difficulty;upgrade:number;upgradeStages?:UpgradeStages; laps?:number; seed?:number; finishField?:boolean;}
+export interface RaceOptions {car:CarSpec;track:Track;mode:RaceMode;difficulty:Difficulty;upgrade:number;upgradeStages?:UpgradeStages; laps?:number; seed?:number; finishField?:boolean; boss?:Rival['id'];}
 export class RaceSimulation {
   track:Track;drivers:Driver[]=[];mode:RaceMode;difficulty:Difficulty;upgrade:number;
   status:'countdown'|'racing'|'finished'='countdown';countdown=3.5;elapsed=0;laps:number;resultPosition=0;
@@ -56,7 +56,7 @@ export class RaceSimulation {
     this.laps=options.mode===HARBOR_SPRINT.mode?HARBOR_SPRINT.laps:options.laps??raceLapCount(options.mode);
     this.seed=options.seed??0;
     this.finishField=options.finishField??false;
-    const roster=raceGrid(options.car,options.mode,options.track.id,this.seed,this.upgrade,this.upgradeStages);
+    const roster=raceGrid(options.car,options.mode,options.track.id,this.seed,this.upgrade,this.upgradeStages,options.boss);
     for(let i=0;i<=roster.length;i++){
       const rival=roster[i-1]?.rival;
       const spec=roster[i-1]?.spec??options.car;

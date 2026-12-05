@@ -1,5 +1,5 @@
 import {CARS,type CarSpec} from './content';
-import {rivalLineup} from './rivals';
+import {rivalLineup,type Rival} from './rivals';
 import type {RaceMode,TrackId} from './content';
 
 export const upgradeStats=['speed','acceleration','handling','nitro'] as const;
@@ -50,6 +50,8 @@ const profiles:Record<string,readonly [string,string]>={
   'bmw-m3':['Consistent braking and road placement','Sprints and technical circuits'],
   'lf-gt':['Long-bonnet gran turismo with strong boost','Long, sweeping circuits'],
   'orion-r':['High-revving V12 with precise control','Mixed circuits and sprints'],
+  'sirocco-cup':['Responsive club racer with short gearing','Medium-speed technical courses'],
+  'tempest-works':['Works chassis tuned for grip recovery','Wet chicanes and broken pavement'],
   'cavallo-575':['Planted endurance chassis','Late braking and broad corners'],
 };
 
@@ -58,9 +60,9 @@ export function describeCar(car:CarSpec){
   return {personality,recommended};
 }
 
-export function raceGrid(car:CarSpec,mode:RaceMode,track:TrackId,seed:number,legacy=0,stages?:UpgradeStages){
-  const lineup=rivalLineup(mode,track,seed);
-  if(!car.dynamics&&!stages)return lineup.map(rival=>({rival,spec:CARS.find(item=>item.id===rival.car)!}));
+export function raceGrid(car:CarSpec,mode:RaceMode,track:TrackId,seed:number,legacy=0,stages?:UpgradeStages,boss?:Rival['id']){
+  const lineup=rivalLineup(mode,track,seed,boss);
+  if(boss||!car.dynamics&&!stages)return lineup.map(rival=>({rival,spec:CARS.find(item=>item.id===rival.car)!}));
   const target=garageStats(car,legacy,stages).pr;
   const compatible=CARS.map(spec=>({spec,delta:Math.abs(garageStats(spec).pr-target)}))
     .sort((a,b)=>a.delta-b.delta);

@@ -1,0 +1,116 @@
+.champ-screen { background: #131517; color: #f6f0e9; animation: none; }
+.champ-layout { width: min(1440px, 92%); margin: 0 auto; padding: 20px 0 32px; flex: 1; min-height: 0; overflow-y: auto; pointer-events: auto; scrollbar-width: thin; }
+.champ-layout h1, .champ-layout h2, .champ-layout h3, .champ-header dd {
+  font-family: 'Barlow Condensed', Rajdhani, sans-serif;
+}
+.champ-layout button, .champ-layout select { font-family: Inter, sans-serif; }
+.champ-layout button:focus-visible, .champ-layout select:focus-visible {
+  outline: 2px solid var(--champ-accent); outline-offset: 2px;
+}
+.champ-header, .champ-season-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.champ-header h1 { font-size: clamp(52px, 6vw, 86px); line-height: .82; margin: 0 0 8px; text-transform: uppercase; }
+.champ-header dl, .champ-stats { display: flex; gap: clamp(10px, 3vw, 44px); margin: 0; }
+.champ-header dt, .champ-stats dt, .champ-event-meta, .champ-event-body > small {
+  color: #bfbcb8; font: 600 11px/1.25 Inter, sans-serif;
+}
+.champ-header dd, .champ-stats dd { margin: 4px 0 0; font-size: 32px; font-weight: 700; }
+.champ-header dd small { font-size: 15px; color: #bfbcb8; }
+.champ-layout nav { position: static; height: auto; transform: none; }
+.champ-tabs { display: flex; gap: 6px; border-bottom: 1px solid #ffffff24; margin: 8px 0 13px; }
+.champ-tabs button, .champ-seasons button {
+  color: #e8e1da; background: transparent; border: 1px solid transparent; min-height: 42px; padding: 8px 12px; font-size: 12px; cursor: pointer;
+}
+.champ-tabs button[aria-pressed="true"] { color: var(--champ-accent); border-bottom-color: var(--champ-accent); }
+.champ-seasons { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+.champ-seasons button {
+  display: grid; grid-template-columns: 26px 1fr; gap: 4px 8px; text-align: left;
+  align-items: center; background: #1c1f23; border-color: #ffffff21;
+}
+.champ-seasons button[aria-pressed="true"] { border-color: var(--champ-accent); background: #272424; }
+.champ-seasons button > span { grid-row: span 2; color: var(--champ-accent); font: 700 24px Rajdhani, sans-serif; }
+.champ-seasons button small { color: #bfbcb8; }
+.champ-season-head { margin: 16px 0 10px; }
+.champ-season-head h2 { font-size: 42px; line-height: 1; margin: 0 0 6px; }
+.champ-season-head p, .champ-panel p { margin: 0; color: #c7c2bd; line-height: 1.45; font-size: 13px; }
+.champ-season-head > span { color: var(--champ-accent); max-width: 320px; font: 600 12px/1.45 Inter, sans-serif; text-align: right; }
+.champ-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.champ-event { border: 1px solid #ffffff24; background: #1a1d20; min-width: 0; display: flex; flex-direction: column; }
+.champ-event.is-next { border-color: var(--champ-accent); }
+.champ-event-art { position: relative; height: 96px; overflow: hidden; background: #202b34; }
+.champ-event-art:after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 32%, #121416ec); }
+.champ-event-art img { width: 100%; height: 100%; object-fit: cover; }
+.champ-event-art span { position: absolute; left: 12px; bottom: 9px; z-index: 1; font: 700 11px Inter, sans-serif; }
+.champ-event.is-locked .champ-event-art img { filter: grayscale(.65); }
+.champ-event-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+.champ-event-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.champ-stars { display: inline-flex; gap: 2px; color: #686763; }
+.champ-stars .earned { color: #f4c173; }
+.champ-event h3 { font-size: 30px; line-height: 1; margin: 8px 0 4px; }
+.champ-event p { font-size: 11px; color: #c7c2bd; margin: 0; }
+.champ-goals { padding: 0; margin: 9px 0; list-style: none; font-size: 11px; line-height: 1.5; }
+.champ-goals li { display: flex; gap: 8px; padding: 2px 0; }
+.champ-goals li span { width: 12px; flex-shrink: 0; color: var(--champ-accent); }
+.champ-event button, .champ-colors button {
+  display: flex; justify-content: space-between; align-items: center; gap: 7px;
+  background: #303033; border: 1px solid #ffffff26; color: #f6f0e9; min-height: 38px; padding: 6px 10px; cursor: pointer;
+}
+.champ-event button { margin-top: auto; }
+.champ-event.is-next button { background: var(--champ-accent); color: #151416; font-weight: 700; border-color: var(--champ-accent); }
+.champ-layout button:disabled { cursor: default; color: #aaa5a2; background: #202124; }
+.champ-event-body > small { display: block; margin-top: 7px; }
+.champ-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.champ-panel { padding: 16px; border: 1px solid #ffffff21; background: #1b1e21; }
+.champ-panel h3 { font-size: 27px; line-height: 1; margin: 0 0 10px; }
+.champ-panel :is(p, ul, div, table) + h3 { margin-top: 20px; }
+.champ-progress-row { border-top: 1px solid #ffffff20; padding: 10px 0; }
+.champ-progress-row > div { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.champ-progress-row span, .champ-progress-row small { color: #c0bab4; }
+.champ-progress-row progress { width: 100%; accent-color: var(--champ-accent); height: 8px; display: block; margin: 8px 0 4px; }
+.champ-stats { justify-content: space-between; flex-wrap: wrap; border-block: 1px solid #ffffff24; padding: 12px 0; margin: 0 0 12px; }
+.champ-stats dd { font-family: 'Barlow Condensed', Rajdhani, sans-serif; }
+.champ-mastery { padding: 0; margin: 0; }
+.champ-mastery li, .champ-collect { display: flex; justify-content: space-between; align-items: start; gap: 10px; padding: 8px 0; font-size: 12px; border-top: 1px solid #ffffff20; }
+.champ-collect { flex-wrap: wrap; }
+.champ-colors { display: grid; gap: 6px; margin-top: 10px; }
+.champ-colors button { justify-content: start; }
+.champ-colors button[aria-pressed="true"] { border-color: var(--champ-accent); }
+.champ-colors i { width: 12px; height: 12px; border-radius: 50%; background: var(--swatch); }
+.champ-colors small { margin-left: auto; }
+.champ-achievements { margin-top: 12px; }
+.champ-achievements > div { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.champ-achievements article { border-top: 1px solid #ffffff24; padding: 8px 0; }
+.champ-achievements strong { font-size: 13px; }
+.champ-achievements small { color: var(--champ-accent); }
+.champ-record-controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.champ-record-controls div { display: grid; gap: 4px; }
+.champ-record-controls label { font-size: 12px; }
+.champ-record-controls select { background: #24272b; color: #f6f0e9; border: 1px solid #ffffff30; padding: 6px; min-height: 36px; min-width: 100px; }
+.champ-table { width: 100%; border-collapse: collapse; font: 500 13px Inter, sans-serif; }
+.champ-table caption { text-align: left; margin-bottom: 8px; }
+.champ-table tr { border-top: 1px solid #ffffff24; }
+.champ-table th, .champ-table td { text-align: left; padding: 8px; }
+.champ-result { margin-top: 12px; padding: 10px 13px; background: #18252f; border: 1px solid #ffffff25; }
+.champ-result h2 { font-size: 23px; margin: 0 0 4px; }
+.champ-result p { margin: 0; line-height: 1.4; font-size: 12px; }
+.champ-result ul { margin: 6px 0 0; padding-left: 17px; font-size: 11px; line-height: 1.5; }
+@media(max-width: 1050px) { .champ-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media(max-width: 760px) {
+  .champ-grid, .champ-achievements > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .champ-seasons { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .champ-header { flex-wrap: wrap; align-items: end; }
+}
+@media(max-width: 600px) and (orientation:portrait) {
+  .champ-layout { width: 93%; margin-top: 42px; padding-top: 18px; }
+  .champ-header, .champ-season-head { gap: 8px; }
+  .champ-header h1 { font-size: 56px; margin-bottom: 2px; }
+  .champ-header dd { font-size: 25px; }
+  .champ-season-head h2 { font-size: 32px; }
+  .champ-event h3 { font-size: 26px; }
+  .champ-event-art { height: 77px; }
+  .champ-event-meta { flex-wrap: wrap; }
+  .champ-two { grid-template-columns: minmax(0,1fr); }
+}
+.results-content:has(.champ-result) { overflow-y: auto; align-items: start; pointer-events: auto; }
+.champ-export { white-space: nowrap; }
