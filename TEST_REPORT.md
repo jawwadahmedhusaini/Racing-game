@@ -1,3 +1,12 @@
+# 3.9.0 Phase 7 preview verification
+
+- Strict TypeScript and ESLint passed, along with 437 TypeScript tests and seven Python asset checks.
+- Chromium rendered both personal-edition cars and drove them on the Pit Loop. The public build passed the legacy-save and curated-garage workflow through Neon Harbor Sprint.
+- The web app passed Chromium installability checks. Offline testing completed a race after blocking the server, recovered from an interrupted download and staged an update while a race remained open.
+- The final software benchmark matched its fixed-step replay hash and stayed below 450 draw calls on Low. A 30-minute Chromium soak completed 86 scripted races and restarts. Physical frame pacing, thermals and the flagship playtest remain open.
+
+[Phase 7 verification, measurements and ten-pillar review](docs/phase7-platform.md)
+
 # 3.8.0 Phase 6 preview verification
 
 - Strict TypeScript, ESLint, the offline and public builds, 538 TypeScript tests and seven Python asset tests passed. The pinned Harbor replay still matches.

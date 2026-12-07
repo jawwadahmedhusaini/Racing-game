@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.9.0 Phase 7 preview
+
+- Curated the garage and race grids around S-class cars. Legacy ownership and records remain readable, and paid retired vehicles and upgrades receive a one-time credit.
+- Added playable Ferrari 575 GTC and Lamborghini Veneno community recreations to the personal ZIP.
+- Added an opt-in offline race pack, installable web manifest and a staged update flow.
+- Introduced Driving School, controller menu navigation, three interface languages, captions, text scaling and alternate HUD colors.
+- Added battery saver, adaptive graphics, local diagnostics and compressed production assets.
+
 ## 3.8.0 Phase 6 preview (2026-12-06)
 
 - Five seasons with 40 rounds, three-star objectives and five named rival finales.
