@@ -1,0 +1,14 @@
+{
+  "version": "3.9.0",
+  "scope": "/Racing-game/preview/",
+  "zipRootRegistered": true,
+  "modelsCachedBeforeOptIn": 0,
+  "interruptedDownloadRetried": true,
+  "offlineRaceDriven": true,
+  "updateWaitedDuringRace": true,
+  "previousRevision": "d2e8b72ac05ba9d0ef20",
+  "updatedRevision": "b131095d6e2f5616beff",
+  "updatedOfflineDownloadReady": true,
+  "zipCachesPreserved": true,
+  "browser": "154.0.8037.57"
+}

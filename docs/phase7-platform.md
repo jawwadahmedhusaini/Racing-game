@@ -17,9 +17,9 @@ The personal edition adds the Ferrari 575 GTC and Lamborghini Veneno community m
 
 ## Browser and package checks
 
-The production preview passed the legacy-save, curated garage, race and keyboard smoke test at the GitHub Pages subpath. Chromium reported zero installability errors in a persistent profile. The accessibility browser workflow exercised controller menu navigation, Spanish and Portuguese settings, and preference persistence. Driving school opened all five exercises, reached its summary, and returned to Garage with unchanged credits. The test suite exercises the actual maneuver completion conditions.
+The production preview passed the legacy-save, curated garage, race and keyboard smoke test at the GitHub Pages subpath. Chromium reported zero installability errors in a persistent profile. The offline browser workflow verified download retry, driving offline, a waiting update during a race, and reopening the updated build offline. The accessibility browser workflow exercised controller menu navigation, Spanish and Portuguese settings, and preference persistence. Driving school opened all five exercises, reached its summary, and returned to Garage with unchanged credits. The test suite exercises the actual maneuver completion conditions.
 
-[Public preview smoke](../artifacts/public-preview-smoke.json) · [Installability](../artifacts/phase7-installability.json) · [Accessibility workflow](../artifacts/phase7-accessibility-browser.json) · [Driving school check](../artifacts/phase7-school-browser.json)
+[Public preview smoke](../artifacts/public-preview-smoke.json) · [Installability](../artifacts/phase7-installability.json) · [Offline update workflow](../artifacts/phase7-offline-browser.json) · [Accessibility workflow](../artifacts/phase7-accessibility-browser.json) · [Driving school check](../artifacts/phase7-school-browser.json)
 
 ## Performance evidence
 
