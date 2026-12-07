@@ -1,10 +1,9 @@
 {
-  "version": "3.8.0",
-  "date": "2026-12-06",
+  "version": "3.9.0",
+  "date": "2026-12-07",
   "changes": [
-    "Five career seasons with 40 rounds and named rivals",
-    "Driver XP, car mastery and two career editions",
-    "Daily and weekly challenges, streaks, cosmetic tokens and achievements",
-    "Class-filtered local lap records and progress export"
+    "Curated S-class garage and grid, with credit for retired vehicles",
+    "Installable offline race pack and scoped asset caching",
+    "Compressed vehicle geometry, track materials and audio"
   ]
 }
