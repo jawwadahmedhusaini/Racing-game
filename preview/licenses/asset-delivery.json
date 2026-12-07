@@ -3,6 +3,34 @@
   "assets": [
     {
       "source": {
+        "file": "assets/cavallo-575-lod.glb",
+        "bytes": 497988,
+        "sha256": "ac3ceed13b481af5e2c46ec1f4675eb3cd4e31b1eb80e0a7d5970b3cc030de85"
+      },
+      "outputs": [
+        {
+          "file": "assets/cavallo-575-lod.glb",
+          "bytes": 417008,
+          "sha256": "809f44cc0f161859253f454639396d761c9233b79265faac6957750f64b0ec4b"
+        }
+      ]
+    },
+    {
+      "source": {
+        "file": "assets/cavallo-575.glb",
+        "bytes": 882416,
+        "sha256": "e44879e0b335d65bb72877ef598607fd28ff591ed44c9b5771bbf5174750a45c"
+      },
+      "outputs": [
+        {
+          "file": "assets/cavallo-575.glb",
+          "bytes": 702752,
+          "sha256": "606b3a9cf63547d2f1ff0e18d9486aa7c9f912d9c860cebba47c975e3be0ff7f"
+        }
+      ]
+    },
+    {
+      "source": {
         "file": "assets/concept-car-lod.glb",
         "bytes": 2578168,
         "sha256": "f66c5c0e1b58fbde1bf46285b060bbdc404a45bfd84475ad4c7a21286e23a064"
@@ -73,29 +101,29 @@
     },
     {
       "source": {
-        "file": "assets/orion-r-lod.glb",
-        "bytes": 941088,
-        "sha256": "1a1bdcc50c3fb6047b3171ebb43e299165ce4c248fba783fbb15ba37c055251b"
+        "file": "assets/veneno-lod.glb",
+        "bytes": 3023376,
+        "sha256": "a97d3405321943c22893016da01834dd792246a010f7ae1c71920ed3aeed9caf"
       },
       "outputs": [
         {
-          "file": "assets/orion-r-lod.glb",
-          "bytes": 701940,
-          "sha256": "0dafedca1c057093828ef35148342e562954b3a77321c32304cb17c33b0b4843"
+          "file": "assets/veneno-lod.glb",
+          "bytes": 2171260,
+          "sha256": "fddfacc481cb97e06a0337bd91072f464ad4f6a32ea8c0d4dc88d47110121a53"
         }
       ]
     },
     {
       "source": {
-        "file": "assets/orion-r.glb",
-        "bytes": 1944760,
-        "sha256": "8ad53be97f471752b5bd8ac8dabff43b5ec3d283a8a7ec1fe3f4c2b8c1e7fc45"
+        "file": "assets/veneno.glb",
+        "bytes": 4170780,
+        "sha256": "00e98face4b59e5406fec26d8f149590388e4622ee5053b06a868be90ebd8152"
       },
       "outputs": [
         {
-          "file": "assets/orion-r.glb",
-          "bytes": 1261448,
-          "sha256": "95376124e8bd56aeba0900ba08f30b70198b6babacd106cb2e56577abfb947cc"
+          "file": "assets/veneno.glb",
+          "bytes": 2634512,
+          "sha256": "08ce5bd3aba03815f32ef5679de28cb59984e768d5586108084553cedeeb5689"
         }
       ]
     },

@@ -1,9 +1,9 @@
 {
-  "version": "3.9.0",
-  "date": "2026-12-07",
+  "version": "4.0.0",
+  "date": "2026-12-08",
   "changes": [
-    "Curated S-class garage and grid, with credit for retired vehicles",
-    "Installable offline race pack and scoped asset caching",
-    "Compressed vehicle geometry, track materials and audio"
+    "Ferrari 575 GTC and Lamborghini Veneno playable on the public site",
+    "Orion models retired from the garage and race grids",
+    "Environment and materials review"
   ]
 }

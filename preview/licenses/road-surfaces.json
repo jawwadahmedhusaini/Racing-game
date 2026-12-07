@@ -1,0 +1,21 @@
+{
+  "name": "Photographic asphalt maps",
+  "author": "BabylonJS Assets contributors",
+  "license": "CC BY 4.0 under the asset repository terms",
+  "source": "https://github.com/BabylonJS/Assets",
+  "modifications": "Runtime repeat scale and PBR material integration",
+  "assets": [
+    {
+      "file": "assets/road/asphalt-diff.jpg",
+      "source": "https://raw.githubusercontent.com/BabylonJS/Assets/c33a9672741c482f963bc197a51927560589bfeb/meshes/TrafficCone/asphalt_02_diff_1k.jpg",
+      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "bytes": 731707
+    },
+    {
+      "file": "assets/road/asphalt-rough.jpg",
+      "source": "https://raw.githubusercontent.com/BabylonJS/Assets/c33a9672741c482f963bc197a51927560589bfeb/meshes/TrafficCone/asphalt_02_rough_1k.jpg",
+      "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+      "bytes": 544032
+    }
+  ]
+}
