@@ -1,6 +1,6 @@
 import {expect, it} from 'vitest';
 import {canonicalRaceState} from '../scripts/perf/race-state';
-import {CARS} from '../src/game/content';
+import {historicalCars as CARS} from '../src/game/content';
 import {MAX_REPLAY_TICKS, RaceReplayPlayer, RaceReplayRecorder, REPLAY_RATE_HZ, type RaceReplay} from '../src/game/replay';
 import {NO_INPUT, RaceSimulation, type Controls, type RaceOptions} from '../src/game/simulation';
 import {Track} from '../src/game/track';

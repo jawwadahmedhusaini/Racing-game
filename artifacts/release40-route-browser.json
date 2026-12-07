@@ -1,0 +1,36 @@
+{
+  "base": "http://127.0.0.1:5452/Racing-game/preview/",
+  "errors": [],
+  "steps": [
+    {
+      "track": "city",
+      "controls": 6,
+      "grid": true
+    },
+    {
+      "track": "coast",
+      "controls": 6,
+      "grid": true
+    },
+    {
+      "track": "alpine",
+      "controls": 6,
+      "grid": true
+    },
+    {
+      "track": "canyon",
+      "controls": 6,
+      "grid": true
+    },
+    {
+      "track": "forest",
+      "controls": 6,
+      "grid": true
+    },
+    {
+      "track": "desert",
+      "controls": 6,
+      "grid": true
+    }
+  ]
+}

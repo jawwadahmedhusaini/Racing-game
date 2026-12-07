@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {CARS} from '../src/game/content';
+import {historicalCars as CARS} from '../src/game/content';
 import {bossOf,careerEvents,careerStage,eventAvailable,nextCareerEvent,seasonAvailable,seasons,starsForFinish,totalStars} from '../src/game/career';
 import {achievements,careerCarUnlocked,challenges,driverLevel,freshProgression,readProgression,recordProgress,refreshChallenges,useDriverColor,utcPeriods} from '../src/game/progression';
 import {parseSave,canDriveCar,freshSave} from '../src/game/storage';
@@ -96,8 +96,8 @@ describe('offline rewards and records',()=>{
 
   it('keeps tokens cosmetic and unlocks bonus editions only at the career milestones',()=>{
     const save=freshSave();
-    const reward=CARS.find(car=>car.id==='orion-cup')!;
-    expect(canDriveCar(save,'orion-r',true)).toBe(true);
+    const reward=CARS.find(car=>car.id==='lf-works')!;
+    expect(canDriveCar(save,'veneno',true)).toBe(true);
     expect(canDriveCar(save,reward.id,true)).toBe(false);
     expect(useDriverColor(save.progression,'gold')).toBe(false);
     save.progression.tokens=20;
@@ -105,7 +105,7 @@ describe('offline rewards and records',()=>{
     expect(useDriverColor(save.progression,'gold')).toBe(true);
     expect(save.progression.tokens).toBe(8);
     expect(save.credits).toBe(2500);
-    for(const event of careerEvents.slice(0,16))save.progression.eventStars[event.id]=2;
+    for(const event of careerEvents.slice(0,32))save.progression.eventStars[event.id]=2;
     expect(careerCarUnlocked(reward,save.progression)).toBe(true);
     expect(canDriveCar(save,reward.id,true)).toBe(true);
     expect(driverLevel(640).level).toBe(3);
@@ -114,7 +114,7 @@ describe('offline rewards and records',()=>{
   it('migrates old progress and filters damaged new records',()=>{
     const old={version:1,career:3,stars:7,credits:5230,owned:['orion-r'],selected:'orion-r',upgrades:{'orion-r':2}};
     const save=parseSave(JSON.stringify(old),true);
-    expect(save).toMatchObject({version:2,career:3,stars:7,credits:5230,upgrades:{'orion-r':2}});
+    expect(save).toMatchObject({version:2,career:3,stars:7,credits:10630,upgrades:{'orion-r':2}});
     expect(totalStars(save.progression.eventStars)).toBe(7);
     expect(nextCareerEvent(save.progression.eventStars)).toBe(3);
     const malformed=readProgression({...save.progression,eventStars:{...save.progression.eventStars,bogus:3},

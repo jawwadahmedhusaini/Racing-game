@@ -1,4 +1,4 @@
-APEX RUSH · 3.9.0
+APEX RUSH · 4.0.0
 Extract the whole ZIP before playing.
 
 Windows: double-click START-WINDOWS.bat.
@@ -6,12 +6,11 @@ macOS and Linux: run python3 start-game.py from the extracted folder.
 The launcher uses Python 3 and opens the game in your browser. Leave the
 launcher running while playing. The extracted package works offline.
 
-The garage features Orion R, LF GT, Spectre S and Stratos R. Two more S-class
-editions unlock in Career. The personal edition also includes unofficial
-community recreations of the Ferrari 575 GTC and Lamborghini Veneno. Both
-are available immediately in Garage > Vehicles. Vehicle audio and performance
-are game tuning. Artist credits, changes and license notices are in Settings
-and in web/licenses. The public web edition carries the original-design roster.
+The game includes Lamborghini Veneno, Ferrari 575 GTC, LF GT, Spectre S,
+Stratos R and the LF Works career edition. The manufacturer models are
+community artwork. Audio and performance are game tuning. Credits and
+license terms are included under Settings. Orion R and Orion Cup have
+been retired. Earlier ownership, times and installed parts remain saved.
 
 W or up to accelerate, A/D or left/right to steer, S or down to brake
 (hold to reverse), Space to drift and Shift for nitro. C changes camera,

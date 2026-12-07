@@ -5,7 +5,7 @@
   "license": "CC BY (version unspecified by creator)",
   "sourceCredit": "Car from blendswap\n\nModel by hasapeta\nLicense: CC-BY\nhttp://www.blendswap.com/blends/view/74455\n\nImport and settings by CryHam\n",
   "changes": "APEX RUSH fitted four wheel pivots, rebuilt paint, lamp, glass and interior materials, resized textures, and generated a race LOD.",
-  "distribution": "Personal edition. Manufacturer authorization for public use has not been established.",
+  "distribution": "Public release requested by the project owner. Community model license is recorded above. Manufacturer authorization has not been established.",
   "inputs": [
     {
       "url": "https://raw.githubusercontent.com/stuntrally/blendfiles/251bc67d5ff52ce535525e144a4a1304e3b2b5ef/cars/Y7/veneno.blend",

@@ -48,7 +48,12 @@ export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:
       diffuseColor.rgb *= .76+.24*smoothstep(-.77,.8,sin(vCircuitGround.y*1.23+sin(vCircuitGround.x*.029)*1.8));
     `:'';
     shader.fragmentShader='varying vec3 vCircuitGround; varying vec3 vCircuitNormal;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
-      vec3 photograph=texture2D(map,vMapUv).rgb;
+      vec3 weights=pow(abs(normalize(vCircuitNormal)),vec3(4.));
+      weights/=max(.001,weights.x+weights.y+weights.z);
+      vec3 photograph=texture2D(map,vCircuitGround.zy*.14).rgb*weights.x
+        +texture2D(map,vCircuitGround.xz*.14).rgb*weights.y
+        +texture2D(map,vCircuitGround.xy*.14).rgb*weights.z;
+      photograph=mix(photograph,texture2D(map,vCircuitGround.xz*.019).rgb,.22);
       float tint=dot(photograph,vec3(.2126,.7152,.0722));
       diffuseColor.rgb *= .59+.72*tint;
       ${terrain}

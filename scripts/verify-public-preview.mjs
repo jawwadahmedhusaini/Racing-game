@@ -24,8 +24,8 @@ try {
   await page.addInitScript(() => {
     if (localStorage.getItem('apex-rush-save-v1')) return;
     localStorage.setItem('apex-rush-save-v1', JSON.stringify({
-      version: 1, selected: 'bmw-m3', owned: ['orion-r', 'bmw-m3', 'cavallo-575'],
-      credits: 10000, upgrades: {'bmw-m3': 2}, paints: {'cavallo-575': '#453390'},
+      version: 1, selected: 'orion-cup', owned: ['orion-r', 'orion-cup', 'cavallo-575'],
+      credits: 10000, upgrades: {'orion-r': 2}, paints: {'cavallo-575': '#453390'},
       bestTimes: {'city-v8-sprint': 70},
       settings: {quality: 'low', adaptiveResolution: false, reducedMotion: true, music: 0, engine: 0, effects: 0},
     }));
@@ -34,17 +34,17 @@ try {
   await page.goto(url.href);
   expect((await (await page.request.get(new URL('version.json', url).href)).json()).version).toBe(version);
   await page.getByRole('link', {name: 'Garage', exact: true}).click();
-  await expect(page.getByRole('heading', {name: 'AUREL ORION R'})).toBeVisible({timeout: 90000});
+  await expect(page.getByRole('heading', {name: 'LAMBORGHINI VENENO'})).toBeVisible({timeout: 90000});
   await expect(page.locator('.loading')).toHaveCount(0, {timeout: 90000});
   expect(await page.evaluate(() => '__apex' in window)).toBe(false);
   await page.getByRole('button', {name: 'Vehicles', exact: true}).click();
   await expect(page.locator('.pit-car')).toHaveCount(6);
-  await expect(page.getByText('4 / 6 available')).toBeVisible();
+  await expect(page.getByText('5 / 6 available')).toBeVisible();
   await page.getByRole('button', {name: 'View LF GT'}).click();
   await expect(page.getByRole('heading', {name: 'MASTERLIFE LF GT'})).toBeVisible({timeout: 90000});
   const save = await page.evaluate(() => JSON.parse(localStorage.getItem('apex-rush-save-v1')));
   expect(save).toMatchObject({
-    version: 2, selected: 'lf-gt', credits: 21400, upgrades: {'bmw-m3': 2},
+    version: 2, selected: 'lf-gt', credits: 15400, upgrades: {'orion-r': 2},
     paints: {'cavallo-575': '#453390'}, bestTimes: {'city-v8-sprint': 70},
   });
 
@@ -53,8 +53,11 @@ try {
   await expect(page.getByRole('button',{name:'Start First Light'})).toBeEnabled();
   await page.getByRole('button',{name:'GARAGE',exact:true}).click();
 
-  for (const file of ['assets/bmw-m3.glb', 'assets/cavallo-575.glb', 'licenses/bmw-m3.json', 'licenses/cavallo-575.json', 'assets/veneno.glb', 'assets/veneno-lod.glb', 'assets/garage/veneno.webp', 'licenses/veneno.json']) {
+  for (const file of ['assets/bmw-m3.glb', 'assets/orion-r.glb', 'assets/orion-r-lod.glb', 'assets/garage/orion-r.webp']) {
     expect((await page.request.get(new URL(file, url).href)).status(), file).toBe(404);
+  }
+  for (const file of ['assets/cavallo-575.glb','assets/cavallo-575-lod.glb','assets/veneno.glb','assets/veneno-lod.glb','licenses/veneno.json','licenses/cavallo-575.json','licenses/LAL-1.3.txt']) {
+    expect((await page.request.get(new URL(file,url).href)).status(),file).toBe(200);
   }
   await page.getByRole('button', {name: 'Race Neon Harbor sprint'}).click();
   await expect(page.locator('#lap')).toHaveText('LAP 1 / 1', {timeout: 120000});
@@ -64,7 +67,7 @@ try {
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', {name: 'RESUME RACE'})).toBeVisible();
 
-  for (const path of ['assets/orion-r.glb', 'assets/lf-gt.glb', 'assets/lf-gt-lod.glb']) {
+  for (const path of ['assets/veneno.glb', 'assets/lf-gt.glb', 'assets/lf-gt-lod.glb']) {
     expect(requests.has(new URL(path, url).pathname), path).toBe(true);
   }
   expect([...requests].filter(path => path.includes('/assets/') && !path.startsWith(url.pathname))).toEqual([]);

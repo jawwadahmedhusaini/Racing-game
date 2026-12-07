@@ -1,5 +1,5 @@
 import {afterEach,expect,it,vi} from 'vitest';
-import {CARS,HARBOR_SPRINT} from '../src/game/content';
+import {historicalCars as CARS,HARBOR_SPRINT} from '../src/game/content';
 import {featuredRace,readRaceChoice,rememberRaceChoice} from '../src/game/race-choice';
 import {NO_INPUT,RaceSimulation} from '../src/game/simulation';
 import {freshSave,parseSave} from '../src/game/storage';

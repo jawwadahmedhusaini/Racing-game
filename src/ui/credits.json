@@ -1,18 +1,10 @@
 [
   {
     "name": "Car Concept",
-    "by": "Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, based on a public-domain concept by Unity Fan",
+    "by": "Eric Chadwick, \u00a9 2024 Darmstadt Graphics Group GmbH, based on a public-domain concept by Unity Fan",
     "license": "CC BY 4.0",
     "notes": "Adapted mesh, wheel pivots, finishes and aero packages. Original notices and source credits accompany the model.",
     "file": "car-concept-metadata.json",
-    "private": false
-  },
-  {
-    "name": "Orion R",
-    "by": "APEX RUSH",
-    "license": "CC0",
-    "notes": "Original model and wheel rig. The Cup edition uses this chassis.",
-    "file": "orion-r.json",
     "private": false
   },
   {
@@ -109,6 +101,14 @@
     "license": "Apache 2.0",
     "notes": "Rendering or asset decoding software.",
     "file": "Basis-Apache-2.0.txt",
+    "private": false
+  },
+  {
+    "name": "Photographic asphalt",
+    "by": "BabylonJS Assets contributors",
+    "license": "CC BY 4.0",
+    "notes": "Diffuse and roughness maps from the TrafficCone asset. Surface repeat and PBR properties adapted for the game.",
+    "file": "road-surfaces.json",
     "private": false
   }
 ]

@@ -1,11 +1,10 @@
 import manifest from './credits.json';
 import personalEdition from './private-credits.json';
-import { PUBLIC_PREVIEW } from '../game/content';
 import { publicUrl } from '../game/urls';
 
 const escape = (text:string) => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function assetCredits(){
-  const entries = PUBLIC_PREVIEW ? manifest : [...manifest, ...personalEdition];
+  const entries = [...manifest.filter(item=>item.name!=='Orion R'), ...personalEdition];
   return entries.map(item => {
     const terms = item.name === 'Car Concept'
       ? '<a href="'+publicUrl('licenses/CC-BY-4.0.txt')+'" target="_blank" rel="noopener">CC BY 4.0</a>'

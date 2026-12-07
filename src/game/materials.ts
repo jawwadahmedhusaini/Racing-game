@@ -5,7 +5,7 @@ import type {TrackId} from './content';
 import type {RoadLighting} from './road-lighting';
 
 const surfaces = new Map<string, THREE.Texture>();
-const sharedSurfaces=['ground-color.png','ground-normal.png','water-normal.png'];
+const sharedSurfaces=['ground-color.png','ground-normal.png','water-normal.png','../road/asphalt-diff.jpg','../road/asphalt-rough.jpg'];
 const coastSurfaces=['ground-rough.png','grass-color.png','foliage-color.png','foliage-normal.png','bark-color.jpg','bark-normal.png'];
 const pendingSurfaces=new Map<string,Promise<void>>();
 
@@ -19,6 +19,7 @@ export function configureSurfaceLoader(renderer:THREE.WebGLRenderer) {
 async function loadSurface(loader:THREE.TextureLoader, name:string) {
   const url = publicUrl('assets/surfaces/'+name);
   if (!import.meta.env.PROD) return loader.loadAsync(url);
+  if (name.startsWith('../road/')) return loader.loadAsync(url);
   const stem = url.slice(0,url.lastIndexOf('.'));
   if (compressed) {
     try { return await compressed.loadAsync(stem+'.ktx2'); }
@@ -28,13 +29,13 @@ async function loadSurface(loader:THREE.TextureLoader, name:string) {
 }
 export async function loadSurfaceAssets(track:TrackId) {
   const loader=new THREE.TextureLoader();
-  const names=track==='coast'?[...sharedSurfaces,...coastSurfaces]:sharedSurfaces;
+  const names=(track==='coast'||track==='forest')?[...sharedSurfaces,...coastSurfaces]:sharedSurfaces;
   await Promise.all(names.map(name=>{
     if(surfaces.has(name))return;
     const pending=pendingSurfaces.get(name);
     if(pending)return pending;
     const request=loadSurface(loader,name).then(texture=>{
-      texture.colorSpace=name.includes('color')?THREE.SRGBColorSpace:THREE.NoColorSpace;
+      texture.colorSpace=(name.includes('color')||name.includes('diff'))?THREE.SRGBColorSpace:THREE.NoColorSpace;
       texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
       texture.anisotropy=8;
       surfaces.set(name,texture);
@@ -65,10 +66,21 @@ export function asphaltMaterial(length: number, width: number, wet: boolean, lig
   for(let i=0;i<7;i++){let x=rng()*size,y=rng()*size;c.beginPath();c.moveTo(x,y);for(let j=0;j<8;j++){x+=(rng()-.5)*16;y+=rng()*14;c.lineTo(x,y);}c.stroke();}
   const normalCanvas=canvas.cloneNode() as HTMLCanvasElement,nc=normalCanvas.getContext('2d')!,np=nc.createImageData(size,size);
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){const dx=heights[y*size+(x+1)%size]-heights[y*size+(x+size-1)%size],dy=heights[((y+1)%size)*size+x]-heights[((y+size-1)%size)*size+x];np.data.set([128+dx*48,128+dy*48,247,255],(y*size+x)*4);}nc.putImageData(np,0,0);
-  const map=new THREE.CanvasTexture(canvas),normalMap=new THREE.CanvasTexture(normalCanvas),roughnessMap=new THREE.CanvasTexture(roughCanvas);
+  const map=surface('../road/asphalt-diff.jpg').clone();
+  const roughnessMap=surface('../road/asphalt-rough.jpg').clone();
+  const normalMap=new THREE.CanvasTexture(normalCanvas);
   map.colorSpace=THREE.SRGBColorSpace;
-  for(const texture of [map,normalMap,roughnessMap]){texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(width/5,length/5);texture.anisotropy=16;}
-  const material=new THREE.MeshPhysicalMaterial({map,normalMap,normalScale:new THREE.Vector2(wet?.09:.16,wet?.09:.16),roughnessMap,roughness:1,metalness:0,clearcoat:wet?.18:0,clearcoatRoughness:.32,envMapIntensity:wet?.65:.45});
+  for(const texture of [map,normalMap,roughnessMap]){
+    texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+    texture.repeat.set(width/7,length/7);
+    texture.anisotropy=8;
+    texture.userData.worldTexture=true;
+  }
+  const material=new THREE.MeshPhysicalMaterial({
+    map,normalMap,normalScale:new THREE.Vector2(.065,.065),roughnessMap,
+    roughness:wet?.64:.98,metalness:0,clearcoat:wet?.48:0,
+    clearcoatRoughness:.19,envMapIntensity:wet?.82:.5,
+  });
   lighting.attach(material);
   return material;
 }

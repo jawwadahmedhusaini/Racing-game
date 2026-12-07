@@ -1,3 +1,13 @@
+# 4.0.0 public release verification
+
+- TypeScript, ESLint, 412 unit regressions and seven asset checks passed.
+- A production Chromium workflow verified Ferrari and Lamborghini asset URLs at the Pages subpath, the six-slot roster, Orion retirement, migration credits, the five-season career and keyboard racing.
+- A production route sweep reached all six race grids with no page errors.
+- Both requested cars rendered and accelerated on the Pit Loop through the production public build.
+- The current audit records remaining vehicle, map and sound quality work. Hardware performance and human driving preference remain open.
+
+[Audit and screenshots](docs/audits/4.0-review.md)
+
 # 3.9.0 Phase 7 preview verification
 
 - Strict TypeScript and ESLint passed, along with 437 TypeScript tests and seven Python asset checks.

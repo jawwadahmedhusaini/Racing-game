@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { Box3, Mesh, Raycaster, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { CARS, STARTER_CAR_ID } from '../src/game/content';
+import { historicalCars as CARS } from '../src/game/content';
 import { vehicleAssetKey } from '../src/game/car';
 
-const spec = CARS.find(car => car.id === STARTER_CAR_ID)!;
+const spec = CARS.find(car => car.id === 'orion-r')!;
 const metadata = JSON.parse(readFileSync('public/licenses/orion-r.json', 'utf8'));
 
 for (const asset of metadata.assets) it(`${asset.file} has bounded chassis geometry, grounded tires and independent calipers`, async () => {

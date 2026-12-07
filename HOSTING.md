@@ -8,7 +8,7 @@ Share [APEX RUSH on GitHub Pages](https://jawwadahmedhusaini.github.io/Racing-ga
 
 ## Update the public preview
 
-The shared preview sits at `/Racing-game/preview/` on the existing Pages branch. Build that route with `npm run build:public-preview`. The public build has four immediately available S-class cars and two career editions. It carries forward career progress and records from older saves.
+The shared preview sits at `/Racing-game/preview/` on the existing Pages branch. Build that route with `npm run build:public-preview`. The public build has five immediately available S-class cars, including Ferrari 575 GTC and Lamborghini Veneno, and one career edition. It carries forward career progress and records from older saves.
 
 Publish the contents of `dist-pages/` inside the existing `preview/` directory on `gh-pages`. Keep the branch root intact. Serve the build at `/Racing-game/preview/` locally and run `node scripts/verify-public-preview.mjs` to check the nested paths, save migration and keyboard racing.
 
@@ -25,4 +25,4 @@ Publish the **contents** of `dist-pages/` at the root of `gh-pages`. It includes
 
 To validate before publishing, serve `dist-pages` mounted at `/Racing-game/`, then run `GAME_URL=<local-test-origin>/Racing-game/ node scripts/verify-hosting.mjs`. This checks both models, HDR, fonts/track images, the license link, real keyboard acceleration, pause, and page/resource errors. It writes `artifacts/hosting-smoke.json`.
 
-For another static host at a domain root, run `npx vite build --mode public-preview --base=/` and deploy `dist/`. The ordinary `npm run build` produces the personal edition. No backend, database, credentials or third-party runtime asset service is required. Hosting does not add multiplayer or cloud-synchronized saves.
+For another static host at a domain root, run `npx vite build --mode public-preview --base=/` and deploy `dist/`. The normal and public builds use the same playable roster. No backend, database, credentials or third-party runtime asset service is required. Hosting does not add multiplayer or cloud-synchronized saves.

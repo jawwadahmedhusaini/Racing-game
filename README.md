@@ -6,7 +6,7 @@ A complete, independent single-player browser arcade racer: pick a car, choose a
 
 [Play the public preview](https://jawwadahmedhusaini.github.io/Racing-game/preview/) · [Download the public play ZIP](https://jawwadahmedhusaini.github.io/Racing-game/preview/APEX-RUSH.zip)
 
-[Download the 3.2 editable source and tests](https://github.com/jawwadahmedhusaini/Racing-game/archive/refs/heads/apex-32-neon-pit-bay.zip) · [Audit response and remaining targets](AUDIT_RESPONSE.md)
+[Download the current editable source and tests](https://github.com/jawwadahmedhusaini/Racing-game/archive/refs/heads/main.zip) · [Audit response and remaining targets](AUDIT_RESPONSE.md)
 
 The next free-asset upgrade is tracked in [ASSET_UPGRADE_PLAN.md](ASSET_UPGRADE_PLAN.md), including verified candidate findings, blocked downloads and the offline GLB inspection command. Version 2.5 imports a CC0 BMW M3 community model and credited CC BY engine/impact samples from Stunt Rally. The other shortlisted manufacturer models still need usable source archives and licensing evidence.
 
@@ -15,6 +15,10 @@ The online link requires the repository's GitHub Pages deployment to be enabled;
 Version **2.4.1** fixes sudden slowdown after boost, head-on/reverse contact response, close-finish timing, elimination standings and keyboard navigation. Older records remain saved; corrected handling uses separate v4 records. See [DEEP_AUDIT.md](DEEP_AUDIT.md) for reproduced defects, validation and remaining limits.
 
 ![APEX RUSH 2.4 garage](artifacts/garage-final.jpg)
+
+## 4.0 public car release
+
+Lamborghini Veneno and Ferrari 575 GTC are playable at the public game link. Orion R and Orion Cup have been retired from the garage and rival grids. Old selections move to Veneno, and installed Orion upgrades receive a one-time refund. This release also improves compact landscape garage framing, imports photographic road materials and exposes all six circuits on the title page. [Current audit and remaining visual work](docs/audits/4.0-review.md)
 
 ## 3.9 Phase 7
 

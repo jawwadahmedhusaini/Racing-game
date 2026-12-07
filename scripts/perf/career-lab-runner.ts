@@ -6,7 +6,7 @@ import {referenceControl} from '../../src/game/rival-controller';
 import {RaceSimulation} from '../../src/game/simulation';
 import {Track} from '../../src/game/track';
 
-const car=CARS.find(item=>item.id==='orion-r')!;
+const car=CARS.find(item=>item.id==='veneno')!;
 const hz=60;
 const tracks=new Map<string,Track>();
 const seedTime=Date.UTC(2026,11,5);

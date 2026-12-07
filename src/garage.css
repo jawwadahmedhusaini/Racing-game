@@ -544,3 +544,26 @@
   .pit-actions .pit-primary svg { display: none; }
   .pit-upgrade-delta { justify-content: flex-start; }
 }
+
+/* Keep the car visible on compact landscape displays. */
+@media (max-width: 659px) and (orientation: landscape) and (max-height: 500px) {
+  .pit-garage { --pit-nav: 54px; --pit-gutter: 12px; }
+  .pit-garage .topbar { margin-bottom: 0; min-height: 54px; height: 54px; }
+  .pit-garage .topbar .brand > span { display: none; }
+  .pit-garage .topbar nav {
+    position: static; inset: auto; transform: none; height: 54px;
+    border-bottom: 0; gap: 18px;
+  }
+  .pit-garage .currency-label { display: none; }
+  .pit-console { grid-template-columns: 118px minmax(0, 1fr); gap: 8px; padding-block: 10px; }
+  .pit-identity h1 { font-size: 31px; line-height: 1; margin-block: 3px; }
+  .pit-identity > p:first-child { font-size: 9px; }
+  .pit-character, .pit-overview { display: none; }
+  .pit-actions { grid-column: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .pit-actions button { min-height: 38px; padding-inline: 4px; font-size: 12px; }
+  .pit-actions .pit-primary { grid-column: 1 / -1; min-height: 38px; font-size: 14px; }
+  .pit-stage { min-height: 150px; }
+  .pit-stage-controls { top: 8px; gap: 3px; }
+  .pit-stage-controls button { min-width: 34px; min-height: 36px; padding: 5px; }
+  .school-entry { font-size: 11px; padding: 6px; min-height: 36px; }
+}

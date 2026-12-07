@@ -125,6 +125,15 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   const drainMat=new THREE.MeshStandardMaterial({color:'#30383b',metalness:.65,roughness:.65}),drains:THREE.Matrix4[]=[];
   for(let d=30;d<track.length;d+=43){const s=track.sample(d);for(const side of [-1,1])for(let j=0;j<7;j++)drains.push(at(s,side*(half-.18),.04,new THREE.Vector3(.25,.015,.035),j*.10));}instanced(scene,new THREE.BoxGeometry(),drainMat,drains,false);
 
+  // Expansion seams use the road's own slope and skip ramp approach zones.
+  const expansionJoints:THREE.Matrix4[]=[];
+  for(let d=65;d<track.length;d+=127){
+    if(track.ramps.some(r=>Math.abs(d-track.length*r.fraction)<r.length+12))continue;
+    expansionJoints.push(at(track.sample(d),0,.041,new THREE.Vector3(track.width-.5,.003,.018)));
+  }
+  instanced(scene,new THREE.BoxGeometry(),new THREE.MeshStandardMaterial({
+    color:'#34373a',roughness:.96,polygonOffset:true,polygonOffsetFactor:-2
+  }),expansionJoints,false);
   await checkpoint('Installing circuit lighting…');
   const poleTransforms:THREE.Matrix4[]=[],armTransforms:THREE.Matrix4[]=[],bulbs:THREE.Matrix4[]=[];
   for(let d=18;d<track.length;d+=night?38:64){if(night&&isHarborUnderpass(d,track.length))continue;const s=track.sample(d);for(const side of night?[-1,1]:[1]){
@@ -152,6 +161,20 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   if(theme){
     await checkpoint('Building the circuit landmarks…');
     if(!track.practice)addRouteScenery(scene,track,roadSpace,groundHeight);
+    if(track.id==='forest'){
+      const trunks:THREE.Matrix4[]=[];
+      const trees=random(9401);
+      for(let d=10;d<track.length;d+=29){
+        const s=track.sample(d);
+        for(const side of [-1,1]){
+          const p=s.position.clone().addScaledVector(s.right,side*(21+trees()*9));
+          if(!roadSpace.place('textured-forest-tree',p.x,p.z,6))continue;
+          p.y=groundHeight(p.x,p.z);
+          trunks.push(matrix(p,new THREE.Vector3(1,1.35,1).multiplyScalar(.85+trees()*.45),trees()*Math.PI*2));
+        }
+      }
+      addTrees(scene,trunks,[]);
+    }
   }else if(night){await checkpoint('Loading harbor architecture…');addHarbor(scene,track,roadSpace);await addImportedCity(scene,track,roadSpace,signal);await checkpoint('Dressing the waterfront…');addCity(scene,track,rng,roadSpace);}else{
     addVillas(scene,track,groundHeight,rng,roadSpace);
     await checkpoint('Planting roadside scenery…');

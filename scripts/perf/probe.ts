@@ -1,7 +1,8 @@
+import {historicalCars} from '../../src/game/content';
 import {RaceSimulation} from '../../src/game/simulation';
 import type {RenderSystem} from '../../src/game/renderer';
 import tape from '../../tests/fixtures/neon-harbor-sprint-3.2.json';
-import expected from '../../tests/fixtures/neon-harbor-sprint-curated.expected.json';
+import expected from '../../tests/fixtures/neon-harbor-sprint-4.0.expected.json';
 import {canonicalRaceState} from './race-state';
 import {estimateWorkingSet} from './graphics';
 import {summarize} from './metrics';
@@ -169,7 +170,7 @@ export function createProfileProbe(game:ProfileGame){
       const initial=game.simulation;
       if(!initial)return null;
       const race=new RaceSimulation({
-        car:initial.player.spec,track:initial.track,mode:'sprint',difficulty:'rookie',upgrade:0,
+        car:historicalCars.find(car=>car.id==='orion-r')!,track:initial.track,mode:'sprint',difficulty:'rookie',upgrade:0,
       });
       for(const [throttle,brake,steer,drift,nitro] of tape.input){
         race.step(1/tape.rateHz,{throttle,brake,steer,drift:!!drift,nitro:!!nitro});

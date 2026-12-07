@@ -28,3 +28,6 @@ artifacts/SHA256SUMS.txt
 asset-inbox/
 __pycache__/
 artifacts/APEX-RUSH-Phase-7.patch
+artifacts/audit40-before/
+artifacts/audit40-after/
+artifacts/APEX-RUSH-4.0.patch

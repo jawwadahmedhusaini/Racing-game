@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {CARS} from '../src/game/content';
+import {historicalCars as CARS} from '../src/game/content';
 import {RaceSimulation,NO_INPUT} from '../src/game/simulation';
 import {Track} from '../src/game/track';
 import {planOpponent,raceGap} from '../src/game/opponents';

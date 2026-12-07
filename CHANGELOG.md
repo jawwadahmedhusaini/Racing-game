@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.0 public car release
+
+- Published the Ferrari 575 GTC and Lamborghini Veneno at the existing play URL.
+- Retired Orion R and Orion Cup from the garage and race grids, with one-time upgrade credits.
+- Fixed compact landscape garage framing and added model-specific camera mounts.
+- Imported photographic road textures and improved terrain projection.
+- Updated the title artwork and made all six circuits discoverable.
+
 ## 3.9.0 Phase 7 preview
 
 - Curated the garage and race grids around S-class cars. Legacy ownership and records remain readable, and paid retired vehicles and upgrades receive a one-time credit.

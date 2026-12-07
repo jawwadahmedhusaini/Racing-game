@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
 import {GhostRecorder,ghostAt,readGhost} from '../src/game/ghost';
-import {CARS} from '../src/game/content';
+import {historicalCars as CARS} from '../src/game/content';
 import {NO_INPUT,RaceSimulation} from '../src/game/simulation';
 import {Track} from '../src/game/track';
 

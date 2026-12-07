@@ -363,7 +363,7 @@ class Game {
       if(!cached){
         await checkpoint('Loading track surfaces…',5);
         const resources=[loadSurfaceAssets(trackId)];
-        if(trackId==='coast')resources.push(loadVegetation());
+        if(trackId==='coast'||trackId==='forest')resources.push(loadVegetation());
         await abortable(Promise.all(resources),controller.signal);
         const track=practice?createTestDrive():new Track(trackId,reverse,weather);
         const world=await createWorld(reverse?new Track(trackId):track,checkpoint,controller.signal,track);

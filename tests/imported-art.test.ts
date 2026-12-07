@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {Box3,Vector3,Mesh} from 'three';
-import {CARS} from '../src/game/content';
+import {historicalCars as CARS} from '../src/game/content';
 import {parseSave,freshSave,buyCar} from '../src/game/storage';
 import {vehicleAssetKey} from '../src/game/car';
 import {engineBank} from '../src/game/engine-voice';
@@ -27,6 +27,6 @@ for(const asset of manifest.assets)it(`${asset.file} has verified content and us
  }
 });
 it('LF purchase preserves previous cars and records, selects its own LOD and V12 bank',()=>{
- const save=freshSave();save.credits=5000;save.bestTimes={'city-v7-time':90};expect(buyCar(save,'lf-gt')).toBe(true);expect(save.owned).toEqual(['orion-r','lf-gt']);expect(save.credits).toBe(500);expect(parseSave(JSON.stringify(save))).toEqual(save);
+ const save=freshSave();save.credits=5000;save.bestTimes={'city-v7-time':90};expect(buyCar(save,'lf-gt')).toBe(true);expect(save.owned).toEqual(['veneno','lf-gt']);expect(save.credits).toBe(500);expect(parseSave(JSON.stringify(save))).toEqual(save);
  const spec=CARS.find(c=>c.id==='lf-gt')!;expect(vehicleAssetKey(spec,true)).toBe('lf-gt-lod.glb');expect(vehicleAssetKey(spec)).toBe('lf-gt.glb');expect(engineBank(spec.id)).toBe('v12d');
 });

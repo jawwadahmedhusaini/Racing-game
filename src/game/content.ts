@@ -14,7 +14,7 @@ export interface CarSpec {
 // Preview access stays separate from purchases recorded in player saves.
 export const OPEN_GARAGE = true;
 
-export const STARTER_CAR_ID = 'orion-r';
+export const STARTER_CAR_ID = 'veneno';
 export const PIT_FEATURED_CAR_ID = STARTER_CAR_ID;
 
 const cars: CarSpec[] = [
@@ -24,7 +24,7 @@ const cars: CarSpec[] = [
   { id: 'solstice', name: 'SOLSTICE GT', maker: 'VELORA', class: 'A', tagline: 'Long bonnet. Open horizon.', color: '#287c86', topSpeed: 328, acceleration: 90, handling: 94, nitro: 87, price: 2500, shape: 'grandtourer' },
   { id: 'bmw-m3', name: 'M3 GTR', maker: 'BMW', class: 'A', tagline: 'A community-built touring racer. V8 character.', color: '#a8bdce', topSpeed: 312, acceleration: 87, handling: 96, nitro: 85, price: 2200, shape: 'grandtourer' },
   { id: 'lf-gt', name: 'LF GT', maker: 'MASTERLIFE', class: 'S', tagline: 'Sculpted bodywork. A soaring V12 voice.', color: '#d93424', topSpeed: 348, acceleration: 94, handling: 88, nitro: 92, price: 4500, shape: 'grandtourer', asset: 'lf-gt', collision: {halfWidth:1.1,halfLength:2.6}, exhaust: [.55,.29,-2.12] },
-  { id: STARTER_CAR_ID, name: 'ORION R', maker: 'AUREL', class: 'S',
+  { id: 'orion-r', name: 'ORION R', maker: 'AUREL', class: 'S',
     tagline: 'Low canopy, sculpted haunches and a high-revving V12.', color: '#d8b27d',
     topSpeed: 350, acceleration: 93, handling: 96, nitro: 90, price: 0, shape: 'grandtourer',
     asset: 'orion-r', collision: {halfWidth:1.14,halfLength:2.58}, exhaust: [.29,.355,-2.52],
@@ -47,24 +47,21 @@ const cars: CarSpec[] = [
     careerUnlock:{events:32,stars:64}},
 ];
 
-const orion = cars.find(car => car.id === STARTER_CAR_ID)!;
+const orion = cars.find(car => car.id === 'orion-r')!;
 const lf = cars.find(car => car.id === 'lf-gt')!;
+const orionCup:CarSpec = {...orion,id:'orion-cup',name:'ORION CUP',
+  topSpeed:354,acceleration:96,careerUnlock:{events:16,stars:30}};
 export const CARS: CarSpec[] = [
-  orion, lf, ...cars.filter(car => car.id === 'spectre' || car.id === 'stratos'),
-  {...orion, id:'orion-cup', name:'ORION CUP', color:'#df6542', topSpeed:354, acceleration:96,
-    tagline:'Cup gearing and quicker acceleration for technical circuits.', careerUnlock:{events:16,stars:30}},
+  cars.find(car => car.id === 'veneno')!,
+  {...cars.find(car => car.id === 'cavallo-575')!, maker:'FERRARI', class:'S', price:0},
+  lf, ...cars.filter(car => car.id === 'spectre' || car.id === 'stratos'),
   {...lf, id:'lf-works', name:'LF WORKS', color:'#8dcad8', topSpeed:359, handling:96, price:0,
     tagline:'Endurance trim with extra grip through high-speed sweepers.', careerUnlock:{events:32,stars:64}},
-  ...(!PUBLIC_PREVIEW ? [
-    {...cars.find(car => car.id === 'cavallo-575')!, maker:'FERRARI', class:'S', price:0},
-    cars.find(car => car.id === 'veneno')!,
-  ] : []),
 ];
 
-// Historical IDs remain readable in ownership, progression, lap records and ghosts.
-export const historicalCars = [...cars, ...CARS.filter(car => car.careerUnlock)];
+// Historical selections and records remain readable after a car is retired.
+export const historicalCars = [...cars, orionCup, ...CARS.filter(car => car.careerUnlock)];
 export function playableSuccessor(id:string){
-  if(id === 'sirocco-cup') return 'orion-cup';
   if(id === 'tempest-works') return 'lf-works';
   return CARS.some(car => car.id === id) ? id : STARTER_CAR_ID;
 }

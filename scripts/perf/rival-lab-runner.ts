@@ -7,7 +7,7 @@ import {seededUnit} from '../../src/game/rivals';
 import {RaceSimulation,NO_INPUT} from '../../src/game/simulation';
 import {Track} from '../../src/game/track';
 
-const car=CARS.find(entry=>entry.id==='orion-r')!;
+const car=CARS.find(entry=>entry.id==='veneno')!;
 const simulate=(race:RaceSimulation,tick:number,pace:number)=>{
   const input=referenceControl(race,race.player,pace);
   if(race.status==='countdown')return {...NO_INPUT,throttle:Number(race.countdown<.46&&tick>0)};

@@ -517,7 +517,7 @@ function forest(art:RouteArt){
   const rng=random(9503);
   for(let d=1;d<art.track.length;d+=12.7){
     const frame=art.road(d/art.track.length);
-    for(const side of [-1,1])for(let row=0;row<4;row++){
+    for(const side of [-1,1])for(let row=1;row<4;row++){
       const position=local(frame,side*(17+row*15+rng()*10),0,(rng()-.5)*11);
       const h=8+rng()*14+row*.6,width=h*(.30+rng()*.09);
       if(art.space.place('blackpine-spruce',position.x,position.z,width*.54))spruce(art,position.x,position.z,h,width,rng,row===0);

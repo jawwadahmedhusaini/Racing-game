@@ -1,5 +1,4 @@
 import {MathUtils} from 'three';
-import {STARTER_CAR_ID} from './content';
 export function shiftGear(gear:number,speed:number){
   speed=Math.abs(speed);
   while(gear<7&&speed>gear*17+2)gear++;
@@ -11,7 +10,7 @@ export const ENGINE_BANKS={
   'b-v8':[1000,2000,4000,6000,7000],'b-i6r':[1000,3000,5000,7000,8000],
 } as const;
 export type EngineBank=keyof typeof ENGINE_BANKS;
-export function engineBank(id:string):EngineBank{return (id==='spectre'||id==='lf-gt'||id==='lf-works'||id==='orion-cup'||id==='cavallo-575'||id==='veneno'||id===STARTER_CAR_ID||id==='peregrine')?'v12d':id==='solstice'||id==='rill'||id==='sirocco'||id==='tempest'?'b-i6r':id==='bmw-m3'||id==='argent'?'b-v8':'v8f';}
+export function engineBank(id:string):EngineBank{return (id==='spectre'||id==='lf-gt'||id==='lf-works'||id==='orion-cup'||id==='cavallo-575'||id==='veneno'||id==='orion-r'||id==='peregrine')?'v12d':id==='solstice'||id==='rill'||id==='sirocco'||id==='tempest'?'b-i6r':id==='bmw-m3'||id==='argent'?'b-v8':'v8f';}
 /** Adjacent RPM recordings overlap at constant power; never pitch one sample across the entire range. */
 export function engineLayers(bank:EngineBank,rpm:number){
   const points=ENGINE_BANKS[bank],r=MathUtils.clamp(rpm,points[0],points[points.length-1]);
@@ -26,7 +25,7 @@ export class EngineVoice {
     dt=MathUtils.clamp(dt,0,.1);speed=Math.abs(speed);throttle=MathUtils.clamp(throttle,0,1);
     if(id!==this.car){this.car=id;this.gear=Math.min(7,Math.floor(speed/17)+1);this.shiftRemaining=0;this.rpm=1000;}
     const previous=this.gear;this.gear=gearOverride??shiftGear(this.gear,speed);
-    const orion=id===STARTER_CAR_ID;
+    const orion=id==='orion-r';
     if(previous!==this.gear)this.shiftRemaining=orion ? .087 : .13;
     else this.shiftRemaining=Math.max(0,this.shiftRemaining-dt);
     const ratios=orion ? [3.33,2.27,1.66,1.31,1.08,.91,.78] : [3.1,2.13,1.58,1.23,1,.84,.72];
