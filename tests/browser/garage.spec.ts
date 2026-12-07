@@ -17,7 +17,7 @@ test('preview vehicles are driveable immediately and keep selection without spen
   await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});
   await expect(page.locator('.pit-roster')).toHaveCount(0);
   await openVehicles(page);
-  await expect(page.getByText('14 / 16 available')).toBeVisible();
+  await expect(page.getByText('6 / 8 available')).toBeVisible();
   await expect(page.locator('.pit-car')).toHaveCount(CARS.length);
   for(const [index,car] of CARS.entries()){
     if(car.careerUnlock)continue;
@@ -28,19 +28,19 @@ test('preview vehicles are driveable immediately and keep selection without spen
     await expect(page.getByRole('heading',{name:`${car.maker} ${car.name}` })).toBeVisible();
     await expect(page.getByRole('button',{name:'RACE',exact:true})).toBeVisible();
   }
-  await openVehicles(page);await page.getByRole('button',{name:'View BMW M3 GTR'}).click();
-  await expect(page.getByRole('heading',{name:'BMW M3 GTR'})).toBeVisible();
+  await openVehicles(page);await page.getByRole('button',{name:'View VENENO'}).click();
+  await expect(page.getByRole('heading',{name:'LAMBORGHINI VENENO'})).toBeVisible();
   await page.reload();
   await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});
-  await expect(page.getByRole('heading',{name:'BMW M3 GTR'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'LAMBORGHINI VENENO'})).toBeVisible();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('apex-rush-save-v1')!))).toMatchObject({
-    credits:0,owned:['orion-r'],selected:'bmw-m3',
+    credits:0,owned:['orion-r'],selected:'veneno',
   });
   await page.setViewportSize({width:360,height:800});
   await expect(page.locator('.pit-console')).toBeVisible();
   expect(await page.locator('.pit-garage').evaluate(element=>element.scrollWidth<=element.clientWidth)).toBe(true);
   await page.getByRole('button',{name:'RACE',exact:true}).click();
-  await expect(page.locator('.selected-car-label')).toContainText('M3 GTR');
+  await expect(page.locator('.selected-car-label')).toContainText('VENENO');
 });
 
 test('Cavallo is available at zero credits and uses its dedicated race model',async({page})=>{
@@ -54,7 +54,7 @@ test('Cavallo is available at zero credits and uses its dedicated race model',as
   await page.goto('/drive.html');
   await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});
   await openVehicles(page);await page.getByRole('button',{name:'View 575 GTC'}).click();
-  await expect(page.getByRole('heading',{name:'CAVALLO 575 GTC'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'FERRARI 575 GTC'})).toBeVisible();
   await page.getByRole('button',{name:'RACE',exact:true}).click();
   await page.locator('[data-action="mode"][data-value="time"]').click();
   const raceModel=page.waitForResponse(response=>response.url().endsWith('/cavallo-575-lod.glb'));

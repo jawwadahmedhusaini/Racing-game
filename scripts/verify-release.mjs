@@ -41,11 +41,11 @@ try {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.getByRole('button',{name:'Vehicles',exact:true}).click();
   await page.getByRole('button',{name:'View 575 GTC'}).click();
-  await expect(page.getByRole('heading',{name:'CAVALLO 575 GTC'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'FERRARI 575 GTC'})).toBeVisible();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('apex-rush-save-v1')).credits)).toBe(2500);
   report.cavalloSelectedWithoutCharge=true;
-  for(const file of ['assets/bmw-m3.glb','assets/bmw-m3-lod.glb','assets/audio/v8f-9.wav','licenses/audio.json','licenses/bmw-m3.json','assets/cavallo-575.glb','assets/cavallo-575-lod.glb','licenses/cavallo-575.json','licenses/LAL-1.3.txt']){const response=await page.request.get(new URL(file,page.url()).href);expect(response.status()).toBe(200);}
-  report.bmwAndAudioAssets=true;
+  for(const file of ['assets/veneno.glb','assets/veneno-lod.glb','assets/garage/veneno.webp','assets/audio/v8f-9.wav','licenses/audio.json','licenses/veneno.json','assets/cavallo-575.glb','assets/cavallo-575-lod.glb','licenses/cavallo-575.json','licenses/LAL-1.3.txt']){const response=await page.request.get(new URL(file,page.url()).href);expect(response.status()).toBe(200);}
+  report.venenoAndAudioAssets=true;
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.locator('#quality').selectOption('ultra');
   await page.getByRole('button', { name: 'Close settings' }).click();

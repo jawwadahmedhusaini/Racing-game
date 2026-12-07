@@ -10,11 +10,11 @@ it('preserves old circuit records separately from the revised circuit records',(
   expect(save.credits).toBe(9000);expect(save.selected).toBe('spectre');expect(save.bestTimes).toEqual({'coast-time':35,'coast-v2-time':41,'city-v2-quick':90});
 });
 
-it('retains Solstice ownership, reduced motion and separate 2.4 records across parsing',()=>{const save=freshSave();save.owned.push('solstice');save.selected='solstice';save.settings.reducedMotion=true;save.bestTimes={'coast-v2-quick':85,'coast-v3-quick':84};expect(parseSave(JSON.stringify(save))).toEqual(save);});
+it('retains Solstice ownership, reduced motion and separate 2.4 records across parsing',()=>{const save=freshSave();save.owned.push('solstice');save.selected='solstice';save.settings.reducedMotion=true;save.bestTimes={'coast-v2-quick':85,'coast-v3-quick':84};expect(parseSave(JSON.stringify(save))).toEqual({...save,selected:'orion-r'});});
 
 it('retains all earlier record versions alongside the audited v4 handling records',()=>{const save=freshSave();save.bestTimes={'coast-time':30,'coast-v2-time':31,'coast-v3-time':32,'coast-v4-time':33};expect(parseSave(JSON.stringify(save))).toEqual(save);});
 
-it('gives new players Orion and migrates implicit Vanta ownership without changing selection',()=>{
+it('gives new players Orion and migrates implicit Vanta ownership and credits its upgrades once',()=>{
   const fresh=freshSave();
   expect(fresh.owned).toEqual(['orion-r']);
   expect(fresh.selected).toBe('orion-r');
@@ -22,20 +22,21 @@ it('gives new players Orion and migrates implicit Vanta ownership without changi
   const old=parseSave(JSON.stringify({version:1,credits:4200,paints:{vanta:'#334455'},upgrades:{vanta:1},
     bestTimes:{'city-v7-time':97,'city-v8-time':82}}));
   expect(old.owned).toEqual(['vanta','orion-r']);
-  expect(old.selected).toBe('vanta');
+  expect(old.selected).toBe('orion-r');
   expect(old.bestTimes).toEqual({'city-v7-time':97,'city-v8-time':82});
-  expect(old.credits).toBe(4200);
+  expect(old.credits).toBe(6000);
+  expect(parseSave(JSON.stringify(old))).toEqual(old);
   expect(old.paints.vanta).toBe('#334455');
   expect(old.upgrades.vanta).toBe(1);
 });
 
 it('remembers a preview car without granting permanent ownership or spending credits',()=>{
-  expect(parseSave(null,true)).toMatchObject({selected:'bmw-m3',owned:['orion-r']});
+  expect(parseSave(null,true)).toMatchObject({selected:'orion-r',owned:['orion-r']});
   const save=freshSave();
-  save.selected='bmw-m3';
-  save.paints['bmw-m3']='#116644';
+  save.selected='lf-gt';
+  save.paints['lf-gt']='#116644';
   const saved=JSON.stringify(save);
-  expect(parseSave(saved,true)).toMatchObject({selected:'bmw-m3',owned:['orion-r'],credits:2500,paints:save.paints});
+  expect(parseSave(saved,true)).toMatchObject({selected:'lf-gt',owned:['orion-r'],credits:2500,paints:save.paints});
   expect(parseSave(saved,false).selected).toBe('orion-r');
   expect(parseSave(JSON.stringify({...save,selected:'missing'}),true).selected).toBe('orion-r');
 });

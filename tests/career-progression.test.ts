@@ -96,7 +96,7 @@ describe('offline rewards and records',()=>{
 
   it('keeps tokens cosmetic and unlocks bonus editions only at the career milestones',()=>{
     const save=freshSave();
-    const reward=CARS.find(car=>car.id==='sirocco-cup')!;
+    const reward=CARS.find(car=>car.id==='orion-cup')!;
     expect(canDriveCar(save,'orion-r',true)).toBe(true);
     expect(canDriveCar(save,reward.id,true)).toBe(false);
     expect(useDriverColor(save.progression,'gold')).toBe(false);

@@ -16,7 +16,7 @@ function createRecording(overrides: Partial<RaceOptions> = {}) {
 
 it('replays a seeded race with exact fixed-step controls and recovery timing from JSON', () => {
   const {options, race, recorder} = createRecording({
-    car: CARS.find(car => car.id === 'ember')!,
+    car: CARS.find(car => car.id === 'stratos')!,
     track: new Track('city', true, 'rain'), mode: 'career', difficulty: 'pro', laps: 3, seed: 799, finishField: true,
     upgradeStages: {speed: 2, acceleration: 1, handling: 3, nitro: 4},
   });

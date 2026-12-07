@@ -12,7 +12,7 @@ const difficulties: Difficulty[] = ['rookie', 'pro', 'expert'];
 const seeds = [1, 17, 42];
 const paces = [.55, .65, .75, .85];
 const branchSpeeds = [25, 35, 43];
-const referenceCars = ['bmw-m3', 'vanta', STARTER_CAR_ID, 'spectre'].map(id => CARS.find(spec => spec.id === id)!);
+const referenceCars = ['lf-gt', 'stratos', STARTER_CAR_ID, 'spectre'].map(id => CARS.find(spec => spec.id === id)!);
 const playerCar = CARS.find(spec => spec.id === STARTER_CAR_ID)!;
 const round = (number: number) => Math.round(number * 1000) / 1000;
 const elapsed = (time: number | null) => time === null ? null : round(time);

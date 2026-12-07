@@ -15,7 +15,7 @@ export interface CarSpec {
 export const OPEN_GARAGE = true;
 
 export const STARTER_CAR_ID = 'orion-r';
-export const PIT_FEATURED_CAR_ID = 'bmw-m3';
+export const PIT_FEATURED_CAR_ID = STARTER_CAR_ID;
 
 const cars: CarSpec[] = [
   { id: 'vanta', name: 'VANTA GT', maker: 'AUREL', class: 'A', tagline: 'Precision, without compromise.', color: '#ff552b', topSpeed: 322, acceleration: 88, handling: 91, nitro: 82, price: 1800, shape: 'wedge' },
@@ -34,6 +34,10 @@ const cars: CarSpec[] = [
     topSpeed: 324, acceleration: 89, handling: 94, nitro: 86, price: 3800,
     shape: 'grandtourer', asset: 'cavallo-575', collision: {halfWidth:1.04,halfLength:2.44},
     exhaust: [.93,.148,-.49], suspension: {wheelRadius:.337,travel:.045} },
+  {id:'veneno', name:'VENENO', maker:'LAMBORGHINI', class:'S', tagline:'A mid-engine V12 with quick launches and high-speed grip.',
+    color:'#a8acaf', topSpeed:355, acceleration:98, handling:94, nitro:92, price:0,
+    shape:'track', asset:'veneno', collision:{halfWidth:1.12,halfLength:2.51},
+    exhaust:[.29,.47,-2.34], suspension:{wheelRadius:.343,travel:.05}},
   ...garageCars,
   {...garageCars[1],id:'sirocco-cup',name:'SIROCCO CUP',class:'C',color:'#df6542',price:0,
     tagline:'Cup trim with shorter gearing and a quicker turn-in.',topSpeed:252,acceleration:74,handling:94,
@@ -43,18 +47,27 @@ const cars: CarSpec[] = [
     careerUnlock:{events:32,stars:64}},
 ];
 
-// Retain the original save keys for upgrades, colors and active selections.
-const publicModels: Record<string, { asset: 'argent' | 'peregrine'; name: string; tagline: string }> = {
-  'bmw-m3': {asset: 'argent', name: 'ARGENT TOURING', tagline: 'An endurance-tuned touring fastback.'},
-  'cavallo-575': {asset: 'peregrine', name: 'PEREGRINE ENDURANCE', tagline: 'A long-distance track car with a V12 voice.'},
-};
-export const CARS = PUBLIC_PREVIEW ? cars.map(spec => {
-  const model = publicModels[spec.id];
-  if (!model) return spec;
-  const chassis = garageCars.find(car => car.id === model.asset)!;
-  return {...spec, ...model, maker: chassis.maker, collision: chassis.collision,
-    suspension: chassis.suspension, exhaust: chassis.exhaust};
-}) : cars;
+const orion = cars.find(car => car.id === STARTER_CAR_ID)!;
+const lf = cars.find(car => car.id === 'lf-gt')!;
+export const CARS: CarSpec[] = [
+  orion, lf, ...cars.filter(car => car.id === 'spectre' || car.id === 'stratos'),
+  {...orion, id:'orion-cup', name:'ORION CUP', color:'#df6542', topSpeed:354, acceleration:96,
+    tagline:'Cup gearing and quicker acceleration for technical circuits.', careerUnlock:{events:16,stars:30}},
+  {...lf, id:'lf-works', name:'LF WORKS', color:'#8dcad8', topSpeed:359, handling:96, price:0,
+    tagline:'Endurance trim with extra grip through high-speed sweepers.', careerUnlock:{events:32,stars:64}},
+  ...(!PUBLIC_PREVIEW ? [
+    {...cars.find(car => car.id === 'cavallo-575')!, maker:'FERRARI', class:'S', price:0},
+    cars.find(car => car.id === 'veneno')!,
+  ] : []),
+];
+
+// Historical IDs remain readable in ownership, progression, lap records and ghosts.
+export const historicalCars = [...cars, ...CARS.filter(car => car.careerUnlock)];
+export function playableSuccessor(id:string){
+  if(id === 'sirocco-cup') return 'orion-cup';
+  if(id === 'tempest-works') return 'lf-works';
+  return CARS.some(car => car.id === id) ? id : STARTER_CAR_ID;
+}
 
 export const PAINTS = ['#ff552b', '#b8dce0', '#e7f069', '#f2f1eb', '#7672e8', '#263645'];
 export const trackIds=['coast','city','alpine','canyon','forest','desert'] as const;

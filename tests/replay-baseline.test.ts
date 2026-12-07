@@ -4,7 +4,7 @@ import {CARS} from '../src/game/content';
 import {RaceSimulation,type Controls} from '../src/game/simulation';
 import {Track} from '../src/game/track';
 import tape from './fixtures/neon-harbor-sprint-3.2.json';
-import expected from './fixtures/neon-harbor-sprint-3.5.expected.json';
+import expected from './fixtures/neon-harbor-sprint-curated.expected.json';
 import {canonicalRaceState} from '../scripts/perf/race-state';
 
 function replay(mutate?: (controls:Controls,tick:number)=>Controls){
@@ -19,14 +19,14 @@ function replay(mutate?: (controls:Controls,tick:number)=>Controls){
   return {race,hash};
 }
 
-it('replays a minute of recorded inputs against the pinned 3.5 rival state hash',()=>{
+it('replays a minute of recorded inputs against the pinned curated rival state hash',()=>{
   expect(tape.input.length/tape.rateHz).toBe(60);
   const first=replay(),second=replay();
   expect(first.hash).toBe(expected.sha256);
   expect(first.hash).toBe(second.hash);
   // An older steering tape diverges after traffic changes its first contact.
-  expect(first.race.player.distance).toBeCloseTo(339.67,1);
-  expect(first.race.bestSpeed).toBeCloseTo(170.16,1);
+  expect(first.race.player.distance).toBeCloseTo(442.63,1);
+  expect(first.race.bestSpeed).toBeCloseTo(170.03,1);
 });
 
 it('detects a changed brake input in the same recording',()=>{

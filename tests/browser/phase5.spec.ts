@@ -43,15 +43,15 @@ test('migrates the garage, installs a part, persists a livery and completes a re
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   await boot(page);
   await openVehicles(page);
-  await page.getByRole('button', {name: 'Class D', exact: true}).click();
-  await expect(page.locator('.pit-roster [data-action="car"]')).toHaveCount(2);
-  const cold = await selectCar(page, 'RILL', 'rill');
+  await page.getByRole('button', {name: 'Class S', exact: true}).click();
+  await expect(page.locator('.pit-roster [data-action="car"]')).toHaveCount(8);
+  const cold = await selectCar(page, 'SPECTRE S', 'spectre');
   await openVehicles(page);
-  await selectCar(page, 'SIROCCO', 'sirocco');
+  await selectCar(page, 'STRATOS R', 'stratos');
   await openVehicles(page);
-  const warm = await selectCar(page, 'RILL', 'rill');
+  const warm = await selectCar(page, 'SPECTRE S', 'spectre');
   await openVehicles(page);
-  await page.getByLabel('Compare to').selectOption('sirocco');
+  await page.getByLabel('Compare to').selectOption('stratos');
   await expect(page.getByRole('table', {name: 'Vehicle performance comparison'})).toBeVisible();
   await page.getByRole('button', {name: 'Close vehicles'}).click();
   await openTune(page);
@@ -65,10 +65,10 @@ test('migrates the garage, installs a part, persists a livery and completes a re
   const saved = await readSave(page);
   expect(saved.version).toBe(2);
   expect(saved.upgrades['orion-r']).toBe(2);
-  expect(saved.upgradeStages.rill.speed).toBe(1);
+  expect(saved.upgradeStages.spectre.speed).toBe(1);
   expect(saved.credits).toBe(11100);
   await expect(page.locator('[data-credits]')).toHaveText('11,100');
-  expect(saved.liveries.rill).toMatchObject({finish: 'matte', stripe: 'double', decal: 'roundel'});
+  expect(saved.liveries.spectre).toMatchObject({finish: 'matte', stripe: 'double', decal: 'roundel'});
   await closeTune(page);
   await page.screenshot({path: 'artifacts/phase5-garage.png'});
   await page.getByRole('button', {name: 'Photo mode', exact: true}).click();
@@ -100,7 +100,7 @@ test('migrates the garage, installs a part, persists a livery and completes a re
   await writeFile('artifacts/phase5-garage-timing.json', JSON.stringify({
     browser: 'Chromium / SwiftShader', viewport: page.viewportSize(),
     method: 'Wall time from requesting the Playwright click to the saved selection and completed garage model swap, including browser automation scheduling.',
-    rillColdMs: cold, rillWarmMs: warm,
+    spectreColdMs: cold, spectreWarmMs: warm,
     photo: {width: png.readUInt32BE(16), height: png.readUInt32BE(20), bytes: png.length},
   }, null, 2) + '\n');
 });

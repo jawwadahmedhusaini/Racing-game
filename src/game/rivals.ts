@@ -2,14 +2,14 @@ import type {Difficulty,RaceMode,TrackId} from './content';
 import type {Driver} from './simulation';
 
 export const rivals=[
-  {id:'kova',name:'M. KOVA',avatar:'MK',color:'#f79d52',car:'vanta',style:'Late braker',line:-.30,corner:1.02,pace:1.008,aggression:.68,drift:.32,reserve:28},
+  {id:'kova',name:'M. KOVA',avatar:'MK',color:'#f79d52',car:'orion-r',style:'Late braker',line:-.30,corner:1.02,pace:1.008,aggression:.68,drift:.32,reserve:28},
   {id:'santos',name:'J. SANTOS',avatar:'JS',color:'#72c7ee',car:'spectre',style:'Clean racer',line:.28,corner:1.01,pace:1.012,aggression:.10,drift:.08,reserve:37},
   {id:'wolff',name:'R. WOLFF',avatar:'RW',color:'#dbc4fc',car:'stratos',style:'Blocker',line:-.17,corner:.99,pace:.998,aggression:.89,drift:.20,reserve:36},
-  {id:'rivera',name:'A. RIVERA',avatar:'AR',color:'#ff997d',car:'solstice',style:'Drift specialist',line:.14,corner:1.00,pace:.999,aggression:.40,drift:.95,reserve:24},
-  {id:'mori',name:'K. MORI',avatar:'KM',color:'#9bd5b6',car:'bmw-m3',style:'Nitro specialist',line:-.21,corner:.98,pace:1.005,aggression:.43,drift:.16,reserve:49},
+  {id:'rivera',name:'A. RIVERA',avatar:'AR',color:'#ff997d',car:'lf-works',style:'Drift specialist',line:.14,corner:1.00,pace:.999,aggression:.40,drift:.95,reserve:24},
+  {id:'mori',name:'K. MORI',avatar:'KM',color:'#9bd5b6',car:'orion-cup',style:'Nitro specialist',line:-.21,corner:.98,pace:1.005,aggression:.43,drift:.16,reserve:49},
   {id:'costa',name:'L. COSTA',avatar:'LC',color:'#f2d47f',car:'lf-gt',style:'Opportunist',line:.23,corner:1.015,pace:1.002,aggression:.77,drift:.30,reserve:31},
   {id:'chen',name:'S. CHEN',avatar:'SC',color:'#92aef0',car:'orion-r',style:'Fast starter',line:.06,corner:1.008,pace:1.009,aggression:.57,drift:.41,reserve:30},
-  {id:'dakar',name:'N. DAKAR',avatar:'ND',color:'#dd98b3',car:'cavallo-575',style:'Risk taker',line:-.26,corner:1.027,pace:.989,aggression:.99,drift:.72,reserve:20},
+  {id:'dakar',name:'N. DAKAR',avatar:'ND',color:'#dd98b3',car:'lf-gt',style:'Risk taker',line:-.26,corner:1.027,pace:.989,aggression:.99,drift:.72,reserve:20},
 ] as const;
 
 export type Rival = typeof rivals[number];

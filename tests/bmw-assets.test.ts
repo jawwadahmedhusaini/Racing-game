@@ -24,4 +24,4 @@ for(const asset of metadata.assets)it(`${asset.file} has independent geometry, c
    expect(new Vector3(-1,0,0).transformDirection(alloy.matrixWorld).x).toBeCloseTo(outward);}
  let triangles=0;model.scene.traverse(o=>{if(o instanceof Mesh)triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;});expect(triangles).toBe(asset.triangles);expect(triangles).toBeLessThan(35000);
 });
-it('BMW unlock and paint survive save migration without losing existing cars or records',()=>{const s=freshSave();s.bestTimes={'coast-v4-time':85,'coast-v5-time':87,'coast-v6-time':88,'city-v7-time':62};s.paints['bmw-m3']='#ff552b';expect(buyCar(s,'bmw-m3')).toBe(true);expect(s.credits).toBe(300);expect(parseSave(JSON.stringify(s))).toEqual(s);});
+it('BMW unlock and paint survive save migration without losing existing cars or records',()=>{const s=freshSave();s.bestTimes={'coast-v4-time':85,'coast-v5-time':87,'coast-v6-time':88,'city-v7-time':62};s.paints['bmw-m3']='#ff552b';s.owned.push('bmw-m3');expect(buyCar(s,'bmw-m3')).toBe(false);expect(parseSave(JSON.stringify(s))).toEqual(s);});

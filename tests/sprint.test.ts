@@ -5,7 +5,7 @@ import {NO_INPUT,RaceSimulation} from '../src/game/simulation';
 import {freshSave,parseSave} from '../src/game/storage';
 import {Track} from '../src/game/track';
 
-const car=CARS.find(car=>car.id==='bmw-m3')!;
+const car=CARS.find(car=>car.id==='orion-r')!;
 const track=new Track(HARBOR_SPRINT.track);
 const sprint=()=>new RaceSimulation({track,car,mode:'sprint',difficulty:'pro',upgrade:0});
 afterEach(()=>vi.unstubAllGlobals());
@@ -84,8 +84,8 @@ it('sets a reachable sprint pace across all six rivals and all difficulties',()=
     for(let i=0;i<100*60;i++) sim.step(1/60,NO_INPUT);
     const times=sim.drivers.slice(1).map(driver=>driver.finishTime);
     expect(new Set(times).size).toBe(6);
-    const perDifficultyMinimum=difficulty==='expert'?52:60;
-    expect(times.every(time=>time!==null&&time>=perDifficultyMinimum&&time<=90)).toBe(true);
+    const perDifficultyMinimum=difficulty==='rookie'?60:52;
+    expect(times.every(time=>time!==null&&time>=perDifficultyMinimum&&time<=90),String(times)).toBe(true);
     expect(sim.player.finishTime).toBeNull();
     expect(sim.player.distance).toBeLessThan(track.length*.02);
     meanTimes.push(times.reduce<number>((total,time)=>total+time!,0)/times.length);
@@ -94,7 +94,7 @@ it('sets a reachable sprint pace across all six rivals and all difficulties',()=
   expect(meanTimes[1]).toBeGreaterThan(meanTimes[2]);
 },15_000);
 
-it('runs the full BMW sprint without teleporting, finishing with a valid placing',()=>{
+it('runs the full Orion sprint without teleporting, finishing with a valid placing',()=>{
   const sim=new RaceSimulation({track,car,mode:'sprint',difficulty:'rookie',upgrade:0});
   for(let i=0;i<95*60&&sim.status!=='finished';i++) sim.step(1/60,sim.aiInput(sim.player));
   expect(sim.status).toBe('finished');

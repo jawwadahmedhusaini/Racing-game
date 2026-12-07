@@ -1,4 +1,4 @@
-import {CARS,TRACKS,courseKey,type RaceWeather,type TrackId} from '../game/content';
+import {CARS,historicalCars,TRACKS,courseKey,type RaceWeather,type TrackId} from '../game/content';
 import {bossOf,careerEvents,clearedEvents,eventAvailable,eventStars,goalLabel,nextCareerEvent,
   seasonAvailable,seasons,seasonStars,totalStars,trackName} from '../game/career';
 import {achievements,achievementValue,careerCarUnlocked,challenges,driverColors,driverLevel,masteryLevel} from '../game/progression';
@@ -87,7 +87,7 @@ function driverPage(save:SaveData){
       <section class="champ-panel"><h3>Driver experience</h3><div class="champ-progress-row">
         <div><strong>${coins(progress.experience)} XP</strong><span>Next level ${coins(level.next)} XP</span></div>
         <progress max="${level.next-level.floor}" value="${progress.experience-level.floor}" aria-label="Driver level progress"></progress></div>
-        <h3>Car mastery</h3><ul class="champ-mastery">${CARS.filter(car=>car.id===picked.id||progress.mastery[car.id])
+        <h3>Car mastery</h3><ul class="champ-mastery">${historicalCars.filter(car=>car.id===picked.id||progress.mastery[car.id])
           .sort((a,b)=>(progress.mastery[b.id]??0)-(progress.mastery[a.id]??0)).map(car=>
             `<li><span>${car.name}</span><strong>Level ${masteryLevel(progress.mastery[car.id]??0)}</strong></li>`).join('')}</ul>
       </section>
@@ -132,7 +132,7 @@ function recordsPage(save:SaveData,options:BoardOptions){
       ${laps.length?`<table class="champ-table"><caption>${trackName(options.track)} lap times</caption>
         <thead><tr><th scope="col">Rank</th><th scope="col">Car</th><th scope="col">Class</th><th scope="col">Time</th></tr></thead>
         <tbody>${laps.map((lap,index)=>{
-          const car=CARS.find(entry=>entry.id===lap.car)!;
+          const car=historicalCars.find(entry=>entry.id===lap.car)!;
           return `<tr><td>${index+1}</td><th scope="row">${car.name}</th><td>${car.class}</td><td>${formatTime(lap.millis/1000)}</td></tr>`;
         }).join('')}</tbody></table>`:'<p>No recorded laps for these filters.</p>'}
     </section>

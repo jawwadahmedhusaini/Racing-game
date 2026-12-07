@@ -6,7 +6,7 @@ import {techniqueScore} from '../src/game/handling';
 
 const track=new Track('city');
 function race(mode:'time'|'sprint'='time'){
-  return new RaceSimulation({car:CARS[6],track,mode,difficulty:'rookie',upgrade:0});
+  return new RaceSimulation({car:CARS[0],track,mode,difficulty:'rookie',upgrade:0});
 }
 function advance(sim:RaceSimulation,seconds:number,input:Partial<Controls>={}){
   for(let i=0;i<Math.round(seconds*60);i++)sim.step(1/60,{...NO_INPUT,...input});

@@ -23,7 +23,7 @@ it('rejects malformed and incompatible ghost data before it reaches rendering',(
 
 it('records the interpolated finish clock and discards a lap with recovery',()=>{
   const track=new Track('city');
-  const sim=new RaceSimulation({track,car:CARS[6],mode:'time',difficulty:'rookie',upgrade:0});
+  const sim=new RaceSimulation({track,car:CARS[0],mode:'time',difficulty:'rookie',upgrade:0});
   const recorder=new GhostRecorder(sim);
   sim.status='racing';sim.player.distance=track.length-8;sim.player.speed=27;
   for(let i=0;i<60&&sim.status==='racing';i++){

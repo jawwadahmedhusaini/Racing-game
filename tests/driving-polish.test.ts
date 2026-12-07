@@ -6,8 +6,8 @@ import {planOpponent,raceGap} from '../src/game/opponents';
 import {footprint} from '../src/game/contact';
 import {EngineVoice} from '../src/game/engine-voice';
 const track=new Track('coast');
-const race=()=>new RaceSimulation({track,car:CARS[3],mode:'quick',difficulty:'pro',upgrade:0});
-it('fields six opponents using both independently authored chassis',()=>{const s=race();expect(s.drivers).toHaveLength(7);expect(s.drivers.slice(1).some(d=>d.spec.id==='solstice')).toBe(true);expect(footprint(s.player)).toEqual({width:1.24,length:2.48});});
+const race=()=>new RaceSimulation({track,car:CARS.find(car=>car.id==='orion-r')!,mode:'quick',difficulty:'pro',upgrade:0});
+it('fields six opponents using both independently authored chassis',()=>{const s=race();expect(s.drivers).toHaveLength(7);expect(s.drivers.slice(1).some(d=>d.spec.id==='lf-gt')).toBe(true);expect(footprint(s.player)).toEqual({width:1.14,length:2.58});});
 it('will not cut into an occupied passing lane, and brakes if both corridors are occupied',()=>{
  const s=race(),d=s.drivers[1];for(const other of s.drivers){other.distance=500;other.lateral=0;}d.distance=100;d.lateral=0;d.speed=35;d.targetLane=0;
  s.player.distance=116;s.player.lateral=0;s.player.speed=10;
@@ -30,7 +30,7 @@ it('recovers tire grip smoothly and cannot farm drift while airborne or braking'
  d.airborne=0;s.integrate(d,1/60,{...NO_INPUT,brake:1,steer:1,drift:true});expect(d.driftTotal).toBe(total);
 });
 for(const id of ['coast','city'] as const)for(const difficulty of ['rookie','pro','expert'] as const)it(`six ${difficulty} rivals finish ${id} around an idle car without ramp deadlock`,()=>{
- const s=new RaceSimulation({track:new Track(id),car:CARS[3],mode:'quick',difficulty,upgrade:0});
+ const s=new RaceSimulation({track:new Track(id),car:CARS.find(car=>car.id==='orion-r')!,mode:'quick',difficulty,upgrade:0});
  for(let i=0;i<180*60;i++)s.step(1/60,NO_INPUT);
  expect(s.drivers.slice(1).every(d=>d.finishTime!==null)).toBe(true);expect(s.player.distance).toBeLessThan(s.track.length*.02);expect(s.drivers.every(d=>Number.isFinite(d.heading)&&Number.isFinite(d.speed))).toBe(true);
 });

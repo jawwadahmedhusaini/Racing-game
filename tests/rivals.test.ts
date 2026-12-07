@@ -28,7 +28,7 @@ it('bounds the assist to nearby, moving competitors and accepted target-speed fr
 });
 
 it('releases and re-presses the physical nitro button when the rival has a clear route',()=>{
-  const sim=new RaceSimulation({track,car:CARS[6],mode:'sprint',difficulty:'expert',upgrade:0});
+  const sim=new RaceSimulation({track,car:CARS[0],mode:'sprint',difficulty:'expert',upgrade:0});
   const driver=sim.drivers[1],state=createRivalState(1),profile=rivals.find(rival=>rival.style==='Nitro specialist')!;
   driver.speed=52;driver.nitro=80;driver.boost=1;driver.handling.boostAge=.61;driver.boostPrevious=true;
   expect(chooseRivalBoost(driver,state,profile,'expert',true)).toBe(false);
@@ -40,14 +40,14 @@ it('releases and re-presses the physical nitro button when the rival has a clear
 });
 
 it('clears the occupied starting lane with steering and throttle at low speed',()=>{
-  const sim=new RaceSimulation({track,car:CARS[6],mode:'sprint',difficulty:'rookie',upgrade:0});
+  const sim=new RaceSimulation({track,car:CARS[0],mode:'sprint',difficulty:'rookie',upgrade:0});
   for(let i=0;i<16*60;i++)sim.step(1/60,NO_INPUT);
   expect(sim.drivers.slice(1).every(driver=>driver.distance>80)).toBe(true);
   expect(sim.player.distance).toBeLessThan(12);
 });
 
 it('restores physical forward progress in a seeded race after a late grid jam',()=>{
-  const sim=new RaceSimulation({track,car:CARS[6],mode:'sprint',difficulty:'pro',upgrade:0,seed:11,finishField:true});
+  const sim=new RaceSimulation({track,car:CARS[0],mode:'sprint',difficulty:'pro',upgrade:0,seed:11,finishField:true});
   for(let i=0;i<125*60&&sim.status!=='finished';i++)sim.step(1/60,
     sim.player.finishTime===null?sim.aiInput(sim.player):NO_INPUT);
   expect(sim.drivers.every(driver=>driver.finishTime!==null)).toBe(true);

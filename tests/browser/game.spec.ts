@@ -106,11 +106,11 @@ test('rapid car browsing and repeated restarts release resources; graphics setti
   test.setTimeout(300_000); // Four complete restarts and thirteen mesh rebuilds under software WebGL.
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await boot(page);
   const bounds:number[][]=[];
-  for(const name of ['VANTA GT','SPECTRE S','STRATOS R']){await openVehicles(page);await page.getByRole('button',{name:`View ${name}`}).click();await expect.poll(async()=>(await state(page)).viewedCar).toBe(name);bounds.push((await state(page)).carBounds);}
-  expect(bounds[0][0]).toBeLessThan(2.38);expect(bounds[2][0]).toBeLessThan(2.48);expect(bounds[1][2]).toBeGreaterThan(bounds[0][2]*1.06);expect(bounds[2][1]).toBeLessThan(bounds[0][1]);
+  for(const name of ['ORION R','SPECTRE S','STRATOS R']){await openVehicles(page);await page.getByRole('button',{name:`View ${name}`}).click();await expect.poll(async()=>(await state(page)).viewedCar).toBe(name);bounds.push((await state(page)).carBounds);}
+  expect(bounds[0][0]).toBeLessThan(2.38);expect(bounds[2][0]).toBeLessThan(2.48);expect(bounds[1][2]).toBeGreaterThan(bounds[2][2]);expect(bounds[0]).not.toEqual(bounds[2]);
   await openVehicles(page);
   await page.evaluate(()=>{for(let i=0;i<12;i++)(document.querySelector(`[data-action="car"][data-value="${i%2}"]`) as HTMLElement).click();(document.querySelector('[data-action="car"][data-value="0"]') as HTMLElement).click();});
-  await expect(page.getByRole('heading',{name:'AUREL VANTA GT'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'AUREL ORION R'})).toBeVisible();
   await start(page);await advance(page,5);const samples:any[]=[];
   for(let i=0;i<4;i++){
     await page.keyboard.press('Escape');await page.getByRole('button',{name:'RESTART RACE',exact:true}).click();
@@ -142,8 +142,8 @@ test('blocked storage and a failed audio graph do not stop driving',async({page}
 });
 
 test('asset download failure offers retry and context loss gives a usable reload action',async({page})=>{
-  await page.route('**/assets/bmw-m3.glb',route=>route.abort());await page.goto('/drive.html');await expect(page.getByRole('heading',{name:'Game files could not load'})).toBeVisible();
-  await page.unroute('**/assets/bmw-m3.glb');await Promise.all([page.waitForEvent('domcontentloaded'),page.getByRole('button',{name:'RELOAD GAME'}).click()]);await expect(page.getByRole('button',{name:'RACE',exact:true})).toBeVisible({timeout:60000});await expect(page.locator('.loading')).toHaveCount(0,{timeout:60000});
+  await page.route('**/assets/orion-r.glb',route=>route.abort());await page.goto('/drive.html');await expect(page.getByRole('heading',{name:'Game files could not load'})).toBeVisible();
+  await page.unroute('**/assets/orion-r.glb');await Promise.all([page.waitForEvent('domcontentloaded'),page.getByRole('button',{name:'RELOAD GAME'}).click()]);await expect(page.getByRole('button',{name:'RACE',exact:true})).toBeVisible({timeout:60000});await expect(page.locator('.loading')).toHaveCount(0,{timeout:60000});
   await page.evaluate(()=>{const canvas=document.querySelector<HTMLCanvasElement>('#game-canvas')!;canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext();});
   await expect(page.getByRole('heading',{name:'Graphics interrupted'})).toBeVisible();await Promise.all([page.waitForEvent('domcontentloaded'),page.getByRole('button',{name:'RELOAD GAME'}).click()]);await expect(page.getByRole('button',{name:'RACE',exact:true})).toBeVisible({timeout:60000});await expect(page.locator('.loading')).toHaveCount(0,{timeout:60000});await expect(page.getByRole('button',{name:'RACE',exact:true})).toBeVisible();
 });
@@ -175,17 +175,17 @@ test('reverse works with real keys, auto acceleration, a positive speed display 
   const audit=await page.evaluate(()=>(window as any).__apex.auditRoad());expect(audit.violations).toEqual([]);expect(audit.placements).toBeGreaterThan(100);expect(errors).toEqual([]);
 });
 
-test('original Solstice selection, paint, six opponents and reduced-motion preference survive racing and reload',async({page})=>{
+test('LF GT selection, paint, six opponents and reduced-motion preference survive racing and reload',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await boot(page);
- await openVehicles(page);await page.getByRole('button',{name:'View SOLSTICE GT'}).click();await expect.poll(async()=>(await state(page)).selected).toBe('solstice');expect((await state(page)).credits).toBe(2500);
+ await openVehicles(page);await page.getByRole('button',{name:'View LF GT'}).click();await expect.poll(async()=>(await state(page)).selected).toBe('lf-gt');expect((await state(page)).credits).toBe(2500);
  await page.setViewportSize({width:390,height:844});
- await openVehicles(page);await expect(page.getByRole('button',{name:'View SOLSTICE GT'})).toHaveAttribute('aria-pressed','true');await page.getByRole('button',{name:'Close vehicles'}).click();
- await page.screenshot({path:'artifacts/solstice-mobile.png'});await page.setViewportSize({width:1280,height:800});
+ await openVehicles(page);await expect(page.getByRole('button',{name:'View LF GT'})).toHaveAttribute('aria-pressed','true');await page.getByRole('button',{name:'Close vehicles'}).click();
+ await page.screenshot({path:'artifacts/lf-gt-mobile.png'});await page.setViewportSize({width:1280,height:800});
  await openTune(page);await page.getByRole('button',{name:'Paint blue'}).click();await closeTune(page);await page.getByRole('button',{name:'Settings',exact:true}).click();await page.locator('#reducedMotion').check();await page.getByRole('button',{name:'Close settings'}).click();
- await start(page);let s=await state(page);expect(s.player.spec).toBe('solstice');expect(s.opponents).toBe(6);expect(s.reducedMotion).toBe(true);
+ await start(page);let s=await state(page);expect(s.player.spec).toBe('lf-gt');expect(s.opponents).toBe(6);expect(s.reducedMotion).toBe(true);
  await advance(page,7,{throttle:1},true);await page.keyboard.press('Escape');await page.getByRole('button',{name:'SETTINGS',exact:true}).click();await page.locator('#quality').selectOption('medium');await page.getByRole('button',{name:'Close settings'}).click();await page.getByRole('button',{name:'RESUME RACE'}).click();
  await advance(page,120,{throttle:1,nitro:true},true);await expect(page.getByText('FINAL STANDINGS')).toBeVisible();await page.getByRole('button',{name:'BACK TO GARAGE'}).click();await page.reload();await expect(page.locator('.loading')).toHaveCount(0,{timeout:60000});
- expect((await state(page)).selected).toBe('solstice');await openTune(page);await expect(page.getByRole('button',{name:'Paint blue'})).toHaveAttribute('aria-pressed','true');await closeTune(page);await page.getByRole('button',{name:'Settings',exact:true}).click();await expect(page.locator('#reducedMotion')).toBeChecked();expect(errors).toEqual([]);
+ expect((await state(page)).selected).toBe('lf-gt');await openTune(page);await expect(page.getByRole('button',{name:'Paint blue'})).toHaveAttribute('aria-pressed','true');await closeTune(page);await page.getByRole('button',{name:'Settings',exact:true}).click();await expect(page.locator('#reducedMotion')).toBeChecked();expect(errors).toEqual([]);
 });
 
 test('keyboard buttons, dialog links and focus restoration work without injecting driving controls',async({page})=>{
@@ -206,9 +206,9 @@ test('keyboard buttons, dialog links and focus restoration work without injectin
  expect((await state(page)).input.throttle).toBe(0);await page.keyboard.up('Enter');expect(errors).toEqual([]);
 });
 
-test('BMW model, garage rev audition and sampled race audio work with saved selection',async({page})=>{
+test('Ferrari model, garage rev audition and sampled race audio work with saved selection',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/drive.html');await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});
- await openVehicles(page);await page.getByRole('button',{name:'View BMW M3 GTR'}).click();await expect.poll(async()=>(await state(page)).selected).toBe('bmw-m3');
+ await openVehicles(page);await page.getByRole('button',{name:'View 575 GTC'}).click();await expect.poll(async()=>(await state(page)).selected).toBe('cavallo-575');
  await page.getByRole('button',{name:'Settings',exact:true}).click();
  for(const key of ['engine','effects'])await page.locator('#'+key).evaluate((input:HTMLInputElement)=>{input.value='.6';input.dispatchEvent(new Event('change',{bubbles:true}));});
  await page.getByRole('button',{name:'Close settings'}).click();
@@ -219,10 +219,10 @@ test('BMW model, garage rev audition and sampled race audio work with saved sele
  await page.getByRole('button',{name:'Rev selected car'}).click();
  await expect.poll(()=>page.evaluate(()=>(window as any).__revPeak)).toBeGreaterThan(1500);
  await page.evaluate(()=>(window as any).__observeRev=false);
- await page.screenshot({path:'artifacts/bmw-garage.png'});
- await page.setViewportSize({width:390,height:844});await expect(page.getByRole('button',{name:'Rev selected car'})).toBeVisible();expect(await page.evaluate(()=>document.body.scrollWidth>innerWidth)).toBe(false);await page.screenshot({path:'artifacts/bmw-mobile.png'});await closeTune(page);
+ await page.screenshot({path:'artifacts/ferrari-garage.png'});
+ await page.setViewportSize({width:390,height:844});await expect(page.getByRole('button',{name:'Rev selected car'})).toBeVisible();expect(await page.evaluate(()=>document.body.scrollWidth>innerWidth)).toBe(false);await page.screenshot({path:'artifacts/ferrari-mobile.png'});await closeTune(page);
  await page.setViewportSize({width:960,height:600});await page.getByRole('button',{name:'RACE',exact:true}).click();await page.getByRole('button',{name:'START YOUR ENGINE'}).click();await raceReady(page);await advance(page,8,{throttle:1},true);
- expect((await state(page)).player.spec).toBe('bmw-m3');expect((await state(page)).audio.samples).toBe('ready');await page.keyboard.down('w');await expect.poll(async()=>(await state(page)).audio.engineLayers).toBeGreaterThanOrEqual(10);await page.keyboard.up('w');
- await page.screenshot({path:'artifacts/bmw-race.png'});await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'RESUME RACE'})).toBeVisible();await page.getByRole('button',{name:'QUIT TO GARAGE'}).click();
- await page.reload();await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});expect((await state(page)).selected).toBe('bmw-m3');expect(errors).toEqual([]);
+ expect((await state(page)).player.spec).toBe('cavallo-575');expect((await state(page)).audio.samples).toBe('ready');await page.keyboard.down('w');await expect.poll(async()=>(await state(page)).audio.engineLayers).toBeGreaterThanOrEqual(10);await page.keyboard.up('w');
+ await page.screenshot({path:'artifacts/ferrari-race.png'});await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'RESUME RACE'})).toBeVisible();await page.getByRole('button',{name:'QUIT TO GARAGE'}).click();
+ await page.reload();await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});expect((await state(page)).selected).toBe('cavallo-575');expect(errors).toEqual([]);
 });

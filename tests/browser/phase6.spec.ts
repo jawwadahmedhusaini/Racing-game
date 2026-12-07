@@ -87,13 +87,13 @@ test('runs the named season boss and unlocks the first career edition',async({pa
   await expect(page.locator('#countdown')).toBeVisible({timeout:120000});
   await expect(page.locator('#race-subtext')).toContainText('K. MORI');
   await finishRound(page,160);
-  await expect(page.getByText('SIROCCO CUP unlocked',{exact:true})).toBeVisible();
+  await expect(page.getByText('ORION CUP unlocked',{exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'NEXT ROUND'})).toBeVisible();
   await page.getByRole('button',{name:'BACK TO GARAGE'}).click();
   await openVehicles(page);
-  await expect(page.getByText('15 / 16 available')).toBeVisible();
-  await page.getByRole('button',{name:'View SIROCCO CUP',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'NOVARA SIROCCO CUP'})).toBeVisible({timeout:90000});
+  await expect(page.getByText('7 / 8 available')).toBeVisible();
+  await page.getByRole('button',{name:'View ORION CUP',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'AUREL ORION CUP'})).toBeVisible({timeout:90000});
   await expect(page.getByRole('button',{name:'Test drive',exact:true})).toBeEnabled();
-  expect((await save(page)).selected).toBe('sirocco-cup');
+  expect((await save(page)).selected).toBe('orion-cup');
 });

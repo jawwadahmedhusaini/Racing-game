@@ -12,6 +12,11 @@ const offlineOnlyAssets = [
   'assets/garage/cavallo-575.webp',
   'licenses/cavallo-575.json',
   'licenses/LAL-1.3.txt',
+  'licenses/veneno.json',
+  ...['veneno','argent','peregrine','rill','sirocco','ember','tempest','solstice-gt'].flatMap(id => [
+    `assets/${id}.glb`, `assets/${id}-lod.glb`, `assets/garage/${id === 'solstice-gt' ? 'solstice' : id}.webp`,
+  ]),
+  'assets/garage/vanta.webp',
 ];
 
 export default defineConfig(({mode}) => {

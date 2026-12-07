@@ -7,7 +7,7 @@ import {parseSave} from '../src/game/storage';
 
 const track=new Track('city');
 function race(mode:'drift'|'duel'|'takedown'){
-  return new RaceSimulation({car:CARS[6],track,mode,difficulty:'rookie',upgrade:0});
+  return new RaceSimulation({car:CARS[0],track,mode,difficulty:'rookie',upgrade:0});
 }
 
 it('uses a solo drift lap, a single named duel rival, and six takedown targets',()=>{

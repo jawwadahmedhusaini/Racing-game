@@ -1,4 +1,4 @@
-import {CARS,type CourseKey} from './content';
+import {historicalCars,type CourseKey} from './content';
 import type {RaceSimulation} from './simulation';
 
 export const ghostChoices=['personal','developer','off'] as const;
@@ -15,7 +15,7 @@ export function readGhost(value:unknown,track:CourseKey):GhostLap|null{
   if(!value||typeof value!=='object')return null;
   const ghost=value as Partial<GhostLap>;
   const {car,duration,frames}=ghost;
-  if(ghost.version!==1||ghost.track!==track||!CARS.some(spec=>spec.id===car)||
+  if(ghost.version!==1||ghost.track!==track||!historicalCars.some(spec=>spec.id===car)||
      typeof duration!=='number'||!Number.isInteger(duration)||duration<=0||duration>maxMs||
      !Array.isArray(frames)||frames.length<2||frames.length>maxFrames)return null;
   let previous=-1;

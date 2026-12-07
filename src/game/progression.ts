@@ -1,10 +1,10 @@
-import {CARS,courseKeys,type CarSpec,type CourseKey,type RaceMode,type TrackId} from './content';
+import {CARS,historicalCars,courseKeys,type CarSpec,type CourseKey,type RaceMode,type TrackId} from './content';
 import {careerEvents,clearedEvents,eventAvailable,starsForFinish,totalStars,type CareerFinish,type EventStars} from './career';
 import {seededUnit} from './rivals';
 
 const dayMs=86_400_000;
 const maximumCounter=100_000_000;
-const carIds=new Set(CARS.map(car=>car.id));
+const carIds=new Set(historicalCars.map(car=>car.id));
 const courses=new Set<string>(courseKeys);
 const asFields=(value:unknown):Record<string,unknown>=>
   value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{};

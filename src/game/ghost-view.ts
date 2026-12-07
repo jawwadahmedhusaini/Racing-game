@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {createCar,loadVehicleAsset} from './car';
-import {CARS,type CourseKey} from './content';
+import {CARS,playableSuccessor,type CourseKey} from './content';
 import {ghostAt,readGhost,type GhostLap} from './ghost';
 import type {Track} from './track';
 import {publicUrl} from './urls';
@@ -19,7 +19,7 @@ export async function loadGhost(track:CourseKey,personal:GhostLap|undefined,sign
     const response=personal?null:await fetch(publicUrl(`assets/ghosts/${track}.json`),{signal});
     if(response&&!response.ok)return null;
     const lap=personal??(response&&readGhost(await response.json(),track));
-    const spec=lap&&CARS.find(car=>car.id===lap.car);
+    const spec=lap&&CARS.find(car=>car.id===playableSuccessor(lap.car));
     if(!lap||!spec||signal.aborted)return null;
     await loadVehicleAsset(spec,true);
     if(signal.aborted)return null;

@@ -2,13 +2,11 @@ import {expect,it} from 'vitest';
 import {CARS} from '../src/game/content';
 import {garageStats,readUpgradeStages,upgradePrice} from '../src/game/garage-tuning';
 
-it('covers fourteen open cars and two career editions in five classes',()=>{
-  expect(CARS).toHaveLength(16);
-  expect(CARS.filter(car=>car.careerUnlock)).toHaveLength(2);
-  expect(new Set(CARS.map(car=>car.class))).toEqual(new Set(['D','C','B','A','S']));
-  const extra=CARS.slice(8);
-  expect(new Set(extra.map(car=>car.asset)).size).toBe(6);
-  expect(extra.every(car=>car.dynamics)).toBe(true);
+it('offers four curated cars, two career trims and the two free offline imports',()=>{
+  expect(CARS.map(car=>car.id)).toEqual(['orion-r','lf-gt','spectre','stratos','orion-cup','lf-works','cavallo-575','veneno']);
+  expect(CARS.every(car=>car.class==='S')).toBe(true);
+  expect(CARS.filter(car=>car.careerUnlock).map(car=>car.asset)).toEqual(['orion-r','lf-gt']);
+  expect(CARS.slice(-2).every(car=>car.price===0)).toBe(true);
 });
 
 it('previews only the purchased stat and preserves legacy acceleration',()=>{
