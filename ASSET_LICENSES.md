@@ -1,3 +1,9 @@
+# 4.0 public vehicle release
+
+At the project owner's explicit request, the public game now includes the community Ferrari 575 GTC and Lamborghini Veneno models. The same roster is used in local play. Their original artwork terms, provenance, modifications and source links are bundled under Settings and public/licenses. Manufacturer authorization has not been established. The owner's release instruction supersedes the earlier private-edition deployment choice.
+
+The photographic road maps use the BabylonJS Assets repository terms, recorded in public/licenses/road-surfaces.json. Original file hashes and pinned download URLs accompany those maps.
+
 # Assets and licenses
 
 ## Car Concept — adapted model and textures
