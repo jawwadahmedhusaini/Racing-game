@@ -4,7 +4,7 @@ test('Harbor camera controls, quality tiers and reduced motion stay usable',asyn
   test.setTimeout(300_000);
   await page.setViewportSize({width:900,height:540});
   await page.addInitScript(()=>{
-    localStorage.setItem('apex-rush-save-v1',JSON.stringify({version:1,selected:'orion-r',owned:['orion-r'],
+    localStorage.setItem('apex-rush-save-v1',JSON.stringify({version:1,selected:'veneno',owned:['veneno'],
       settings:{quality:'low',adaptiveResolution:false,music:0,engine:0,effects:0}}));
   });
   const errors:string[]=[];
@@ -61,7 +61,7 @@ test('devices without float render attachments use the direct path through garag
       if(name==='EXT_color_buffer_float'||name==='EXT_color_buffer_half_float')return null;
       return Reflect.apply(getExtension,this,[name]);
     }});
-    localStorage.setItem('apex-rush-save-v1',JSON.stringify({version:1,selected:'orion-r',owned:['orion-r'],
+    localStorage.setItem('apex-rush-save-v1',JSON.stringify({version:1,selected:'veneno',owned:['veneno'],
       settings:{quality:'high',adaptiveResolution:false,music:0,engine:0,effects:0}}));
   });
   const errors:string[]=[];

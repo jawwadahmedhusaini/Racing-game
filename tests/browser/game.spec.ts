@@ -106,11 +106,11 @@ test('rapid car browsing and repeated restarts release resources; graphics setti
   test.setTimeout(300_000); // Four complete restarts and thirteen mesh rebuilds under software WebGL.
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await boot(page);
   const bounds:number[][]=[];
-  for(const name of ['ORION R','SPECTRE S','STRATOS R']){await openVehicles(page);await page.getByRole('button',{name:`View ${name}`}).click();await expect.poll(async()=>(await state(page)).viewedCar).toBe(name);bounds.push((await state(page)).carBounds);}
+  for(const name of ['VENENO','SPECTRE S','STRATOS R']){await openVehicles(page);await page.getByRole('button',{name:`View ${name}`}).click();await expect.poll(async()=>(await state(page)).viewedCar).toBe(name);bounds.push((await state(page)).carBounds);}
   expect(bounds[0][0]).toBeLessThan(2.38);expect(bounds[2][0]).toBeLessThan(2.48);expect(bounds[1][2]).toBeGreaterThan(bounds[2][2]);expect(bounds[0]).not.toEqual(bounds[2]);
   await openVehicles(page);
   await page.evaluate(()=>{for(let i=0;i<12;i++)(document.querySelector(`[data-action="car"][data-value="${i%2}"]`) as HTMLElement).click();(document.querySelector('[data-action="car"][data-value="0"]') as HTMLElement).click();});
-  await expect(page.getByRole('heading',{name:'AUREL ORION R'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'LAMBORGHINI VENENO'})).toBeVisible();
   await start(page);await advance(page,5);const samples:any[]=[];
   for(let i=0;i<4;i++){
     await page.keyboard.press('Escape');await page.getByRole('button',{name:'RESTART RACE',exact:true}).click();
@@ -142,8 +142,8 @@ test('blocked storage and a failed audio graph do not stop driving',async({page}
 });
 
 test('asset download failure offers retry and context loss gives a usable reload action',async({page})=>{
-  await page.route('**/assets/orion-r.glb',route=>route.abort());await page.goto('/drive.html');await expect(page.getByRole('heading',{name:'Game files could not load'})).toBeVisible();
-  await page.unroute('**/assets/orion-r.glb');await Promise.all([page.waitForEvent('domcontentloaded'),page.getByRole('button',{name:'RELOAD GAME'}).click()]);await expect(page.getByRole('button',{name:'RACE',exact:true})).toBeVisible({timeout:60000});await expect(page.locator('.loading')).toHaveCount(0,{timeout:60000});
+  await page.route('**/assets/veneno.glb',route=>route.abort());await page.goto('/drive.html');await expect(page.getByRole('heading',{name:'Game files could not load'})).toBeVisible();
+  await page.unroute('**/assets/veneno.glb');await Promise.all([page.waitForEvent('domcontentloaded'),page.getByRole('button',{name:'RELOAD GAME'}).click()]);await expect(page.getByRole('button',{name:'RACE',exact:true})).toBeVisible({timeout:60000});await expect(page.locator('.loading')).toHaveCount(0,{timeout:60000});
   await page.evaluate(()=>{const canvas=document.querySelector<HTMLCanvasElement>('#game-canvas')!;canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext();});
   await expect(page.getByRole('heading',{name:'Graphics interrupted'})).toBeVisible();await Promise.all([page.waitForEvent('domcontentloaded'),page.getByRole('button',{name:'RELOAD GAME'}).click()]);await expect(page.getByRole('button',{name:'RACE',exact:true})).toBeVisible({timeout:60000});await expect(page.locator('.loading')).toHaveCount(0,{timeout:60000});await expect(page.getByRole('button',{name:'RACE',exact:true})).toBeVisible();
 });

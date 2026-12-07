@@ -4,6 +4,7 @@
 - A production Chromium workflow verified Ferrari and Lamborghini asset URLs at the Pages subpath, the six-slot roster, Orion retirement, migration credits, the five-season career and keyboard racing.
 - A production route sweep reached all six race grids with no page errors.
 - Both requested cars rendered and accelerated on the Pit Loop through the production public build.
+- The updated forest grid rendered at 346 calls on Low. The Harbor benchmark peaked at 381 calls, matched its replay hash and logged zero errors.
 - The current audit records remaining vehicle, map and sound quality work. Hardware performance and human driving preference remain open.
 
 [Audit and screenshots](docs/audits/4.0-review.md)

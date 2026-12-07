@@ -10,7 +10,7 @@ const save=(page:Page)=>page.evaluate(storageKey=>JSON.parse(localStorage.getIte
 async function boot(page:Page,extra:Record<string,unknown>={}){
   await page.addInitScript(({key,extra})=>{
     if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({
-      version:1,credits:2500,selected:'orion-r',owned:['orion-r'],bestTimes:{'coast-v8-career':195},
+      version:1,credits:2500,selected:'veneno',owned:['veneno'],bestTimes:{'coast-v8-career':195},
       settings:{quality:'low',difficulty:'rookie',reducedMotion:true,adaptiveResolution:false,engine:0,effects:0,music:0},...extra,
     }));
   },{key,extra});
@@ -53,7 +53,7 @@ test('clears the first round, saves new career and lap records, and exports prog
   await expect(page.getByRole('heading',{name:'Daily',exact:true})).toBeVisible();
   await expect(page.getByRole('progressbar',{name:'Complete two races'})).toHaveAttribute('value','1');
   await page.getByRole('button',{name:'Records',exact:true}).click();
-  await expect(page.getByRole('table')).toContainText('ORION R');
+  await expect(page.getByRole('table')).toContainText('VENENO');
   await page.getByLabel('Class',{exact:true}).selectOption('D');
   await expect(page.getByText('No recorded laps for these filters.')).toBeVisible();
   await page.getByRole('button',{name:'Driver',exact:true}).click();
@@ -73,27 +73,27 @@ test('clears the first round, saves new career and lap records, and exports prog
 
 test('runs the named season boss and unlocks the first career edition',async({page})=>{
   test.setTimeout(240000);
-  const eventStars=Object.fromEntries(careerEvents.slice(0,15).map(event=>[event.id,2]));
-  await boot(page,{version:2,credits:6000,career:4,stars:30,progression:{eventStars,tokens:20}});
-  await expect(page.getByRole('button',{name:'Start Overboost'})).toBeEnabled();
+  const eventStars=Object.fromEntries(careerEvents.slice(0,31).map(event=>[event.id,3]));
+  await boot(page,{version:2,credits:6000,career:4,stars:93,progression:{eventStars,tokens:20}});
+  await expect(page.getByRole('button',{name:'Start Hold the Line'})).toBeEnabled();
   await page.getByRole('button',{name:'Driver',exact:true}).click();
   await page.getByRole('button',{name:/Studio Gold/}).click();
   const before=await save(page);
   expect(before.progression.tokens).toBe(8);
   expect(before.credits).toBe(6000);
   await page.getByRole('button',{name:'Seasons',exact:true}).click();
-  await page.getByRole('button',{name:'Start Overboost'}).click();
-  await expect(page.locator('.briefing-rival')).toContainText('K. MORI');
+  await page.getByRole('button',{name:'Start Hold the Line'}).click();
+  await expect(page.locator('.briefing-rival')).toContainText('R. WOLFF');
   await expect(page.locator('#countdown')).toBeVisible({timeout:120000});
-  await expect(page.locator('#race-subtext')).toContainText('K. MORI');
+  await expect(page.locator('#race-subtext')).toContainText('R. WOLFF');
   await finishRound(page,160);
-  await expect(page.getByText('ORION CUP unlocked',{exact:true})).toBeVisible();
+  await expect(page.getByText('LF WORKS unlocked',{exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'NEXT ROUND'})).toBeVisible();
   await page.getByRole('button',{name:'BACK TO GARAGE'}).click();
   await openVehicles(page);
-  await expect(page.getByText('7 / 8 available')).toBeVisible();
-  await page.getByRole('button',{name:'View ORION CUP',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'AUREL ORION CUP'})).toBeVisible({timeout:90000});
+  await expect(page.getByText('6 / 6 available')).toBeVisible();
+  await page.getByRole('button',{name:'View LF WORKS',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'MASTERLIFE LF WORKS'})).toBeVisible({timeout:90000});
   await expect(page.getByRole('button',{name:'Test drive',exact:true})).toBeEnabled();
-  expect((await save(page)).selected).toBe('orion-cup');
+  expect((await save(page)).selected).toBe('lf-works');
 });

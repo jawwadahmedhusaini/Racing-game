@@ -8,7 +8,7 @@ test('preview vehicles are driveable immediately and keep selection without spen
   await page.addInitScript(()=>{
     if(!localStorage.getItem('apex-rush-save-v1')){
       localStorage.setItem('apex-rush-save-v1',JSON.stringify({
-        version:1,credits:0,owned:['orion-r'],selected:'orion-r',
+        version:1,credits:0,owned:['veneno'],selected:'veneno',
         settings:{quality:'low',adaptiveResolution:false,music:0,engine:0,effects:0},
       }));
     }
@@ -17,7 +17,7 @@ test('preview vehicles are driveable immediately and keep selection without spen
   await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});
   await expect(page.locator('.pit-roster')).toHaveCount(0);
   await openVehicles(page);
-  await expect(page.getByText('6 / 8 available')).toBeVisible();
+  await expect(page.getByText('5 / 6 available')).toBeVisible();
   await expect(page.locator('.pit-car')).toHaveCount(CARS.length);
   for(const [index,car] of CARS.entries()){
     if(car.careerUnlock)continue;
@@ -34,7 +34,7 @@ test('preview vehicles are driveable immediately and keep selection without spen
   await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});
   await expect(page.getByRole('heading',{name:'LAMBORGHINI VENENO'})).toBeVisible();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('apex-rush-save-v1')!))).toMatchObject({
-    credits:0,owned:['orion-r'],selected:'veneno',
+    credits:0,owned:['veneno'],selected:'veneno',
   });
   await page.setViewportSize({width:360,height:800});
   await expect(page.locator('.pit-console')).toBeVisible();
@@ -46,7 +46,7 @@ test('preview vehicles are driveable immediately and keep selection without spen
 test('Cavallo is available at zero credits and uses its dedicated race model',async({page})=>{
   await page.setViewportSize({width:760,height:460});
   await page.addInitScript(()=>localStorage.setItem('apex-rush-save-v1',JSON.stringify({
-    version:1,credits:0,owned:['orion-r'],selected:'orion-r',
+    version:1,credits:0,owned:['veneno'],selected:'veneno',
     settings:{quality:'low',adaptiveResolution:false,music:0,engine:0,effects:0},
   })));
   const errors:string[]=[];

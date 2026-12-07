@@ -11,7 +11,7 @@ test.beforeEach(async({page})=>{
   await page.setViewportSize({width:820,height:470});
   await page.addInitScript(()=>{
     if(!localStorage.getItem('apex-rush-save-v1'))localStorage.setItem('apex-rush-save-v1',JSON.stringify({
-      version:1,selected:'orion-r',owned:['orion-r'],settings:{quality:'low',adaptiveResolution:false,reducedMotion:true,engine:0,music:0,effects:0},
+      version:1,selected:'veneno',owned:['veneno'],settings:{quality:'low',adaptiveResolution:false,reducedMotion:true,engine:0,music:0,effects:0},
     }));
   });
 });

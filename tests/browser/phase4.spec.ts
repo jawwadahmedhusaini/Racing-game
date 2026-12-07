@@ -5,7 +5,7 @@ test('runs Glacier Pass reverse, loads its ghost, and preserves the race choice'
   await page.setViewportSize({width:844,height:390});
   await page.addInitScript(()=>{
     if(!localStorage.getItem('apex-rush-save-v1'))localStorage.setItem('apex-rush-save-v1',JSON.stringify({
-      version:1,selected:'orion-r',owned:['orion-r'],settings:{quality:'low',adaptiveResolution:false,reducedMotion:true,engine:0,music:0,effects:0},
+      version:1,selected:'veneno',owned:['veneno'],settings:{quality:'low',adaptiveResolution:false,reducedMotion:true,engine:0,music:0,effects:0},
     }));
   });
   const errors:string[]=[];

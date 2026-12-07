@@ -11,7 +11,7 @@ const state = (page: Page) => page.evaluate(() => (window as any).__apex.state()
 async function boot(page: Page) {
   await page.addInitScript(key => {
     if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({
-      version: 1, credits: 12000, selected: 'orion-r', upgrades: {'orion-r': 2},
+      version: 1, credits: 12000, selected: 'veneno', upgrades: {'veneno': 2},
       settings: {quality: 'low', reducedMotion: true, adaptiveResolution: false, difficulty: 'rookie', music: 0, engine: 0, effects: 0},
     }));
   }, saveKey);
@@ -44,7 +44,7 @@ test('migrates the garage, installs a part, persists a livery and completes a re
   await boot(page);
   await openVehicles(page);
   await page.getByRole('button', {name: 'Class S', exact: true}).click();
-  await expect(page.locator('.pit-roster [data-action="car"]')).toHaveCount(8);
+  await expect(page.locator('.pit-roster [data-action="car"]')).toHaveCount(6);
   const cold = await selectCar(page, 'SPECTRE S', 'spectre');
   await openVehicles(page);
   await selectCar(page, 'STRATOS R', 'stratos');
@@ -64,7 +64,7 @@ test('migrates the garage, installs a part, persists a livery and completes a re
   await expect(page.getByRole('img', {name: 'Stage 1 of 5'})).toBeVisible();
   const saved = await readSave(page);
   expect(saved.version).toBe(2);
-  expect(saved.upgrades['orion-r']).toBe(2);
+  expect(saved.upgrades['veneno']).toBe(2);
   expect(saved.upgradeStages.spectre.speed).toBe(1);
   expect(saved.credits).toBe(11100);
   await expect(page.locator('[data-credits]')).toHaveText('11,100');

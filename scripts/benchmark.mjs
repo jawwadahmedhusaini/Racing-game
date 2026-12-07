@@ -58,7 +58,7 @@ if(values.serve){
     source:sourceState(),
     buildEntrySha256:createHash('sha256').update(await readFile(resolve(outDir,'drive.html'))).digest('hex'),
     inputBaseline:'77c1bad3535cc18a52aca704b92761551843bd7c',
-    handlingVersion:'3.5',
+    handlingVersion:'4.0',
     build:'Production-optimized benchmark entry. Veneno, seven-car Neon Harbor Sprint, audio off.',
     network:`Chromium CDP: 20 Mbps down/up, ${rtt} ms latency`,
     runs:[],errors:[],

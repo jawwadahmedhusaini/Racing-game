@@ -4,7 +4,7 @@ test('remapping, launch cues, analog controller and tilt reach the race',async({
   test.setTimeout(240_000);
   await page.setViewportSize({width:820,height:490});
   await page.addInitScript(()=>{
-    localStorage.setItem('apex-rush-save-v1',JSON.stringify({version:1,selected:'orion-r',owned:['orion-r'],
+    localStorage.setItem('apex-rush-save-v1',JSON.stringify({version:1,selected:'veneno',owned:['veneno'],
       settings:{quality:'low',adaptiveResolution:false,music:0,engine:0,effects:0}}));
     Object.defineProperty(navigator,'getGamepads',{value:()=>{
       const mock=(window as any).mockPad as {axis:number;RT:number}|undefined;
