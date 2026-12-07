@@ -1,0 +1,6 @@
+{
+  "status": 200,
+  "manifest": "http://127.0.0.1:5427/Racing-game/preview/manifest.webmanifest",
+  "manifestErrors": [],
+  "installabilityErrors": []
+}

@@ -1,0 +1,467 @@
+{
+  "sizes": {
+    "source": {
+      ".glb": 23922916,
+      ".png": 12785801,
+      ".jpg": 1376995,
+      ".wav": 1690892,
+      ".ogg": 2012555
+    },
+    "delivered": {
+      ".glb": 17664724,
+      ".ktx2": 2825907,
+      ".webp": 4593280,
+      ".opus": 2246168,
+      ".mp3": 2993477
+    }
+  },
+  "modelFiles": [
+    {
+      "file": "assets/concept-car-lod.glb",
+      "sourceBytes": 2578168,
+      "bytes": 2033960
+    },
+    {
+      "file": "assets/concept-car.glb",
+      "sourceBytes": 6462376,
+      "bytes": 4272564
+    },
+    {
+      "file": "assets/harbor-architecture.glb",
+      "sourceBytes": 4713320,
+      "bytes": 3368356
+    },
+    {
+      "file": "assets/lf-gt-lod.glb",
+      "sourceBytes": 2978356,
+      "bytes": 2667432
+    },
+    {
+      "file": "assets/lf-gt.glb",
+      "sourceBytes": 4304848,
+      "bytes": 3359024
+    },
+    {
+      "file": "assets/orion-r-lod.glb",
+      "sourceBytes": 941088,
+      "bytes": 701940
+    },
+    {
+      "file": "assets/orion-r.glb",
+      "sourceBytes": 1944760,
+      "bytes": 1261448
+    }
+  ],
+  "textures": [
+    {
+      "file": "assets/surfaces/ground-color.ktx2",
+      "width": 1024,
+      "height": 1024,
+      "levels": 11,
+      "bytes": 208985,
+      "model": "ETC1S"
+    },
+    {
+      "file": "assets/surfaces/ground-normal.ktx2",
+      "width": 1024,
+      "height": 1024,
+      "levels": 11,
+      "bytes": 1364288,
+      "model": "UASTC"
+    },
+    {
+      "file": "assets/surfaces/ground-rough.ktx2",
+      "width": 512,
+      "height": 512,
+      "levels": 10,
+      "bytes": 50140,
+      "model": "ETC1S"
+    },
+    {
+      "file": "assets/surfaces/grass-color.ktx2",
+      "width": 1024,
+      "height": 1024,
+      "levels": 11,
+      "bytes": 244816,
+      "model": "ETC1S"
+    },
+    {
+      "file": "assets/surfaces/water-normal.ktx2",
+      "width": 256,
+      "height": 256,
+      "levels": 9,
+      "bytes": 78579,
+      "model": "UASTC"
+    },
+    {
+      "file": "assets/surfaces/foliage-color.ktx2",
+      "width": 1024,
+      "height": 1024,
+      "levels": 11,
+      "bytes": 122990,
+      "model": "ETC1S"
+    },
+    {
+      "file": "assets/surfaces/foliage-normal.ktx2",
+      "width": 1024,
+      "height": 1024,
+      "levels": 11,
+      "bytes": 339799,
+      "model": "UASTC"
+    },
+    {
+      "file": "assets/surfaces/bark-color.ktx2",
+      "width": 256,
+      "height": 1024,
+      "levels": 11,
+      "bytes": 76467,
+      "model": "ETC1S"
+    },
+    {
+      "file": "assets/surfaces/bark-normal.ktx2",
+      "width": 256,
+      "height": 1024,
+      "levels": 11,
+      "bytes": 339843,
+      "model": "UASTC"
+    }
+  ],
+  "audio": [
+    {
+      "file": "assets/audio/b-i6r-1.opus",
+      "rmsDeltaDb": 0.014,
+      "peak": 0.4648,
+      "bytes": 8114
+    },
+    {
+      "file": "assets/audio/b-i6r-1.mp3",
+      "rmsDeltaDb": 0.002,
+      "peak": 0.467,
+      "bytes": 10350
+    },
+    {
+      "file": "assets/audio/b-i6r-3.opus",
+      "rmsDeltaDb": 0.017,
+      "peak": 0.3068,
+      "bytes": 6802
+    },
+    {
+      "file": "assets/audio/b-i6r-3.mp3",
+      "rmsDeltaDb": 0.003,
+      "peak": 0.3039,
+      "bytes": 8876
+    },
+    {
+      "file": "assets/audio/b-i6r-5.opus",
+      "rmsDeltaDb": 0.004,
+      "peak": 0.445,
+      "bytes": 7022
+    },
+    {
+      "file": "assets/audio/b-i6r-5.mp3",
+      "rmsDeltaDb": -0.005,
+      "peak": 0.4392,
+      "bytes": 10949
+    },
+    {
+      "file": "assets/audio/b-i6r-7.opus",
+      "rmsDeltaDb": 0.017,
+      "peak": 0.4261,
+      "bytes": 7170
+    },
+    {
+      "file": "assets/audio/b-i6r-7.mp3",
+      "rmsDeltaDb": -0.006,
+      "peak": 0.4165,
+      "bytes": 9800
+    },
+    {
+      "file": "assets/audio/b-i6r-8.opus",
+      "rmsDeltaDb": -0.01,
+      "peak": 0.3971,
+      "bytes": 7522
+    },
+    {
+      "file": "assets/audio/b-i6r-8.mp3",
+      "rmsDeltaDb": 0.002,
+      "peak": 0.3886,
+      "bytes": 10350
+    },
+    {
+      "file": "assets/audio/b-v8-1.opus",
+      "rmsDeltaDb": 0.006,
+      "peak": 0.5811,
+      "bytes": 8262
+    },
+    {
+      "file": "assets/audio/b-v8-1.mp3",
+      "rmsDeltaDb": -0.004,
+      "peak": 0.5692,
+      "bytes": 11755
+    },
+    {
+      "file": "assets/audio/b-v8-2.opus",
+      "rmsDeltaDb": 0.012,
+      "peak": 0.4732,
+      "bytes": 7509
+    },
+    {
+      "file": "assets/audio/b-v8-2.mp3",
+      "rmsDeltaDb": -0.012,
+      "peak": 0.4579,
+      "bytes": 11000
+    },
+    {
+      "file": "assets/audio/b-v8-4.opus",
+      "rmsDeltaDb": 0.006,
+      "peak": 0.4699,
+      "bytes": 7359
+    },
+    {
+      "file": "assets/audio/b-v8-4.mp3",
+      "rmsDeltaDb": -0.001,
+      "peak": 0.4644,
+      "bytes": 10662
+    },
+    {
+      "file": "assets/audio/b-v8-6.opus",
+      "rmsDeltaDb": -0.041,
+      "peak": 0.4308,
+      "bytes": 7154
+    },
+    {
+      "file": "assets/audio/b-v8-6.mp3",
+      "rmsDeltaDb": -0.004,
+      "peak": 0.4262,
+      "bytes": 10871
+    },
+    {
+      "file": "assets/audio/b-v8-7.opus",
+      "rmsDeltaDb": -0.015,
+      "peak": 0.4288,
+      "bytes": 7354
+    },
+    {
+      "file": "assets/audio/b-v8-7.mp3",
+      "rmsDeltaDb": -0.007,
+      "peak": 0.4059,
+      "bytes": 10923
+    },
+    {
+      "file": "assets/audio/circuit-alpine.opus",
+      "rmsDeltaDb": 0,
+      "peak": 0.5196,
+      "bytes": 368330
+    },
+    {
+      "file": "assets/audio/circuit-alpine.mp3",
+      "rmsDeltaDb": 0.009,
+      "peak": 0.5028,
+      "bytes": 486579
+    },
+    {
+      "file": "assets/audio/circuit-canyon.opus",
+      "rmsDeltaDb": 0.025,
+      "peak": 0.5687,
+      "bytes": 387501
+    },
+    {
+      "file": "assets/audio/circuit-canyon.mp3",
+      "rmsDeltaDb": 0.006,
+      "peak": 0.578,
+      "bytes": 485854
+    },
+    {
+      "file": "assets/audio/circuit-desert.opus",
+      "rmsDeltaDb": 0.013,
+      "peak": 0.704,
+      "bytes": 331210
+    },
+    {
+      "file": "assets/audio/circuit-desert.mp3",
+      "rmsDeltaDb": 0.004,
+      "peak": 0.6922,
+      "bytes": 440013
+    },
+    {
+      "file": "assets/audio/circuit-forest.opus",
+      "rmsDeltaDb": 0.008,
+      "peak": 0.5882,
+      "bytes": 426026
+    },
+    {
+      "file": "assets/audio/circuit-forest.mp3",
+      "rmsDeltaDb": 0.014,
+      "peak": 0.5566,
+      "bytes": 521138
+    },
+    {
+      "file": "assets/audio/impact-heavy.opus",
+      "rmsDeltaDb": -0.065,
+      "peak": 0.9462,
+      "bytes": 4219
+    },
+    {
+      "file": "assets/audio/impact-heavy.mp3",
+      "rmsDeltaDb": -0.011,
+      "peak": 0.9052,
+      "bytes": 6749
+    },
+    {
+      "file": "assets/audio/impact-light.opus",
+      "rmsDeltaDb": -0.028,
+      "peak": 0.8552,
+      "bytes": 3197
+    },
+    {
+      "file": "assets/audio/impact-light.mp3",
+      "rmsDeltaDb": -0.064,
+      "peak": 0.8336,
+      "bytes": 5024
+    },
+    {
+      "file": "assets/audio/scrape.opus",
+      "rmsDeltaDb": 0.008,
+      "peak": 0.8139,
+      "bytes": 7768
+    },
+    {
+      "file": "assets/audio/scrape.mp3",
+      "rmsDeltaDb": -0.03,
+      "peak": 0.8184,
+      "bytes": 11131
+    },
+    {
+      "file": "assets/audio/slipstream-signal.opus",
+      "rmsDeltaDb": -0.001,
+      "peak": 0.689,
+      "bytes": 562864
+    },
+    {
+      "file": "assets/audio/slipstream-signal.mp3",
+      "rmsDeltaDb": 0.006,
+      "peak": 0.6195,
+      "bytes": 810602
+    },
+    {
+      "file": "assets/audio/v12d-1.opus",
+      "rmsDeltaDb": 0,
+      "peak": 0.6885,
+      "bytes": 7547
+    },
+    {
+      "file": "assets/audio/v12d-1.mp3",
+      "rmsDeltaDb": 0.018,
+      "peak": 0.7002,
+      "bytes": 10689
+    },
+    {
+      "file": "assets/audio/v12d-3.opus",
+      "rmsDeltaDb": -0.003,
+      "peak": 0.4351,
+      "bytes": 7574
+    },
+    {
+      "file": "assets/audio/v12d-3.mp3",
+      "rmsDeltaDb": -0.002,
+      "peak": 0.4291,
+      "bytes": 10715
+    },
+    {
+      "file": "assets/audio/v12d-5.opus",
+      "rmsDeltaDb": -0.001,
+      "peak": 0.3995,
+      "bytes": 8073
+    },
+    {
+      "file": "assets/audio/v12d-5.mp3",
+      "rmsDeltaDb": -0.006,
+      "peak": 0.3907,
+      "bytes": 10923
+    },
+    {
+      "file": "assets/audio/v12d-7.opus",
+      "rmsDeltaDb": 0.01,
+      "peak": 0.483,
+      "bytes": 7717
+    },
+    {
+      "file": "assets/audio/v12d-7.mp3",
+      "rmsDeltaDb": 0.013,
+      "peak": 0.4883,
+      "bytes": 10792
+    },
+    {
+      "file": "assets/audio/v12d-9.opus",
+      "rmsDeltaDb": 0.005,
+      "peak": 0.5075,
+      "bytes": 8821
+    },
+    {
+      "file": "assets/audio/v12d-9.mp3",
+      "rmsDeltaDb": 0.003,
+      "peak": 0.5079,
+      "bytes": 10741
+    },
+    {
+      "file": "assets/audio/v8f-1.opus",
+      "rmsDeltaDb": 0.006,
+      "peak": 0.6748,
+      "bytes": 7786
+    },
+    {
+      "file": "assets/audio/v8f-1.mp3",
+      "rmsDeltaDb": -0.004,
+      "peak": 0.6646,
+      "bytes": 13783
+    },
+    {
+      "file": "assets/audio/v8f-3.opus",
+      "rmsDeltaDb": 0.02,
+      "peak": 0.6113,
+      "bytes": 7787
+    },
+    {
+      "file": "assets/audio/v8f-3.mp3",
+      "rmsDeltaDb": 0.002,
+      "peak": 0.5952,
+      "bytes": 13315
+    },
+    {
+      "file": "assets/audio/v8f-5.opus",
+      "rmsDeltaDb": 0.013,
+      "peak": 0.6925,
+      "bytes": 8083
+    },
+    {
+      "file": "assets/audio/v8f-5.mp3",
+      "rmsDeltaDb": 0.006,
+      "peak": 0.7024,
+      "bytes": 13523
+    },
+    {
+      "file": "assets/audio/v8f-7.opus",
+      "rmsDeltaDb": 0.004,
+      "peak": 0.5064,
+      "bytes": 8244
+    },
+    {
+      "file": "assets/audio/v8f-7.mp3",
+      "rmsDeltaDb": -0.007,
+      "peak": 0.5029,
+      "bytes": 12769
+    },
+    {
+      "file": "assets/audio/v8f-9.opus",
+      "rmsDeltaDb": -0.005,
+      "peak": 0.7,
+      "bytes": 9153
+    },
+    {
+      "file": "assets/audio/v8f-9.mp3",
+      "rmsDeltaDb": 0.012,
+      "peak": 0.6776,
+      "bytes": 13601
+    }
+  ]
+}

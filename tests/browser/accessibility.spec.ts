@@ -68,8 +68,8 @@ test('controller and keyboard operate menus and persist translated accessibility
   await page.locator('#language').selectOption('pt');
   await expect(page.getByRole('heading',{name:'Configurações.'})).toBeVisible();
   await page.getByRole('button',{name:'Fechar configurações'}).click();
-  await page.getByRole('button',{name:'Corrida',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Escolha um circuito'})).toBeVisible();
+  await page.getByRole('button',{name:/^corrida$/i}).click();
+  await expect(page.getByRole('heading',{name:/escolha um circuito/i})).toBeVisible();
   await page.goto('/');
   await expect(page.getByRole('button',{name:'Como jogar'})).toBeVisible();
 });

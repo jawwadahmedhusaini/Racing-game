@@ -11,7 +11,7 @@
       ".glb": 23590256,
       ".ktx2": 2825907,
       ".webp": 4593280,
-      ".opus": 2246192,
+      ".opus": 2246168,
       ".mp3": 2993477
     }
   },
@@ -149,9 +149,9 @@
   "audio": [
     {
       "file": "assets/audio/b-i6r-1.opus",
-      "rmsDeltaDb": 0.019,
-      "peak": 0.4677,
-      "bytes": 8157
+      "rmsDeltaDb": 0.014,
+      "peak": 0.4648,
+      "bytes": 8114
     },
     {
       "file": "assets/audio/b-i6r-1.mp3",
@@ -161,9 +161,9 @@
     },
     {
       "file": "assets/audio/b-i6r-3.opus",
-      "rmsDeltaDb": 0.028,
-      "peak": 0.3189,
-      "bytes": 6789
+      "rmsDeltaDb": 0.017,
+      "peak": 0.3068,
+      "bytes": 6802
     },
     {
       "file": "assets/audio/b-i6r-3.mp3",
@@ -173,9 +173,9 @@
     },
     {
       "file": "assets/audio/b-i6r-5.opus",
-      "rmsDeltaDb": 0.002,
-      "peak": 0.4416,
-      "bytes": 7018
+      "rmsDeltaDb": 0.004,
+      "peak": 0.445,
+      "bytes": 7022
     },
     {
       "file": "assets/audio/b-i6r-5.mp3",
@@ -185,9 +185,9 @@
     },
     {
       "file": "assets/audio/b-i6r-7.opus",
-      "rmsDeltaDb": -0.005,
+      "rmsDeltaDb": 0.017,
       "peak": 0.4261,
-      "bytes": 7167
+      "bytes": 7170
     },
     {
       "file": "assets/audio/b-i6r-7.mp3",
@@ -197,8 +197,8 @@
     },
     {
       "file": "assets/audio/b-i6r-8.opus",
-      "rmsDeltaDb": -0.013,
-      "peak": 0.398,
+      "rmsDeltaDb": -0.01,
+      "peak": 0.3971,
       "bytes": 7522
     },
     {
@@ -209,8 +209,8 @@
     },
     {
       "file": "assets/audio/b-v8-1.opus",
-      "rmsDeltaDb": 0.003,
-      "peak": 0.5817,
+      "rmsDeltaDb": 0.006,
+      "peak": 0.5811,
       "bytes": 8262
     },
     {
@@ -233,9 +233,9 @@
     },
     {
       "file": "assets/audio/b-v8-4.opus",
-      "rmsDeltaDb": 0.015,
-      "peak": 0.4698,
-      "bytes": 7360
+      "rmsDeltaDb": 0.006,
+      "peak": 0.4699,
+      "bytes": 7359
     },
     {
       "file": "assets/audio/b-v8-4.mp3",
@@ -245,9 +245,9 @@
     },
     {
       "file": "assets/audio/b-v8-6.opus",
-      "rmsDeltaDb": -0.042,
-      "peak": 0.4273,
-      "bytes": 7156
+      "rmsDeltaDb": -0.041,
+      "peak": 0.4308,
+      "bytes": 7154
     },
     {
       "file": "assets/audio/b-v8-6.mp3",
@@ -257,9 +257,9 @@
     },
     {
       "file": "assets/audio/b-v8-7.opus",
-      "rmsDeltaDb": -0.01,
-      "peak": 0.4287,
-      "bytes": 7353
+      "rmsDeltaDb": -0.015,
+      "peak": 0.4288,
+      "bytes": 7354
     },
     {
       "file": "assets/audio/b-v8-7.mp3",
@@ -331,7 +331,7 @@
       "file": "assets/audio/impact-light.opus",
       "rmsDeltaDb": -0.028,
       "peak": 0.8552,
-      "bytes": 3200
+      "bytes": 3197
     },
     {
       "file": "assets/audio/impact-light.mp3",
@@ -365,9 +365,9 @@
     },
     {
       "file": "assets/audio/v12d-1.opus",
-      "rmsDeltaDb": -0.015,
+      "rmsDeltaDb": 0,
       "peak": 0.6885,
-      "bytes": 7543
+      "bytes": 7547
     },
     {
       "file": "assets/audio/v12d-1.mp3",
@@ -389,8 +389,8 @@
     },
     {
       "file": "assets/audio/v12d-5.opus",
-      "rmsDeltaDb": -0.002,
-      "peak": 0.3996,
+      "rmsDeltaDb": -0.001,
+      "peak": 0.3995,
       "bytes": 8073
     },
     {
@@ -402,8 +402,8 @@
     {
       "file": "assets/audio/v12d-7.opus",
       "rmsDeltaDb": 0.01,
-      "peak": 0.4844,
-      "bytes": 7719
+      "peak": 0.483,
+      "bytes": 7717
     },
     {
       "file": "assets/audio/v12d-7.mp3",
@@ -413,7 +413,7 @@
     },
     {
       "file": "assets/audio/v12d-9.opus",
-      "rmsDeltaDb": 0.009,
+      "rmsDeltaDb": 0.005,
       "peak": 0.5075,
       "bytes": 8821
     },
@@ -425,8 +425,8 @@
     },
     {
       "file": "assets/audio/v8f-1.opus",
-      "rmsDeltaDb": 0.012,
-      "peak": 0.6791,
+      "rmsDeltaDb": 0.006,
+      "peak": 0.6748,
       "bytes": 7786
     },
     {
@@ -437,8 +437,8 @@
     },
     {
       "file": "assets/audio/v8f-3.opus",
-      "rmsDeltaDb": 0.021,
-      "peak": 0.611,
+      "rmsDeltaDb": 0.02,
+      "peak": 0.6113,
       "bytes": 7787
     },
     {
@@ -449,8 +449,8 @@
     },
     {
       "file": "assets/audio/v8f-5.opus",
-      "rmsDeltaDb": 0.009,
-      "peak": 0.6926,
+      "rmsDeltaDb": 0.013,
+      "peak": 0.6925,
       "bytes": 8083
     },
     {
@@ -461,9 +461,9 @@
     },
     {
       "file": "assets/audio/v8f-7.opus",
-      "rmsDeltaDb": 0.006,
-      "peak": 0.5067,
-      "bytes": 8242
+      "rmsDeltaDb": 0.004,
+      "peak": 0.5064,
+      "bytes": 8244
     },
     {
       "file": "assets/audio/v8f-7.mp3",
@@ -473,8 +473,8 @@
     },
     {
       "file": "assets/audio/v8f-9.opus",
-      "rmsDeltaDb": -0.002,
-      "peak": 0.6998,
+      "rmsDeltaDb": -0.005,
+      "peak": 0.7,
       "bytes": 9153
     },
     {

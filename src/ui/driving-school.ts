@@ -1,3 +1,4 @@
+import {localizeTree} from '../platform/i18n';
 import {codeLabel, effectiveCodes, type DriveAction, type DriveBindings} from '../game/drive-controls';
 import {DrivingSchool, lessons, type Lesson} from '../game/driving-school';
 import type {Difficulty} from '../game/content';
@@ -44,6 +45,7 @@ export class SchoolPanel {
 
   update(school: DrivingSchool, bindings: DriveBindings, focus = false) {
     const {lesson,phase} = school;
+    this.panel.dataset.phase = phase;
     const touch = matchMedia('(pointer:coarse)').matches;
     let showPad = false;
     try { showPad = !!navigator.getGamepads?.().some(pad => pad?.connected && pad.mapping === 'standard'); } catch { /* Embedded browsers may disable gamepads. */ }
@@ -69,6 +71,7 @@ export class SchoolPanel {
         ${(phase==='retry'||school.hint)&&phase!=='passed'?`<p class="school-hint">${hints[lesson]}</p>`:''}
         <div>${phase==='passed'?button('school-next',school.index===lessons.length-1?'View summary':'Next lesson'):button('school-retry','Retry')+button('school-skip','Skip lesson')}${button('garage','Exit school')}</div>`;
     }
+    localizeTree(this.panel);
     if (focus || phase === 'summary') this.panel.focus({preventScroll:true});
   }
 }

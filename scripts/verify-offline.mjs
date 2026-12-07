@@ -50,6 +50,7 @@ try {
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   const context = await browser.newContext({viewport:{width:640,height:400}});
   await context.addInitScript(() => {
+    if (location.protocol !== 'http:' || location.hostname !== '127.0.0.1') return;
     if (!localStorage.getItem('apex-rush-save-v1')) localStorage.setItem('apex-rush-save-v1', JSON.stringify({
       version:1, settings:{quality:'low', reducedMotion:true, adaptiveResolution:false, music:0, effects:0, engine:0},
     }));
@@ -110,8 +111,8 @@ try {
   const failureCount = failedAssets().length;
   console.log('Launching offline race');
   await page.reload();
-  await page.locator('#featured-race').click();
-  await page.getByRole('button',{name:'START YOUR ENGINE'}).click();
+  await page.getByRole('link',{name:'Garage',exact:true}).click();
+  await page.getByRole('button',{name:'Test drive',exact:true}).click();
   await expect(page.locator('#lap')).toHaveText('LAP 1 / 1', {timeout:120000});
   await page.keyboard.down('w');
   await expect.poll(async () => Number(await page.locator('#speed').textContent()), {timeout:120000}).toBeGreaterThan(12);
@@ -123,7 +124,8 @@ try {
   console.log('Serving update during race');
   upgraded = true;
   await page.evaluate(async () => (await navigator.serviceWorker.ready).update());
-  await page.waitForFunction(async () => Boolean((await navigator.serviceWorker.ready).waiting));
+  await expect.poll(() => page.evaluate(async () => Boolean((await navigator.serviceWorker.ready).waiting)),
+    {timeout:90000}).toBe(true);
   expect(await revision(page)).toBe(firstRevision);
   await expect(page.locator('#lap')).toHaveText('LAP 1 / 1');
   await page.keyboard.press('Escape');
@@ -138,17 +140,20 @@ try {
   const root = await context.newPage();
   await root.goto(origin);
   await page.close();
-  await root.waitForFunction(async ({scope, previous}) => {
+  await expect.poll(() => root.evaluate(async ({scope, previous}) => {
     const reg = await navigator.serviceWorker.getRegistration(scope);
     const cacheNames = await caches.keys();
     return reg?.active?.state === 'activated' && !reg.waiting &&
       !cacheNames.some(name => name.includes(previous));
-  }, {scope: origin + base, previous: firstRevision}, {timeout:90000});
+  }, {scope: origin + base, previous: firstRevision}), {timeout:90000}).toBe(true);
+  const fresh = await context.newPage();
+  await fresh.goto(origin + base + '?release=next');
+  await controlled(fresh, base);
+  await expect.poll(() => revision(fresh), {timeout:60000}).not.toBe(firstRevision);
   await context.setOffline(true);
   unavailable = true;
   console.log('Opening updated game offline');
-  const fresh = await context.newPage();
-  await fresh.goto(origin + base);
+  await fresh.goto(origin + base + '?release=next-offline');
   await expect(fresh.locator('meta[name="offline-update-fixture"]')).toHaveAttribute('content', 'next');
   await panel(fresh);
   await ready(fresh);

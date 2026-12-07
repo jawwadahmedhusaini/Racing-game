@@ -16,6 +16,10 @@ Version **2.4.1** fixes sudden slowdown after boost, head-on/reverse contact res
 
 ![APEX RUSH 2.4 garage](artifacts/garage-final.jpg)
 
+## 3.9 Phase 7
+
+The garage now presents a curated S-class roster. The personal ZIP includes playable Ferrari 575 GTC and Lamborghini Veneno community recreations. The public game adds offline download, Driving school, Spanish and Portuguese interface translations, controller menus and accessibility options. [Phase 7 changes and quality review](docs/phase7-platform.md)
+
 ## 3.8 Phase 6 preview
 
 Career now has 40 rounds across five seasons, named rivals, daily and weekly challenges, two milestone cars, a driver profile, and filterable local lap records. Tokens earned through play buy profile colors. Existing saves carry forward. [Career and economy verification](docs/phase6-career.md)

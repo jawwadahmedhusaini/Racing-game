@@ -15,6 +15,12 @@ The personal edition adds the Ferrari 575 GTC and Lamborghini Veneno community m
 | Accessibility | `src/platform/` for navigation, translated labels, captions, large text, reduced flashes and alternate HUD colors. English, Spanish and Brazilian Portuguese are available for covered interface strings. Additional content strings and credits still need translation. |
 | Onboarding | `driving-school.ts` in the game and UI layers, linked from Garage. Practice steering, braking, drifting, boosting and jumping without changing career rewards. |
 
+## Browser and package checks
+
+The production preview passed the legacy-save, curated garage, race and keyboard smoke test at the GitHub Pages subpath. Chromium reported zero installability errors in a persistent profile. The accessibility browser workflow exercised controller menu navigation, Spanish and Portuguese settings, and preference persistence. Driving school opened all five exercises, reached its summary, and returned to Garage with unchanged credits. The test suite exercises the actual maneuver completion conditions.
+
+[Public preview smoke](../artifacts/public-preview-smoke.json) · [Installability](../artifacts/phase7-installability.json) · [Accessibility workflow](../artifacts/phase7-accessibility-browser.json) · [Driving school check](../artifacts/phase7-school-browser.json)
+
 ## Performance evidence
 
 | Metric | Phase 6 | Phase 7 early sample |
@@ -22,11 +28,15 @@ The personal edition adds the Ferrari 575 GTC and Lamborghini Veneno community m
 | Neon Harbor Low draw calls | 362 peak | 358 peak |
 | Estimated active GPU allocations | 194.3 MiB | 173.6 MiB |
 | p95 frame time | 4,683 ms | 5,583 ms |
+| Cold title | 0.37 s | 0.34 s |
+| Cold garage | 19.44 s | 50.14 s |
+| Cold race | 21.31 s | 32.24 s |
+| Warm race | 9.41 s | 11.22 s |
 | Public geometry files before and after compression | 23.92 MB source for the retained set | 17.66 MB Meshopt |
 | Nine surface maps | 14.16 MB | 2.83 MB KTX2 |
 | 28 tracks, samples and loops | 3.70 MB source | 2.25 MB Opus |
 
-Software WebGL, a small scripted frame sample and shared host load limit the comparison. The initial Phase 7 benchmark replay hash matched and the draw call budget passed. The sample also logged a benchmark-only service worker registration error and an attempted vibration before user activation. Both triggers were removed. Downloads include fallback assets for browsers that need them.
+Software WebGL, a small scripted frame sample and shared host load limit the comparison. The initial Phase 7 benchmark replay hash matched and the draw call budget passed. The shaped connection transferred 2.83 MB through the cold garage and 10.97 MB when loading the full race grid. The sample also logged a benchmark-only service worker registration error and an attempted vibration before user activation. Both triggers were removed. Downloads include fallback assets for browsers that need them.
 
 The integrated 30-minute Chromium soak ran 1,801 seconds, completed 86 scripted races and restarts, and logged zero page errors. Textures stayed at 37 and geometries at 335–336 on the repeated Low-quality Saltline scene. Measured JS heap varied from 28.0 to 56.6 MB and ended at 29.3 MB. The performance harness records load times, render stats, GPU estimate and frame-time percentiles. [Software benchmark](../artifacts/phase7-performance.json) · [Integrated soak](../artifacts/phase7-integrated-soak.json)
 

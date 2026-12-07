@@ -126,8 +126,14 @@ export default function optimizedAssets(): Plugin {
         for (const name of (await readdir(join(out,'assets/audio'))).filter(name=>/\.(ogg|wav)$/.test(name)).sort()) {
           const music = name.endsWith('.ogg');
           await convert('assets/audio/'+name, ['.opus','.mp3'], async (src,path)=>{
-            // Preserve channel count, loop length and authored gain. Do not normalize the mix.
-            await ffmpeg(['-i',src,'-map_metadata','-1','-c:a','libopus','-af','asetpts=N/SR/TB','-b:a',music?'58k':'64k','-vbr','on','-fflags','+bitexact',path('.opus')]);
+            // Decode to PCM first so Ogg granule positions do not shift the loop endpoints.
+            const {stdout} = await run('ffprobe',['-v','error','-select_streams','a:0',
+              '-show_entries','stream=channels','-of','csv=p=0',src]);
+            const channels = stdout.trim();
+            await ffmpeg(['-i',src,'-ar','48000','-f','f32le',path('.pcm')]);
+            await ffmpeg(['-f','f32le','-ar','48000','-ac',channels,'-i',path('.pcm'),
+              '-map_metadata','-1','-c:a','libopus','-b:a',music?'58k':'64k','-vbr','on',
+              '-fflags','+bitexact',path('.opus')]);
             await ffmpeg(['-i',src,'-map_metadata','-1','-c:a','libmp3lame','-q:a',music?'5':'3',path('.mp3')]);
           });
         }
