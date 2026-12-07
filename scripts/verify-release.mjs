@@ -44,7 +44,7 @@ try {
   await expect(page.getByRole('heading',{name:'FERRARI 575 GTC'})).toBeVisible();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('apex-rush-save-v1')).credits)).toBe(2500);
   report.cavalloSelectedWithoutCharge=true;
-  for(const file of ['assets/veneno.glb','assets/veneno-lod.glb','assets/garage/veneno.webp','assets/audio/v8f-9.wav','licenses/audio.json','licenses/veneno.json','assets/cavallo-575.glb','assets/cavallo-575-lod.glb','licenses/cavallo-575.json','licenses/LAL-1.3.txt']){const response=await page.request.get(new URL(file,page.url()).href);expect(response.status()).toBe(200);}
+  for(const file of ['assets/veneno.glb','assets/veneno-lod.glb','assets/garage/veneno.webp','assets/audio/v8f-9.opus','licenses/audio.json','licenses/veneno.json','assets/cavallo-575.glb','assets/cavallo-575-lod.glb','licenses/cavallo-575.json','licenses/LAL-1.3.txt']){const response=await page.request.get(new URL(file,page.url()).href);expect(response.status()).toBe(200);}
   report.venenoAndAudioAssets=true;
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.locator('#quality').selectOption('ultra');
