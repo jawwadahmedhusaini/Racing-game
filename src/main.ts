@@ -8,6 +8,9 @@ import '@fontsource/barlow-condensed/latin-700.css';
 import './style.css';
 import './career.css';
 import './garage.css';
+import './mobile.css';
+import {BatteryFramePacer} from './game/performance';
+import {LocalDiagnostics,installDiagnosticCopy,type Fault} from './game/local-diagnostics';
 import * as THREE from 'three';
 import {RenderSystem,createShowroom} from './game/renderer';
 import {createCar,loadVehicleAsset,trimVehicleCache,vehicleAssetKey,vehicleCacheStats,type CarModel} from './game/car';
@@ -39,6 +42,11 @@ import {emptyStages,raceGrid,upgradeStats} from './game/garage-tuning';
 import {applyLivery,defaultLivery,readLivery} from './game/livery';
 import {RaceReplayPlayer,RaceReplayRecorder,REPLAY_RATE_HZ,type RaceReplay} from './game/replay';
 import {createTestDrive,testDriveCourse} from './game/test-drive';
+import {DrivingSchool,suggestedDifficulty} from './game/driving-school';
+import {SchoolPanel,showDifficultyTip} from './ui/driving-school';
+import './driving-school.css';
+import {access} from './platform/access-preferences';
+import {installMenuNavigation} from './platform/access-menu';
 import {PhotoMode} from './ui/photo-mode';
 import {GhostRecorder,ghostChoices,ghostDelta} from './game/ghost';
 import {loadGhost,type RaceGhost} from './game/ghost-view';
@@ -63,7 +71,20 @@ function sessionSave(){
 const app=document.getElementById('app')!;
 const loading=app.querySelector<HTMLElement>('.loading')!;loading.innerHTML=`<span class="brand">${logo}<span>APEX<span class="brand-small">RUSH</span></span></span><div class="loading-bar"></div><p>Opening the garage…</p>`;app.append(loading);
 let game:Game;
+const diagnostics=new LocalDiagnostics();
+diagnostics.setEnabled(sessionSave().settings.localDiagnostics);
+installDiagnosticCopy(diagnostics);
+const orientationHint=document.createElement('button');
+orientationHint.className='orientation-hint';
+orientationHint.textContent='Rotate for a wider view · Dismiss';
+orientationHint.onclick=()=>{orientationHint.hidden=true;};
+app.append(orientationHint);
+type PracticeMode = boolean | 'school';
 class Game {
+  private school?:DrivingSchool;
+  private schoolPanel?:SchoolPanel;
+  private difficultyTip:Difficulty|null=null;
+  private readonly pollMenu = installMenuNavigation();
   private warmed = new Set<string>();
   private revealedAt=-Infinity;
   private readonly photoMode=new PhotoMode(app);
@@ -93,7 +114,7 @@ class Game {
   private readonly mountedEye=new THREE.Vector3();
   private get reduceRaceMotion(){return this.save.settings.reducedMotion||this.systemMotion.matches;}
   rotation=.0;dragging=false;dragX=0;cameraInitialized=false;result?:Result;lastCountdown=4;
-  fps=0;frames=0;fpsTimer=0;raceCompleted=false;settingsFromPause=false;lastRace={track:'coast' as TrackId,mode:'quick' as RaceMode,event:null as number|null,reverse:false,weather:'default' as RaceWeather,practice:false};
+  fps=0;frames=0;fpsTimer=0;raceCompleted=false;settingsFromPause=false;lastRace={track:'coast' as TrackId,mode:'quick' as RaceMode,event:null as number|null,reverse:false,weather:'default' as RaceWeather,practice:false as PracticeMode};
   constructor(){
     this.render=new RenderSystem(app);const uiRoot=document.createElement('div');uiRoot.id='ui';app.append(uiRoot);this.ui=new UI(uiRoot,this.save);
     this.garageCar=this.makePlayerCar(CARS.find(c=>c.id===this.save.selected)!);this.showroom.group.add(this.garageCar.group);this.render.setScene(this.showroom.scene);this.render.setQuality(this.save.settings.quality);
@@ -123,15 +144,16 @@ class Game {
     });
     for(const type of ['pointerup','pointercancel','lostpointercapture'])uiRoot.addEventListener(type,()=>{this.dragging=false;});
     window.addEventListener('blur',()=>{this.dragging=false;});
-    this.render.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();this.graphicsLost=true;this.preparation?.abort();this.input.clear();this.audio.muted=true;if(this.simulation)this.pause();showFatal('Graphics interrupted','The browser lost its graphics connection. Reload to restart the game. Your last saved garage and completed races will be restored.');});
+    this.render.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();this.graphicsLost=true;this.preparation?.abort();this.input.clear();this.audio.muted=true;if(this.simulation)this.pause();showFatal('context-lost','Graphics interrupted','The browser lost its graphics connection. Reload to restart the game. Your last saved garage and completed races will be restored.');});
     document.addEventListener('visibilitychange',()=>{this.audio.muted=document.hidden||this.graphicsLost;if(document.hidden){this.audio.cancelPreview();this.audio.update(null,false);}if(document.hidden&&this.preparation)this.pauseAfterLoad=true;if(document.hidden&&this.ui.screen==='racing'&&!this.paused)this.pause();});window.addEventListener('blur',()=>{if(this.preparation)this.pauseAfterLoad=true;this.audio.cancelPreview();if(this.ui.screen==='racing'&&!this.paused)this.pause();else this.audio.update(null,false);});
     if(!benchmark)window.addEventListener('storage',e=>{if(e.key===SAVE_KEY)this.saveConflict();});
     document.addEventListener('keydown',e=>{if(e.key!=='Tab'||this.photoMode.active)return;const modal=document.getElementById('modal');if(!modal||modal.getAttribute('aria-modal')==='false')return;const elements=[...modal.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href]')];if(!elements.length)return;const first=elements[0],last=elements.at(-1)!;if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
     this.ready=Promise.all([this.render.ready,document.fonts.ready]).then(()=>{this.render.captureEnvironment(this.showroom.scene,new THREE.Vector3(0,1.2,0),[this.showroom.group]);loading.style.opacity='0';setTimeout(()=>loading.remove(),600);});
+    if(view==='school')void this.ready.then(()=>this.startRace('desert','time',null,false,'day','school'));
     requestAnimationFrame(t=>this.frame(t));
   }
   persist(){if(benchmark)return;const result=saveProgress(this.save);this.storageNotice.hidden=result!=='unavailable';if(result==='conflict')this.saveConflict();}
-  saveConflict(){this.graphicsLost=true;this.input.clear();this.audio.muted=true;if(this.simulation)this.pause();showFatal('Progress changed in another tab','Reload to use the latest saved progress. This tab has stopped so it cannot overwrite your other session.');}
+  saveConflict(){this.graphicsLost=true;this.input.clear();this.audio.muted=true;if(this.simulation)this.pause();showFatal('save-conflict','Progress changed in another tab','Reload to use the latest saved progress. This tab has stopped so it cannot overwrite your other session.');}
   cancelVehicleLoad(){this.vehicleRequest++;this.vehicleLoading=false;this.vehicleStatus.hidden=true;}
   setTurntable(active:boolean){this.turntable=active;this.ui.setTurntable(active);}
   private customizeCar(car:CarModel,spec:CarSpec){
@@ -169,12 +191,27 @@ class Game {
   }
   async action(action:string,value:string){
     if(this.graphicsLost||this.photoMode.active)return;
-    if(this.vehicleLoading&&['paint','livery','buy','upgrade-stat','rev','race-select','featured-race','test-drive','photo','start','event','setting'].includes(action)){this.ui.toast('Your car is still loading. Please wait a moment.');return;}
+    if(this.vehicleLoading&&['paint','livery','buy','upgrade-stat','rev','race-select','featured-race','test-drive','school','photo','start','event','setting'].includes(action)){this.ui.toast('Your car is still loading. Please wait a moment.');return;}
     if(this.preparation){if(action==='cancel-load'){this.preparation.abort();this.ui.loadProgress('Returning to race selection…',0);}return;}
     if(!benchmark&&action!=='setting')void this.audio.start().catch(()=>{});if(!['paint','setting'].includes(action))this.audio.tone(680,.05,.07);
     switch(action){
       case 'orbit':this.setTurntable(false);this.revealedAt=-Infinity;this.rotation+=Number(value)*Math.PI/6;break;
       case 'turntable':this.setTurntable(!this.turntable);break;
+      case 'school':void this.startRace('desert','time',null,false,'day','school');break;
+      case 'school-next':case 'school-retry':case 'school-skip':
+        if(!this.school||this.paused||this.school.phase==='summary')break;
+        if(action==='school-next'&&this.school.phase!=='passed')break;
+        if(action==='school-retry')this.school.reset();else this.school.next();
+        this.simulation=this.school.race;
+        this.cameraInitialized=false;this.input.clear();
+        this.schoolPanel?.update(this.school,this.save.settings.bindings,true);
+        break;
+      case 'school-difficulty':case 'dismiss-difficulty':
+        if(this.ui.screen==='results'&&this.difficultyTip){
+          if(action==='school-difficulty'&&value===this.difficultyTip){this.save.settings.difficulty=this.difficultyTip;this.persist();}
+          this.difficultyTip=null;this.ui.root.querySelector('.school-difficulty')?.remove();
+        }
+        break;
       case 'test-drive':this.startRace('desert','time',null,false,'day',true);break;
       case 'photo':this.openMedia('photo');break;
       case 'watch-replay':this.openMedia('replay');break;
@@ -283,13 +320,13 @@ class Game {
         else if(key==='ghost')settings.ghost=ghostChoices.find(choice=>choice===val)??'personal';
         else if(key==='steeringAssist')settings.steeringAssist=steeringPresets.find(item=>item===val)??'balanced';
         else if(key==='steeringSensitivity')settings.steeringSensitivity=THREE.MathUtils.clamp(Number(val)||1,.65,1.4);
-        else if(key==='reducedMotion'||key==='showPerformance'||key==='autoAccelerate'||key==='haptics')settings[key]=val==='true';
+        else if(key==='batterySaver'||key==='localDiagnostics'||key==='reducedMotion'||key==='showPerformance'||key==='autoAccelerate'||key==='haptics')settings[key]=val==='true';
         else if(key==='engine'||key==='music'||key==='effects')settings[key]=Number(val);
         this.persist();break;
       }
     }
   }
-  async startRace(trackId:TrackId,mode:RaceMode,event:number|null=null,reverse=false,weather:RaceWeather='default',practice=false){
+  async startRace(trackId:TrackId,mode:RaceMode,event:number|null=null,reverse=false,weather:RaceWeather='default',practice:PracticeMode=false){
     if(this.preparation||this.graphicsLost||!canRaceModeOnTrack(mode,trackId))return;
     const career=event===null?undefined:careerEvents[event];
     const fromGarage=this.ui.screen==='garage';
@@ -305,7 +342,7 @@ class Game {
       if(controller.signal.aborted||this.graphicsLost)throw new DOMException('Race preparation cancelled','AbortError');
       lastYield=performance.now();
     };
-    this.audio.cancelPreview();this.disposeRace();this.paused=false;this.raceCompleted=false;this.cameraInitialized=false;this.accumulator=0;this.lastCountdown=4;this.lastImpactSerial=0;this.lastWreckCount=0;this.impactSlowUntil=0;this.input.clear();this.ui.closeModal();this.ui.preparing(trackId,mode,career,reverse,weather,practice);this.audio.update(null,false);
+    this.audio.cancelPreview();this.disposeRace();this.paused=false;this.raceCompleted=false;this.cameraInitialized=false;this.accumulator=0;this.lastCountdown=4;this.lastImpactSerial=0;this.lastWreckCount=0;this.impactSlowUntil=0;this.input.clear();this.ui.closeModal();this.ui.preparing(trackId,mode,career,reverse,weather,!!practice);this.audio.update(null,false);
     try{
       await checkpoint('Preparing the circuit…',2);
       const spec=CARS.find(car=>car.id===this.save.selected)!;
@@ -340,11 +377,12 @@ class Game {
         for(const key of this.warmed)if(key.startsWith(`${oldest}:`))this.warmed.delete(key);
       }
       await checkpoint('Setting the light…',65);
-      this.render.setRaceTrack(trackId);this.render.governor.reset();this.render.resize();this.world=cached.world;this.render.setScene(this.world.scene);this.applyQuality();
+      this.render.setRaceTrack(trackId);this.render.resetAdaptive();this.world=cached.world;this.render.setScene(this.world.scene);this.applyQuality();
       const grid=cached.track.sample(0);this.world.update(0,grid.position,grid.tangent);await this.render.captureEnvironmentStaged(this.world.scene,grid.position.clone().add(new THREE.Vector3(0,2,0)),label=>checkpoint(label,Math.min(69,progress+.5)));
       this.render.camera.clearViewOffset();this.render.renderer.toneMappingExposure=trackId==='city'?.95:.9;
       const raceOptions:RaceOptions={car:spec,track:cached.track,mode,difficulty:this.save.settings.difficulty,upgrade,upgradeStages,seed,laps:career?.laps,boss:career?.boss};
-      this.simulation=new RaceSimulation(raceOptions);
+      if(practice==='school')this.school=new DrivingSchool(raceOptions);
+      this.simulation=this.school?.race??new RaceSimulation(raceOptions);
       if(!benchmark&&!practice)this.replayRecorder=new RaceReplayRecorder(this.simulation,raceOptions);
       if(mode==='time'&&!practice)this.ghostRecorder=new GhostRecorder(this.simulation);
       await checkpoint('Loading the race grid…',69);
@@ -367,9 +405,10 @@ class Game {
       await checkpoint('Ready to race',100);
       if(!benchmark&&!practice&&!career&&mode!=='career')rememberRaceChoice({track:trackId,mode,reverse,weather});
       this.audio.setCircuit(trackId);this.lastRace={track:trackId,mode,event,reverse,weather,practice};this.ui.hud(this.simulation,career);this.ui.cameraView(cameraNames[this.cameraMode]);this.ui.updateHUD(this.simulation);
+      if(this.school){this.schoolPanel=new SchoolPanel(this.ui.root);this.schoolPanel.update(this.school,this.save.settings.bindings,true);}
       if(mode==='time'&&!practice)this.prepareGhost(course,this.simulation);
       // Keep keys deliberately pressed during loading; focus loss and pause still clear them.
-      this.accumulator=0;this.lastTime=performance.now();this.render.governor.reset();
+      this.accumulator=0;this.lastTime=performance.now();this.render.resetAdaptive();
       if(benchmark)this.manualClock=true;
       if(this.pauseAfterLoad||document.hidden)this.pause();
     }catch(error){
@@ -410,11 +449,19 @@ class Game {
   }
   invalidateReplay(){this.replayRecorder?.invalidate();}
   stepRace(controls:Controls){
+    if(this.school){
+      const {phase,hint,firstTarget}=this.school;
+      this.school.step(1/60,controls);
+      if(this.school.phase!==phase||this.school.hint!==hint||this.school.firstTarget!==firstTarget){
+        this.schoolPanel?.update(this.school,this.save.settings.bindings);
+      }
+      return;
+    }
     if(this.replayRecorder)this.replayRecorder.step(controls);else this.simulation?.step(1/60,controls);
     if(this.simulation)this.ghostRecorder?.observe(this.simulation);
   }
   pause(){if(this.ui.screen!=='racing'||this.photoMode.active)return;this.paused=true;this.input.clear();this.ui.pause();this.audio.update(null,false);}
-  resume(){this.paused=false;this.input.clear();this.ui.closeModal();this.accumulator=0;}
+  resume(){this.paused=false;this.input.clear();this.ui.closeModal();this.accumulator=0;if(this.school)this.schoolPanel?.update(this.school,this.save.settings.bindings,true);}
   private openMedia(mode:'photo'|'replay'){
     const race=this.simulation,result=this.result,recording=this.lastReplay;
     if(mode==='replay'&&(!race||!result||!recording||!this.raceCompleted))return;
@@ -505,13 +552,14 @@ class Game {
     });
   }
   disposeRace(){
+    this.school=undefined;this.schoolPanel=undefined;this.difficultyTip=null;
     this.closeMedia();this.replayRecorder=undefined;this.lastReplay=undefined;
     this.ghostLoad?.abort();this.ghostLoad=undefined;
     this.ghost?.dispose();this.ghost=undefined;this.ghostRecorder=undefined;
     this.raceCars.forEach(c=>{c.group.removeFromParent();c.dispose();});this.raceCars=[];this.effects?.dispose();this.effects=undefined;this.simulation=undefined;}
   leaveRace(retryGrid=false){this.cancelVehicleLoad();this.disposeRace();this.paused=false;this.ui.closeModal();this.render.setScene(this.showroom.scene);this.render.setRaceTrack(null);this.render.renderer.toneMappingExposure=.85;void this.selectCar(this.ui.viewed);trimVehicleCache(retryGrid?CARS.map(spec=>vehicleAssetKey(spec,true)):[]);this.input.clear();}
   completeRace(){
-    if(!this.simulation||this.raceCompleted)return;this.raceCompleted=true;this.finishStartedAt=performance.now()/1000;const sim=this.simulation,pos=sim.resultPosition;
+    if(!this.simulation||this.raceCompleted||this.school)return;this.raceCompleted=true;this.finishStartedAt=performance.now()/1000;const sim=this.simulation,pos=sim.resultPosition;
     this.lastReplay=this.replayRecorder?.finish()??undefined;
     this.replayRecorder=undefined;
     if(sim.track.practice){this.ui.practiceResults(sim.player.finishTime??sim.elapsed);this.input.clear();return;}
@@ -552,12 +600,14 @@ class Game {
     this.ghost?.dispose();this.ghost=undefined;
     this.persist();this.result={position:pos,reward,careerBonus,stars,time,best,eliminated:sim.player.eliminated,careerRound,progress};
     this.audio.finish(successful);this.ui.results(sim,this.result,!this.reduceRaceMotion&&!sim.player.eliminated,!!this.lastReplay);
+    this.difficultyTip=suggestedDifficulty(this.save.races,this.save.progression.totals.podiums,pos,sim.drivers.length,this.save.settings.difficulty);
+    if(this.difficultyTip)showDifficultyTip(this.ui.root,this.difficultyTip);
     this.input.clear();
   }
   updateRaceView(dt:number,time:number){
     const sim=this.simulation!;
-    const moving=this.playback?this.replayPlaying:!this.preparation&&!this.paused&&!this.raceCompleted;
-    for(const d of sim.drivers){const car=this.raceCars[d.id],s=sim.track.sample(d.distance),ramp=d.rampLift>0?rampSurface(sim.track,d,footprint(d))?.ramp:false,tilt=surfaceTilt(s.tangent.y,d.heading,ramp??false);car.group.position.copy(s.position).addScaledVector(s.right,d.lateral);car.group.position.y+=d.airborne+d.rampLift+.025;car.group.rotation.set(d.airborne>0?-Math.atan2(d.verticalSpeed,Math.max(12,Math.abs(d.speed)))*.65:tilt.pitch,s.yaw+d.heading,d.airborne>0?d.handling.rollDirection*THREE.MathUtils.smoothstep(d.handling.roll,0,1)*Math.PI*2:tilt.roll,'YXZ');car.group.visible=!d.eliminated;car.update(moving?d.speed:0,d.steer,d.drift,d.boost,d.id===0?d.brakeInput>0:d.acceleration<-5,time,moving?d.acceleration:0,moving?d.landingImpact:0);}
+    const moving=this.playback?this.replayPlaying:!this.preparation&&!this.paused&&!this.raceCompleted&&(!this.school||this.school.phase==='driving');
+    for(const d of sim.drivers){const car=this.raceCars[d.id],s=sim.track.sample(d.distance),ramp=d.rampLift>0?rampSurface(sim.track,d,footprint(d))?.ramp:false,tilt=surfaceTilt(s.tangent.y,d.heading,ramp??false);car.group.position.copy(s.position).addScaledVector(s.right,d.lateral);car.group.position.y+=d.airborne+d.rampLift+.025;car.group.rotation.set(d.airborne>0?-Math.atan2(d.verticalSpeed,Math.max(12,Math.abs(d.speed)))*.65:tilt.pitch,s.yaw+d.heading,d.airborne>0?d.handling.rollDirection*THREE.MathUtils.smoothstep(d.handling.roll,0,1)*Math.PI*2:tilt.roll,'YXZ');car.group.visible=!d.eliminated;car.update(moving?d.speed:0,d.steer,d.drift,access.reducedFlashing?0:d.boost,d.id===0?d.brakeInput>0:d.acceleration<-5,time,moving?d.acceleration:0,moving?d.landingImpact:0);}
     const player=sim.player,car=this.raceCars[0],s=sim.track.sample(player.distance);
     this.ghost?.update(sim.track,sim.elapsed,player.distance);
     const forward=new THREE.Vector3(Math.sin(s.yaw+player.heading),s.tangent.y,Math.cos(s.yaw+player.heading)).normalize();
@@ -580,28 +630,35 @@ class Game {
     this.raceCamera.update(this.render.camera,sim.track,player,car.group.position,dt,time,viewMode,moving,reduced,options);
     const active=moving&&sim.status==='racing';
     const speed=player.speed<0?player.speed:groundSpeed(player);
-    this.render.updateSpeed(speed,player.boost,player.drift,time,reduced,active);
+    this.render.updateSpeed(speed,player.boost,player.drift,time,reduced||access.reducedFlashing,active);
     this.world!.update(time,car.group.position,forward,{
       brake:player.speed>=0?player.brakeInput:0,dimensions:car.dimensions,
       roadPosition:s.position,progress:sim.track.canonicalDistance(player.distance),active:!player.eliminated,
     },{camera:this.render.camera,speed,active:moving,mounted:viewMode>=3,reducedMotion:reduced,intensity:sim.track.wetness(sim.elapsed)});
-    this.effects?.setReducedMotion(reduced);
+    this.effects?.setReducedMotion(reduced||access.reducedFlashing);
     if(this.raceCompleted&&!this.playback)this.effects?.settle(dt);
     else if(moving)this.effects?.update(dt,player,car.group.position,s.yaw+player.heading,-Math.asin(s.tangent.y),
       new THREE.Vector3().crossVectors(s.right,s.tangent).normalize(),{
         surface:sim.track.id==='city'||sim.track.rainy?'wet':Math.abs(player.lateral)>=sim.track.width/2-2.4?'dust':'dry',
-        reducedMotion:reduced,showSpeedStreaks:active&&player.speed>0,
+        reducedMotion:reduced||access.reducedFlashing,showSpeedStreaks:active&&player.speed>0,
       });
   }
+  private readonly pacer=new BatteryFramePacer();
   frame(now:number){
-    if(!benchmark&&!this.photoMode.active)this.input.pollGamepad(!document.hidden&&!this.graphicsLost&&(!!this.preparation||this.ui.screen==='racing'));
+    if(this.graphicsLost)return;
+    const {batterySaver,localDiagnostics}=this.save.settings;
+    if(diagnostics.enabled!==localDiagnostics)diagnostics.setEnabled(localDiagnostics);
+    this.render.setBatterySaver(batterySaver);
+    if(!this.pacer.due(now,batterySaver)){requestAnimationFrame(t=>this.frame(t));return;}
+    const usedMenu=!benchmark&&this.pollMenu(now);
+    if(!benchmark&&!this.photoMode.active)this.input.pollGamepad(!usedMenu&&!document.hidden&&!this.graphicsLost&&this.ui.screen==='racing'&&!this.paused&&!this.preparation);
     if(this.graphicsLost||this.preparation){this.lastTime=now;requestAnimationFrame(t=>this.frame(t));return;}
     if(this.ui.screen==='career'){this.lastTime=now;this.performanceDisplay.hidden=true;requestAnimationFrame(t=>this.frame(t));return;}
     const rawDelta=(now-this.lastTime)/1000||1/60,dt=Math.min(.1,rawDelta);this.lastTime=now;this.fpsTimer+=rawDelta;this.frames++;if(this.fpsTimer>=1){this.fps=Math.round(this.frames/this.fpsTimer);this.frames=0;this.fpsTimer=0;}
     if(this.photoMode.active){this.renderMedia(dt,now/1000);requestAnimationFrame(t=>this.frame(t));return;}
     if(this.simulation){
       if(!this.paused&&!this.raceCompleted&&!this.manualClock){this.accumulator+=dt*(now/1000<this.impactSlowUntil&&!this.reduceRaceMotion?.58:1);let count=0;while(this.accumulator>=1/60&&count++<8){this.stepRace(this.input.read(true));this.accumulator-=1/60;}
-        const cd=Math.ceil(this.simulation.countdown);if(cd!==this.lastCountdown&&cd>=0){this.lastCountdown=cd;this.audio.countdown(cd);if(cd===0&&this.simulation.lastEvent==='PERFECT START')this.audio.tone(990,.18,.13);}if(this.simulation.status==='finished')this.completeRace();}
+        const cd=Math.ceil(this.simulation.countdown);if(cd!==this.lastCountdown&&cd>=0){this.lastCountdown=cd;this.audio.countdown(cd);if(cd===0&&this.simulation.lastEvent==='PERFECT START')this.audio.tone(990,.18,.13);}if(this.simulation.status==='finished'&&!this.school)this.completeRace();}
       const player=this.simulation.player;
       const wreckCount=player.handling.wreckSerial+player.handling.takedowns;
       if(wreckCount!==this.lastWreckCount){
@@ -617,7 +674,7 @@ class Game {
         if(this.ghost)this.ui.ghostGap(this.ghost.label,ghostDelta(this.ghost.lap,this.simulation.player.distance,this.simulation.elapsed));
         this.hudTime=0;}
       this.audio.setUnderpass(this.simulation.track.id==='city'&&isHarborUnderpass(this.simulation.track.canonicalDistance(this.simulation.player.distance),this.simulation.track.length));
-      this.audio.update(this.simulation.player,!this.paused&&this.simulation.status!=='finished',this.simulation.drivers,this.simulation.track.length,this.cameraMode,this.simulation.status==='countdown'?this.input.read().throttle:null);
+      this.audio.update(this.simulation.player,!this.paused&&this.simulation.status!=='finished'&&(!this.school||this.school.phase==='driving'),this.simulation.drivers,this.simulation.track.length,this.cameraMode,this.simulation.status==='countdown'?this.input.read().throttle:null);
     }else {
       const camera=this.render.camera;
       const stage=this.ui.screen==='garage'?this.ui.stage?.getBoundingClientRect():undefined;
@@ -650,22 +707,44 @@ class Game {
       this.render.camera.updateProjectionMatrix();this.audio.update(null,false);
     }
     this.render.sampleFrame(rawDelta,!document.hidden&&!this.paused);
+    this.effects?.setQuality(this.render.effectsQuality);
+    if(!document.hidden&&diagnostics.due(now)){
+      const info=this.render.renderer.info;
+      diagnostics.sample(now,{fps:this.fps,quality:this.render.quality,renderScale:this.render.governor.scale,
+        batterySaver,drawCalls:info.render.calls,geometries:info.memory.geometries,textures:info.memory.textures});
+    }
     this.performanceDisplay.hidden=!this.save.settings.showPerformance;
     if(this.save.settings.showPerformance){const ratio=this.render.renderer.getPixelRatio();this.performanceDisplay.textContent=`${this.fps} FPS · ${this.fps?Math.round(1000/this.fps):'—'} ms · ${Math.round(this.render.width*ratio)} × ${Math.round(this.render.height*ratio)} · ${this.render.quality.toUpperCase()}${this.save.settings.adaptiveResolution?' · AUTO':''}`;}
     this.render.render();requestAnimationFrame(t=>this.frame(t));
   }
 }
-function showFatal(title:string,message:string){
+function showFatal(code:Fault,title:string,message:string){
+  diagnostics.fault(code);
   if(document.querySelector('.fatal'))return;
   loading.remove();const fatal=document.createElement('section');fatal.className='fatal';fatal.setAttribute('role','alert');
   const heading=document.createElement('h1');heading.textContent=title;const description=document.createElement('p');description.textContent=message;
-  const retry=document.createElement('button');retry.className='primary';retry.textContent='RELOAD GAME';retry.onclick=()=>location.reload();fatal.append(heading,description,retry);app.append(fatal);retry.focus();
+  const retry=document.createElement('button');retry.className='primary';retry.textContent='RELOAD GAME';retry.onclick=()=>location.reload();fatal.append(heading,description,retry);
+  if(diagnostics.enabled){
+    const copy=document.createElement('button');copy.textContent='Copy local diagnostics';copy.dataset.action='copy-diagnostics';fatal.append(copy);
+  }
+  app.append(fatal);retry.focus();
 }
+function runtimeFailure(code:'runtime'|'promise'){
+  if(!game||game.graphicsLost)return;
+  game.graphicsLost=true;
+  game.preparation?.abort();
+  game.input.clear();
+  game.audio.muted=true;
+  game.audio.update(null,false);
+  showFatal(code,'Driving session interrupted','Reload the game to return to your last saved progress.');
+}
+window.addEventListener('error',event=>{if(event instanceof ErrorEvent)runtimeFailure('runtime');});
+window.addEventListener('unhandledrejection',()=>runtimeFailure('promise'));
 let startupStage='assets';
-try {if(!benchmark&&!await claimPlaySession()){showFatal('The game is open in another tab','Close the other APEX RUSH tab, then reload here. One active session protects your credits and race progress.');}else{await loadVehicleAsset(CARS.find(c=>c.id===sessionSave().selected)!);startupStage='graphics';game=new Game();await game.ready;
+try {if(!benchmark&&!await claimPlaySession()){showFatal('session-busy','The game is open in another tab','Close the other APEX RUSH tab, then reload here. One active session protects your credits and race progress.');}else{await loadVehicleAsset(CARS.find(c=>c.id===sessionSave().selected)!);startupStage='graphics';game=new Game();await game.ready;
   if(benchmark)Object.defineProperty(window,'__apexPerf',{value:createProfileProbe(game)});
 }}
-catch(error){console.error(error);showFatal(startupStage==='assets'?'Game files could not load':'Graphics could not start',startupStage==='assets'?'Check your connection, then reload to retry the download. If you are playing the ZIP, keep the web folder intact and run the included launcher.':'Use a current Chrome, Edge, Firefox or Safari browser with WebGL 2 and hardware acceleration enabled, then reload.');}
+catch(error){console.error(error);showFatal(startupStage==='assets'?'startup-assets':'startup-graphics',startupStage==='assets'?'Game files could not load':'Graphics could not start',startupStage==='assets'?'Check your connection, then reload to retry the download. If you are playing the ZIP, keep the web folder intact and run the included launcher.':'Use a current Chrome, Edge, Firefox or Safari browser with WebGL 2 and hardware acceleration enabled, then reload.');}
 
 if(import.meta.env.DEV&&new URLSearchParams(location.search).has('track-editor')){
   void import('./ui/route-editor').then(({openRouteEditor})=>openRouteEditor());

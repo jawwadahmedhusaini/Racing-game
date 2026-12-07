@@ -3,7 +3,7 @@ import parser from '@babel/eslint-parser';
 export default [
   {ignores:['dist/**','dist-pages/**','dist-benchmark/**','artifacts/**','node_modules/**']},
   {
-    files:['src/**/*.ts','tests/**/*.ts','scripts/perf/**/*.ts','*.ts'],
+    files:['src/**/*.ts','tests/**/*.ts','scripts/**/*.ts','*.ts'],
     languageOptions:{
       parser,
       parserOptions:{requireConfigFile:false,babelOptions:{parserOpts:{plugins:['typescript']}}},

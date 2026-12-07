@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {loadModel} from './model-loader';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {STARTER_CAR_ID,type CarSpec} from './content';
 import {publicUrl} from './urls';
@@ -17,7 +17,7 @@ function disposeAsset(asset:VehicleAsset){
   for(const m of materials)for(const value of Object.values(m))if(value instanceof THREE.Texture)textures.add(value);
   geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());asset.prepared.clear();
 }
-const assets=new AssetCache<VehicleAsset>(async file=>{const model=await new GLTFLoader().loadAsync(publicUrl(`assets/${file}`));model.scene.updateMatrixWorld(true);return {template:model.scene,prepared:new Map()};},disposeAsset);
+const assets=new AssetCache<VehicleAsset>(async file=>{const model=await loadModel(publicUrl(`assets/${file}`));model.scene.updateMatrixWorld(true);return {template:model.scene,prepared:new Map()};},disposeAsset);
 export async function loadVehicleAsset(spec:CarSpec,racing=false){await assets.load(vehicleAssetKey(spec,racing));}
 export function trimVehicleCache(keep:string[]=[]){assets.trim(2,keep);}
 export function vehicleCacheStats(){return assets.stats();}

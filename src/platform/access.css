@@ -1,0 +1,33 @@
+:root[data-text-scale]:not([data-text-scale="100"]) :is(.modal, .select-content, .champ-layout, .results-content,
+  .topbar nav, .pit-console, .pit-stage-controls, .briefing-body, .practice-result, .school-panel,
+  .title-header nav, .cover-content, .circuits, #driving-help, .race-caption, .race-notice,
+  .position-box, .race-progress, .speedometer, .timer-box, .results-actions, .photo-inspector) {
+  zoom: var(--access-scale);
+}
+:root[data-text-scale]:not([data-text-scale="100"]) .modal { max-height: calc(90dvh / var(--access-scale)); }
+:root[data-text-scale]:not([data-text-scale="100"]) .topbar nav { gap: clamp(6px, 2vw, 24px); }
+:root[data-text-scale]:not([data-text-scale="100"]) .results-actions { flex-wrap: wrap; }
+:root[data-text-scale]:not([data-text-scale="100"]) .pit-garage { overflow-y: auto; }
+:root[data-text-scale]:not([data-text-scale="100"]) .pit-console { min-width: 0; }
+:root[data-colorblind] .map-player { fill: #ffe267; stroke: #101921; stroke-width: 2.3px; }
+:root[data-colorblind] .map-ai { fill: #71c9ff; stroke: #17324d; }
+:root[data-colorblind] #race-bar { background: #ffe267; }
+:root[data-colorblind] #nitro-bar { background: #71c9ff; }
+:root[data-colorblind] #nitro-bar:is(.full,.perfect) {
+  background: repeating-linear-gradient(120deg, #ffe267 0 7px, #463901 7px 10px);
+}
+:root[data-colorblind] .launch-hint.ready { color: #ffe267; border: 2px solid currentColor; }
+:root[data-reduced-flashing] :is(#ui, .title-page, .photo-mode) *,
+:root[data-reduced-flashing] :is(#ui, .title-page, .photo-mode) *::before,
+:root[data-reduced-flashing] :is(#ui, .title-page, .photo-mode) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.race-caption {
+  position: absolute; top: 36%; left: 50%; transform: translateX(-50%);
+  max-width: 85%; background: #07121df0; border-radius: 3px;
+  padding: 5px 12px; color: #fff; font: 600 15px/1.4 Inter, sans-serif;
+  text-align: center; pointer-events: none;
+}
+.race-caption:empty { display: none; }
+:focus-visible { outline: 3px solid #ffcb74; outline-offset: 2px; }

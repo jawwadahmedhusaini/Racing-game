@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import {publicUrl} from './urls';
 import type {TrackId} from './content';
 import type {RoadLighting} from './road-lighting';
@@ -8,6 +9,23 @@ const sharedSurfaces=['ground-color.png','ground-normal.png','water-normal.png']
 const coastSurfaces=['ground-rough.png','grass-color.png','foliage-color.png','foliage-normal.png','bark-color.jpg','bark-normal.png'];
 const pendingSurfaces=new Map<string,Promise<void>>();
 
+let compressed:KTX2Loader|undefined;
+export function configureSurfaceLoader(renderer:THREE.WebGLRenderer) {
+  if (!import.meta.env.PROD || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') return;
+  compressed?.dispose();
+  const loader = new KTX2Loader().setWorkerLimit(2).detectSupport(renderer);
+  compressed = Object.values(loader.workerConfig).some(Boolean) ? loader : undefined;
+}
+async function loadSurface(loader:THREE.TextureLoader, name:string) {
+  const url = publicUrl('assets/surfaces/'+name);
+  if (!import.meta.env.PROD) return loader.loadAsync(url);
+  const stem = url.slice(0,url.lastIndexOf('.'));
+  if (compressed) {
+    try { return await compressed.loadAsync(stem+'.ktx2'); }
+    catch { /* Image fallback also works when worker creation or WASM is restricted. */ }
+  }
+  return loader.loadAsync(stem+'.webp');
+}
 export async function loadSurfaceAssets(track:TrackId) {
   const loader=new THREE.TextureLoader();
   const names=track==='coast'?[...sharedSurfaces,...coastSurfaces]:sharedSurfaces;
@@ -15,8 +33,8 @@ export async function loadSurfaceAssets(track:TrackId) {
     if(surfaces.has(name))return;
     const pending=pendingSurfaces.get(name);
     if(pending)return pending;
-    const request=loader.loadAsync(publicUrl(`assets/surfaces/${name}`)).then(texture=>{
-      if(name.includes('color'))texture.colorSpace=THREE.SRGBColorSpace;
+    const request=loadSurface(loader,name).then(texture=>{
+      texture.colorSpace=name.includes('color')?THREE.SRGBColorSpace:THREE.NoColorSpace;
       texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
       texture.anisotropy=8;
       surfaces.set(name,texture);

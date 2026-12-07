@@ -1,0 +1,804 @@
+{
+  "date": "2026-12-07T19:17:50.822Z",
+  "version": "3.9.0",
+  "source": {
+    "head": "b62ddf7c9942733f64036f227ece9734cdd391d7",
+    "dirty": true
+  },
+  "buildEntrySha256": "0fcf76f9d8d59c706444097698e444852135f6f383c07d05cef4aba6bc9eaa44",
+  "inputBaseline": "77c1bad3535cc18a52aca704b92761551843bd7c",
+  "handlingVersion": "3.5",
+  "build": "Production-optimized benchmark entry. Orion R, seven-car Neon Harbor Sprint, audio off.",
+  "network": "Chromium CDP: 20 Mbps down/up, 40 ms latency",
+  "runs": [
+    {
+      "profile": "mobile",
+      "preset": "low",
+      "adaptive": false,
+      "network": "Chromium CDP: 20 Mbps down/up, 40 ms latency",
+      "timestamp": "2026-12-07T19:20:59.520Z",
+      "viewport": {
+        "width": 851,
+        "height": 393,
+        "devicePixelRatio": 2.75
+      },
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+      "frames": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "adapterReported": true,
+        "software": true,
+        "gpuTimingsValid": true,
+        "gpuMs": {
+          "count": 5,
+          "mean": 4238.749,
+          "p50": 4970.31,
+          "p95": 5059.965,
+          "p99": 5059.965,
+          "max": 5059.965
+        },
+        "requestedFrames": 8,
+        "frames": 8,
+        "frameMs": {
+          "count": 8,
+          "mean": 4164.425,
+          "p50": 4899.9,
+          "p95": 5583.1,
+          "p99": 5583.1,
+          "max": 5583.1
+        },
+        "frameCpuMs": {
+          "count": 8,
+          "mean": 19.05,
+          "p50": 16.6,
+          "p95": 40.6,
+          "p99": 40.6,
+          "max": 40.6
+        },
+        "simCpuMs": {
+          "count": 8,
+          "mean": 1.05,
+          "p50": 0.5,
+          "p95": 3.2,
+          "p99": 3.2,
+          "max": 3.2
+        },
+        "renderSubmitCpuMs": {
+          "count": 8,
+          "mean": 15.513,
+          "p50": 10.7,
+          "p95": 39,
+          "p99": 39,
+          "max": 39
+        },
+        "simTicks": 48,
+        "drawCalls": {
+          "count": 8,
+          "mean": 351,
+          "p50": 350,
+          "p95": 358,
+          "p99": 358,
+          "max": 358
+        },
+        "triangles": {
+          "count": 8,
+          "mean": 368547.5,
+          "p50": 367604,
+          "p95": 369846,
+          "p99": 369846,
+          "max": 369846
+        },
+        "heapBytes": {
+          "count": 8,
+          "mean": 149821517,
+          "p50": 149691049,
+          "p95": 150202130,
+          "p99": 150202130,
+          "max": 150202130
+        },
+        "rendererInfo": {
+          "textures": 85,
+          "geometries": 657
+        },
+        "gpuEstimate": {
+          "bytes": 181984185,
+          "geometryBytes": 68116256,
+          "textureBytes": 104792185,
+          "targetBytes": 1572864,
+          "framebufferBytes": 7502880,
+          "scope": "Active scene and initialized renderer targets, estimated. Excludes inactive caches, driver overhead, and browser compositor."
+        },
+        "startRenderSize": {
+          "width": 638,
+          "height": 294,
+          "dpr": 0.75
+        },
+        "endRenderSize": {
+          "width": 638,
+          "height": 294,
+          "dpr": 0.75
+        },
+        "startDistance": 288.50764201311995,
+        "endDistance": 325.86054336518015,
+        "raceSeconds": 9.691666666666757,
+        "finished": false
+      },
+      "replay": {
+        "actual": "978c09d7ac39d3505cd13762c398aae7f50836f3c975d403a835754cd1df81ac",
+        "expected": "978c09d7ac39d3505cd13762c398aae7f50836f3c975d403a835754cd1df81ac",
+        "match": true
+      },
+      "drawCallBudget": {
+        "max": 450,
+        "passed": true
+      },
+      "loading": {
+        "coldTitle": {
+          "millis": 342,
+          "count": 12,
+          "transferBytes": 249538,
+          "encodedBodyBytes": 246163,
+          "decodedBodyBytes": 299294,
+          "cachedEntries": 0,
+          "resources": [
+            {
+              "file": "/index.html",
+              "ms": 1113,
+              "bytes": 1822,
+              "encodedBodyBytes": 1522
+            },
+            {
+              "file": "/assets/title-BmfY5Ozo.js",
+              "ms": 62,
+              "bytes": 928,
+              "encodedBodyBytes": 628
+            },
+            {
+              "file": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+              "ms": 61,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/race-choice-CMyFs780.js",
+              "ms": 87,
+              "bytes": 19017,
+              "encodedBodyBytes": 18717
+            },
+            {
+              "file": "/assets/race-choice-DeBtYy_0.css",
+              "ms": 86,
+              "bytes": 1520,
+              "encodedBodyBytes": 1220
+            },
+            {
+              "file": "/assets/harbor-cover.webp",
+              "ms": 92,
+              "bytes": 32716,
+              "encodedBodyBytes": 32416
+            },
+            {
+              "file": "/assets/title-dCzrj3qx.css",
+              "ms": 94,
+              "bytes": 2987,
+              "encodedBodyBytes": 2687
+            },
+            {
+              "file": "/favicon.svg",
+              "ms": 95,
+              "bytes": 300,
+              "encodedBodyBytes": 225
+            },
+            {
+              "file": "/assets/coast-preview.jpg",
+              "ms": 160,
+              "bytes": 119120,
+              "encodedBodyBytes": 118820
+            },
+            {
+              "file": "/assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2",
+              "ms": 107,
+              "bytes": 23512,
+              "encodedBodyBytes": 23212
+            },
+            {
+              "file": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+              "ms": 109,
+              "bytes": 24572,
+              "encodedBodyBytes": 24272
+            },
+            {
+              "file": "/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+              "ms": 109,
+              "bytes": 22744,
+              "encodedBodyBytes": 22444
+            }
+          ],
+          "settledMillis": 1119
+        },
+        "warmTitle": {
+          "millis": 6435,
+          "count": 12,
+          "transferBytes": 3600,
+          "encodedBodyBytes": 24224,
+          "decodedBodyBytes": 75532,
+          "cachedEntries": 0,
+          "resources": [
+            {
+              "file": "/index.html",
+              "ms": 6525,
+              "bytes": 300,
+              "encodedBodyBytes": 1522
+            },
+            {
+              "file": "/assets/title-BmfY5Ozo.js",
+              "ms": 68,
+              "bytes": 300,
+              "encodedBodyBytes": 628
+            },
+            {
+              "file": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+              "ms": 68,
+              "bytes": 300,
+              "encodedBodyBytes": 670
+            },
+            {
+              "file": "/assets/race-choice-CMyFs780.js",
+              "ms": 68,
+              "bytes": 300,
+              "encodedBodyBytes": 18717
+            },
+            {
+              "file": "/assets/race-choice-DeBtYy_0.css",
+              "ms": 66,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/title-dCzrj3qx.css",
+              "ms": 66,
+              "bytes": 300,
+              "encodedBodyBytes": 2687
+            },
+            {
+              "file": "/favicon.svg",
+              "ms": 138,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/harbor-cover.webp",
+              "ms": 66,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/coast-preview.jpg",
+              "ms": 116,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2",
+              "ms": 66,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+              "ms": 64,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+              "ms": 81,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            }
+          ],
+          "settledMillis": 6544
+        },
+        "coldGarage": {
+          "millis": 50144,
+          "count": 18,
+          "transferBytes": 2830877,
+          "encodedBodyBytes": 2825477,
+          "decodedBodyBytes": 4072341,
+          "cachedEntries": 0,
+          "resources": [
+            {
+              "file": "/drive.html",
+              "ms": 570,
+              "bytes": 886,
+              "encodedBodyBytes": 586
+            },
+            {
+              "file": "/assets/drive-CsOMak9a.js",
+              "ms": 218,
+              "bytes": 147679,
+              "encodedBodyBytes": 147379
+            },
+            {
+              "file": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+              "ms": 92,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/race-choice-CMyFs780.js",
+              "ms": 92,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/metrics-DeL_FxxS.js",
+              "ms": 92,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/three-BjBRF-Dg.js",
+              "ms": 315,
+              "bytes": 215447,
+              "encodedBodyBytes": 215147
+            },
+            {
+              "file": "/assets/race-choice-DeBtYy_0.css",
+              "ms": 133,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/drive-C0msC-ho.css",
+              "ms": 132,
+              "bytes": 18796,
+              "encodedBodyBytes": 18496
+            },
+            {
+              "file": "/assets/meshopt_decoder.module-C2qbrJ2n.js",
+              "ms": 46,
+              "bytes": 353,
+              "encodedBodyBytes": 53
+            },
+            {
+              "file": "/assets/rajdhani-latin-700-normal-BPDUZo87.woff2",
+              "ms": 61,
+              "bytes": 15988,
+              "encodedBodyBytes": 15688
+            },
+            {
+              "file": "/assets/rajdhani-latin-500-normal-ByNUCHrt.woff2",
+              "ms": 62,
+              "bytes": 15384,
+              "encodedBodyBytes": 15084
+            },
+            {
+              "file": "/assets/orion-r.glb",
+              "ms": 595,
+              "bytes": 1261748,
+              "encodedBodyBytes": 1261448
+            },
+            {
+              "file": "/assets/inter-latin-400-normal-C38fXH4l.woff2",
+              "ms": 64,
+              "bytes": 23964,
+              "encodedBodyBytes": 23664
+            },
+            {
+              "file": "/assets/venice_sunset_1k.hdr",
+              "ms": 553,
+              "bytes": 1112500,
+              "encodedBodyBytes": 1112200
+            },
+            {
+              "file": "/assets/rajdhani-latin-600-normal-CXCVEoA9.woff2",
+              "ms": 207,
+              "bytes": 16032,
+              "encodedBodyBytes": 15732
+            },
+            {
+              "file": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+              "ms": 45,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2",
+              "ms": 45,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+              "ms": 46,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            }
+          ],
+          "settledMillis": 50144
+        },
+        "warmGarage": {
+          "millis": 20168,
+          "count": 18,
+          "transferBytes": 5400,
+          "encodedBodyBytes": 2755868,
+          "decodedBodyBytes": 4002732,
+          "cachedEntries": 0,
+          "resources": [
+            {
+              "file": "/drive.html",
+              "ms": 453,
+              "bytes": 300,
+              "encodedBodyBytes": 586
+            },
+            {
+              "file": "/assets/drive-CsOMak9a.js",
+              "ms": 82,
+              "bytes": 300,
+              "encodedBodyBytes": 147379
+            },
+            {
+              "file": "/assets/modulepreload-polyfill-P2Xu9kJm.js",
+              "ms": 64,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/race-choice-CMyFs780.js",
+              "ms": 65,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/race-choice-DeBtYy_0.css",
+              "ms": 64,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/metrics-DeL_FxxS.js",
+              "ms": 70,
+              "bytes": 300,
+              "encodedBodyBytes": 559
+            },
+            {
+              "file": "/assets/three-BjBRF-Dg.js",
+              "ms": 84,
+              "bytes": 300,
+              "encodedBodyBytes": 215147
+            },
+            {
+              "file": "/assets/drive-C0msC-ho.css",
+              "ms": 135,
+              "bytes": 300,
+              "encodedBodyBytes": 18496
+            },
+            {
+              "file": "/assets/meshopt_decoder.module-C2qbrJ2n.js",
+              "ms": 63,
+              "bytes": 300,
+              "encodedBodyBytes": 53
+            },
+            {
+              "file": "/assets/rajdhani-latin-700-normal-BPDUZo87.woff2",
+              "ms": 55,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/rajdhani-latin-500-normal-ByNUCHrt.woff2",
+              "ms": 54,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/inter-latin-400-normal-C38fXH4l.woff2",
+              "ms": 49,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/orion-r.glb",
+              "ms": 55,
+              "bytes": 300,
+              "encodedBodyBytes": 1261448
+            },
+            {
+              "file": "/assets/venice_sunset_1k.hdr",
+              "ms": 94,
+              "bytes": 300,
+              "encodedBodyBytes": 1112200
+            },
+            {
+              "file": "/assets/rajdhani-latin-600-normal-CXCVEoA9.woff2",
+              "ms": 49,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+              "ms": 51,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+              "ms": 51,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2",
+              "ms": 51,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            }
+          ],
+          "settledMillis": 20168
+        },
+        "coldRace": {
+          "millis": 32237,
+          "count": 10,
+          "transferBytes": 10969042,
+          "encodedBodyBytes": 10966042,
+          "decodedBodyBytes": 11008402,
+          "cachedEntries": 0,
+          "resources": [
+            {
+              "file": "/assets/harbor-cover.webp",
+              "ms": 61,
+              "bytes": 300,
+              "encodedBodyBytes": 0
+            },
+            {
+              "file": "/assets/orion-r-lod.glb",
+              "ms": 818,
+              "bytes": 702240,
+              "encodedBodyBytes": 701940
+            },
+            {
+              "file": "/assets/concept-car-lod.glb",
+              "ms": 2100,
+              "bytes": 2034260,
+              "encodedBodyBytes": 2033960
+            },
+            {
+              "file": "/assets/lf-gt-lod.glb",
+              "ms": 2357,
+              "bytes": 2667732,
+              "encodedBodyBytes": 2667432
+            },
+            {
+              "file": "/assets/surfaces/ground-color.ktx2",
+              "ms": 264,
+              "bytes": 209285,
+              "encodedBodyBytes": 208985
+            },
+            {
+              "file": "/assets/surfaces/ground-normal.ktx2",
+              "ms": 1035,
+              "bytes": 1364588,
+              "encodedBodyBytes": 1364288
+            },
+            {
+              "file": "/assets/surfaces/water-normal.ktx2",
+              "ms": 179,
+              "bytes": 78879,
+              "encodedBodyBytes": 78579
+            },
+            {
+              "file": "/assets/basis_transcoder-o4Hde_L7.js",
+              "ms": 78,
+              "bytes": 15469,
+              "encodedBodyBytes": 15169
+            },
+            {
+              "file": "/assets/basis_transcoder-VXdx5NbI.wasm",
+              "ms": 617,
+              "bytes": 527633,
+              "encodedBodyBytes": 527333
+            },
+            {
+              "file": "/assets/harbor-architecture.glb",
+              "ms": 1594,
+              "bytes": 3368656,
+              "encodedBodyBytes": 3368356
+            }
+          ],
+          "observedMillis": 32306,
+          "stages": [
+            {
+              "label": "Preparing the circuit…",
+              "elapsedSinceYieldMs": 52.19999999925494
+            },
+            {
+              "label": "Loading track surfaces…",
+              "elapsedSinceYieldMs": 0.5
+            },
+            {
+              "label": "Sculpting the landscape…",
+              "elapsedSinceYieldMs": 1271.7999999970198
+            },
+            {
+              "label": "Laying the road and barriers…",
+              "elapsedSinceYieldMs": 3.399999998509884
+            },
+            {
+              "label": "Installing circuit lighting…",
+              "elapsedSinceYieldMs": 834.8000000007451
+            },
+            {
+              "label": "Building the surroundings…",
+              "elapsedSinceYieldMs": 31.100000001490116
+            },
+            {
+              "label": "Loading harbor architecture…",
+              "elapsedSinceYieldMs": 0
+            },
+            {
+              "label": "Dressing the waterfront…",
+              "elapsedSinceYieldMs": 3201.800000000745
+            },
+            {
+              "label": "Finishing the starting grid…",
+              "elapsedSinceYieldMs": 26.399999998509884
+            },
+            {
+              "label": "Optimizing the circuit…",
+              "elapsedSinceYieldMs": 19.599999997764826
+            },
+            {
+              "label": "Setting the light…",
+              "elapsedSinceYieldMs": 48.29999999701977
+            },
+            {
+              "label": "Lighting the circuit · 1 / 6",
+              "elapsedSinceYieldMs": 7.900000002235174
+            },
+            {
+              "label": "Lighting the circuit · 2 / 6",
+              "elapsedSinceYieldMs": 3371.199999999255
+            },
+            {
+              "label": "Lighting the circuit · 3 / 6",
+              "elapsedSinceYieldMs": 2650.099999997765
+            },
+            {
+              "label": "Lighting the circuit · 4 / 6",
+              "elapsedSinceYieldMs": 3.5
+            },
+            {
+              "label": "Lighting the circuit · 5 / 6",
+              "elapsedSinceYieldMs": 1.699999999254942
+            },
+            {
+              "label": "Lighting the circuit · 6 / 6",
+              "elapsedSinceYieldMs": 298.6000000014901
+            },
+            {
+              "label": "Finishing the reflections…",
+              "elapsedSinceYieldMs": 9.699999999254942
+            },
+            {
+              "label": "Loading the race grid…",
+              "elapsedSinceYieldMs": 517.3999999985099
+            },
+            {
+              "label": "Preparing car 1 of 7…",
+              "elapsedSinceYieldMs": 0.10000000149011612
+            },
+            {
+              "label": "Preparing car 2 of 7…",
+              "elapsedSinceYieldMs": 198.79999999701977
+            },
+            {
+              "label": "Preparing car 3 of 7…",
+              "elapsedSinceYieldMs": 134.30000000074506
+            },
+            {
+              "label": "Preparing car 4 of 7…",
+              "elapsedSinceYieldMs": 8573.400000002235
+            },
+            {
+              "label": "Preparing car 5 of 7…",
+              "elapsedSinceYieldMs": 609.8000000007451
+            },
+            {
+              "label": "Preparing car 6 of 7…",
+              "elapsedSinceYieldMs": 71.10000000149012
+            },
+            {
+              "label": "Preparing car 7 of 7…",
+              "elapsedSinceYieldMs": 117.19999999925494
+            },
+            {
+              "label": "Warming up the graphics…",
+              "elapsedSinceYieldMs": 110.30000000074506
+            },
+            {
+              "label": "Ready at the starting line…",
+              "elapsedSinceYieldMs": 236.69999999925494
+            },
+            {
+              "label": "Ready to race",
+              "elapsedSinceYieldMs": 5414.199999999255
+            }
+          ]
+        },
+        "warmRace": {
+          "millis": 11218,
+          "count": 0,
+          "transferBytes": 0,
+          "encodedBodyBytes": 0,
+          "decodedBodyBytes": 0,
+          "cachedEntries": 0,
+          "resources": [],
+          "observedMillis": 11657,
+          "stages": [
+            {
+              "label": "Preparing the circuit…",
+              "elapsedSinceYieldMs": 65.69999999925494
+            },
+            {
+              "label": "Setting the light…",
+              "elapsedSinceYieldMs": 0.19999999925494194
+            },
+            {
+              "label": "Loading the race grid…",
+              "elapsedSinceYieldMs": 5.699999999254942
+            },
+            {
+              "label": "Preparing car 1 of 7…",
+              "elapsedSinceYieldMs": 0.30000000074505806
+            },
+            {
+              "label": "Preparing car 2 of 7…",
+              "elapsedSinceYieldMs": 33.399999998509884
+            },
+            {
+              "label": "Preparing car 3 of 7…",
+              "elapsedSinceYieldMs": 3.599999997764826
+            },
+            {
+              "label": "Preparing car 4 of 7…",
+              "elapsedSinceYieldMs": 0.8000000007450581
+            },
+            {
+              "label": "Preparing car 5 of 7…",
+              "elapsedSinceYieldMs": 3.699999999254942
+            },
+            {
+              "label": "Preparing car 6 of 7…",
+              "elapsedSinceYieldMs": 0.29999999701976776
+            },
+            {
+              "label": "Preparing car 7 of 7…",
+              "elapsedSinceYieldMs": 11.299999997019768
+            },
+            {
+              "label": "Warming up the graphics…",
+              "elapsedSinceYieldMs": 4.900000002235174
+            },
+            {
+              "label": "Ready at the starting line…",
+              "elapsedSinceYieldMs": 0.09999999776482582
+            },
+            {
+              "label": "Ready to race",
+              "elapsedSinceYieldMs": 3054.099999997765
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [
+    "mobile/low The script has an unsupported MIME type ('text/html').",
+    "mobile/low The script has an unsupported MIME type ('text/html').",
+    "mobile/low Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216. http://127.0.0.1:5298/assets/drive-CsOMak9a.js",
+    "mobile/low Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216. http://127.0.0.1:5298/assets/drive-CsOMak9a.js",
+    "mobile/low The script has an unsupported MIME type ('text/html').",
+    "mobile/low The script has an unsupported MIME type ('text/html')."
+  ],
+  "browser": "154.0.8037.57"
+}

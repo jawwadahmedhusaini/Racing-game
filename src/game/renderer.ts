@@ -8,6 +8,7 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import type { Quality, TrackId } from './content';
 import { publicUrl } from './urls';
+import {configureSurfaceLoader} from './materials';
 import {ResolutionGovernor} from './performance';
 import {SpeedPass} from './speed-pass';
 import {PhotoLensPass,type PhotoLensSettings} from './photo-lens';
@@ -70,6 +71,7 @@ export class RenderSystem {
   width=1; height=1;governor=new ResolutionGovernor();
   constructor(container:HTMLElement) {
     this.renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+    configureSurfaceLoader(this.renderer);
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
     this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFShadowMap;
     this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=.85;
@@ -93,7 +95,7 @@ export class RenderSystem {
   }
   get usePost(){
     const tier=postTiers[this.quality];
-    return this.photoLens.enabled||this.hdrPost&&tier.compose&&(this.raceTrack!==null||this.bloom.enabled);
+    return this.photoLens.enabled||this.effectLevel<2&&this.hdrPost&&tier.compose&&(this.raceTrack!==null||this.bloom.enabled);
   }
   private async loadEnvironment(){
     const pmrem=new THREE.PMREMGenerator(this.renderer);
@@ -159,21 +161,36 @@ export class RenderSystem {
   }
   setQuality(quality:Quality) {
     this.quality=quality;
-    this.governor.reset();
-    const tier=postTiers[quality];
-    this.renderer.shadowMap.enabled=quality!=='low';
-    this.bloom.enabled=this.hdrPost&&tier.bloom;
-    this.ao.enabled=this.hdrPost&&tier.ao>0;
+    this.governor.maxEffectLevel=matchMedia('(pointer:coarse)').matches&&quality!=='low'?2:0;
+    this.resetAdaptive();
+  }
+  private get effectLevel(){return this.governor.batterySaver?2:this.governor.effectLevel;}
+  get effectsQuality():Quality {
+    return this.effectLevel>0?'low':this.quality;
+  }
+  private applyFrameBudget(){
+    const tier=postTiers[this.quality];
+    this.renderer.shadowMap.enabled=this.quality!=='low'&&this.effectLevel<2;
+    this.bloom.enabled=this.hdrPost&&tier.bloom&&this.effectLevel===0;
+    this.ao.enabled=this.hdrPost&&tier.ao>0&&this.effectLevel===0;
     this.ao.scale=tier.ao;
     this.resize();
   }
-  setAdaptive(enabled:boolean){this.governor.enabled=enabled;this.governor.reset();this.resize();}
-  sampleFrame(seconds:number,active:boolean){if(this.governor.sample(seconds,active))this.resize();}
+  resetAdaptive(){this.governor.reset();this.applyFrameBudget();}
+  setAdaptive(enabled:boolean){this.governor.enabled=enabled;this.resetAdaptive();}
+  setBatterySaver(enabled:boolean){
+    if(this.governor.batterySaver===enabled)return;
+    this.governor.batterySaver=enabled;
+    this.resetAdaptive();
+  }
+  sampleFrame(seconds:number,active:boolean){
+    if(this.governor.sample(seconds,active))this.applyFrameBudget();
+  }
   updateResolution(){
     const ratios={low:.75,medium:1,high:1.5,ultra:2};
     const pixels=this.quality==='ultra'?3840*2160:2560*1440;
     const cap=Math.sqrt(pixels/Math.max(1,innerWidth*innerHeight));
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio,ratios[this.quality],cap)*this.governor.scale);
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,this.governor.batterySaver?Math.min(1,ratios[this.quality]):ratios[this.quality],cap)*this.governor.scale);
   }
   resize(){
     this.updateResolution();

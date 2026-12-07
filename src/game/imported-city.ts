@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {loadModel} from './model-loader';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {publicUrl} from './urls';
 import {abortable} from './preparation';
@@ -11,7 +11,7 @@ import type {RoadSpace} from './road-space';
 // their merged geometry/materials; the source textures remain cached across races.
 let source:Promise<THREE.Group>|undefined;
 export async function addImportedCity(scene:THREE.Scene,track:Track,space:RoadSpace,signal?:AbortSignal){
-  source??=new GLTFLoader().loadAsync(publicUrl('assets/harbor-architecture.glb')).then(g=>{g.scene.updateMatrixWorld(true);return g.scene;}).catch(error=>{source=undefined;throw error;});
+  source??=loadModel(publicUrl('assets/harbor-architecture.glb')).then(g=>{g.scene.updateMatrixWorld(true);return g.scene;}).catch(error=>{source=undefined;throw error;});
   const template=await (signal?abortable(source,signal):source),names=['Harbor_Arcade','Crown_Tower','Terrace_House','Spire_Tower'];
   const buckets=new Map<THREE.Material,{material:THREE.Material;parts:THREE.BufferGeometry[]}>();let placed=0;
   for(let distance=20,index=0;distance<track.length;distance+=125,index++)for(const side of [-1,1]){

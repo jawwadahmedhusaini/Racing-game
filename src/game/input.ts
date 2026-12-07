@@ -117,6 +117,8 @@ export class InputSystem {
     if(actuator?.playEffect){
       const magnitude=range(strength);
       void actuator.playEffect('dual-rumble',{duration,strongMagnitude:magnitude,weakMagnitude:magnitude*.65,startDelay:0}).catch(()=>{});
+    }else if(navigator.maxTouchPoints>0&&navigator.userActivation?.hasBeenActive&&typeof navigator.vibrate==='function'){
+      navigator.vibrate(Math.min(100,Math.round(duration*range(strength))));
     }
   }
 

@@ -76,6 +76,10 @@ export function estimateWorkingSet(render:RenderSystem){
     const variants=seen.get(texture.source)??new Set<string>();
     if(variants.has(key)||!image?.width||!image.height)continue;
     variants.add(key);seen.set(texture.source,variants);
+    if(texture instanceof THREE.CompressedTexture && texture.mipmaps?.length){
+      for(const level of texture.mipmaps)textureBytes+=level.data.byteLength;
+      continue;
+    }
     textureBytes+=Math.ceil(image.width*image.height*(image.depth??1)*pixelBytes(texture)*(texture.generateMipmaps?4/3:1));
   }
   let geometryBytes=0;

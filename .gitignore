@@ -27,3 +27,4 @@ artifacts/SHA256SUMS.txt
 # Local asset evaluation and Python inspection tools
 asset-inbox/
 __pycache__/
+artifacts/APEX-RUSH-Phase-7.patch

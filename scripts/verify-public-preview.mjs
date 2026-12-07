@@ -10,7 +10,7 @@ const browser = await chromium.launch({
 });
 
 try {
-  const page = await browser.newPage({viewport: {width: 960, height: 600}});
+  const page = await browser.newPage({viewport: {width: 640, height: 400}});
   const errors = [];
   const requests = new Set();
   page.on('pageerror', error => errors.push(error.message));

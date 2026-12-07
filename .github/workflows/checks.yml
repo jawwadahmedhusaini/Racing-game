@@ -21,6 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npm run check
 
   browser:
@@ -36,6 +37,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Select the Playwright Chromium binary
         run: echo "CHROMIUM_PATH=$(node -p "require('@playwright/test').chromium.executablePath()")" >> "$GITHUB_ENV"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npm run test:e2e
       - if: always()
         run: npm run perf -- --profile mobile --quality low --frames 4 --output artifacts/perf-smoke.json

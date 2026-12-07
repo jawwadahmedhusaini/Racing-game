@@ -1,35 +1,34 @@
-import {rmSync} from 'node:fs';
+import {copyFileSync,rmSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {defineConfig} from 'vite';
+import optimizedAssets from './scripts/optimized-assets.ts';
+import offlineBuild from './scripts/build-offline.ts';
 
-const offlineOnlyAssets = [
-  'assets/bmw-m3.glb',
-  'assets/bmw-m3-lod.glb',
-  'assets/garage/bmw-m3.webp',
-  'licenses/bmw-m3.json',
-  'assets/cavallo-575.glb',
-  'assets/cavallo-575-lod.glb',
-  'assets/garage/cavallo-575.webp',
-  'licenses/cavallo-575.json',
-  'licenses/LAL-1.3.txt',
-  'licenses/veneno.json',
-  ...['veneno','argent','peregrine','rill','sirocco','ember','tempest','solstice-gt'].flatMap(id => [
-    `assets/${id}.glb`, `assets/${id}-lod.glb`, `assets/garage/${id === 'solstice-gt' ? 'solstice' : id}.webp`,
-  ]),
-  'assets/garage/vanta.webp',
-];
+const retiredModels = ['bmw-m3', 'argent', 'peregrine', 'rill', 'sirocco', 'ember', 'tempest', 'solstice-gt'];
+const privateModels = ['veneno', 'cavallo-575'];
+
+function modelFiles(id: string) {
+  const card = id === 'solstice-gt' ? 'solstice' : id;
+  return [`assets/${id}.glb`, `assets/${id}-lod.glb`, `assets/garage/${card}.webp`];
+}
 
 export default defineConfig(({mode}) => {
   const publicPreview = mode === 'public-preview';
   return {
     define: {__APEX_BENCHMARK__: false, __APEX_PUBLIC_PREVIEW__: publicPreview},
-    plugins: publicPreview ? [{
-      name: 'apex-public-preview-assets',
-      writeBundle({dir}) {
+    plugins: [{
+      name: 'apex-release-roster',
+      writeBundle({dir}: {dir?:string}) {
         if (!dir) throw new Error('Public preview requires a build directory.');
-        for (const file of offlineOnlyAssets) rmSync(resolve(dir, file), {force: true});
+        const files = [...retiredModels.flatMap(modelFiles), 'assets/garage/vanta.webp'];
+        if (publicPreview) files.push(...privateModels.flatMap(modelFiles),
+          'licenses/bmw-m3.json', 'licenses/cavallo-575.json', 'licenses/veneno.json',
+          'licenses/private-credits.json', 'licenses/LAL-1.3.txt');
+        for (const file of files) rmSync(resolve(dir, file), {force: true});
+        copyFileSync('src/ui/credits.json', resolve(dir, 'licenses/credits.json'));
+        if (!publicPreview) copyFileSync('src/ui/private-credits.json', resolve(dir, 'licenses/private-credits.json'));
       },
-    }] : [],
+    }, optimizedAssets(), offlineBuild()],
     server: {host: '0.0.0.0', port: 5173},
     build: {
       target: 'es2022',

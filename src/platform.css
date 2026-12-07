@@ -1,0 +1,13 @@
+.platform-link { display: inline-block; min-height: 44px; padding: 5px 0; font: 500 13px Inter, sans-serif; color: #ffab80; background: transparent; border: 0; cursor: pointer; }
+#platform-dialog { box-sizing: border-box; width: min(430px, calc(100% - 28px)); max-height: 86svh; margin: auto; padding: 24px; overflow: auto; border: 1px solid #61574f; background: #191b1d; color: #f5f2ed; font: 15px/1.45 Inter, Arial, sans-serif; }
+#platform-dialog::backdrop { background: #090a0dd9; }
+#platform-dialog form { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 20px; }
+#platform-dialog h2 { margin: 0; font: 700 28px/1.1 'Barlow Condensed', Arial, sans-serif; }
+#platform-dialog h3 { margin: 22px 0 4px; font: 700 18px/1.25 Inter, Arial, sans-serif; }
+#platform-dialog p { margin: 7px 0 12px; color: #d8d6d1; }
+#platform-dialog button { min-height: 44px; padding: 8px 14px; border: 1px solid #76675d; background: #28282a; color: #fff; font: inherit; cursor: pointer; }
+#platform-dialog button:disabled { opacity: .65; cursor: default; }
+#platform-dialog form button { min-width: 44px; font-size: 22px; }
+#platform-dialog progress { display: block; width: 100%; margin: 10px 0; accent-color: #ff603a; }
+#platform-dialog [hidden] { display: none; }
+#platform-dialog #platform-update { color: #ffb08a; margin-top: 22px; }

@@ -1,0 +1,25 @@
+@media (pointer: coarse) {
+  .race-ui {
+    inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+}
+.orientation-hint { display:none; }
+@media (pointer: coarse) and (orientation: portrait) {
+  #app:has(.race-ui):not(:has(#modal, .fatal)) .orientation-hint:not([hidden]) {
+    display: block;
+    position: absolute;
+    top: max(68px, calc(env(safe-area-inset-top, 0px) + 68px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    max-width: calc(100% - 32px);
+    padding: 8px 12px;
+    border: 1px solid #68828b;
+    border-radius: 6px;
+    background: #102128;
+    color: #e7f5f7;
+    font: 600 12px var(--display);
+  }
+}
+.diagnostics-text { display:block; width:100%; min-height:6rem; }

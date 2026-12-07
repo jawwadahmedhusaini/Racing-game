@@ -4,6 +4,20 @@ import type {TrackId} from './content';
 import {EngineVoice,ENGINE_BANKS,engineBank,engineLayers,type EngineBank} from './engine-voice';
 import {publicUrl} from './urls';
 
+export async function decodeTrackAudio(ctx:BaseAudioContext,name:string,source:'wav'|'ogg',production=import.meta.env.PROD) {
+  const decode = async (extension:string) => {
+    const response = await fetch(publicUrl(`assets/audio/${name}.${extension}`),{signal:AbortSignal.timeout(source==='ogg'?20000:15000)});
+    if (!response.ok) throw new Error(`Audio unavailable: ${name}.${extension}`);
+    return ctx.decodeAudioData(await response.arrayBuffer());
+  };
+  if (!production) return decode(source);
+  if (document.createElement('audio').canPlayType('audio/ogg; codecs="opus"')) {
+    try { return await decode('opus'); }
+    catch { /* Some browsers advertise playback support but cannot decode this container in Web Audio. */ }
+  }
+  return decode('mp3');
+}
+
 const clamp=(n:number,min=0,max=1)=>Math.max(min,Math.min(max,n));
 const target=(param:AudioParam,value:number,t:number,fade=.035)=>{param.cancelScheduledValues(t);param.setTargetAtTime(value,t,fade);};
 type Layer={source:AudioBufferSourceNode;gain:GainNode};
@@ -99,7 +113,7 @@ export class AudioSystem {
     this.sampleStatus='loading';
     const names=[...Object.entries(ENGINE_BANKS).flatMap(([bank,rpms])=>rpms.map(rpm=>`${bank}-${rpm/1000}`)),'impact-light','impact-heavy','scrape'];
     try{
-      const decoded=await Promise.all(names.map(async name=>{const response=await fetch(publicUrl(`assets/audio/${name}.wav`),{signal:AbortSignal.timeout(15000)});if(!response.ok)throw new Error('Audio unavailable');return [name,await ctx.decodeAudioData(await response.arrayBuffer())] as const;}));
+      const decoded=await Promise.all(names.map(async name=>[name,await decodeTrackAudio(ctx,name,'wav')] as const));
       if(this.context!==ctx||ctx.state==='closed')return;
       decoded.forEach(([name,buffer])=>this.buffers.set(name,buffer));
       this.playerVoice=new SampleVoice(ctx,this.engineBus!,this.buffers);this.rivals=Array.from({length:2},()=>new SampleVoice(ctx,this.engineBus!,this.buffers));
@@ -167,9 +181,7 @@ export class AudioSystem {
     try{
       let buffer=this.buffers.get(name);
       if(!buffer){
-        const response=await fetch(publicUrl(`assets/audio/${name}.ogg`),{signal:AbortSignal.timeout(20000)});
-        if(!response.ok)throw new Error('Score unavailable');
-        buffer=await ctx.decodeAudioData(await response.arrayBuffer());
+        buffer=await decodeTrackAudio(ctx,name,'ogg');
         if(ctx!==this.context||name!==this.scoreName)return;
         this.buffers.set(name,buffer);
       }

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "veneno",
+    "name": "LAMBORGHINI VENENO",
+    "garage": true,
+    "pitLoopAcceleration": true,
+    "errors": []
+  },
+  {
+    "id": "cavallo-575",
+    "name": "FERRARI 575 GTC",
+    "garage": true,
+    "pitLoopAcceleration": true,
+    "errors": []
+  }
+]

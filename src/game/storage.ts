@@ -6,10 +6,10 @@ import {emptyStages,upgradeStats,readUpgradeStages,upgradePrice,type UpgradeStag
 import {readLivery,type Livery} from './livery';
 import {careerCarUnlocked,freshProgression,readProgression,type Progression} from './progression';
 import {totalStars} from './career';
-export interface SaveData {version:2;retiredCarsCredited?:boolean;progression:Progression;credits:number;owned:string[];selected:string;paints:Record<string,string>;upgrades:Record<string,number>;upgradeStages:Partial<Record<string,UpgradeStages>>;liveries:Partial<Record<string,Livery>>;career:number;stars:number;races:number;wins:number;bestTimes:Record<string,number>;bestScores:Record<string,number>;ghosts:Partial<Record<CourseKey,GhostLap>>;settings:{quality:Quality;difficulty:Difficulty;music:number;engine:number;effects:number;autoAccelerate:boolean;adaptiveResolution:boolean;showPerformance:boolean;reducedMotion:boolean; bindings:DriveBindings; steeringSensitivity:number; steeringAssist:SteeringAssist; haptics:boolean;ghost:GhostChoice;};}
+export interface SaveData {version:2;retiredCarsCredited?:boolean;progression:Progression;credits:number;owned:string[];selected:string;paints:Record<string,string>;upgrades:Record<string,number>;upgradeStages:Partial<Record<string,UpgradeStages>>;liveries:Partial<Record<string,Livery>>;career:number;stars:number;races:number;wins:number;bestTimes:Record<string,number>;bestScores:Record<string,number>;ghosts:Partial<Record<CourseKey,GhostLap>>;settings:{quality:Quality;difficulty:Difficulty;music:number;engine:number;effects:number;autoAccelerate:boolean;adaptiveResolution:boolean;showPerformance:boolean;batterySaver:boolean;localDiagnostics:boolean;reducedMotion:boolean; bindings:DriveBindings; steeringSensitivity:number; steeringAssist:SteeringAssist; haptics:boolean;ghost:GhostChoice;};}
 export const SAVE_KEY='apex-rush-save-v1';
 const KEY=SAVE_KEY;let loadedRaw:string|null=null,readOnlySave=false;
-export const freshSave=():SaveData=>({version:2,retiredCarsCredited:true,progression:freshProgression(),credits:2500,owned:[STARTER_CAR_ID],selected:STARTER_CAR_ID,paints:{},upgrades:{},upgradeStages:{},liveries:{},career:0,stars:0,races:0,wins:0,bestTimes:{},bestScores:{},ghosts:{},settings:{quality:'high',difficulty:'rookie',music:.15,engine:.5,effects:.55,autoAccelerate:false,adaptiveResolution:true,showPerformance:false,reducedMotion:false,bindings:{},steeringSensitivity:1,steeringAssist:'balanced',haptics:true,ghost:'personal'}});
+export const freshSave=():SaveData=>({version:2,retiredCarsCredited:true,progression:freshProgression(),credits:2500,owned:[STARTER_CAR_ID],selected:STARTER_CAR_ID,paints:{},upgrades:{},upgradeStages:{},liveries:{},career:0,stars:0,races:0,wins:0,bestTimes:{},bestScores:{},ghosts:{},settings:{quality:'high',difficulty:'rookie',music:.15,engine:.5,effects:.55,autoAccelerate:false,adaptiveResolution:true,showPerformance:false,batterySaver:false,localDiagnostics:false,reducedMotion:false,bindings:{},steeringSensitivity:1,steeringAssist:'balanced',haptics:true,ghost:'personal'}});
 const fields=(value:unknown):Record<string,unknown>=>value&&typeof value==='object'?value as Record<string,unknown>:{};
 const qualities=['low','medium','high','ultra'] as const;
 const difficulties=['rookie','pro','expert'] as const;
@@ -74,7 +74,7 @@ export function parseSave(raw:string|null,openGarage=false):SaveData {
     const value=settings[k];
     if(typeof value==='number'&&Number.isFinite(value))base.settings[k]=Math.max(0,Math.min(1,value));
   }
-  for(const k of ['autoAccelerate','adaptiveResolution','showPerformance','reducedMotion','haptics'] as const){
+  for(const k of ['autoAccelerate','adaptiveResolution','showPerformance','batterySaver','localDiagnostics','reducedMotion','haptics'] as const){
     const value=settings[k];
     if(typeof value==='boolean')base.settings[k]=value;
   }

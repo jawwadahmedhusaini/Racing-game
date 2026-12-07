@@ -32,6 +32,7 @@ export type TunePage = 'livery' | 'performance';
 
 export function garageStage(turntable: boolean) {
   return `<div class="pit-stage" aria-label="Live 3D vehicle preview">
+    <button class="pit-audition school-entry" data-action="school">Driving school</button>
     <div class="pit-stage-controls">
       <span class="pit-drag-hint">Drag to rotate</span>
       <div class="pit-orbit" role="group" aria-label="Rotate car">

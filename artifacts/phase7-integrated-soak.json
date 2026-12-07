@@ -1,0 +1,1385 @@
+{
+  "browser": "154.0.8037.57",
+  "renderer": "ANGLE SwiftShader",
+  "viewport": "640 × 360",
+  "quality": "low",
+  "course": "desert",
+  "mode": "time",
+  "durationMinutes": 30,
+  "started": "2026-12-07T19:16:17.052Z",
+  "elapsedSeconds": 1801,
+  "finishes": 86,
+  "restarts": 86,
+  "samples": [
+    {
+      "seconds": 0,
+      "finishes": 0,
+      "usedJsHeapBytes": 43497628,
+      "textures": 37,
+      "geometries": 335,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 366,
+      "triangles": 150239,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 61,
+      "finishes": 1,
+      "usedJsHeapBytes": 28079056,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 92,
+      "finishes": 2,
+      "usedJsHeapBytes": 29607468,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 137,
+      "finishes": 3,
+      "usedJsHeapBytes": 27935768,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 169,
+      "finishes": 4,
+      "usedJsHeapBytes": 30068224,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 179,
+      "triangles": 107283,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 199,
+      "finishes": 5,
+      "usedJsHeapBytes": 31074612,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 356,
+      "triangles": 176798,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 229,
+      "finishes": 6,
+      "usedJsHeapBytes": 29045812,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 110,
+      "triangles": 85942,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 267,
+      "finishes": 8,
+      "usedJsHeapBytes": 27976860,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 299,
+      "finishes": 9,
+      "usedJsHeapBytes": 28437636,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 356,
+      "triangles": 176798,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 332,
+      "finishes": 11,
+      "usedJsHeapBytes": 31275256,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 362,
+      "finishes": 12,
+      "usedJsHeapBytes": 31163424,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 220,
+      "triangles": 126159,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 392,
+      "finishes": 14,
+      "usedJsHeapBytes": 32327744,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 353,
+      "triangles": 175564,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 422,
+      "finishes": 15,
+      "usedJsHeapBytes": 29600844,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 263,
+      "triangles": 141935,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 453,
+      "finishes": 17,
+      "usedJsHeapBytes": 37070268,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 179,
+      "triangles": 107283,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 483,
+      "finishes": 18,
+      "usedJsHeapBytes": 33790848,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 119,
+      "triangles": 92351,
+      "screen": "racing",
+      "adaptiveScale": 0.8
+    },
+    {
+      "seconds": 513,
+      "finishes": 20,
+      "usedJsHeapBytes": 29195632,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 118,
+      "triangles": 83180,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 544,
+      "finishes": 21,
+      "usedJsHeapBytes": 33749232,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 364,
+      "triangles": 172462,
+      "screen": "racing",
+      "adaptiveScale": 0.8
+    },
+    {
+      "seconds": 574,
+      "finishes": 23,
+      "usedJsHeapBytes": 33094844,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 204,
+      "triangles": 116140,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 606,
+      "finishes": 25,
+      "usedJsHeapBytes": 36319884,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 637,
+      "finishes": 26,
+      "usedJsHeapBytes": 38564344,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 263,
+      "triangles": 141935,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 668,
+      "finishes": 28,
+      "usedJsHeapBytes": 35354060,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 179,
+      "triangles": 107283,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 699,
+      "finishes": 29,
+      "usedJsHeapBytes": 35786624,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 119,
+      "triangles": 92351,
+      "screen": "racing",
+      "adaptiveScale": 0.8
+    },
+    {
+      "seconds": 730,
+      "finishes": 31,
+      "usedJsHeapBytes": 36446844,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 204,
+      "triangles": 116140,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 762,
+      "finishes": 33,
+      "usedJsHeapBytes": 37187772,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 792,
+      "finishes": 34,
+      "usedJsHeapBytes": 33376160,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 220,
+      "triangles": 126159,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 822,
+      "finishes": 36,
+      "usedJsHeapBytes": 46740904,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 353,
+      "triangles": 175564,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 853,
+      "finishes": 37,
+      "usedJsHeapBytes": 43485748,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 263,
+      "triangles": 141935,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 883,
+      "finishes": 39,
+      "usedJsHeapBytes": 56567480,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 287,
+      "triangles": 143651,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 914,
+      "finishes": 40,
+      "usedJsHeapBytes": 48145556,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 119,
+      "triangles": 92351,
+      "screen": "racing",
+      "adaptiveScale": 0.8
+    },
+    {
+      "seconds": 945,
+      "finishes": 42,
+      "usedJsHeapBytes": 37310348,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 204,
+      "triangles": 116140,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 977,
+      "finishes": 44,
+      "usedJsHeapBytes": 55735604,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 1007,
+      "finishes": 45,
+      "usedJsHeapBytes": 42909308,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 220,
+      "triangles": 126159,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1038,
+      "finishes": 47,
+      "usedJsHeapBytes": 30774436,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 287,
+      "triangles": 143651,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 1070,
+      "finishes": 48,
+      "usedJsHeapBytes": 45249288,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 119,
+      "triangles": 92351,
+      "screen": "racing",
+      "adaptiveScale": 0.8
+    },
+    {
+      "seconds": 1100,
+      "finishes": 50,
+      "usedJsHeapBytes": 36159132,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 118,
+      "triangles": 83180,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1130,
+      "finishes": 51,
+      "usedJsHeapBytes": 49567544,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 364,
+      "triangles": 172462,
+      "screen": "racing",
+      "adaptiveScale": 0.8
+    },
+    {
+      "seconds": 1160,
+      "finishes": 53,
+      "usedJsHeapBytes": 38288124,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 204,
+      "triangles": 116140,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1192,
+      "finishes": 55,
+      "usedJsHeapBytes": 29273076,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 1222,
+      "finishes": 56,
+      "usedJsHeapBytes": 42506968,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 220,
+      "triangles": 126159,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1252,
+      "finishes": 58,
+      "usedJsHeapBytes": 30478400,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 353,
+      "triangles": 175564,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 1282,
+      "finishes": 59,
+      "usedJsHeapBytes": 44296356,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 263,
+      "triangles": 141935,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1312,
+      "finishes": 61,
+      "usedJsHeapBytes": 32390308,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 287,
+      "triangles": 143651,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 1342,
+      "finishes": 62,
+      "usedJsHeapBytes": 46566416,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 110,
+      "triangles": 85942,
+      "screen": "racing",
+      "adaptiveScale": 0.8
+    },
+    {
+      "seconds": 1373,
+      "finishes": 64,
+      "usedJsHeapBytes": 36380532,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 118,
+      "triangles": 83180,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1406,
+      "finishes": 66,
+      "usedJsHeapBytes": 56111264,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 1436,
+      "finishes": 67,
+      "usedJsHeapBytes": 41682416,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 220,
+      "triangles": 126159,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1467,
+      "finishes": 69,
+      "usedJsHeapBytes": 54450928,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 353,
+      "triangles": 175564,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 1498,
+      "finishes": 70,
+      "usedJsHeapBytes": 44173384,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 263,
+      "triangles": 141935,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1529,
+      "finishes": 72,
+      "usedJsHeapBytes": 35114812,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 179,
+      "triangles": 107283,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 1559,
+      "finishes": 73,
+      "usedJsHeapBytes": 48595508,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 119,
+      "triangles": 92351,
+      "screen": "racing",
+      "adaptiveScale": 0.8
+    },
+    {
+      "seconds": 1590,
+      "finishes": 75,
+      "usedJsHeapBytes": 39372296,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 204,
+      "triangles": 116140,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1622,
+      "finishes": 77,
+      "usedJsHeapBytes": 56044768,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 1653,
+      "finishes": 78,
+      "usedJsHeapBytes": 43491164,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 263,
+      "triangles": 141935,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1685,
+      "finishes": 80,
+      "usedJsHeapBytes": 34202524,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 179,
+      "triangles": 107283,
+      "screen": "racing",
+      "adaptiveScale": 1
+    },
+    {
+      "seconds": 1715,
+      "finishes": 81,
+      "usedJsHeapBytes": 47213700,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 119,
+      "triangles": 92351,
+      "screen": "racing",
+      "adaptiveScale": 0.8
+    },
+    {
+      "seconds": 1747,
+      "finishes": 83,
+      "usedJsHeapBytes": 36791380,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 204,
+      "triangles": 116140,
+      "screen": "racing",
+      "adaptiveScale": 0.9
+    },
+    {
+      "seconds": 1778,
+      "finishes": 85,
+      "usedJsHeapBytes": 29311160,
+      "textures": 37,
+      "geometries": 336,
+      "worldCount": 1,
+      "vehicleCache": [
+        {
+          "key": "orion-r.glb",
+          "ready": true,
+          "users": 1
+        },
+        {
+          "key": "orion-r-lod.glb",
+          "ready": true,
+          "users": 1
+        }
+      ],
+      "drawCalls": 367,
+      "triangles": 177063,
+      "screen": "racing",
+      "adaptiveScale": 1
+    }
+  ],
+  "errors": [],
+  "completed": true
+}

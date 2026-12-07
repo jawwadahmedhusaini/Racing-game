@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Ferrari 575 GTC community recreation",
+    "by": "RSDG, Andrew Sumner, Haruna, Eckhard M. Jaeger, W-E-C and APEX RUSH",
+    "license": "Free Art License 1.3",
+    "notes": "Converted from Speed Dreams, with new wheels, material work and race LOD. The adapted model retains the Free Art License.",
+    "file": "cavallo-575.json",
+    "private": true
+  },
+  {
+    "name": "Lamborghini Veneno community recreation",
+    "by": "hasapeta, adapted by CryHam and APEX RUSH",
+    "license": "CC BY (version unspecified upstream)",
+    "notes": "Four fitted wheel pivots, PBR materials, game lighting and race LOD. Neither community model has documented manufacturer sponsorship or public-game clearance.",
+    "file": "veneno.json",
+    "private": true
+  }
+]
