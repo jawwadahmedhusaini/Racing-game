@@ -1,0 +1,32 @@
+{
+  "license": "CC0-1.0",
+  "author": "APEX RUSH",
+  "source": "scripts/compose-circuit-scores.py",
+  "format": "Loopable 44.1 kHz stereo Vorbis",
+  "assets": [
+    {
+      "file": "assets/audio/circuit-alpine.ogg",
+      "bytes": 368132,
+      "sha256": "dabb9284462a47cd308b6216d2b30fd59c0c6988c4c3215767623d71b5a70942",
+      "seconds": 43.636372
+    },
+    {
+      "file": "assets/audio/circuit-canyon.ogg",
+      "bytes": 358366,
+      "sha256": "b770e1137ab63dd4f9597fc8f02db15235f0a3a8bbd95f1225e6400df5cfb98f",
+      "seconds": 39.724127
+    },
+    {
+      "file": "assets/audio/circuit-desert.ogg",
+      "bytes": 321338,
+      "sha256": "122b9c240c9054d2f5c510e7bdcaf20e379ac98dc14ab545705f01d4ed657441",
+      "seconds": 37.894739
+    },
+    {
+      "file": "assets/audio/circuit-forest.ogg",
+      "bytes": 402812,
+      "sha256": "83734d6145462cf58c951f489ba0f4a3ded2f32ef3292d0167de6b900526fcef",
+      "seconds": 48.81356
+    }
+  ]
+}

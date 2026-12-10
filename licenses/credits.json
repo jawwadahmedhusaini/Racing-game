@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Car Concept",
+    "by": "Eric Chadwick, \u00a9 2024 Darmstadt Graphics Group GmbH, based on a public-domain concept by Unity Fan",
+    "license": "CC BY 4.0",
+    "notes": "Adapted mesh, wheel pivots, finishes and aero packages. Original notices and source credits accompany the model.",
+    "file": "car-concept-metadata.json",
+    "private": false
+  },
+  {
+    "name": "LF GT",
+    "by": "MasterLife",
+    "license": "CC BY (version unspecified upstream)",
+    "notes": "Adapted PBR surfaces, wheel rig, lamps and racing LOD. LF Works uses the same chassis.",
+    "file": "imported-art.json",
+    "private": false
+  },
+  {
+    "name": "Harbor architecture",
+    "by": "raytrace and Calinou",
+    "license": "CC BY / CC BY-SA 3.0",
+    "notes": "Four adapted buildings. Adapted surface textures remain available under CC BY-SA 3.0. The original attribution and texture source links are included.",
+    "file": "imported-art.json",
+    "private": false
+  },
+  {
+    "name": "Engine banks, impacts and scrapes",
+    "by": "CryHam / Stunt Rally and Halleck",
+    "license": "CC BY 4.0",
+    "notes": "Engine Simulator renders with adapted loops and mixing. Impact recordings edited for the game.",
+    "file": "audio.json",
+    "private": false
+  },
+  {
+    "name": "Circuit music",
+    "by": "APEX RUSH",
+    "license": "CC0",
+    "notes": "Original circuit compositions.",
+    "file": "circuit-scores.json",
+    "private": false
+  },
+  {
+    "name": "Ground, water and vegetation",
+    "by": "BabylonJS Assets contributors",
+    "license": "CC BY 4.0",
+    "notes": "Adapted textures, vegetation meshes and LODs.",
+    "file": "surface-assets.json",
+    "private": false
+  },
+  {
+    "name": "Venice Sunset",
+    "by": "Poly Haven",
+    "license": "CC0",
+    "notes": "Outdoor HDR lighting. Source at polyhaven.com/a/venice_sunset.",
+    "file": "",
+    "private": false
+  },
+  {
+    "name": "Inter typeface",
+    "by": "Inter contributors",
+    "license": "SIL Open Font License 1.1",
+    "notes": "Bundled font and copyright notices.",
+    "file": "Inter-OFL.txt",
+    "private": false
+  },
+  {
+    "name": "Rajdhani typeface",
+    "by": "Rajdhani contributors",
+    "license": "SIL Open Font License 1.1",
+    "notes": "Bundled font and copyright notices.",
+    "file": "Rajdhani-OFL.txt",
+    "private": false
+  },
+  {
+    "name": "Barlow Condensed typeface",
+    "by": "Barlow Condensed contributors",
+    "license": "SIL Open Font License 1.1",
+    "notes": "Bundled font and copyright notices.",
+    "file": "Barlow-Condensed-OFL.txt",
+    "private": false
+  },
+  {
+    "name": "Three.js",
+    "by": "Three.js authors",
+    "license": "MIT",
+    "notes": "Rendering or asset decoding software.",
+    "file": "Three-MIT.txt",
+    "private": false
+  },
+  {
+    "name": "Meshoptimizer",
+    "by": "Arseny Kapoulkine and contributors",
+    "license": "MIT",
+    "notes": "Rendering or asset decoding software.",
+    "file": "Meshoptimizer-MIT.txt",
+    "private": false
+  },
+  {
+    "name": "Basis Universal",
+    "by": "Binomial LLC and contributors",
+    "license": "Apache 2.0",
+    "notes": "Rendering or asset decoding software.",
+    "file": "Basis-Apache-2.0.txt",
+    "private": false
+  },
+  {
+    "name": "Photographic asphalt",
+    "by": "BabylonJS Assets contributors",
+    "license": "CC BY 4.0",
+    "notes": "Diffuse and roughness maps from the TrafficCone asset. Surface repeat and PBR properties adapted for the game.",
+    "file": "road-surfaces.json",
+    "private": false
+  }
+]

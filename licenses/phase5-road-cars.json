@@ -1,0 +1,206 @@
+{
+  "author": "APEX RUSH project",
+  "license": "CC0-1.0",
+  "source": "scripts/build-phase5-road-cars.py",
+  "description": "Original geometry and materials with four independent wheel pivots and fixed brake calipers. Contains no imported geometry, texture dependencies or existing manufacturer marks.",
+  "coordinateSystem": "Meters, +X right, +Y up, +Z front",
+  "vehicles": [
+    {
+      "id": "rill",
+      "name": "Velora Rill",
+      "description": "Upright front-drive hot hatch with a short bonnet, split-spoke wheels, and tall rear lighting.",
+      "nominalLengthWidthHeightM": [
+        4.17,
+        1.76,
+        1.43
+      ],
+      "wheelbaseM": 2.54,
+      "wheelRadiusM": 0.319,
+      "exhaust": [
+        0.56,
+        0.28,
+        -2.073
+      ],
+      "camera": {
+        "bonnet": [
+          0,
+          1.025,
+          1.36
+        ],
+        "cockpit": [
+          -0.35,
+          1.25,
+          -0.18
+        ]
+      },
+      "files": [
+        "assets/rill.glb",
+        "assets/rill-lod.glb"
+      ]
+    },
+    {
+      "id": "sirocco",
+      "name": "Novara Sirocco",
+      "description": "Open two-seat roadster with a long bonnet, faired roll hoops, round projectors, and turbine wheels.",
+      "nominalLengthWidthHeightM": [
+        4.02,
+        1.83,
+        1.21
+      ],
+      "wheelbaseM": 2.38,
+      "wheelRadiusM": 0.315,
+      "exhaust": [
+        0.62,
+        0.25,
+        -1.993
+      ],
+      "camera": {
+        "bonnet": [
+          0,
+          0.89,
+          1.27
+        ],
+        "cockpit": [
+          -0.34,
+          1.15,
+          -0.24
+        ]
+      },
+      "files": [
+        "assets/sirocco.glb",
+        "assets/sirocco-lod.glb"
+      ]
+    },
+    {
+      "id": "ember",
+      "name": "Kairos Ember RS",
+      "description": "Rear-drive homologation coupe with flared fenders, a fastback cabin, bonnet extractors, and a ducktail.",
+      "nominalLengthWidthHeightM": [
+        4.39,
+        1.87,
+        1.26
+      ],
+      "wheelbaseM": 2.65,
+      "wheelRadiusM": 0.344,
+      "exhaust": [
+        0.64,
+        0.255,
+        -2.174
+      ],
+      "camera": {
+        "bonnet": [
+          0,
+          0.96,
+          1.44
+        ],
+        "cockpit": [
+          -0.36,
+          1.12,
+          -0.21
+        ]
+      },
+      "files": [
+        "assets/ember.glb",
+        "assets/ember-lod.glb"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "file": "assets/rill.glb",
+      "bytes": 665336,
+      "triangles": 36520,
+      "overallWidthHeightLengthM": [
+        2.126,
+        1.4305,
+        4.2074
+      ],
+      "paintWidthHeightLengthM": [
+        1.784,
+        1.2339,
+        4.17
+      ],
+      "sha256": "09760df722e08e3b65448226b509a1484ca35a0800a09b90934435e7adae68bb"
+    },
+    {
+      "file": "assets/rill-lod.glb",
+      "bytes": 328960,
+      "triangles": 17112,
+      "overallWidthHeightLengthM": [
+        2.126,
+        1.43,
+        4.2074
+      ],
+      "paintWidthHeightLengthM": [
+        1.784,
+        1.237,
+        4.17
+      ],
+      "sha256": "e7cd868fd50bd359383666e34ff25741f70219cff736c4ef89ee55cd5939efab"
+    },
+    {
+      "file": "assets/sirocco.glb",
+      "bytes": 673768,
+      "triangles": 37212,
+      "overallWidthHeightLengthM": [
+        2.196,
+        1.2116,
+        4.0569
+      ],
+      "paintWidthHeightLengthM": [
+        2.196,
+        1.0451,
+        4.02
+      ],
+      "sha256": "f76471ecc3b4ca49336e2c501033f0b9a42ae583095d2e80604850944b2bbaa7"
+    },
+    {
+      "file": "assets/sirocco-lod.glb",
+      "bytes": 340388,
+      "triangles": 17876,
+      "overallWidthHeightLengthM": [
+        2.196,
+        1.213,
+        4.0569
+      ],
+      "paintWidthHeightLengthM": [
+        2.196,
+        1.047,
+        4.02
+      ],
+      "sha256": "9114f520b3daeaf35633edc1d787a698de4e0f9326ed9ef72f15c7b4495f833a"
+    },
+    {
+      "file": "assets/ember.glb",
+      "bytes": 674024,
+      "triangles": 37016,
+      "overallWidthHeightLengthM": [
+        2.236,
+        1.2605,
+        4.4271
+      ],
+      "paintWidthHeightLengthM": [
+        2.236,
+        1.079,
+        4.39
+      ],
+      "sha256": "836a2a917401ae30280779362127688ce499299124e84c7e8c79b7dc446d768b"
+    },
+    {
+      "file": "assets/ember-lod.glb",
+      "bytes": 330332,
+      "triangles": 17188,
+      "overallWidthHeightLengthM": [
+        2.236,
+        1.26,
+        4.4271
+      ],
+      "paintWidthHeightLengthM": [
+        2.236,
+        1.079,
+        4.39
+      ],
+      "sha256": "a0a2967aaf58cb0cdcebde25b3f409a65ce04160f823238ef39d84f705a428c8"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Veneno community model",
+  "author": "hasapeta",
+  "upstreamAdaptation": "CryHam, Stunt Rally",
+  "license": "CC BY (version unspecified by creator)",
+  "sourceCredit": "Car from blendswap\n\nModel by hasapeta\nLicense: CC-BY\nhttp://www.blendswap.com/blends/view/74455\n\nImport and settings by CryHam\n",
+  "changes": "APEX RUSH fitted four wheel pivots, rebuilt paint, lamp, glass and interior materials, resized textures, and generated a race LOD.",
+  "distribution": "Public release requested by the project owner. Community model license is recorded above. Manufacturer authorization has not been established.",
+  "inputs": [
+    {
+      "url": "https://raw.githubusercontent.com/stuntrally/blendfiles/251bc67d5ff52ce535525e144a4a1304e3b2b5ef/cars/Y7/veneno.blend",
+      "sha256": "5cd9c16c24be5f6715d94e289d7c2b73a458b759c8761f6d4e7a6bf9def275fd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stuntrally/blendfiles/251bc67d5ff52ce535525e144a4a1304e3b2b5ef/cars/Y7/wheel.blend",
+      "sha256": "5e990f26e33b274748784e84469fe8ded786cf5ef00d5791633b402ce520517b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stuntrally/blendfiles/251bc67d5ff52ce535525e144a4a1304e3b2b5ef/cars/Y7/about.txt",
+      "sha256": "2429d1b538abb2bb539501c0076b62ccee224eddd12a2c27634b64713959fb27"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stuntrally/stuntrally3/fe3ecd73fff671c3d75ecaeadccea5c5e6afe0d8/data/cars/Y7/textures/Y7_body_red.png",
+      "sha256": "a556b844a6588512ee0c2e387c0ecdfac1e6db2b9b9f3db32ae38f8395ec7adb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stuntrally/stuntrally3/fe3ecd73fff671c3d75ecaeadccea5c5e6afe0d8/data/cars/Y7/textures/Y7_Tire.png",
+      "sha256": "eb316d995c742edfca5cf1ee4b88c63eb6ca204dbc51ef53fefea63d50ab5561"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stuntrally/stuntrally3/fe3ecd73fff671c3d75ecaeadccea5c5e6afe0d8/data/cars/Y7/textures/Y7_interior.png",
+      "sha256": "34f124d928c8127b4147affd8d87cdec2b751bd599b8995c603f5b7341edcc0e"
+    }
+  ],
+  "assets": [
+    {
+      "file": "assets/veneno.glb",
+      "triangles": 76648,
+      "bytes": 4170780,
+      "sha256": "00e98face4b59e5406fec26d8f149590388e4622ee5053b06a868be90ebd8152"
+    },
+    {
+      "file": "assets/veneno-lod.glb",
+      "triangles": 40362,
+      "bytes": 3023376,
+      "sha256": "a97d3405321943c22893016da01834dd792246a010f7ae1c71920ed3aeed9caf"
+    }
+  ]
+}
