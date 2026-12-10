@@ -4,7 +4,7 @@ A complete, independent single-player browser arcade racer: pick a car, choose a
 
 ## Play online or download
 
-[Play the public preview](https://jawwadahmedhusaini.github.io/Racing-game/preview/) · [Download the public play ZIP](https://jawwadahmedhusaini.github.io/Racing-game/preview/APEX-RUSH.zip)
+[Play APEX RUSH](https://jawwadahmedhusaini.github.io/Racing-game/) · [Download the public play ZIP](https://jawwadahmedhusaini.github.io/Racing-game/APEX-RUSH.zip)
 
 [Download the current editable source and tests](https://github.com/jawwadahmedhusaini/Racing-game/archive/refs/heads/main.zip) · [Audit response and remaining targets](AUDIT_RESPONSE.md)
 

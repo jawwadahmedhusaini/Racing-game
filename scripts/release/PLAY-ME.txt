@@ -19,4 +19,4 @@ Use Settings for your control bindings and graphics options.
 
 Progress is stored in this browser at this address. Reuse the same port to
 continue a local save. The website and local launcher have separate saves.
-Public web edition: https://jawwadahmedhusaini.github.io/Racing-game/preview/
+Public web edition: https://jawwadahmedhusaini.github.io/Racing-game/

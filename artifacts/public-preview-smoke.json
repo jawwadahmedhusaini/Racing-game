@@ -1,6 +1,6 @@
 {
   "version": "4.0.0",
-  "route": "/Racing-game/preview/",
+  "route": "/Racing-game/",
   "roster": 6,
   "legacySaveMigrated": true,
   "careerSeasons": 5,
