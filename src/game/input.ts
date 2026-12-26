@@ -191,6 +191,6 @@ export class InputSystem {
     return {throttle:brake?0:settings.autoAccelerate?1:manualThrottle,manualThrottle,brake,
       steer:Math.sign(steer)*range(Math.abs(steer)*settings.steeringSensitivity),
       drift:yes('drift')||!!pad?.buttons[driveButtons.drift]?.pressed,
-      nitro:yes('nitro')||!!pad?.buttons[driveButtons.nitro]?.pressed,steeringAssist:settings.steeringAssist};
+      nitro:!brake&&(yes('nitro')||!!pad?.buttons[driveButtons.nitro]?.pressed),steeringAssist:settings.steeringAssist};
   }
 }

@@ -93,7 +93,7 @@ test('runs the named season boss and unlocks the first career edition',async({pa
   await openVehicles(page);
   await expect(page.getByText('6 / 6 available')).toBeVisible();
   await page.getByRole('button',{name:'View LF WORKS',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'MASTERLIFE LF WORKS'})).toBeVisible({timeout:90000});
+  await expect(page.getByRole('heading',{name:'AURELIA LF WORKS'})).toBeVisible({timeout:90000});
   await expect(page.getByRole('button',{name:'Test drive',exact:true})).toBeEnabled();
   expect((await save(page)).selected).toBe('lf-works');
 });

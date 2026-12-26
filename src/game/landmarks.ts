@@ -38,6 +38,7 @@ export function addLandmarks(scene:THREE.Scene,track:Track,height:(x:number,z:nu
     add(new THREE.ConeGeometry(4.7,2,4),red,house.clone().add(new THREE.Vector3(0,4.9,0)),Math.PI/4);
   }else{
     // Recognizable station canopies and lit street furniture beside the elevated circuit.
+    const sign=new THREE.MeshStandardMaterial({map:signTexture('HARBOR / TRANSIT','#8cd6db','NIGHT LINE · PLATFORM 02'),emissive:'#ffffff',emissiveIntensity:.5,roughness:.6});sign.emissiveMap=sign.map;
     for(const distance of [95,track.length*.42,track.length*.72]){
       const s=track.sample(distance),base=s.position.clone().addScaledVector(s.right,-28),yaw=s.yaw;
       if(!roadSpace.place('station',base.x,base.z,Math.hypot(10,26)/2))continue;
@@ -46,9 +47,9 @@ export function addLandmarks(scene:THREE.Scene,track:Track,height:(x:number,z:nu
       block(base,0,5.3,0,9,.18,25,glass,yaw);block(base,0,5.5,0,9.3,.18,25.2,metal,yaw);
       for(const x of [-3.5,3.5])block(base,x,5.15,0,.08,.07,24,amber,yaw);
       for(const z of [-6,0,6]){block(base,-2,.8,z,1.1,.16,3.6,white,yaw);for(const dz of [-1.2,1.2])block(base,-2,.4,z+dz,.6,.8,.16,metal,yaw);block(base,-2.5,1.25,z,.12,.8,3.6,white,yaw);}
-      const sign=new THREE.MeshStandardMaterial({map:signTexture('HARBOR / TRANSIT','#8cd6db','NIGHT LINE · PLATFORM 02'),emissive:'#ffffff',emissiveIntensity:.5,roughness:.6});sign.emissiveMap=sign.map;
       block(base,0,4.2,-10,7,1,.15,sign,yaw);
     }
+    if(!groups.has(sign)){sign.map?.dispose();sign.dispose();}
   }
-  for(const [material,geos] of groups){const merged=mergeGeometries(geos)!;geos.forEach(g=>g.dispose());scene.add(spatialMesh(merged,material,true,80));}
+  for(const [material,geos] of groups){const merged=mergeGeometries(geos)!;geos.forEach(g=>g.dispose());scene.add(spatialMesh(merged,material,true,240));}
 }

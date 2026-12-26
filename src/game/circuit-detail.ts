@@ -20,25 +20,32 @@ export function addCircuitDetail(scene:THREE.Scene,track:Track,space:RoadSpace,h
   };
   const block=(base:THREE.Vector3,yaw:number,x:number,y:number,z:number,w:number,h:number,d:number,mat:THREE.Material)=>add(new THREE.BoxGeometry(w,h,d),mat,new THREE.Vector3(x,y,z).applyAxisAngle(up,yaw).add(base),yaw);
   // Brake-distance references teach the route instead of relying on a wall hit.
-  const used:number[]=[];
+  const used:number[]=[],brakeMats=new Map<number,THREE.MeshStandardMaterial>();
+  for(const before of [100,50]){
+    const mat=new THREE.MeshStandardMaterial({map:signTexture(String(before),track.id==='coast'?'#f0cf96':'#a5dce8','BRAKE'),roughness:.7,emissive:'#ffffff',emissiveIntensity:track.id==='city'?.3:0});
+    mat.emissiveMap=mat.map;
+    brakeMats.set(before,mat);
+  }
   for(let d=90;d<track.length-100;d+=18){
     if((track.id==='city'&&isHarborFreightSection(d))||Math.abs(track.sample(d).curvature)<.012||used.some(v=>Math.abs(d-v)<180))continue;used.push(d);
     for(const before of [100,50]){
       const s=track.sample(d-before),p=s.position.clone().addScaledVector(s.right,12);
       if(!space.place('braking-board',p.x,p.z,.65))continue;
-      const mat=new THREE.MeshStandardMaterial({map:signTexture(String(before),track.id==='coast'?'#f0cf96':'#a5dce8','BRAKE'),roughness:.7,emissive:'#ffffff',emissiveIntensity:track.id==='city'?.3:0});mat.emissiveMap=mat.map;
-      block(p,s.yaw,0,1.3,0,.065,2.6,.065,steel);block(p,s.yaw,0,2.4,0,1.15,.8,.06,mat);
+      block(p,s.yaw,0,1.3,0,.065,2.6,.065,steel);block(p,s.yaw,0,2.4,0,1.15,.8,.06,brakeMats.get(before)!);
     }
   }
   // Tall fabric banners leave the road and all starting-grid sightlines clear.
+  const bannerMats={
+    pos:new THREE.MeshStandardMaterial({map:signTexture('A / R','#ffae7e','GRAND TOUR'),roughness:.85,side:THREE.DoubleSide}),
+    neg:new THREE.MeshStandardMaterial({map:signTexture('A / R','#b5e1e3','GRAND TOUR'),roughness:.85,side:THREE.DoubleSide}),
+  };
   for(const distance of [-26,-10,10,26])for(const side of [-1,1]){
     const s=track.sample(distance),p=s.position.clone().addScaledVector(s.right,side*12.8);
     if(!space.place('event-banner',p.x,p.z,1))continue;
     block(p,s.yaw,0,3.2,0,.065,6.4,.065,steel);
     const flag=new THREE.PlaneGeometry(.75,3.6,4,12),positions=flag.attributes.position;
     for(let i=0;i<positions.count;i++)positions.setZ(i,Math.sin(positions.getY(i)*2.6)*.075);flag.computeVertexNormals();
-    const fabric=new THREE.MeshStandardMaterial({map:signTexture('A / R',side>0?'#ffae7e':'#b5e1e3','GRAND TOUR'),roughness:.85,side:THREE.DoubleSide});
-    add(flag,fabric,p.clone().add(new THREE.Vector3(0,4.3,0)),s.yaw);
+    add(flag,side>0?bannerMats.pos:bannerMats.neg,p.clone().add(new THREE.Vector3(0,4.3,0)),s.yaw);
   }
   if(track.id==='coast'){
     // One original belvedere near the opening, on a checked, clear footprint.
@@ -67,5 +74,6 @@ export function addCircuitDetail(scene:THREE.Scene,track:Track,space:RoadSpace,h
       break;
     }
   }
-  for(const [material,geometries] of batches){const merged=mergeGeometries(geometries)!;geometries.forEach(g=>g.dispose());const group=spatialMesh(merged,material,true,80);group.name='circuit-detail';scene.add(group);}
+  for(const [material,geometries] of batches){const merged=mergeGeometries(geometries)!;geometries.forEach(g=>g.dispose());const group=spatialMesh(merged,material,true,240);group.name='circuit-detail';scene.add(group);}
+  for(const mat of [...brakeMats.values(),bannerMats.pos,bannerMats.neg]){if(!batches.has(mat)){mat.map?.dispose();mat.dispose();}}
 }

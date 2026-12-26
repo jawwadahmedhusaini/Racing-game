@@ -25,7 +25,7 @@ export function addTrees(scene:THREE.Scene,near:THREE.Matrix4[],far:THREE.Matrix
   };
   const geos={near:{bark:geometry('near','bark'),leaf:geometry('near','leaf')},far:{bark:geometry('far','bark'),leaf:geometry('far','leaf')}};
   const cells=new Map<string,THREE.Matrix4[]>();
-  for(const transform of near){const e=transform.elements,key=`${Math.floor(e[12]/65)},${Math.floor(e[14]/65)}`;const cell=cells.get(key)??[];cell.push(transform);cells.set(key,cell);}
+  for(const transform of near){const e=transform.elements,key=`${Math.floor(e[12]/180)},${Math.floor(e[14]/180)}`;const cell=cells.get(key)??[];cell.push(transform);cells.set(key,cell);}
   for(const cell of cells.values()){
     const center=new THREE.Vector3();cell.forEach(m=>center.add(new THREE.Vector3().setFromMatrixPosition(m)));center.divideScalar(cell.length);
     const lod=new THREE.LOD();lod.position.copy(center);lod.userData.treeLOD=true;
@@ -36,9 +36,9 @@ export function addTrees(scene:THREE.Scene,near:THREE.Matrix4[],far:THREE.Matrix
         cell.forEach((m,i)=>{const local=m.clone();local.elements[12]-=center.x;local.elements[13]-=center.y;local.elements[14]-=center.z;mesh.setMatrixAt(i,local);});
         mesh.castShadow=true;mesh.receiveShadow=true;mesh.computeBoundingSphere();group.add(mesh);
       }
-      lod.addLevel(group,level==='near'?0:115,.12);
+      lod.addLevel(group,level==='near'?0:125,.12);
     }
     scene.add(lod);
   }
-  for(const part of ['bark','leaf'] as const)scene.add(spatialInstances(geos.far[part],part==='bark'?bark:leaves,far,false,undefined,100));
+  for(const part of ['bark','leaf'] as const)scene.add(spatialInstances(geos.far[part],part==='bark'?bark:leaves,far,false,undefined,320));
 }

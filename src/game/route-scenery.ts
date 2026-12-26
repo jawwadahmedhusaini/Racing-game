@@ -190,7 +190,7 @@ class RouteArt {
         }
         materials.set(key,material);
       }
-      const group=spatialInstances(model,material,matrices,cast,colors,110);
+      const group=spatialInstances(model,material,matrices,cast,colors,280);
       group.name=`${shape}-${surface}`;
       this.group.add(group);
     }
@@ -418,7 +418,7 @@ function naturalArch(art:RouteArt,fraction:number){
     arch.setAttribute('position',new THREE.Float32BufferAttribute(position,3));
     arch.setAttribute('color',new THREE.Float32BufferAttribute(color,3));
     arch.computeVertexNormals();
-    const group=spatialMesh(arch,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.94,side:THREE.DoubleSide}),true,110);
+    const group=spatialMesh(arch,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.94,side:THREE.DoubleSide}),true,280);
     group.name='sandstone-arch';
     art.group.add(group);
     return;

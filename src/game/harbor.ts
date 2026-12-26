@@ -250,7 +250,7 @@ export function addHarbor(scene:THREE.Scene,track:Track,space:RoadSpace){
     parts.forEach(geometry=>geometry.dispose());
     if(!merged)continue;
     const roof=material===roofMaterial;
-    const group=spatialMesh(merged,material,material!==neon,roof?110:190);
+    const group=spatialMesh(merged,material,material!==neon,roof?180:280);
     group.name=roof?'harbor-underpass-roof':'harbor-district';
     scene.add(group);
   }
@@ -331,7 +331,7 @@ function addHarborRaceMarkings(scene:THREE.Scene,track:Track,space:RoadSpace){
   }
   const groups:[THREE.Material,THREE.BufferGeometry[]][]=[[face,positions],[backing,posts]];
   const batch=(material:THREE.Material,geometry:THREE.BufferGeometry)=>{
-    const group=spatialMesh(geometry,material,false,180);
+    const group=spatialMesh(geometry,material,false,280);
     group.name='harbor-race-markings';
     scene.add(group);
   };

@@ -85,7 +85,7 @@ export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:
     `);
   };
   material.customProgramCacheKey=()=>`apex-ground-v3-${track.id}`;
-  const ground=spatialMesh(grid,material,false,225);
+  const ground=spatialMesh(grid,material,false,340);
   ground.name='terrain';
   return {ground,groundHeight};
 }
@@ -94,20 +94,25 @@ export function addRouteFeatures(scene:THREE.Scene,track:Track,driveTrack:Track,
   const wedge=new THREE.MeshStandardMaterial({color:night?'#37596a':'#7b6751',roughness:.65,metalness:.3});
   const stripe=new THREE.MeshStandardMaterial({color:'#e1ac55',roughness:.75});
   const stripeShape=new THREE.BoxGeometry(1,.02,.25);
+  const stripeTransforms:THREE.Matrix4[]=[];
   for(const ramp of driveTrack.ramps){
     const mesh=new THREE.Mesh(rampGeometry(driveTrack,ramp),wedge);
     mesh.receiveShadow=true;mesh.castShadow=true;mesh.name='jump-ramp';scene.add(mesh);
     const center=(ramp.left+ramp.right)/2;
     for(const offset of [1,4,7,10,ramp.length-1]){
       const distance=driveTrack.length*ramp.fraction+offset,s=driveTrack.sample(distance);
-      const bar=new THREE.Mesh(stripeShape,stripe);
-      bar.scale.x=ramp.right-ramp.left-.3;
-      bar.position.copy(s.position).addScaledVector(s.right,center);
-      bar.position.y+=rampHeight(driveTrack,distance,center,ramp)+.025;
-      bar.rotation.set(-Math.asin(s.tangent.y)-Math.atan(ramp.rise/ramp.length),s.yaw,0,'YXZ');
-      scene.add(bar);
+      const pos=s.position.clone().addScaledVector(s.right,center);
+      pos.y+=rampHeight(driveTrack,distance,center,ramp)+.025;
+      const rot=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.asin(s.tangent.y)-Math.atan(ramp.rise/ramp.length),s.yaw,0,'YXZ'));
+      stripeTransforms.push(new THREE.Matrix4().compose(pos,rot,new THREE.Vector3(ramp.right-ramp.left-.3,1,1)));
     }
   }
+  if(stripeTransforms.length){
+    const bars=new THREE.InstancedMesh(stripeShape,stripe,stripeTransforms.length);
+    stripeTransforms.forEach((m,i)=>bars.setMatrixAt(i,m));
+    bars.computeBoundingSphere();
+    scene.add(bars);
+  }else{stripeShape.dispose();stripe.dispose();}
   const padMaterial=new THREE.MeshStandardMaterial({color:'#27615b',emissive:'#225d46',emissiveIntensity:1.1,roughness:.48});
   const arrowMaterial=new THREE.MeshBasicMaterial({color:'#9ee8b8',side:THREE.DoubleSide});
   for(const pad of driveTrack.boostPads){
