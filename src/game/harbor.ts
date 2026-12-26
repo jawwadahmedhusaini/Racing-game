@@ -4,6 +4,7 @@ import {addVertexSurface,spatialMesh,VertexSurfaceMaterial} from './batching';
 import {RoadSpace} from './road-space';
 import {HARBOR_UNDERPASS,Track} from './track';
 import {random,signTexture,tiled} from './materials';
+import {createTunnelChevronMaterial} from './city-shaders';
 
 export const HARBOR_FIXTURE_SPACING=9;
 export const isHarborFreightSection=(distance:number)=>distance>=590&&distance<=1120;
@@ -21,11 +22,18 @@ export function addHarbor(scene:THREE.Scene,track:Track,space:RoadSpace){
   const cyan=new THREE.MeshBasicMaterial({color:new THREE.Color(.12,2.7,3.4)});
   const pink=new THREE.MeshBasicMaterial({color:new THREE.Color(3.4,.15,1.2)});
   const warm=new THREE.MeshBasicMaterial({color:new THREE.Color(3,1.6,.5)});
-  const palette=[cyan,pink,warm],cargo=['#247c88','#ba603d','#46648a','#a68d5c'].map(color=>new THREE.MeshStandardMaterial({color,metalness:.25,roughness:.65}));
+  const palette=[cyan,pink,warm],cargo=['#288694','#c46540','#4b6c94','#b29764'].map(color=>new THREE.MeshStandardMaterial({color,metalness:.28,roughness:.62}));
+  const cargoSet=new Set(cargo);
+  const cargoTextured=new THREE.MeshStandardMaterial({map:containerTexture(),vertexColors:true,metalness:.28,roughness:.62});
   const solid=new VertexSurfaceMaterial(),neon=new THREE.MeshBasicMaterial({vertexColors:true});
-  const solidFinishes=new Set([steel,concrete,orange,...cargo]);
+  const solidFinishes=new Set([steel,concrete,orange]);
   const add=(g:THREE.BufferGeometry,m:THREE.Material,p=new THREE.Vector3(),yaw=0)=>{
-    if(m instanceof THREE.MeshStandardMaterial&&solidFinishes.has(m)){
+    if(m instanceof THREE.MeshStandardMaterial&&cargoSet.has(m)){
+      const count=g.attributes.position.count,colors=new THREE.Float32BufferAttribute(new Float32Array(count*3),3);
+      for(let index=0;index<count;index++)colors.setXYZ(index,m.color.r,m.color.g,m.color.b);
+      g.setAttribute('color',colors);
+      m=cargoTextured;
+    }else if(m instanceof THREE.MeshStandardMaterial&&solidFinishes.has(m)){
       addVertexSurface(g,m);
       m=solid;
     }else if(m instanceof THREE.MeshBasicMaterial){
@@ -145,13 +153,28 @@ export function addHarbor(scene:THREE.Scene,track:Track,space:RoadSpace){
         box(new THREE.Vector3(foot.x,-2+pierHeight/2,foot.z),1.21,pierHeight,1.10,asphaltDeck,sample.yaw);
         box(foot.clone().add(new THREE.Vector3(0,.25,0)),1.4,.5,1.4,barrierRed,sample.yaw);
         box(foot.clone().add(new THREE.Vector3(0,1.15,0)),1.26,.17,1.15,safety,sample.yaw);
+        // Diagonal steel gusset brace framing the overhead beam junction.
+        const braceStart=foot.clone().add(new THREE.Vector3(0,clearance-1.95,0)).addScaledVector(sample.right,-side*.45);
+        const braceEnd=foot.clone().add(new THREE.Vector3(0,clearance-.32,0)).addScaledVector(sample.right,-side*2.15);
+        beam(braceStart,braceEnd,.11,steel);
       }
+      // Dark steel rail housing mounted atop the jersey barrier to back the Floodgate 01 LED chevrons.
+      box(sample.position.clone().addScaledVector(sample.right,side*(half+.50)).add(new THREE.Vector3(0,1.30,0)),.09,.28,length+.05,steel,sample.yaw);
     }
     const lamp=sample.position.clone().add(new THREE.Vector3(0,clearance-.52,0));
     box(lamp,9.15,.24,.27,steel,sample.yaw);
     box(lamp.clone().add(new THREE.Vector3(0,-.13,0)),8.85,.025,.15,warm,sample.yaw);
     box(sample.position.clone().add(new THREE.Vector3(0,clearance-.24,0)),track.width+5,.45,.69,steel,sample.yaw);
   }
+  // Animated scrolling directional LED chevron rails along the Floodgate 01 underpass piers.
+  const chevrons=createTunnelChevronMaterial();
+  scene.userData.harborChevronTime=chevrons.time;
+  const chevronMesh=new THREE.Mesh(underpassChevronStrips(track),chevrons.material);
+  chevronMesh.name='harbor-underpass-chevrons';
+  chevronMesh.userData.skipAO=true;
+  chevronMesh.userData.skipProbe=true;
+  scene.add(chevronMesh);
+
   const gateTex=signTexture('FLOODGATE 01','#ffcca3','NEON HARBOR  /  WESTBOUND');
   const gateFace=new THREE.MeshStandardMaterial({map:gateTex,emissiveMap:gateTex,emissive:'#fff3e5',emissiveIntensity:1.25,side:THREE.DoubleSide});
   const entry=position(start);
@@ -367,4 +390,56 @@ function signAtlas(){
     ctx.fillStyle=color;for(let j=0;j<9;j++)ctx.fillRect(x+160+j*23,y+202,14,3);
   }
   const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;return texture;
+}
+
+function underpassChevronStrips(track:Track){
+  const {start,end}=HARBOR_UNDERPASS,half=track.width/2+.42,yLow=1.18,yHigh=1.42,span=end-start;
+  const positions:number[]=[],uvs:number[]=[];
+  for(const side of [-1,1]){
+    for(let d=start+2;d<end-2;d+=4){
+      const next=Math.min(d+4,end-2),a=track.sample(d),b=track.sample(next);
+      const u0=(d-start)/span,u1=(next-start)/span;
+      const p0=a.position.clone().addScaledVector(a.right,side*half);
+      const p1=b.position.clone().addScaledVector(b.right,side*half);
+      const v00=[p0.x,p0.y+yLow,p0.z],v01=[p0.x,p0.y+yHigh,p0.z];
+      const v10=[p1.x,p1.y+yLow,p1.z],v11=[p1.x,p1.y+yHigh,p1.z];
+      positions.push(...v00,...v10,...v01,...v01,...v10,...v11);
+      uvs.push(u0,0,u1,0,u0,1,u0,1,u1,0,u1,1);
+    }
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+function containerTexture(){
+  const c=document.createElement('canvas');c.width=512;c.height=256;
+  const ctx=c.getContext('2d')!;
+  ctx.fillStyle='#dce2e6';ctx.fillRect(0,0,512,256);
+  // Corrugated steel vertical ribs and subtle horizontal frame rails.
+  for(let x=0;x<512;x+=16){
+    ctx.fillStyle='rgba(0,0,0,.17)';ctx.fillRect(x,18,6,220);
+    ctx.fillStyle='rgba(255,255,255,.11)';ctx.fillRect(x+6,18,4,220);
+  }
+  ctx.fillStyle='rgba(0,0,0,.28)';
+  ctx.fillRect(0,0,512,18);ctx.fillRect(0,238,512,18);
+  ctx.fillRect(0,0,18,256);ctx.fillRect(494,0,18,256);
+  // Stenciled industrial port typography & hazard corner marks.
+  ctx.fillStyle='rgba(255,255,255,.78)';
+  ctx.font='700 44px Rajdhani, sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText('APEX / FREIGHT',38,118);
+  ctx.font='600 18px Inter, sans-serif';
+  ctx.fillStyle='rgba(255,255,255,.60)';
+  ctx.fillText('PORT AUTHORITY · NH-04',38,148);
+  ctx.fillStyle='rgba(255,196,96,.72)';
+  ctx.fillRect(390,40,86,16);
+  ctx.fillStyle='rgba(20,24,28,.65)';
+  for(let i=0;i<4;i++)ctx.fillRect(396+i*20,40,10,16);
+  const tex=new THREE.CanvasTexture(c);
+  tex.colorSpace=THREE.SRGBColorSpace;
+  tex.anisotropy=8;
+  return tex;
 }

@@ -4,6 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {publicUrl} from './urls';
 import {abortable} from './preparation';
 import {spatialMesh} from './batching';
+import {applyInteriorParallaxShader} from './city-shaders';
 import type {Track} from './track';
 import type {RoadSpace} from './road-space';
 
@@ -21,7 +22,23 @@ export async function addImportedCity(scene:THREE.Scene,track:Track,space:RoadSp
     if(p.x>185||p.z < -478||!space.reserve('imported-building',p.x,p.z,radius+1))continue;
     const transform=new THREE.Matrix4().compose(p,new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),s.yaw),new THREE.Vector3(1,1,1));
     building.traverse(o=>{if(!(o instanceof THREE.Mesh))return;
-      const original=o.material as THREE.Material,bucket=buckets.get(original)??{material:original.clone(),parts:[]};
+      const original=o.material as THREE.Material;
+      let bucket=buckets.get(original);
+      if(!bucket){
+        const cloned=original.clone();
+        if(cloned instanceof THREE.MeshStandardMaterial){
+          if(original.name==='Raytrace warm windows'){
+            cloned.roughness=.22;cloned.metalness=.52;cloned.emissiveIntensity=1.25;
+            applyInteriorParallaxShader(cloned,{tag:'imported-warm',roomWidth:4.2,roomHeight:3.6,strength:.72,warmBias:.82});
+          }else if(original.name==='Raytrace cool windows'){
+            cloned.roughness=.20;cloned.metalness=.56;cloned.emissiveIntensity=1.25;
+            applyInteriorParallaxShader(cloned,{tag:'imported-cool',roomWidth:4.2,roomHeight:3.6,strength:.72,warmBias:.22});
+          }else if(original.name==='Raytrace glazing'){
+            cloned.roughness=.14;cloned.metalness=.74;cloned.envMapIntensity=1.35;
+          }
+        }
+        bucket={material:cloned,parts:[]};
+      }
       const geometry=o.geometry.clone().applyMatrix4(o.matrixWorld).applyMatrix4(transform);
       bucket.parts.push(geometry.index?geometry.toNonIndexed():geometry);if(geometry.index)geometry.dispose();buckets.set(original,bucket);
     });placed++;
