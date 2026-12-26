@@ -205,7 +205,25 @@ export class UI {
     set('race-caption',this.captions.update(access.captions,{
       countdown:sim.status==='countdown'?Math.ceil(sim.countdown):0,lap:Math.min(p.lap,sim.laps),boost:p.boost,impact:p.impactSerial,
     },performance.now()));
-    set('speed',String(Math.round(groundSpeed(p)*3.6)).padStart(3,'0'));set('gear',p.speed<-.1?'R':p.speed>1?String(p.gear):'N');set('position',String(sim.rank));set('timer',formatTime(sim.elapsed));set('lap',`LAP ${Math.min(p.lap,sim.laps)} / ${sim.laps}`);
+    const kph=Math.round(groundSpeed(p)*3.6);
+    set('speed',String(kph).padStart(3,'0'));
+    const gearEl=document.getElementById('gear');
+    const gearText=p.speed<-.1?'R':p.speed>1?String(p.gear):'N';
+    if(gearEl&&gearEl.textContent!==gearText)gearEl.textContent=gearText;
+    set('position',String(sim.rank));set('timer',formatTime(sim.elapsed));set('lap',`LAP ${Math.min(p.lap,sim.laps)} / ${sim.laps}`);
+    // Live RPM tachometer synchronized to shiftGear bands (17 m/s per gear) with redline shift cue.
+    const absSpeed=Math.abs(p.speed);
+    const gearNum=Math.max(1,Math.min(7,p.gear||1));
+    const gearLow=gearNum<=1?0:(gearNum-1)*17-3;
+    const gearHigh=gearNum<7?gearNum*17+2:Math.max(gearLow+22,(p.spec.topSpeed||330)/3.6);
+    const gearFrac=Math.max(0,Math.min(1,(absSpeed-gearLow)/Math.max(12,gearHigh-gearLow)));
+    const rpmRatio=absSpeed<=.5?0:gearNum<=1?.14+.86*gearFrac:.48+.52*gearFrac;
+    const litTicks=absSpeed<=.5?0:Math.max(1,Math.round(rpmRatio*22));
+    const ticks=document.querySelectorAll<HTMLElement>('.speed-ticks i');
+    ticks.forEach((tick,index)=>{tick.classList.toggle('lit',index<litTicks);});
+    const redlining=absSpeed>10&&rpmRatio>=.86&&gearNum<7;
+    gearEl?.classList.toggle('redline',redlining);
+    document.querySelector('.speed-ticks')?.classList.toggle('redline',redlining);
     const progress=Math.max(0,Math.min(100,p.distance/(sim.track.length*sim.laps)*100));set('race-percent',`${Math.floor(progress)}%`);document.getElementById('race-bar')!.style.width=`${progress}%`;
     const ready=perfectNitroReady(p);
     set('nitro-label',p.boost===2?'SHOCKWAVE':p.boost===3?'PERFECT NITRO':ready?'TAP AGAIN':p.nitro>=95?'SHOCKWAVE READY':`${Math.round(p.nitro)}%`);

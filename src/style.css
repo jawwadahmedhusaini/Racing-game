@@ -147,3 +147,70 @@
 .practice-result h1 { margin:.1em 0;color:#eef4f5;font:700 clamp(36px,6vw,89px)/1 var(--display); }
 .practice-result output { color:var(--accent);font:700 clamp(32px,5vw,66px)/1 var(--display);font-variant-numeric:tabular-nums; }
 .results-actions { flex-wrap:wrap; }
+
+/* High-contrast motorsport HUD for guaranteed readability over bright daylight skies and dark night tracks. */
+.race-ui::before {
+  content:'';position:absolute;left:0;right:0;top:0;height:132px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,11,18,.62) 0%,rgba(5,11,18,.24) 62%,transparent 100%);
+}
+.race-top { filter:none;z-index:2; }
+.position-box,.race-progress,.timer-box {
+  background:rgba(7,14,22,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(210,232,245,.14);border-radius:4px;
+  box-shadow:0 6px 20px rgba(0,6,14,.32);text-shadow:0 1px 4px rgba(0,8,16,.85);
+}
+.position-box { padding:7px 14px 5px 12px;border-left:3px solid var(--accent); }
+.race-progress { top:0;padding:9px 16px 8px; }
+.race-progress .progress-track { background:rgba(218,236,246,.22);border-radius:2px;overflow:hidden; }
+.race-progress .progress-track i { box-shadow:0 0 8px rgba(255,99,59,.65); }
+.race-progress>small { color:#dce8ee; }
+.timer-box { padding:8px 56px 8px 14px;border-right:2px solid rgba(155,215,240,.35); }
+.timer-box .icon-button { right:8px;top:8px;background:rgba(12,24,36,.72);border-color:rgba(195,222,238,.28); }
+.timer-box .race-camera-button { top:50px; }
+.speedometer {
+  padding:12px 16px 12px 18px;border-radius:4px;
+  background:linear-gradient(135deg,rgba(7,14,22,.64),rgba(7,14,22,.46));
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(210,232,245,.14);border-right:3px solid var(--accent);
+  box-shadow:0 8px 24px rgba(0,6,14,.38);filter:none;text-shadow:0 2px 6px rgba(0,8,16,.85);
+}
+.speed-numbers>span:first-child {
+  background:rgba(12,24,36,.75);border-color:rgba(210,232,245,.34);border-radius:3px;min-width:28px;text-align:center;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.speed-numbers>span:first-child.redline {
+  background:rgba(255,62,38,.88);border-color:#ffd0c2;color:#fff;box-shadow:0 0 12px rgba(255,70,40,.85);
+}
+.speed-ticks i { background:rgba(175,200,216,.18);transition:background .05s,box-shadow .05s; }
+.speed-ticks i:nth-last-child(-n+4) { background:rgba(255,86,54,.24); }
+.speed-ticks i.lit { background:rgba(232,245,252,calc(.58 + var(--i)*.02));box-shadow:0 0 5px rgba(175,228,255,.35); }
+.speed-ticks i.lit:nth-last-child(-n+6) { background:#ffaa44;box-shadow:0 0 7px rgba(255,170,68,.55); }
+.speed-ticks i.lit:nth-last-child(-n+4) { background:#ff462b;box-shadow:0 0 9px rgba(255,70,43,.78); }
+.speed-ticks.redline i.lit:nth-last-child(-n+4) { background:#ff261b;box-shadow:0 0 12px rgba(255,50,35,.95); }
+.nitro-track { background:rgba(10,20,30,.72);border:1px solid rgba(190,224,242,.22);border-radius:2px;overflow:hidden; }
+.nitro-track i { background:linear-gradient(90deg,#2d9fd6,#7ce8ff); }
+.nitro-track i.perfect { background:linear-gradient(90deg,#ff9a2e,#ffe07d);box-shadow:0 0 12px rgba(255,196,106,.75); }
+.nitro-track i.full { background:linear-gradient(90deg,#9b4eff,#f0b8ff);box-shadow:0 0 16px rgba(195,120,255,.85); }
+.minimap-wrap {
+  padding:8px 10px 7px;border-radius:4px;background:rgba(7,14,22,.46);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(210,232,245,.12);
+  filter:none;text-shadow:0 1px 4px rgba(0,8,16,.85);
+}
+.race-bottom-center {
+  padding:5px 14px;border-radius:3px;background:rgba(6,13,20,.54);border:1px solid rgba(195,222,238,.12);
+}
+.race-notice {
+  width:auto;max-width:80%;padding:7px 22px;border-radius:3px;
+  background:linear-gradient(90deg,rgba(7,14,22,0),rgba(7,14,22,.72) 18%,rgba(7,14,22,.72) 82%,rgba(7,14,22,0));
+  border-top:1px solid rgba(255,120,70,.35);border-bottom:1px solid rgba(255,120,70,.35);
+}
+@media(max-width:600px),(max-height:550px) {
+  .race-ui::before { height:96px; }
+  .position-box { padding:4px 9px; }
+  .race-progress { padding:5px 10px; }
+  .timer-box { padding:5px 46px 5px 10px; }
+  .timer-box .icon-button { right:5px;top:5px; }
+  .timer-box .race-camera-button { top:42px; }
+  .speedometer { padding:8px 11px; }
+  .minimap-wrap { padding:5px 6px; }
+}

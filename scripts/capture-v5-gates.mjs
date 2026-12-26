@@ -183,6 +183,30 @@ try {
     report.shots['06-canyon-grid'] = {file, ...(await readTelemetry(page))};
   }
 
+  if (requestedScenes?.has('alpine-grid')) {
+    await startTrack(page, 'alpine');
+    await hidePauseOverlay(page);
+    const file = `${outputDir}/08-alpine-grid.png`;
+    await page.screenshot({path: file});
+    report.shots['08-alpine-grid'] = {file, ...(await readTelemetry(page))};
+  }
+
+  if (requestedScenes?.has('forest-grid')) {
+    await startTrack(page, 'forest');
+    await hidePauseOverlay(page);
+    const file = `${outputDir}/09-forest-grid.png`;
+    await page.screenshot({path: file});
+    report.shots['09-forest-grid'] = {file, ...(await readTelemetry(page))};
+  }
+
+  if (requestedScenes?.has('desert-grid')) {
+    await startTrack(page, 'desert');
+    await hidePauseOverlay(page);
+    const file = `${outputDir}/10-desert-grid.png`;
+    await page.screenshot({path: file});
+    report.shots['10-desert-grid'] = {file, ...(await readTelemetry(page))};
+  }
+
   await writeFile(`${outputDir}/metrics.json`, JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
   if (report.errors.length) {

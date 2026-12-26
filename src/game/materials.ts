@@ -44,6 +44,7 @@ export async function loadSurfaceAssets(track:TrackId) {
     return request;
   }));
 }
+export function hasSurface(name: string) { return surfaces.has(name); }
 export function surface(name: string) { const texture=surfaces.get(name);if(!texture)throw new Error(`Surface not loaded: ${name}`);return texture; }
 export function tiled(name: string, x: number, y=x) { const texture=surface(name).clone();texture.repeat.set(x,y);texture.userData.worldTexture=true;return texture; }
 export function random(seed: number) {return () => {seed=(Math.imul(1664525,seed)+1013904223)|0;return (seed>>>0)/4294967296;};}
@@ -103,23 +104,37 @@ export function asphaltMaterial(length: number, width: number, wet: boolean, lig
 }
 
 export function terrainMaterial() {
-  const material=new THREE.MeshStandardMaterial({color:'#d3c8b1',roughness:1,roughnessMap:surface('ground-rough.png'),normalMap:surface('ground-normal.png'),normalScale:new THREE.Vector2(.6,.6)});
+  const material=new THREE.MeshStandardMaterial({color:'#d3c8b1',roughness:1,roughnessMap:surface('ground-rough.png'),normalMap:surface('ground-normal.png'),normalScale:new THREE.Vector2(.64,.64)});
   material.onBeforeCompile=shader=>{
     shader.uniforms.rockSurface={value:surface('ground-color.png')};
     shader.uniforms.grassSurface={value:surface('grass-color.png')};
+    shader.uniforms.uHazeColor={value:new THREE.Color('#c2d7e4')};
     shader.vertexShader='varying vec3 vTerrainWorld; varying vec3 vTerrainNormal;\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvTerrainWorld=(modelMatrix*vec4(position,1.)).xyz;vTerrainNormal=normalize(mat3(modelMatrix)*normal);');
-    shader.fragmentShader='uniform sampler2D rockSurface; uniform sampler2D grassSurface; varying vec3 vTerrainWorld; varying vec3 vTerrainNormal;\n'+shader.fragmentShader;
+    shader.fragmentShader='uniform sampler2D rockSurface; uniform sampler2D grassSurface; uniform vec3 uHazeColor; varying vec3 vTerrainWorld; varying vec3 vTerrainNormal;\n'+shader.fragmentShader;
     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
       vec3 weights=pow(abs(normalize(vTerrainNormal)),vec3(4.));weights/=max(.001,weights.x+weights.y+weights.z);
       vec3 rock=texture2D(rockSurface,vTerrainWorld.zy*.095).rgb*weights.x+texture2D(rockSurface,vTerrainWorld.xz*.095).rgb*weights.y+texture2D(rockSurface,vTerrainWorld.xy*.095).rgb*weights.z;
-      vec3 grass=texture2D(grassSurface,vTerrainWorld.xz*.065).rgb*vec3(.78,.71,.48);
-      float cover=smoothstep(.65,.93,vTerrainNormal.y)*smoothstep(-4.,18.,vTerrainWorld.y);
-      float variation=.84+.12*sin(vTerrainWorld.x*.021+sin(vTerrainWorld.z*.017)*2.)+.07*sin(vTerrainWorld.x*.13+vTerrainWorld.z*.11);
-      diffuseColor.rgb*=mix(rock*1.2,grass,cover*(.58+.18*sin(vTerrainWorld.z*.037)*sin(vTerrainWorld.x*.031)))*variation;
+      vec3 rockMacro=texture2D(rockSurface,vTerrainWorld.xz*.016).rgb;
+      rock=mix(rock,rockMacro,.24);
+      float strata=.88+.16*smoothstep(-.55,.65,sin(vTerrainWorld.y*.85+sin(vTerrainWorld.x*.024+vTerrainWorld.z*.019)*2.4));
+      rock*=mix(strata,1.,smoothstep(.65,.92,vTerrainNormal.y));
+      vec3 grass=texture2D(grassSurface,vTerrainWorld.xz*.065).rgb*vec3(.78,.72,.49);
+      vec3 dryGrass=grass*vec3(1.12,.98,.78);
+      float macroPatch=.5+.5*sin(vTerrainWorld.x*.013+sin(vTerrainWorld.z*.015)*1.7)*cos(vTerrainWorld.z*.011);
+      grass=mix(grass,dryGrass,smoothstep(.35,.78,macroPatch)*.55);
+      float cover=smoothstep(.62,.92,vTerrainNormal.y)*smoothstep(-4.,18.,vTerrainWorld.y);
+      float variation=.84+.11*sin(vTerrainWorld.x*.021+sin(vTerrainWorld.z*.017)*2.)+.06*sin(vTerrainWorld.x*.13+vTerrainWorld.z*.11);
+      diffuseColor.rgb*=mix(rock*1.18,grass,cover*(.56+.20*sin(vTerrainWorld.z*.037)*sin(vTerrainWorld.x*.031)))*variation;
+    `);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
+      #include <fog_fragment>
+      float aerialDist=smoothstep(150.,920.,length(cameraPosition-vTerrainWorld));
+      float aerialElev=1.-smoothstep(15.,180.,vTerrainWorld.y)*.32;
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,uHazeColor,clamp(aerialDist*aerialElev*.40,0.,.44));
     `);
   };
-  material.customProgramCacheKey=()=> 'apex-triplanar-terrain-v2';
+  material.customProgramCacheKey=()=> 'apex-triplanar-terrain-v3';
   return material;
 }
 

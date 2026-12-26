@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {spatialInstances,spatialMesh} from './batching';
-import {random} from './materials';
+import {hasSurface,random,tiled} from './materials';
 import type {RoadSpace} from './road-space';
 import type {Track} from './track';
 
@@ -79,12 +79,17 @@ function geometry(shape:Primitive):THREE.BufferGeometry {
       new THREE.Vector2(.496,.179),new THREE.Vector2(.30,.072),new THREE.Vector2(.001,.018),
     ],24);
     case 'rock': {
-      const base=new THREE.CylinderGeometry(.42,.50,1,8,1).toNonIndexed();
+      const base=new THREE.CylinderGeometry(.38,.54,1,9,4).toNonIndexed();
       const points=base.attributes.position;
       for(let i=0;i<points.count;i++){
         const x=points.getX(i),y=points.getY(i),z=points.getZ(i);
-        const variation=1+.20*Math.sin(Math.atan2(x,z)*3)+.14*Math.cos(Math.atan2(x,z)*5);
-        points.setXYZ(i,x*variation+(y+.5)*.09,y+(x-z)*.13,z*variation+y*.13);
+        const angle=Math.atan2(x,z);
+        const ridge=1+.17*Math.sin(angle*3+.4)+.11*Math.cos(angle*5-.8);
+        const strata=1+.085*Math.sin(y*13.5+angle*.7)+.05*Math.cos(y*7.0-angle*2.0);
+        const cap=Math.abs(y)>.46?.96:1;
+        const factor=ridge*strata*cap;
+        const ledgeY=y>.46?y+(x-z)*.04:y+(x-z)*.08;
+        points.setXYZ(i,x*factor+(y+.5)*.06,ledgeY,z*factor+y*.08);
       }
       base.computeVertexNormals();
       return base;
@@ -167,12 +172,18 @@ class RouteArt {
     const shapes=new Map<Primitive,THREE.BufferGeometry>();
     const materials=new Map<string,THREE.Material>();
     for(const {shape,surface,matrices,colors,cast} of this.batches.values()){
-      const key=`${surface}/${shape==='spruce'}`;
+      const key=`${surface}/${shape==='spruce'?'spruce':shape==='rock'?'rock':'base'}`;
       let material=materials.get(key),model=shapes.get(shape);
       if(!model){model=geometry(shape);shapes.set(shape,model);}
       if(!material){
         switch(surface){
-          case 'solid': material=new THREE.MeshStandardMaterial({roughness:.88,vertexColors:shape==='spruce'});break;
+          case 'solid': material=shape==='rock'
+            ?new THREE.MeshStandardMaterial({
+              roughness:.92,
+              ...(hasSurface('ground-normal.png')?{normalMap:tiled('ground-normal.png',2),normalScale:new THREE.Vector2(.55,.55)}:{}),
+            })
+            :new THREE.MeshStandardMaterial({roughness:.88,vertexColors:shape==='spruce'});
+            break;
           case 'metal': material=new THREE.MeshStandardMaterial({roughness:.46,metalness:.48});break;
           case 'glass': material=new THREE.MeshStandardMaterial({roughness:.29,metalness:.45,emissive:'#18252f',emissiveIntensity:.36});break;
           case 'lamp': material=new THREE.MeshBasicMaterial();break;
@@ -415,12 +426,18 @@ function naturalArch(art:RouteArt,fraction:number){
 }
 
 function mesa(art:RouteArt,frame:Frame,width:number,height:number,depth:number){
-  let y=-2;
-  for(let layer=0;layer<7;layer++){
-    const scale=1-layer*.080,h=height*[.24,.12,.19,.06,.20,.08,.11][layer];
-    art.part(frame,'rock',stone[layer%stone.length],[layer*.28,y+h/2,layer*.21],[width*scale,h+.4,depth*scale],'solid',[0,.03*layer,0],false);
-    y+=h*.92;
-  }
+  const tiers:[number,number,number,number,number,number][]=[
+    [1.14,1.10,.26,0,0,0],
+    [.85,.83,.44,.52,.30,.21],
+    [.73,.71,.13,.82,.46,.38],
+    [.82,.79,.20,.90,.50,.26],
+  ];
+  let y=-2.4;
+  tiers.forEach(([ws,ds,hf,dx,dz,yaw],i)=>{
+    const h=height*hf;
+    art.part(frame,'rock',stone[(i*2)%stone.length],[dx,y+h/2,dz],[width*ws,h+.55,depth*ds],'solid',[0,yaw,0],false);
+    y+=h*.91;
+  });
 }
 
 function adobe(art:RouteArt,frame:Frame){

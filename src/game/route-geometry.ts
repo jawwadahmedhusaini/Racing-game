@@ -39,27 +39,52 @@ export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:
   const material=new THREE.MeshStandardMaterial({map:tiled('ground-color.png',1),normalMap:tiled('ground-normal.png',1),
     normalScale:new THREE.Vector2(.62,.62),roughness:.97,vertexColors:true});
   material.onBeforeCompile=shader=>{
+    shader.uniforms.uHazeColor={value:new THREE.Color(theme.horizon)};
     shader.vertexShader='varying vec3 vCircuitGround; varying vec3 vCircuitNormal;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',
       '#include <worldpos_vertex>\nvCircuitGround=(modelMatrix*vec4(position,1.0)).xyz; vCircuitNormal=mat3(modelMatrix)*normal;');
     const terrain=track.id==='alpine'?`
-      float snow = smoothstep(.38,.86, normalize(vCircuitNormal).y)*smoothstep(-18.0,56.0,vCircuitGround.y+14.0*sin(vCircuitGround.x*.032+vCircuitGround.z*.018));
-      diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.71,.78,.83)*(tint*.25+.75),snow*.86);
+      vec3 nrm=normalize(vCircuitNormal);
+      float drift=14.0*sin(vCircuitGround.x*.032+vCircuitGround.z*.018)+6.0*cos(vCircuitGround.x*.075-vCircuitGround.z*.062);
+      float snow=smoothstep(.36,.84,nrm.y)*smoothstep(-16.0,52.0,vCircuitGround.y+drift);
+      float slateBand=.82+.18*smoothstep(-.5,.7,sin(vCircuitGround.y*.95+vCircuitGround.x*.03));
+      diffuseColor.rgb*=mix(slateBand,1.,snow);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.81,.86)*(tint*.22+.78),snow*.88);
     `:track.id==='canyon'?`
-      diffuseColor.rgb *= .76+.24*smoothstep(-.77,.8,sin(vCircuitGround.y*1.23+sin(vCircuitGround.x*.029)*1.8));
-    `:'';
-    shader.fragmentShader='varying vec3 vCircuitGround; varying vec3 vCircuitNormal;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      vec3 nrm=normalize(vCircuitNormal);
+      float warp=sin(vCircuitGround.x*.029+vCircuitGround.z*.017)*2.1+cos(vCircuitGround.z*.041)*1.1;
+      float bandA=smoothstep(-.65,.72,sin(vCircuitGround.y*1.15+warp));
+      float bandB=smoothstep(-.45,.82,sin(vCircuitGround.y*2.85-warp*.7));
+      vec3 strataTint=mix(vec3(.82,.64,.56),vec3(1.10,.98,.86),bandA)*mix(.88,1.06,bandB);
+      float flatDust=smoothstep(.76,.96,nrm.y);
+      diffuseColor.rgb*=mix(strataTint,vec3(.96,.88,.80),flatDust*.42);
+    `:track.id==='forest'?`
+      vec3 nrm=normalize(vCircuitNormal);
+      float rockFace=1.-smoothstep(.58,.86,nrm.y);
+      float mossPatch=.5+.5*sin(vCircuitGround.x*.028+cos(vCircuitGround.z*.025)*1.8);
+      diffuseColor.rgb=mix(diffuseColor.rgb*mix(vec3(.86,.94,.82),vec3(1.06,1.02,.88),mossPatch),vec3(.42,.46,.47)*(tint*.35+.65),rockFace*.55);
+    `:`
+      float saltMacro=.5+.5*sin(vCircuitGround.x*.022+sin(vCircuitGround.z*.019)*1.6)*cos(vCircuitGround.z*.021);
+      float crust=.92+.11*smoothstep(.2,.85,sin(vCircuitGround.x*.18)*cos(vCircuitGround.z*.18));
+      diffuseColor.rgb*=mix(.92,1.08,saltMacro)*crust;
+    `;
+    shader.fragmentShader='uniform vec3 uHazeColor; varying vec3 vCircuitGround; varying vec3 vCircuitNormal;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
       vec3 weights=pow(abs(normalize(vCircuitNormal)),vec3(4.));
       weights/=max(.001,weights.x+weights.y+weights.z);
       vec3 photograph=texture2D(map,vCircuitGround.zy*.14).rgb*weights.x
         +texture2D(map,vCircuitGround.xz*.14).rgb*weights.y
         +texture2D(map,vCircuitGround.xy*.14).rgb*weights.z;
-      photograph=mix(photograph,texture2D(map,vCircuitGround.xz*.019).rgb,.22);
+      photograph=mix(photograph,texture2D(map,vCircuitGround.xz*.019).rgb,.26);
       float tint=dot(photograph,vec3(.2126,.7152,.0722));
       diffuseColor.rgb *= .59+.72*tint;
       ${terrain}
+    `).replace('#include <fog_fragment>',`
+      #include <fog_fragment>
+      float aerialDist=smoothstep(135.,860.,length(cameraPosition-vCircuitGround));
+      float aerialElev=1.-smoothstep(24.,210.,vCircuitGround.y)*.28;
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,uHazeColor,clamp(aerialDist*aerialElev*.44,0.,.48));
     `);
   };
-  material.customProgramCacheKey=()=>`apex-ground-${track.id}`;
+  material.customProgramCacheKey=()=>`apex-ground-v3-${track.id}`;
   const ground=spatialMesh(grid,material,false,225);
   ground.name='terrain';
   return {ground,groundHeight};

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {Sky} from 'three/addons/objects/Sky.js';
-import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {GUARDRAIL_HEIGHT,HARBOR_UNDERPASS,isHarborUnderpass,Track} from './track';
 import {asphaltMaterial,terrainMaterial,tiled,surface,random,signTexture} from './materials';
 import {addTrees} from './vegetation';
@@ -100,12 +100,21 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   const road=ribbon(track,-half,half,.015,asphalt,leftOffset,rightOffset);scene.add(road);
   const wallMaterial=concrete.clone();wallMaterial.side=THREE.DoubleSide;
   const gutterMaterial=night?new THREE.MeshStandardMaterial({color:'#1c252d',roughness:.58,metalness:.08}):undefined;
+  const shoulderColor=track.id==='canyon'?'#ab6d4c':track.id==='alpine'?'#cbd7df':track.id==='forest'?'#5a6148':track.id==='desert'?'#c6bcb4':'#beb39c';
+  const shoulderMaterial=!night?new THREE.MeshStandardMaterial({
+    color:shoulderColor,map:tiled('ground-color.png',1),normalMap:tiled('ground-normal.png',1),
+    normalScale:new THREE.Vector2(.38,.38),roughness:.96,polygonOffset:true,polygonOffsetFactor:1,
+  }):undefined;
   for(const side of [-1,1]){
     const offset=side<0?leftOffset:rightOffset;
     scene.add(ribbon(track,side<0?-half-1:half,side<0?-half:half+1,-.04,concrete,offset,offset));
     scene.add(wallRibbon(track,side*(half+1),-.15,-2.3,wallMaterial,offset));
     scene.add(ribbon(track,side*(half-.42)-.075,side*(half-.42)+.075,.036,white,offset,offset));
     if(gutterMaterial)scene.add(ribbon(track,side<0?-half-.08:half-.34,side<0?-half+.34:half+.08,.026,gutterMaterial,offset,offset));
+    if(shoulderMaterial){
+      const shoulder=shoulderRibbon(track,side,half+.95,half+3.65,groundHeight,shoulderMaterial,offset);
+      if(shoulder)scene.add(shoulder);
+    }
   }
   const laneMarks:THREE.Matrix4[]=[],jerseys:THREE.Matrix4[]=[],posts:THREE.Matrix4[]=[],piers:THREE.Matrix4[]=[],caps:THREE.Matrix4[]=[],reflectors:THREE.Matrix4[]=[],joints:THREE.Matrix4[]=[];
   for(let d=0;d<track.length;d+=11){const s=track.sample(d);for(const x of [-4.25,0,4.25])laneMarks.push(at(s,x,.04,new THREE.Vector3(.13,.012,4.4)));}
@@ -309,6 +318,30 @@ function wallRibbon(track:Track,side:number,top:number,bottom:number,material:TH
   const p:number[]=[],uv:number[]=[],ix:number[]=[];for(let i=0;i<=track.count;i++){const s=track.samples[i%track.count],v=s.position.clone().addScaledVector(s.right,side+offset(i/track.count*track.length));for(const h of [top,bottom]){p.push(v.x,v.y+h,v.z);uv.push(i/track.count*track.length/5,h===top?0:1);}if(i<track.count){const a=i*2;ix.push(a,a+1,a+2,a+2,a+1,a+3);}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();const group=spatialMesh(g,material,false,100);group.userData.roadRibbon=true;return group;
 }
+function shoulderRibbon(track:Track,side:number,inner:number,outer:number,height:(x:number,z:number)=>number,material:THREE.Material,offset=noEdgeOffset){
+  const p:number[]=[],uv:number[]=[],ix:number[]=[],grounded:boolean[]=[];
+  for(let i=0;i<=track.count;i++){
+    const s=track.samples[i%track.count],d=i/track.count*track.length,ext=offset(d);
+    const inPos=s.position.clone().addScaledVector(s.right,side*inner+ext);
+    const outPos=s.position.clone().addScaledVector(s.right,side*outer+ext);
+    const groundY=height(outPos.x,outPos.z),drop=s.position.y-groundY;
+    grounded.push(drop<2.2);
+    const inY=s.position.y-.14;
+    const outY=Math.max(s.position.y-1.35,Math.min(s.position.y-.16,groundY+.04));
+    const vCoord=d/4.5;
+    if(side<0){
+      p.push(outPos.x,outY,outPos.z,inPos.x,inY,inPos.z);
+      uv.push(0,vCoord,.7,vCoord);
+    }else{
+      p.push(inPos.x,inY,inPos.z,outPos.x,outY,outPos.z);
+      uv.push(0,vCoord,.7,vCoord);
+    }
+    if(i>0&&grounded[i-1]&&grounded[i]){const a=(i-1)*2;ix.push(a,a+1,a+2,a+2,a+1,a+3);}
+  }
+  if(!ix.length)return undefined;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();
+  const group=spatialMesh(g,material,false,100);group.userData.roadRibbon=true;return group;
+}
 function jerseyGeometry(){
   const shape=new THREE.Shape();shape.moveTo(-.5,-.5);shape.lineTo(.5,-.5);shape.lineTo(.3,-.22);shape.lineTo(.18,.5);shape.lineTo(-.18,.5);shape.lineTo(-.3,-.22);shape.closePath();
   const g=new THREE.ExtrudeGeometry(shape,{depth:1,bevelEnabled:false});g.translate(0,0,-.5);
@@ -456,8 +489,16 @@ function addRoadsideDetail(scene:THREE.Scene,track:Track,height:(x:number,z:numb
       for(let i=0;i<24;i++){const p=s.position.clone().addScaledVector(s.right,side*(11.5+rng()*15)).addScaledVector(s.tangent,(rng()-.5)*12);p.y=height(p.x,p.z)-.08;if(p.y<0||!roadSpace.clear(p.x,p.z,1))continue;tufts.push(matrix(p,new THREE.Vector3(.55+rng()*.6,.35+rng()*.6,.55+rng()*.6),rng()*6.28));grassColors.push(new THREE.Color().setHSL(.12+rng()*.08,.22+rng()*.18,.22+rng()*.18));}
     }
   }
-  const rock=mergeVertices(new THREE.IcosahedronGeometry(1,4)),positions=rock.attributes.position;
-  for(let i=0;i<positions.count;i++){const x=positions.getX(i),y=positions.getY(i),z=positions.getZ(i),f=.9+.1*Math.sin(x*7+y*3)*Math.sin(z*6-y*5);positions.setXYZ(i,x*f,y*f,z*f);}rock.computeVertexNormals();
+  const rock=new THREE.IcosahedronGeometry(1,2).toNonIndexed(),positions=rock.attributes.position;
+  for(let i=0;i<positions.count;i++){
+    const x=positions.getX(i),y=positions.getY(i),z=positions.getZ(i);
+    const angle=Math.atan2(x,z);
+    const strata=.90+.12*Math.sin(y*8.5+angle*1.5)+.09*Math.cos(angle*3-y*4);
+    const ridge=1+.08*Math.abs(Math.sin(angle*2.5+y*2));
+    const py=y<-.38?-.38+(y+.38)*.35:y;
+    positions.setXYZ(i,x*strata*ridge,py*(.92+.08*Math.cos(angle*4)),z*strata*ridge);
+  }
+  rock.computeVertexNormals();
   instanced(scene,rock,new THREE.MeshStandardMaterial({map:tiled('ground-color.png',2),normalMap:tiled('ground-normal.png',2),normalScale:new THREE.Vector2(.7,.7),roughnessMap:tiled('ground-rough.png',2),roughness:1}),rocks,true,rockColors);
   const p:number[]=[],ix:number[]=[];
   for(let i=0;i<5;i++){const a=i*2.399,bend=.2+i*.03,base=p.length/3;for(const [w,y,b] of [[-.07,0,0],[.07,0,0],[-.035,.5,bend],[.035,.5,bend],[0,1,bend*1.5]])p.push(Math.cos(a)*w+Math.sin(a)*b,y,Math.sin(a)*w+Math.cos(a)*b);ix.push(base,base+2,base+1,base+1,base+2,base+3,base+2,base+4,base+3);}
