@@ -631,10 +631,27 @@ class Game {
     const active=moving&&sim.status==='racing';
     const speed=player.speed<0?player.speed:groundSpeed(player);
     this.render.updateSpeed(speed,player.boost,player.drift,time,reduced||access.reducedFlashing,active);
+    const nearbyRivals:{dist2:number;position:THREE.Vector3;forward:THREE.Vector3;brake:number;dimensions:THREE.Vector3;roadPosition:THREE.Vector3}[]=[];
+    for(const d of sim.drivers){
+      if(d.id===0||d.eliminated)continue;
+      const rCar=this.raceCars[d.id];
+      const dist2=rCar.group.position.distanceToSquared(car.group.position);
+      if(dist2>9025)continue;
+      const rs=sim.track.sample(d.distance);
+      nearbyRivals.push({
+        dist2,
+        position:rCar.group.position,
+        forward:new THREE.Vector3(Math.sin(rs.yaw+d.heading),rs.tangent.y,Math.cos(rs.yaw+d.heading)).normalize(),
+        brake:d.acceleration<-5?1:0,
+        dimensions:rCar.dimensions,
+        roadPosition:rs.position,
+      });
+    }
+    nearbyRivals.sort((a,b)=>a.dist2-b.dist2);
     this.world!.update(time,car.group.position,forward,{
       brake:player.speed>=0?player.brakeInput:0,dimensions:car.dimensions,
       roadPosition:s.position,progress:sim.track.canonicalDistance(player.distance),active:!player.eliminated,
-    },{camera:this.render.camera,speed,active:moving,mounted:viewMode>=3,reducedMotion:reduced,intensity:sim.track.wetness(sim.elapsed)});
+    },{camera:this.render.camera,speed,active:moving,mounted:viewMode>=3,reducedMotion:reduced,intensity:sim.track.wetness(sim.elapsed)},nearbyRivals.slice(0,3));
     this.effects?.setReducedMotion(reduced||access.reducedFlashing);
     if(this.raceCompleted&&!this.playback)this.effects?.settle(dt);
     else if(moving)this.effects?.update(dt,player,car.group.position,s.yaw+player.heading,-Math.asin(s.tangent.y),

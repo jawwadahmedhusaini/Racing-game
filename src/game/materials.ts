@@ -50,22 +50,39 @@ export function random(seed: number) {return () => {seed=(Math.imul(1664525,seed
 
 /** Aggregate albedo, relief and patchy roughness share the same physical texel scale. */
 export function asphaltMaterial(length: number, width: number, wet: boolean, lighting: RoadLighting) {
-  const size=512,rng=random(781),canvas=document.createElement('canvas');canvas.width=canvas.height=size;
-  const c=canvas.getContext('2d')!,pixels=c.createImageData(size,size),heights=new Float32Array(size*size);
-  const roughCanvas=canvas.cloneNode() as HTMLCanvasElement,rough=roughCanvas.getContext('2d')!,roughPixels=rough.createImageData(size,size);
+  const size=512,rng=random(781),heights=new Float32Array(size*size);
   for(let y=0;y<size;y++)for(let x=0;x<size;x++) {
-    const i=y*size+x,grain=rng(),patch=Math.sin(x*.017+Math.sin(y*.019))*Math.sin(y*.023)+Math.sin(x*.049+y*.028)*.3;
-    const value=43+grain*24+patch*4+(grain>.99?15:0);
-    heights[i]=grain;
-    pixels.data.set([value*.94,value*.97,value,255],i*4);
-    const r=wet?225+grain*25:195+grain*45;
-    roughPixels.data.set([r,r,r,255],i*4);
+    const i=y*size+x,grain=rng();
+    const coarse=Math.sin(x*.045+Math.sin(y*.039)*1.7)*Math.cos(y*.052-x*.021)*.32;
+    const micro=Math.sin(x*.23+y*.19)*.12;
+    heights[i]=grain*.72+coarse+micro+(grain>.96?.24:0);
   }
-  c.putImageData(pixels,0,0);rough.putImageData(roughPixels,0,0);
-  c.strokeStyle='rgba(18,20,23,.35)';c.lineWidth=1.2;
-  for(let i=0;i<7;i++){let x=rng()*size,y=rng()*size;c.beginPath();c.moveTo(x,y);for(let j=0;j<8;j++){x+=(rng()-.5)*16;y+=rng()*14;c.lineTo(x,y);}c.stroke();}
-  const normalCanvas=canvas.cloneNode() as HTMLCanvasElement,nc=normalCanvas.getContext('2d')!,np=nc.createImageData(size,size);
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++){const dx=heights[y*size+(x+1)%size]-heights[y*size+(x+size-1)%size],dy=heights[((y+1)%size)*size+x]-heights[((y+size-1)%size)*size+x];np.data.set([128+dx*48,128+dy*48,247,255],(y*size+x)*4);}nc.putImageData(np,0,0);
+  // Etch subtle branching tar-seal cracks into the height field so normal relief catches headlights and sky sheen.
+  for(let i=0;i<11;i++){
+    let x=rng()*size,y=rng()*size;
+    for(let j=0;j<16;j++){
+      const nx=x+(rng()-.5)*18,ny=y+6+rng()*14;
+      for(let s=0;s<=12;s++){
+        const px=((Math.round(x+(nx-x)*s/12)%size)+size)%size;
+        const py=((Math.round(y+(ny-y)*s/12)%size)+size)%size;
+        heights[py*size+px]-=.42;
+        heights[py*size+(px+1)%size]-=.2;
+      }
+      x=nx;y=ny;
+    }
+  }
+  const normalCanvas=document.createElement('canvas');normalCanvas.width=normalCanvas.height=size;
+  const nc=normalCanvas.getContext('2d')!,np=nc.createImageData(size,size);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const dx=heights[y*size+(x+1)%size]-heights[y*size+(x+size-1)%size];
+    const dy=heights[((y+1)%size)*size+x]-heights[((y+size-1)%size)*size+x];
+    np.data.set([
+      THREE.MathUtils.clamp(Math.round(128+dx*82),0,255),
+      THREE.MathUtils.clamp(Math.round(128+dy*82),0,255),
+      238,255,
+    ],(y*size+x)*4);
+  }
+  nc.putImageData(np,0,0);
   const map=surface('../road/asphalt-diff.jpg').clone();
   const roughnessMap=surface('../road/asphalt-rough.jpg').clone();
   const normalMap=new THREE.CanvasTexture(normalCanvas);
@@ -77,9 +94,9 @@ export function asphaltMaterial(length: number, width: number, wet: boolean, lig
     texture.userData.worldTexture=true;
   }
   const material=new THREE.MeshPhysicalMaterial({
-    map,normalMap,normalScale:new THREE.Vector2(.065,.065),roughnessMap,
-    roughness:wet?.64:.98,metalness:0,clearcoat:wet?.48:0,
-    clearcoatRoughness:.19,envMapIntensity:wet?.82:.5,
+    map,normalMap,normalScale:new THREE.Vector2(wet?.15:.13,wet?.15:.13),roughnessMap,
+    roughness:wet?.68:.96,metalness:0,clearcoat:wet?.36:0,
+    clearcoatRoughness:.24,envMapIntensity:wet?.95:.52,
   });
   lighting.attach(material);
   return material;
