@@ -1,1 +1,0 @@
-export{t as MeshoptDecoder}from"./three-DIZiXV84.js";
