@@ -130,7 +130,7 @@ try {
     report.shots['01-garage-hero'] = {file, ...(await readTelemetry(page))};
   }
 
-  if (want('harbor-grid') || want('harbor-underpass') || want('harbor-waterfront')) {
+  if (want('harbor-grid') || want('harbor-underpass') || want('harbor-waterfront') || want('harbor-nitro')) {
     await startTrack(page, 'city');
     if (want('harbor-grid')) {
       await hidePauseOverlay(page);
@@ -154,6 +154,16 @@ try {
       const file = `${outputDir}/04-harbor-waterfront.png`;
       await page.screenshot({path: file});
       report.shots['04-harbor-waterfront'] = {file, ...(await readTelemetry(page))};
+    }
+    if (want('harbor-nitro')) {
+      await page.evaluate(() => {
+        window.__apex?.advance(4.8, {throttle: 1}, 'race');
+        window.__apex?.advance(1.5, {throttle: 1, nitro: true}, 'race');
+      });
+      await settleFrames(page, 2);
+      const file = `${outputDir}/07-harbor-nitro.png`;
+      await page.screenshot({path: file});
+      report.shots['07-harbor-nitro'] = {file, ...(await readTelemetry(page))};
     }
   }
 

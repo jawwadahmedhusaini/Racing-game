@@ -691,6 +691,7 @@ class Game {
         if(this.ghost)this.ui.ghostGap(this.ghost.label,ghostDelta(this.ghost.lap,this.simulation.player.distance,this.simulation.elapsed));
         this.hudTime=0;}
       this.audio.setUnderpass(this.simulation.track.id==='city'&&isHarborUnderpass(this.simulation.track.canonicalDistance(this.simulation.player.distance),this.simulation.track.length));
+      this.audio.setWet(this.simulation.track.id==='city'||this.simulation.track.rainy);
       this.audio.update(this.simulation.player,!this.paused&&this.simulation.status!=='finished'&&(!this.school||this.school.phase==='driving'),this.simulation.drivers,this.simulation.track.length,this.cameraMode,this.simulation.status==='countdown'?this.input.read().throttle:null);
     }else {
       const camera=this.render.camera;

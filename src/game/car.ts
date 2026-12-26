@@ -227,7 +227,9 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
   for(const side of [-1,1]){const lamp=detail([.13,.035,.025],[side*.34,.32,-1.93],reverseMaterial);lamp.name='reverse-lamp';}
   }
   const flames:THREE.Mesh[]=[];for(const side of [-1,1])for(let i=0;i<2;i++){
-    const m=new THREE.Mesh(new THREE.ConeGeometry(i?.045:.09,i?.85:1.35,8),new THREE.MeshBasicMaterial({color:i?'#ffffff':'#53c5ff',transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));m.position.set(side*(spec.exhaust?.[0]??(original?.69:.63)),spec.exhaust?.[1]??(original?.29:.26),spec.exhaust?spec.exhaust[2]-(i?.425:.675):(i?-2.34:-2.55)-(original?.45:0));m.rotation.x=-Math.PI/2;m.visible=false;m.name='boost-flame';m.userData.skipAO=true;m.userData.skipProbe=true;body.add(m);flames.push(m);
+    const m=new THREE.Mesh(new THREE.ConeGeometry(i?.06:.115,i?.92:1.52,12,1,true),plasmaFlameMaterial(i>0));
+    m.position.set(side*(spec.exhaust?.[0]??(original?.69:.63)),spec.exhaust?.[1]??(original?.29:.26),spec.exhaust?spec.exhaust[2]-(i?.45:.74):(i?-2.36:-2.60)-(original?.45:0));
+    m.rotation.x=-Math.PI/2;m.visible=false;m.name='boost-flame';m.userData.skipAO=true;m.userData.skipProbe=true;body.add(m);flames.push(m);
   }
   const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.2,5.7),new THREE.MeshBasicMaterial({map:contactShadowTexture(),transparent:true,depthWrite:false}));
   shadow.rotation.x=-Math.PI/2;shadow.position.y=.022;shadow.name='contact-shadow';shadow.userData.skipAO=true;shadow.userData.skipProbe=true;group.add(shadow);
@@ -243,7 +245,7 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
 }
 
 function animateCar(group:THREE.Group,body:THREE.Group,wheels:THREE.Group[],dimensions:THREE.Vector3,paint:THREE.MeshPhysicalMaterial,brake:THREE.MeshStandardMaterial,headlamps:THREE.MeshStandardMaterial,suspension:CarSpec['suspension'],flames:THREE.Mesh[],dispose:()=>void):CarModel {
-  let wheelAngle=0,previousTime=0,heaveVelocity=0;
+  let wheelAngle=0,previousTime=0,heaveVelocity=0,lastAccel=0,backfireUntil=0;
   const glazing=body.children.filter(part=>part instanceof THREE.Mesh&&part.material.name==='Glass');
   const tailHalos=body.getObjectsByProperty('name','taillight-halo') as THREE.Mesh[];
   const headlampIntensity=headlamps.emissiveIntensity;
@@ -287,7 +289,20 @@ function animateCar(group:THREE.Group,body:THREE.Group,wheels:THREE.Group[],dime
       halo.scale.set(scale,scale,1);
     }
     if(reverse)(reverse.material as THREE.MeshStandardMaterial).emissiveIntensity=speed<-.1?5:0;
-    flames.forEach((f,i)=>{f.visible=boost>0;f.scale.y=(.75+Math.sin(time*70+i)*.15)*(boost===2?1.65:boost===3?1.28:1);(f.material as THREE.MeshBasicMaterial).color.set(i%2?'#ffffff':boost===2?'#b56bff':boost===3?'#ffc267':'#53c5ff');});
+    // Brief orange exhaust backfire pop on lift-off / downshift deceleration at speed.
+    if(boost===0&&speed>28&&lastAccel>4&&acceleration<-2&&time>backfireUntil+.22)backfireUntil=time+.11;
+    lastAccel=acceleration;
+    const backfire=boost===0&&time<backfireUntil;
+    flames.forEach((f,i)=>{
+      const active=boost>0||backfire;
+      f.visible=active;
+      if(!active)return;
+      const pulse=.78+Math.sin(time*74+i*1.9)*.18;
+      f.scale.set(backfire?.78:1,pulse*(backfire?.48:boost===2?1.68:boost===3?1.30:1.04),backfire?.78:1);
+      const mat=f.material as THREE.ShaderMaterial;
+      mat.uniforms.uTime.value=time+i*.37;
+      mat.uniforms.uColor.value.set(backfire?'#ff7828':boost===2?'#b55cff':boost===3?'#ffb84d':'#48c8ff');
+    });
   }};
 }
 
@@ -371,4 +386,47 @@ function carbonTexture(){
   const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const c=canvas.getContext('2d')!,pixels=c.createImageData(256,256),rng=random(919);
   for(let y=0;y<256;y++)for(let x=0;x<256;x++){const vertical=(Math.floor(x/8)+Math.floor(y/8))%2===0,strand=(vertical?x:y)%8,value=55+Math.sin(strand/8*Math.PI)*27+rng()*5;pixels.data.set([value*.91,value*.96,value,255],(y*256+x)*4);}
   c.putImageData(pixels,0,0);const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(4,1);texture.anisotropy=8;return texture;
+}
+
+function plasmaFlameMaterial(inner:boolean){
+  return new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+    uniforms:{
+      uTime:{value:0},
+      uColor:{value:new THREE.Color(inner?'#ffffff':'#48c8ff')},
+      uInner:{value:inner?1:0},
+    },
+    vertexShader:/* glsl */`
+      varying vec2 vUv;
+      varying vec3 vWorldPos;
+      varying vec3 vWorldNormal;
+      void main(){
+        vUv=uv;
+        vec4 wp=modelMatrix*vec4(position,1.0);
+        vWorldPos=wp.xyz;
+        vWorldNormal=normalize(mat3(modelMatrix)*normal);
+        gl_Position=projectionMatrix*viewMatrix*wp;
+      }
+    `,
+    fragmentShader:/* glsl */`
+      uniform float uTime;
+      uniform vec3 uColor;
+      uniform float uInner;
+      varying vec2 vUv;
+      varying vec3 vWorldPos;
+      varying vec3 vWorldNormal;
+      void main(){
+        // Cone UV: vUv.y = 0 at exhaust mouth (base), 1 at sharp flame tip.
+        vec3 V=normalize(cameraPosition-vWorldPos);
+        float edge=mix(.58,1.0,abs(dot(normalize(vWorldNormal),V)));
+        float axial=smoothstep(0.0,.12,vUv.y)*(1.0-smoothstep(.24,1.0,vUv.y));
+        float mach=.72+.28*sin(vUv.y*26.0-uTime*52.0);
+        float flicker=.84+.16*sin(vUv.x*18.85+uTime*64.0+vUv.y*11.0);
+        vec3 hotCore=mix(uColor,vec3(2.8,2.95,3.2),clamp(uInner*.78+(1.0-vUv.y)*.58,0.0,1.0));
+        float alpha=axial*edge*mach*flicker*(uInner>.5?.95:.82);
+        if(alpha<=.01)discard;
+        gl_FragColor=vec4(hotCore*2.15*alpha,alpha);
+      }
+    `,
+  });
 }

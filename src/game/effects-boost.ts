@@ -32,10 +32,11 @@ const ribbonFragment = /* glsl */`
   varying float vMode;
   void main() {
     float across = abs(vAcross);
-    float core = 1.0 - smoothstep(0.0, 0.27, across);
-    float glow = (1.0 - smoothstep(0.0, 1.0, across)) * 0.65;
-    vec3 tint = vMode > 1.5 ? vec3(2.0, 0.82, 0.12) : mix(vec3(0.08, 0.83, 1.9), vec3(0.98, 0.19, 2.0), vMode);
-    gl_FragColor = vec4(mix(tint, vec3(2.4, 2.7, 3.0), core), (core * 0.55 + glow) * vOpacity);
+    float core = 1.0 - smoothstep(0.0, 0.28, across);
+    float glow = (1.0 - smoothstep(0.0, 1.0, across)) * 0.72;
+    float pulse = 0.86 + 0.14 * sin(vOpacity * 24.0 + across * 6.0);
+    vec3 tint = vMode > 1.5 ? vec3(2.3, 0.86, 0.14) : mix(vec3(0.08, 0.92, 2.2), vec3(1.12, 0.20, 2.35), vMode);
+    gl_FragColor = vec4(mix(tint, vec3(2.8, 3.1, 3.4), core) * pulse, (core * 0.62 + glow) * vOpacity);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
@@ -47,11 +48,11 @@ const shockwaveFragment = /* glsl */`
   void main() {
     float radius = length(vUv - 0.5) * 2.0;
     float edge = abs(radius - 0.83);
-    float primary = 1.0 - smoothstep(0.0, 0.032, edge);
-    float glow = (1.0 - smoothstep(0.016, 0.14, edge)) * 0.31;
-    float echo = (1.0 - smoothstep(0.0, 0.022, abs(radius - 0.67))) * progress * 0.46;
+    float primary = 1.0 - smoothstep(0.0, 0.036, edge);
+    float glow = (1.0 - smoothstep(0.016, 0.16, edge)) * 0.36;
+    float echo = (1.0 - smoothstep(0.0, 0.026, abs(radius - 0.66))) * progress * 0.52;
     float fade = 1.0 - progress;
-    gl_FragColor = vec4(mix(vec3(0.28, 0.18, 1.6), vec3(1.4, 0.73, 2.4), primary), (primary + glow + echo) * fade * fade * 0.72);
+    gl_FragColor = vec4(mix(vec3(0.32, 0.22, 1.9), vec3(1.75, 0.85, 2.8), primary), (primary + glow + echo) * fade * fade * 0.80);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }

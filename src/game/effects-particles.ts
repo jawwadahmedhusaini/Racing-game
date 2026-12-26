@@ -28,17 +28,18 @@ const vertexShader = /* glsl */`
     vec4 viewCenter;
 
     if (kind >= 2.0) {
-      float gravity = kind > 2.5 ? 13.0 : 5.4;
+      float gravity = kind > 2.5 ? 13.5 : 4.8;
       center.y -= gravity * age * age * 0.5;
       vec3 velocity = particleVelocity - vec3(0.0, gravity * age, 0.0);
       vec2 direction = (viewMatrix * vec4(velocity, 0.0)).xy;
       direction = normalize(direction + vec2(0.0001, 0.0));
       viewCenter = viewMatrix * vec4(center, 1.0);
-      corner.y *= (kind > 2.5 ? 5.2 : 2.7) * (1.0 - progress * 0.45);
+      corner.y *= (kind > 2.5 ? 6.8 : 3.2) * (1.0 - progress * 0.42);
+      corner.x *= kind > 2.5 ? 0.85 : (1.0 + progress * 1.45);
       corner = vec2(direction.y, -direction.x) * corner.x + direction * corner.y;
     } else {
       viewCenter = viewMatrix * vec4(center, 1.0);
-      corner *= 1.0 + progress * (kind > 0.5 ? 1.8 : 2.7);
+      corner *= 1.0 + progress * (kind > 0.5 ? 2.1 : 3.2);
     }
 
     viewCenter.xy += corner;
@@ -63,17 +64,29 @@ const fragmentShader = /* glsl */`
     float alpha;
 
     if (vKind > 2.5) {
-      float core = 1.0 - smoothstep(0.12, 0.55, radius);
-      tint = mix(vec3(1.6, 0.27, 0.025), vec3(4.5, 2.6, 0.95), core);
-      alpha = (1.0 - smoothstep(0.12, 1.0, radius)) * fade;
+      // Incandescent white-yellow spark core cooling into hot orange-red embers over lifetime.
+      float core = 1.0 - smoothstep(0.08, 0.48, radius);
+      vec3 coolEmber = vec3(2.1, 0.30, 0.025);
+      vec3 hotCore = mix(vec3(6.2, 4.1, 1.55), vec3(3.2, 1.15, 0.18), vProgress);
+      tint = mix(coolEmber, hotCore, core);
+      alpha = (1.0 - smoothstep(0.10, 1.0, radius)) * fade;
     } else if (vKind > 1.5) {
-      tint = vec3(0.54, 0.73, 0.89);
-      alpha = (1.0 - smoothstep(0.05, 0.9, radius)) * fade * 0.48;
+      // Soft translucent wet-tarmac rooster-tail mist vapor.
+      float mistNoise = 0.09 * sin(vQuad.x * 4.8 + vSeed) * cos(vQuad.y * 5.4 - vSeed);
+      float edge = 1.0 - smoothstep(0.0, 0.98, radius + mistNoise);
+      tint = mix(vec3(0.28, 0.39, 0.50), vec3(0.54, 0.68, 0.80), clamp(vQuad.y * 0.45 + 0.5, 0.0, 1.0));
+      alpha = edge * edge * fade * 0.24;
     } else {
-      float billow = 0.10 * sin(vQuad.x * 6.3 + vSeed) * cos(vQuad.y * 7.1 - vSeed);
-      float edge = 1.0 - smoothstep(0.08, 0.95, radius + billow);
-      tint = vKind > 0.5 ? vec3(0.48, 0.33, 0.19) : vec3(0.45, 0.51, 0.59);
-      alpha = edge * edge * fade * (vKind > 0.5 ? 0.34 : 0.40);
+      // Multi-lobe billowing drift smoke and warm roadside dust with subtle top-lit volume shading.
+      float billow = 0.11 * sin(vQuad.x * 5.6 + vSeed) * cos(vQuad.y * 6.4 - vSeed)
+        + 0.06 * sin((vQuad.x + vQuad.y) * 9.2 + vSeed * 1.7);
+      float edge = 1.0 - smoothstep(0.06, 0.96, radius + billow);
+      float topLight = clamp(vQuad.y * 0.45 + 0.52, 0.0, 1.0);
+      vec3 smokeTint = mix(vec3(0.32, 0.38, 0.46), vec3(0.74, 0.80, 0.88), topLight);
+      vec3 dustTint = mix(vec3(0.40, 0.28, 0.16), vec3(0.68, 0.52, 0.34), topLight);
+      tint = vKind > 0.5 ? dustTint : smokeTint;
+      float softFade = smoothstep(0.0, 0.12, vProgress) * fade;
+      alpha = edge * edge * softFade * (vKind > 0.5 ? 0.42 : 0.54);
     }
 
     gl_FragColor = vec4(tint, alpha);

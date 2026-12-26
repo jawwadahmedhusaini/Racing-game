@@ -62,7 +62,7 @@ export class AudioSystem {
   settings:SaveData['settings'];muted=false;voice=new EngineVoice();lastUpdate=0;
   master?:GainNode;engineBus?:GainNode;effectsBus?:GainNode;musicGain?:GainNode;limiter?:DynamicsCompressorNode;
   private playerVoice?:SampleVoice;private rivals:SampleVoice[]=[];private buffers=new Map<string,AudioBuffer>();
-  private fallback?:OscillatorNode;private fallbackGain?:GainNode;private wind?:GainNode;private tires?:GainNode;private tireFilter?:BiquadFilterNode;private squeal?:OscillatorNode;private squealGain?:GainNode;private boost?:GainNode;private scrape?:GainNode;
+  private fallback?:OscillatorNode;private fallbackGain?:GainNode;private wind?:GainNode;private tires?:GainNode;private tireFilter?:BiquadFilterNode;private squeal?:OscillatorNode;private squealHarmonic?:OscillatorNode;private squealGain?:GainNode;private turbo?:OscillatorNode;private turboFilter?:BiquadFilterNode;private turboGain?:GainNode;private boost?:GainNode;private scrape?:GainNode;
   private windFilter?:BiquadFilterNode;private boostFilter?:BiquadFilterNode;private lastBoost=0;
   private loops:AudioScheduledSourceNode[]=[];private transients=new Set<AudioScheduledSourceNode>();private lastDriver:Driver|null=null;private lastImpact=0;private lastLanding=0;private lastThrottle=0;private lastPop=-10;private score?:AudioBufferSourceNode;
   private scoreRequest?:Promise<void>;
@@ -70,6 +70,7 @@ export class AudioSystem {
   private scoreRetryAfter=0;
   private scoreName='slipstream-signal';
   private underpass=false;
+  private wet=false;
   private reflection?:GainNode;
   previewUntil=0;previewId='vanta';
   constructor(settings:SaveData['settings']){this.settings=settings;}
@@ -83,20 +84,22 @@ export class AudioSystem {
       this.master.connect(this.limiter);this.limiter.connect(ctx.destination);
       this.engineBus=ctx.createGain();this.effectsBus=ctx.createGain();this.musicGain=ctx.createGain();
       for(const bus of [this.engineBus,this.effectsBus,this.musicGain]){bus.gain.value=0;bus.connect(this.master);}
-      // Short band-limited reflections give the enclosure a sense of space.
-      // Keep music/UI dry and avoid a feedback loop across the transition.
+      // Multi-tap stereo diffused concrete reflections give tunnels spatial depth without feedback.
       const chamber=ctx.createBiquadFilter();
-      chamber.type='lowpass';chamber.frequency.value=2100;
+      chamber.type='lowpass';chamber.frequency.value=1850;
       this.reflection=ctx.createGain();this.reflection.gain.value=0;
       this.engineBus.connect(chamber);
-      for(const [seconds,amount,side] of [[.046,.68,-.65],[.093,.32,.65]]){
-        const tap=ctx.createDelay(.15),level=ctx.createGain(),pan=ctx.createStereoPanner();
+      for(const [seconds,amount,side] of [[.032,.52,-.75],[.061,.40,.70],[.104,.27,-.42],[.158,.17,.45]]){
+        const tap=ctx.createDelay(.25),level=ctx.createGain(),pan=ctx.createStereoPanner();
         tap.delayTime.value=seconds;level.gain.value=amount;pan.pan.value=side;
         chamber.connect(tap);tap.connect(level);level.connect(pan);pan.connect(this.reflection);
       }
       this.reflection.connect(this.master);
       this.fallback=ctx.createOscillator();this.fallback.type='sawtooth';this.fallbackGain=ctx.createGain();this.fallbackGain.gain.value=0;
       const low=ctx.createBiquadFilter();low.frequency.value=1500;this.fallback.connect(low);low.connect(this.fallbackGain);this.fallbackGain.connect(this.engineBus);this.fallback.start();this.loops.push(this.fallback);
+      // Subtle high-RPM turbo/supercharger induction whine for S-class supercars.
+      this.turbo=ctx.createOscillator();this.turbo.type='sine';this.turboFilter=ctx.createBiquadFilter();this.turboFilter.type='bandpass';this.turboFilter.frequency.value=2800;this.turboFilter.Q.value=3.2;this.turboGain=ctx.createGain();this.turboGain.gain.value=0;
+      this.turbo.connect(this.turboFilter);this.turboFilter.connect(this.turboGain);this.turboGain.connect(this.engineBus);this.turbo.start();this.loops.push(this.turbo);
       const noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),data=noise.getChannelData(0);let seed=714;
       for(let i=0;i<data.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[i]=(seed/4294967296)*2-1;}
       this.buffers.set('noise',noise);
@@ -104,7 +107,15 @@ export class AudioSystem {
       const wind=bed(650,'lowpass');this.wind=wind.gain;this.windFilter=wind.filter;
       const tire=bed(1750,'bandpass');this.tires=tire.gain;this.tireFilter=tire.filter;
       const boost=bed(2400,'bandpass');this.boost=boost.gain;this.boostFilter=boost.filter;
-      this.squeal=ctx.createOscillator();this.squeal.type='sine';this.squealGain=ctx.createGain();this.squealGain.gain.value=0;this.squeal.connect(this.squealGain);this.squealGain.connect(this.effectsBus);this.squeal.start();this.loops.push(this.squeal);
+      // Filtered dual-harmonic tire rubber scrub instead of a raw single sine wave.
+      const squealBand=ctx.createBiquadFilter();squealBand.type='bandpass';squealBand.frequency.value=1380;squealBand.Q.value=2.1;
+      this.squealGain=ctx.createGain();this.squealGain.gain.value=0;
+      this.squeal=ctx.createOscillator();this.squeal.type='triangle';
+      this.squealHarmonic=ctx.createOscillator();this.squealHarmonic.type='sine';
+      const harmLevel=ctx.createGain();harmLevel.gain.value=.38;
+      this.squeal.connect(squealBand);this.squealHarmonic.connect(harmLevel);harmLevel.connect(squealBand);
+      squealBand.connect(this.squealGain);this.squealGain.connect(this.effectsBus);
+      this.squeal.start();this.squealHarmonic.start();this.loops.push(this.squeal,this.squealHarmonic);
       await ctx.resume();this.context=ctx;this.ready=true;
       this.samplesLoading=this.loadSamples(ctx);
     }catch(error){this.ready=false;this.loops=[];await ctx.close().catch(()=>{});throw error;}
@@ -122,6 +133,7 @@ export class AudioSystem {
     }catch{if(this.context===ctx)this.sampleStatus='fallback';}
   }
   setUnderpass(value:boolean){this.underpass=value;}
+  setWet(value:boolean){this.wet=value;}
   setCircuit(id:TrackId){
     const name=id==='coast'||id==='city'?'slipstream-signal':`circuit-${id}`;
     if(name===this.scoreName)return;
@@ -136,20 +148,35 @@ export class AudioSystem {
     const t=ctx.currentTime,dt=this.lastUpdate?clamp(t-this.lastUpdate,0,.1):1/60;this.lastUpdate=t;
     target(this.master!.gain,this.muted?0:.72,t,.015);target(this.engineBus!.gain,this.settings.engine,t);target(this.effectsBus!.gain,this.settings.effects,t);target(this.musicGain!.gain,this.settings.music*.40,t,.15);
     const enclosed=this.underpass&&playing&&!!driver;
-    target(this.reflection!.gain,enclosed?.33:0,t,.12);
+    target(this.reflection!.gain,enclosed?.38:0,t,.12);
     const preview=!driver&&this.previewUntil>t&&!this.muted,active=playing||preview;
     const throttle=freeRev??(preview?Math.sin(clamp((this.previewUntil-t)/2.5)*Math.PI)*.9:driver?.speed&&driver.speed<0?driver.brakeInput:driver?.throttle??0);
-    const engine=this.voice.update(preview?this.previewId:driver?.spec.id??'vanta',Math.abs(driver?.speed??0),active?throttle:0,dt,driver?.gear,freeRev!==null||preview||(driver?.airborne??0)>.05);
+    const activeId=preview?this.previewId:driver?.spec.id??'vanta';
+    const engine=this.voice.update(activeId,Math.abs(driver?.speed??0),active?throttle:0,dt,driver?.gear,freeRev!==null||preview||(driver?.airborne??0)>.05);
     const gain=active?(engine.shift?.48:1)*(camera===2?.72:camera===4?.83:1):0;
-    this.playerVoice?.update(preview?this.previewId:driver?.spec.id??'vanta',engine.rpm,engine.load,gain);
+    this.playerVoice?.update(activeId,engine.rpm,engine.load,gain);
     target(this.fallback!.frequency,engine.frequency,t,.05);target(this.fallbackGain!.gain,!this.playerVoice?gain*.08:0,t);
-    const speed=Math.abs(driver?.speed??0),tire=driver&&playing?tireIntensity(driver):0;
+    const isSupercar=driver?driver.spec.class==='S':activeId==='veneno'||activeId==='cavallo-575'||activeId==='lf-gt'||activeId==='orion-r'||activeId==='spectre'||activeId==='stratos';
+    const spool=active&&isSupercar?clamp((engine.rpm-3400)/5400)*(.35+engine.load*.65):0;
     const boostLevel=playing?(driver?.boost??0):0;
+    if(this.turbo&&this.turboFilter&&this.turboGain){
+      const whineFreq=1900+spool*2950+(boostLevel>0?450:0);
+      target(this.turbo.frequency,whineFreq,t,.06);
+      target(this.turboFilter.frequency,whineFreq,t,.06);
+      target(this.turboGain.gain,spool*gain*(boostLevel>0?.020:.013),t,.06);
+    }
+    const speed=Math.abs(driver?.speed??0),tire=driver&&playing?tireIntensity(driver):0;
     const airflow=speedAudioMix(playing?speed:0,boostLevel,camera===4,enclosed);
     target(this.wind!.gain,airflow.wind,t,.11);
     target(this.windFilter!.frequency,airflow.cutoff,t,.09);
-    target(this.tires!.gain,tire*.26,t,.035);target(this.tireFilter!.frequency,1000+tire*1700,t,.05);
-    target(this.squeal!.frequency,700+tire*400+Math.sin(t*21)*17,t,.03);target(this.squealGain!.gain,tire*tire*.045,t);
+    // Wet tarmac shifts tire response from dry rubber screech into higher-frequency water hiss.
+    const wetHiss=this.wet?clamp(speed/85)*.11:0;
+    target(this.tires!.gain,tire*(this.wet?.34:.26)+wetHiss,t,.035);
+    target(this.tireFilter!.frequency,(this.wet?1750:1000)+tire*(this.wet?2100:1700),t,.05);
+    const baseSqueal=680+tire*370+Math.sin(t*21)*16;
+    target(this.squeal!.frequency,baseSqueal,t,.03);
+    if(this.squealHarmonic)target(this.squealHarmonic.frequency,baseSqueal*1.48,t,.03);
+    target(this.squealGain!.gain,tire*tire*(this.wet?.020:.052),t,.035);
     target(this.boost!.gain,airflow.boost,t,.065);
     target(this.boostFilter!.frequency,boostLevel===2?1560:boostLevel===3?3200:2340,t,.08);
     if(this.scrape)target(this.scrape.gain,playing?(driver?.scrape??0)*.32:0,t,.035);
@@ -168,8 +195,14 @@ export class AudioSystem {
       if(playing&&driver.landingSerial!==this.lastLanding)this.impact(driver.landingImpact,true);
       this.lastImpact=driver.impactSerial;this.lastLanding=driver.landingSerial;
     }
-    if(active&&engine.changed)this.burst('noise',.055,.10,this.engineBus!,engine.downshift?160:100);
-    if(active&&this.lastThrottle>.6&&throttle<.15&&engine.rpm>3600&&t-this.lastPop>.35){this.lastPop=t;this.burst('noise',.085,.14,this.engineBus!,260);}
+    if(active&&engine.changed)this.burst('noise',.055,.10,this.engineBus!,engine.downshift?185:115);
+    if(active&&this.lastThrottle>.58&&throttle<.16&&engine.rpm>3400&&t-this.lastPop>.32){
+      this.lastPop=t;
+      // Staggered off-throttle exhaust crackle and overrun burble sequence.
+      this.burst('noise',.065,.13,this.engineBus!,320,0);
+      this.burst('noise',.085,.095,this.engineBus!,215,.065);
+      if(engine.rpm>5400)this.burst('noise',.055,.075,this.engineBus!,410,.135);
+    }
     this.lastThrottle=throttle;
     this.scoreWanted=playing&&!this.muted&&this.settings.music>0;
     if(this.scoreWanted&&!this.score&&!this.scoreRequest&&t>=this.scoreRetryAfter){
@@ -191,10 +224,10 @@ export class AudioSystem {
     }catch{if(name===this.scoreName)this.scoreRetryAfter=ctx.currentTime+60;}
   }
   private track(source:AudioScheduledSourceNode,nodes:AudioNode[]){this.transients.add(source);source.onended=()=>{this.transients.delete(source);source.disconnect();nodes.forEach(n=>n.disconnect());};}
-  private burst(name:string,duration:number,gain:number,bus:AudioNode,frequency=18000){
+  private burst(name:string,duration:number,gain:number,bus:AudioNode,frequency=18000,delay=0){
     const ctx=this.context;if(!ctx||this.muted||this.transients.size>=12)return;
     const buffer=this.buffers.get(name)??this.buffers.get('noise')!;const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),level=ctx.createGain();
-    const t=ctx.currentTime;source.buffer=buffer;filter.frequency.value=frequency;level.gain.setValueAtTime(0,t);level.gain.linearRampToValueAtTime(gain,t+.004);level.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    const t=ctx.currentTime+delay;source.buffer=buffer;filter.frequency.value=frequency;level.gain.setValueAtTime(0,t);level.gain.linearRampToValueAtTime(gain,t+.004);level.gain.exponentialRampToValueAtTime(.0001,t+duration);
     source.connect(filter);filter.connect(level);level.connect(bus);this.track(source,[filter,level]);source.start(t);source.stop(t+Math.min(duration,buffer.duration));
   }
   private impact(strength:number,landing:boolean){if(this.settings.effects<=0||strength<.04)return;this.burst(strength>.45?'impact-heavy':'impact-light',landing?.28:.42,clamp(strength)*.95,this.effectsBus!,landing?750:7500);this.oscTone(landing?52:76,.16,strength*.12,this.effectsBus!);}
