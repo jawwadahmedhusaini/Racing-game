@@ -53,7 +53,7 @@ test('clears the first round, saves new career and lap records, and exports prog
   await expect(page.getByRole('heading',{name:'Daily',exact:true})).toBeVisible();
   await expect(page.getByRole('progressbar',{name:'Complete two races'})).toHaveAttribute('value','1');
   await page.getByRole('button',{name:'Records',exact:true}).click();
-  await expect(page.getByRole('table')).toContainText('VENENO');
+  await expect(page.getByRole('table')).toContainText('V12 APEX');
   await page.getByLabel('Class',{exact:true}).selectOption('D');
   await expect(page.getByText('No recorded laps for these filters.')).toBeVisible();
   await page.getByRole('button',{name:'Driver',exact:true}).click();

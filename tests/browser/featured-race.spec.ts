@@ -13,7 +13,7 @@ test('a new player can enter, finish and revisit the featured race',async({page}
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/');
   await page.getByRole('link',{name:'Garage',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'LAMBORGHINI VENENO'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'VALKYRIE V12 APEX'})).toBeVisible();
   await page.getByRole('button',{name:'Race Neon Harbor sprint'}).click();
   await expect(page.getByRole('region',{name:'Preparing race'})).toBeVisible();
   await expect(page.getByRole('img',{name:'Circuit map'})).toBeVisible();

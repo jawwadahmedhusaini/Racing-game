@@ -106,11 +106,11 @@ test('rapid car browsing and repeated restarts release resources; graphics setti
   test.setTimeout(300_000); // Four complete restarts and thirteen mesh rebuilds under software WebGL.
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await boot(page);
   const bounds:number[][]=[];
-  for(const name of ['VENENO','SPECTRE S','STRATOS R']){await openVehicles(page);await page.getByRole('button',{name:`View ${name}`}).click();await expect.poll(async()=>(await state(page)).viewedCar).toBe(name);bounds.push((await state(page)).carBounds);}
+  for(const name of ['V12 APEX','SPECTRE S','STRATOS R']){await openVehicles(page);await page.getByRole('button',{name:`View ${name}`}).click();await expect.poll(async()=>(await state(page)).viewedCar).toBe(name);bounds.push((await state(page)).carBounds);}
   expect(bounds[0][0]).toBeLessThan(2.38);expect(bounds[2][0]).toBeLessThan(2.48);expect(bounds[1][2]).toBeGreaterThan(bounds[2][2]);expect(bounds[0]).not.toEqual(bounds[2]);
   await openVehicles(page);
   await page.evaluate(()=>{for(let i=0;i<12;i++)(document.querySelector(`[data-action="car"][data-value="${i%2}"]`) as HTMLElement).click();(document.querySelector('[data-action="car"][data-value="0"]') as HTMLElement).click();});
-  await expect(page.getByRole('heading',{name:'LAMBORGHINI VENENO'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'VALKYRIE V12 APEX'})).toBeVisible();
   await start(page);await advance(page,5);const samples:any[]=[];
   for(let i=0;i<4;i++){
     await page.keyboard.press('Escape');await page.getByRole('button',{name:'RESTART RACE',exact:true}).click();
@@ -208,7 +208,7 @@ test('keyboard buttons, dialog links and focus restoration work without injectin
 
 test('Ferrari model, garage rev audition and sampled race audio work with saved selection',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/drive.html');await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});
- await openVehicles(page);await page.getByRole('button',{name:'View 575 GTC'}).click();await expect.poll(async()=>(await state(page)).selected).toBe('cavallo-575');
+ await openVehicles(page);await page.getByRole('button',{name:'View 575 GT-R'}).click();await expect.poll(async()=>(await state(page)).selected).toBe('cavallo-575');
  await page.getByRole('button',{name:'Settings',exact:true}).click();
  for(const key of ['engine','effects'])await page.locator('#'+key).evaluate((input:HTMLInputElement)=>{input.value='.6';input.dispatchEvent(new Event('change',{bubbles:true}));});
  await page.getByRole('button',{name:'Close settings'}).click();

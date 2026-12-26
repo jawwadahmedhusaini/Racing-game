@@ -1,5 +1,8 @@
 import * as THREE from 'three';
+import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { contactShadowTexture } from './car';
+import type { Quality } from './content';
 import { random } from './materials';
 
 type Position = [x: number, y: number, z: number];
@@ -7,17 +10,19 @@ type Position = [x: number, y: number, z: number];
 /** Authored pit-lane scenery, grouped by surface for inexpensive static rendering. */
 export function createShowroom() {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#0a1723');
-  scene.fog = new THREE.FogExp2('#0a1723', .012);
-  scene.environmentIntensity = .94;
+  scene.background = new THREE.Color('#07101a');
+  scene.fog = new THREE.FogExp2('#07101a', .0115);
+  scene.environmentIntensity = 1.25;
 
   const group = new THREE.Group();
   scene.add(group);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(), new THREE.MeshBasicMaterial({
-    map: shadowTexture(), transparent: true, depthWrite: false,
+    map: contactShadowTexture(), transparent: true, depthWrite: false,
   }));
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = -.024;
+  shadow.position.y = -.021;
+  shadow.userData.skipAO = true;
+  shadow.userData.skipProbe = true;
   group.add(shadow);
 
   const sheet = concreteTexture();
@@ -25,8 +30,8 @@ export function createShowroom() {
   wallSheet.repeat.set(1.6,1);
   wallSheet.needsUpdate = true;
   const asphalt = new THREE.MeshStandardMaterial({
-    color: '#343a40', roughness: .62, metalness: .09, map: sheet,
-    bumpMap: sheet, bumpScale: .026,
+    color: '#222b35', roughness: .48, metalness: .14, map: sheet,
+    bumpMap: sheet, bumpScale: .016, transparent: true, opacity: .64, depthWrite: false,
   });
   const concrete = new THREE.MeshStandardMaterial({color: '#888b88', roughness: .86, map: wallSheet});
   const charcoal = new THREE.MeshStandardMaterial({color: '#252c30', roughness: .78, map: wallSheet});
@@ -35,10 +40,10 @@ export function createShowroom() {
   const rubber = new THREE.MeshStandardMaterial({color: '#141819', roughness: .91});
   const oxblood = new THREE.MeshStandardMaterial({color: '#8f3229', roughness: .59, metalness: .27});
   const safety = new THREE.MeshStandardMaterial({color: '#b1a15f', roughness: .7});
-  const warmFixture = new THREE.MeshBasicMaterial({color: new THREE.Color(3, 2.55, 1.92)});
-  const coolFixture = new THREE.MeshBasicMaterial({color: new THREE.Color(.72, 1.51, 2.45)});
-  const warning = new THREE.MeshBasicMaterial({color: new THREE.Color(2.25, .33, .085)});
-  const exterior = new THREE.MeshStandardMaterial({color: '#162936', roughness: .74, metalness: .18});
+  const warmFixture = new THREE.MeshBasicMaterial({color: new THREE.Color(2.4, 2.05, 1.55)});
+  const coolFixture = new THREE.MeshBasicMaterial({color: new THREE.Color(.42, .86, 1.32)});
+  const warning = new THREE.MeshBasicMaterial({color: new THREE.Color(2.1, .32, .085)});
+  const exterior = new THREE.MeshStandardMaterial({color: '#142634', roughness: .74, metalness: .18});
   const containers = [
     new THREE.MeshStandardMaterial({color: '#183b44', roughness: .68, metalness: .26}),
     new THREE.MeshStandardMaterial({color: '#543b33', roughness: .73, metalness: .22}),
@@ -53,16 +58,35 @@ export function createShowroom() {
   };
   const box = (p: Position, w: number, h: number, d: number, material: THREE.Material) =>
     add(new THREE.BoxGeometry(w, h, d), material, p);
+
+  // Real-time planar reflection mirror beneath the polished epoxy pit-bay floor (disabled on Low).
+  // Uses soft HDR compression and radial bay falloff instead of blendOverlay, which amplifies HDR values > 1.
+  const reflector = new Reflector(new THREE.PlaneGeometry(34, 34), {
+    clipBias: .004,
+    textureWidth: 512,
+    textureHeight: 512,
+    color: 0x607285,
+    shader: epoxyReflectorShader,
+  });
+  reflector.rotation.x = -Math.PI / 2;
+  reflector.position.set(0, -.036, -2);
+  reflector.userData.skipAO = true;
+  reflector.userData.skipProbe = true;
+  scene.add(reflector);
+
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(168, 168), asphalt);
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -.034;
+  floor.position.y = -.033;
   floor.receiveShadow = true;
+  floor.renderOrder = 1;
   scene.add(floor);
   const markings = new THREE.Mesh(new THREE.PlaneGeometry(25, 24), new THREE.MeshBasicMaterial({
     map: floorTexture(), transparent: true, depthWrite: false,
   }));
   markings.rotation.x = -Math.PI / 2;
-  markings.position.set(0, -.03, -2);
+  markings.position.set(0, -.029, -2);
+  markings.renderOrder = 2;
+  markings.userData.skipAO = true;
   scene.add(markings);
 
   // The door is a hole in the bay walls. The yard and cranes continue behind it.
@@ -141,7 +165,7 @@ export function createShowroom() {
   }
 
   const pitSign = new THREE.Mesh(new THREE.PlaneGeometry(2.98, .76), new THREE.MeshStandardMaterial({
-    map: signTexture(), roughness: .6, emissive: '#7d93a5', emissiveIntensity: .13,
+    map: signTexture(), roughness: .6, emissive: '#7d93a5', emissiveIntensity: .18,
   }));
   pitSign.position.set(-6.1, 3.36, doorZ + .274);
   scene.add(pitSign);
@@ -195,35 +219,69 @@ export function createShowroom() {
     scene.add(mesh);
   }
 
-  // Light reflects as long practical strips. Off-camera softboxes keep gloss
-  // legible on every vehicle without requiring a realtime reflection pass.
-  scene.add(new THREE.HemisphereLight('#c9ddf6', '#595860', .68));
-  const key = new THREE.DirectionalLight('#fff0d6', 2.1);
-  key.position.set(2.8, 6.7, 3.35);
+  // Subtle volumetric ceiling light curtains give the showroom atmospheric depth at 1 draw call.
+  const shaftParts: THREE.BufferGeometry[] = [];
+  for (const z of [-1.65, 2.15]) {
+    const plane = new THREE.PlaneGeometry(5.6, 3.6);
+    plane.translate(-1.22, 2.55, z);
+    shaftParts.push(plane);
+  }
+  const shaftGeo = mergeGeometries(shaftParts)!;
+  shaftParts.forEach(part => part.dispose());
+  const shafts = new THREE.Mesh(shaftGeo, new THREE.MeshBasicMaterial({
+    map: lightCurtainTexture(), transparent: true, opacity: .042,
+    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+  }));
+  shafts.userData.skipAO = true;
+  shafts.userData.skipProbe = true;
+  scene.add(shafts);
+
+  const baseReflectRender = reflector.onBeforeRender;
+  reflector.onBeforeRender = function (renderer, targetScene, camera, geometry, material, groupObj) {
+    const floorWas = floor.visible, markingsWas = markings.visible, shaftsWas = shafts.visible;
+    floor.visible = false;
+    markings.visible = false;
+    shafts.visible = false;
+    try {
+      baseReflectRender.call(this, renderer, targetScene, camera, geometry, material, groupObj);
+    } finally {
+      floor.visible = floorWas;
+      markings.visible = markingsWas;
+      shafts.visible = shaftsWas;
+    }
+  };
+
+  // Studio 3-point rig + high-contrast off-camera softboxes for crisp automotive reflections.
+  scene.add(new THREE.HemisphereLight('#d6e7ff', '#4b505c', .75));
+  const key = new THREE.DirectionalLight('#fff2dc', 2.45);
+  key.position.set(2.9, 6.9, 3.4);
   key.castShadow = true;
   key.shadow.mapSize.set(2048,2048);
   Object.assign(key.shadow.camera,{left:-5.5,right:5.5,top:5.5,bottom:-5.5});
   key.shadow.normalBias = .023;
   key.shadow.bias = -.00012;
   scene.add(key);
-  const rim = new THREE.DirectionalLight('#84c6ff', 1.48);
-  rim.position.set(-1.3, 2.05, -7.5);
+  const rim = new THREE.DirectionalLight('#7ec8ff', 1.45);
+  rim.position.set(-1.6, 2.35, -7.6);
   scene.add(rim);
-  const fill = new THREE.DirectionalLight('#f3e6d6', .49);
-  fill.position.set(-5, 1.55, 2.6);
+  const fill = new THREE.DirectionalLight('#ffe6c9', .68);
+  fill.position.set(-5.2, 1.85, 2.8);
   scene.add(fill);
-  const yardLight = new THREE.PointLight('#82beee', 62, 35, 2);
+  const yardLight = new THREE.PointLight('#6fb0e8', 26, 30, 2);
   yardLight.position.set(-1.25, 5.2, -16.7);
-  const benchLight = new THREE.PointLight('#ffdcab', 12, 10, 2);
+  const benchLight = new THREE.PointLight('#ffdcab', 15, 12, 2);
   benchLight.position.set(-6.31, 2.05, -7.61);
   scene.add(yardLight,benchLight);
 
-  const panelMaterial = new THREE.MeshBasicMaterial({color: new THREE.Color(2.4, 2.13, 1.74),side:THREE.DoubleSide});
-  const rimMaterial = new THREE.MeshBasicMaterial({color: new THREE.Color(.75, 1.42, 2.21),side:THREE.DoubleSide});
+  const overheadPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(4.2, 3.95, 3.6), side: THREE.DoubleSide});
+  const keyPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(3.3, 2.95, 2.4), side: THREE.DoubleSide});
+  const warmPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(2.7, 1.9, 1.2), side: THREE.DoubleSide});
+  const rimPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(.8, 1.95, 3.2), side: THREE.DoubleSide});
   for (const [x,y,z,w,h,material] of [
-    [1.6,4.52,1.4,5.6,1.12,panelMaterial],
-    [-5.75,3.08,1.4,3.2,1.15,panelMaterial],
-    [1.3,3.65,-6.55,6.0,.68,rimMaterial],
+    [0, 4.38, .2, 2.15, 7.8, overheadPanel],
+    [2.6, 3.95, 2.1, 5.8, 1.25, keyPanel],
+    [-5.55, 2.45, 1.25, 4.4, .92, warmPanel],
+    [1.1, 3.25, -6.35, 6.8, .78, rimPanel],
   ] as const) {
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(w,h),material);
     panel.position.set(x,y,z);
@@ -232,8 +290,60 @@ export function createShowroom() {
     panel.visible = false;
     scene.add(panel);
   }
-  return {scene, group, shadow};
+  return {
+    scene,
+    group,
+    shadow,
+    setQuality(quality: Quality) {
+      const reflective = quality !== 'low';
+      reflector.visible = reflective;
+      shafts.visible = reflective;
+      asphalt.transparent = reflective;
+      asphalt.opacity = reflective ? .64 : 1;
+      asphalt.depthWrite = !reflective;
+      asphalt.roughness = reflective ? .48 : .58;
+      asphalt.needsUpdate = true;
+    },
+  };
 }
+
+const epoxyReflectorShader = {
+  name: 'EpoxyReflectorShader',
+  uniforms: {
+    color: { value: null },
+    tDiffuse: { value: null },
+    textureMatrix: { value: null },
+  },
+  vertexShader: /* glsl */ `
+    uniform mat4 textureMatrix;
+    varying vec4 vUv;
+    varying vec2 vLocalPos;
+    #include <common>
+    #include <logdepthbuf_pars_vertex>
+    void main() {
+      vUv = textureMatrix * vec4( position, 1.0 );
+      vLocalPos = position.xy;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+      #include <logdepthbuf_vertex>
+    }`,
+  fragmentShader: /* glsl */ `
+    uniform vec3 color;
+    uniform sampler2D tDiffuse;
+    varying vec4 vUv;
+    varying vec2 vLocalPos;
+    #include <logdepthbuf_pars_fragment>
+    void main() {
+      #include <logdepthbuf_fragment>
+      vec3 refl = max( texture2DProj( tDiffuse, vUv ).rgb, vec3( 0.0 ) );
+      // Softly compress HDR reflection peaks so overhead fixtures and exterior lights never blow out bloom.
+      refl = refl / ( vec3( 1.0 ) + refl * .55 );
+      float bayFade = smoothstep( 14.5, 4.2, length( vLocalPos ) );
+      vec3 baseSlate = vec3( .018, .028, .042 );
+      gl_FragColor = vec4( mix( baseSlate, refl * color, bayFade ), 1.0 );
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+};
 
 function texture(width: number, height: number, draw: (ctx: CanvasRenderingContext2D) => void) {
   const canvas = document.createElement('canvas');
@@ -245,14 +355,14 @@ function texture(width: number, height: number, draw: (ctx: CanvasRenderingConte
   return map;
 }
 
-function shadowTexture() {
-  return texture(128,128,ctx => {
-    const shadow = ctx.createRadialGradient(64,64,4,64,64,64);
-    shadow.addColorStop(0,'rgba(1,2,3,.92)');
-    shadow.addColorStop(.42,'rgba(1,2,3,.70)');
-    shadow.addColorStop(1,'rgba(1,2,3,0)');
-    ctx.fillStyle = shadow;
-    ctx.fillRect(0,0,128,128);
+function lightCurtainTexture() {
+  return texture(64, 128, ctx => {
+    const grad = ctx.createLinearGradient(0, 0, 0, 128);
+    grad.addColorStop(0, 'rgba(255,235,205,1)');
+    grad.addColorStop(.32, 'rgba(220,228,242,.45)');
+    grad.addColorStop(1, 'rgba(120,175,230,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 64, 128);
   });
 }
 

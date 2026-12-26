@@ -421,7 +421,7 @@ class Game {
     }
   }
   applyQuality(){
-    const quality=this.save.settings.quality;this.effects?.setQuality(quality);
+    const quality=this.save.settings.quality;this.effects?.setQuality(quality);this.showroom.setQuality(quality);
     const size={low:256,medium:1024,high:2048,ultra:4096}[quality];
     for(const scene of [this.showroom.scene,...[...this.worlds.values()].map(w=>w.world.scene)]){
       scene.userData.quality=quality;

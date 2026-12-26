@@ -28,11 +28,11 @@ test('preview vehicles are driveable immediately and keep selection without spen
     await expect(page.getByRole('heading',{name:`${car.maker} ${car.name}` })).toBeVisible();
     await expect(page.getByRole('button',{name:'RACE',exact:true})).toBeVisible();
   }
-  await openVehicles(page);await page.getByRole('button',{name:'View VENENO'}).click();
-  await expect(page.getByRole('heading',{name:'LAMBORGHINI VENENO'})).toBeVisible();
+  await openVehicles(page);await page.getByRole('button',{name:'View V12 APEX'}).click();
+  await expect(page.getByRole('heading',{name:'VALKYRIE V12 APEX'})).toBeVisible();
   await page.reload();
   await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});
-  await expect(page.getByRole('heading',{name:'LAMBORGHINI VENENO'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'VALKYRIE V12 APEX'})).toBeVisible();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('apex-rush-save-v1')!))).toMatchObject({
     credits:0,owned:['veneno'],selected:'veneno',
   });
@@ -40,7 +40,7 @@ test('preview vehicles are driveable immediately and keep selection without spen
   await expect(page.locator('.pit-console')).toBeVisible();
   expect(await page.locator('.pit-garage').evaluate(element=>element.scrollWidth<=element.clientWidth)).toBe(true);
   await page.getByRole('button',{name:'RACE',exact:true}).click();
-  await expect(page.locator('.selected-car-label')).toContainText('VENENO');
+  await expect(page.locator('.selected-car-label')).toContainText('V12 APEX');
 });
 
 test('Cavallo is available at zero credits and uses its dedicated race model',async({page})=>{
@@ -53,8 +53,8 @@ test('Cavallo is available at zero credits and uses its dedicated race model',as
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/drive.html');
   await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});
-  await openVehicles(page);await page.getByRole('button',{name:'View 575 GTC'}).click();
-  await expect(page.getByRole('heading',{name:'FERRARI 575 GTC'})).toBeVisible();
+  await openVehicles(page);await page.getByRole('button',{name:'View 575 GT-R'}).click();
+  await expect(page.getByRole('heading',{name:'CAVALLO 575 GT-R'})).toBeVisible();
   await page.getByRole('button',{name:'RACE',exact:true}).click();
   await page.locator('[data-action="mode"][data-value="time"]').click();
   const raceModel=page.waitForResponse(response=>response.url().endsWith('/cavallo-575-lod.glb'));

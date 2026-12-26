@@ -35,7 +35,7 @@ export function createCar(spec:CarSpec,color=spec.color,racing=false,rival=false
     }
   }catch(error){lease.release();throw error;}
   const group=source.group.clone(true),materials=new Map<THREE.Material,THREE.Material>();
-  group.traverse(o=>{if(o instanceof THREE.Mesh){const clone=(m:THREE.Material)=>{let own=materials.get(m);if(!own){own=m.clone();materials.set(m,own);}return own;};o.material=Array.isArray(o.material)?o.material.map(clone):clone(o.material);}});
+  group.traverse(o=>{if(o instanceof THREE.Mesh){const clone=(m:THREE.Material)=>{let own=materials.get(m);if(!own){own=m.clone();own.onBeforeCompile=m.onBeforeCompile;own.customProgramCacheKey=m.customProgramCacheKey;materials.set(m,own);}return own;};o.material=Array.isArray(o.material)?o.material.map(clone):clone(o.material);}});
   const paint=materials.get(source.paint) as THREE.MeshPhysicalMaterial;paint.color.set(color);
   for(const [original,own] of materials)if(original.name.startsWith('Interior 3'))(own as THREE.MeshStandardMaterial).color.set(color).multiplyScalar(.55);
   return animateCar(group,group.getObjectByName('vehicle-body') as THREE.Group,source.wheels.map(w=>group.getObjectByName(w.name) as THREE.Group),source.dimensions.clone(),paint,materials.get(source.brake) as THREE.MeshStandardMaterial,materials.get(source.headlamps) as THREE.MeshStandardMaterial,spec.suspension,group.getObjectsByProperty('name','boost-flame') as THREE.Mesh[],()=>{materials.forEach(m=>m.dispose());lease.release();});
@@ -147,23 +147,29 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
     // Orion also uses its alloy material on the exhaust. A wheel accent should leave the body trim alone.
     const copies=wheelIndex>=0&&source.name==='Rim2'?wheelMaterials:materials;
     let mat=copies.get(source) as THREE.MeshPhysicalMaterial|undefined;
-    if(!mat){mat=source.clone() as THREE.MeshPhysicalMaterial;copies.set(source,mat);mat.envMapIntensity=1;mat.aoMapIntensity=.7;
-      if(source.name.startsWith('Paint 1')){mat.color.set(color);mat.metalness=.72;mat.roughness=.27;mat.clearcoat=1;mat.clearcoatRoughness=.09;mat.normalScale?.setScalar(.065);paint=mat;}
-      if(source.name==='Paint 1 BMW'){mat.metalness=.59;mat.roughness=racing?.275:.242;mat.clearcoatRoughness=.15;}
-      if(source.name.startsWith('Paint 2')){mat.color.set('#222a30');mat.metalness=.45;mat.roughness=.32;}
-      if(source.name==='Glass'){mat.color.set(racing?'#1c2c35':'#455c66');mat.metalness=.22;mat.roughness=.075;mat.transmission=0;mat.transparent=!racing;mat.opacity=racing ? 1 : spec.id==='orion-r' ? .62 : .73;mat.depthWrite=racing;mat.envMapIntensity=1.25;mat.aoMap=null;mat.normalMap=null;}
+    if(!mat){mat=source.clone() as THREE.MeshPhysicalMaterial;copies.set(source,mat);mat.vertexColors=false;mat.envMapIntensity=1.15;mat.aoMapIntensity=.78;
+      if(source.name.startsWith('Paint 1')){
+        mat.color.set(color);mat.metalness=.56;mat.roughness=.20;mat.clearcoat=1;mat.clearcoatRoughness=.045;
+        mat.envMapIntensity=1.48;mat.normalScale?.setScalar(.065);
+        applyAutomotivePaintShader(mat);
+        paint=mat;
+      }
+      if(source.name==='Paint 1 BMW'){mat.metalness=.55;mat.roughness=racing?.24:.21;mat.clearcoatRoughness=.09;}
+      if(source.name.startsWith('Paint 2')){mat.color.set('#222a30');mat.metalness=.48;mat.roughness=.28;mat.clearcoat=.6;mat.clearcoatRoughness=.14;}
+      if(source.name==='Glass'){mat.color.set(racing?'#1a2b36':'#3c5460');mat.metalness=.28;mat.roughness=.045;mat.transmission=0;mat.transparent=!racing;mat.opacity=racing ? 1 : spec.id==='orion-r' ? .62 : .72;mat.depthWrite=racing;mat.envMapIntensity=1.75;mat.clearcoat=1;mat.clearcoatRoughness=.04;mat.aoMap=null;mat.normalMap=null;}
       if(!spec.asset&&spec.id==='bmw-m3'&&source.name==='Glass'){
-        mat.color.set(racing?'#232b31':'#52636b');mat.metalness=.12;mat.roughness=.11;mat.opacity=racing?1:.66;
+        mat.color.set(racing?'#232b31':'#4c606a');mat.metalness=.18;mat.roughness=.07;mat.opacity=racing?1:.66;
       }
       if(source.name==='BMW headlamp cover')mat.depthWrite=false;
       if(source.name.startsWith('Interior 3'))mat.color.set(color).multiplyScalar(.55);
       if(source.name==='Reverse'){mat.emissive.set('#deefff');mat.emissiveIntensity=0;}
       if(source.name==='Brakelight'){
-        mat.emissive.set('#ff1733');mat.emissiveIntensity=2.8;brake=mat;
-        if(!spec.asset&&spec.id==='bmw-m3'){mat.userData.tailIntensity=1.35;mat.userData.stopIntensity=4.8;mat.emissiveIntensity=1.35;}
+        mat.emissive.set('#ff1733');mat.emissiveIntensity=3.0;brake=mat;
+        if(!spec.asset&&spec.id==='bmw-m3'){mat.userData.tailIntensity=1.5;mat.userData.stopIntensity=5.2;mat.emissiveIntensity=1.5;}
       }
-      if(source.name==='Headlight'){mat.emissive.set('#cbebff');mat.emissiveIntensity=3.5;headlamps=mat;}
-      if(source.name==='Rim2'){if(spec.id!=='orion-r')mat.color.set(spec.shape==='track'?'#b9a273':'#98a8b7');mat.roughness=.24;}
+      if(source.name==='Headlight'){mat.emissive.set('#d8f1ff');mat.emissiveIntensity=4.0;headlamps=mat;}
+      if(source.name==='Rim2'){if(spec.id!=='orion-r')mat.color.set(spec.shape==='track'?'#c4b082':'#a7b6c4');mat.metalness=.78;mat.roughness=.22;mat.envMapIntensity=1.4;}
+      if(source.name==='Forged wheels and tyres'){mat.metalness=.48;mat.roughness=.32;mat.envMapIntensity=1.35;}
     }
     const geo=o.geometry.clone().applyMatrix4(o.matrixWorld);
     if(wheelIndex>=0){const center=wheels[wheelIndex].position;geo.translate(-center.x,-center.y,-center.z);}
@@ -174,7 +180,7 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
     const key=`${mat.uuid}:${parent.uuid}`,bucket=buckets.get(key)??{mat,geos:[],parent};bucket.geos.push(geo.index?geo.toNonIndexed():geo);if(geo.index)geo.dispose();buckets.set(key,bucket);
   });
   for(const {mat,geos,parent} of buckets.values()){const geo=mergeGeometries(geos);if(geo){const mesh=new THREE.Mesh(geo,mat);mesh.name=mat===paint?'body-shell':mat.name==='Reverse'?'reverse-lamp':'vehicle-part';mesh.castShadow=mat.name!=='BMW headlamp cover';mesh.receiveShadow=true;parent.add(mesh);}geos.forEach(g=>g.dispose());}
-  paint??=new THREE.MeshPhysicalMaterial({color,metalness:.75,roughness:.26});brake??=new THREE.MeshStandardMaterial({emissive:'#ff1733'});headlamps??=new THREE.MeshStandardMaterial({emissive:'#ffffff'});
+  paint??=new THREE.MeshPhysicalMaterial({color,metalness:.58,roughness:.22,clearcoat:1,clearcoatRoughness:.05});brake??=new THREE.MeshStandardMaterial({emissive:'#ff1733'});headlamps??=new THREE.MeshStandardMaterial({emissive:'#ffffff'});
   const carbonMap=carbonTexture(),carbon=new THREE.MeshPhysicalMaterial({map:carbonMap,color:'#515b62',metalness:.3,roughness:.35,clearcoat:.7,clearcoatRoughness:.22});
   const detail=(size:number[],pos:number[],material:THREE.Material=carbon)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(...size as [number,number,number]),material);m.position.set(...pos as [number,number,number]);m.castShadow=true;body.add(m);return m;};
   // Distinct touring, long-tail and track aero packages on the licensed concept chassis.
@@ -188,7 +194,7 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
       const endplate=new THREE.Mesh(geometry,carbon);endplate.rotation.y=Math.PI/2;endplate.position.set(side*width/2,height+.07,-1.79);endplate.castShadow=true;body.add(endplate);
     }
   }
-  if(spec.shape==='track'){detail([2.02,.04,.30],[0,.13,2.18]);for(const side of [-1,1])detail([.13,.06,1.7],[side*1.075,.13,-.1]);}
+  if(spec.shape==='track'&&!original){detail([2.02,.04,.30],[0,.13,2.18]);for(const side of [-1,1])detail([.13,.06,1.7],[side*1.075,.13,-.1]);}
   if(!original){
   // Fit the rear lighting and vent trim to the actual body surface, including its curved shoulders.
   body.updateMatrixWorld(true);
@@ -221,26 +227,29 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
   for(const side of [-1,1]){const lamp=detail([.13,.035,.025],[side*.34,.32,-1.93],reverseMaterial);lamp.name='reverse-lamp';}
   }
   const flames:THREE.Mesh[]=[];for(const side of [-1,1])for(let i=0;i<2;i++){
-    const m=new THREE.Mesh(new THREE.ConeGeometry(i?.045:.09,i?.85:1.35,8),new THREE.MeshBasicMaterial({color:i?'#ffffff':'#53c5ff',transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));m.position.set(side*(spec.exhaust?.[0]??(original?.69:.63)),spec.exhaust?.[1]??(original?.29:.26),spec.exhaust?spec.exhaust[2]-(i?.425:.675):(i?-2.34:-2.55)-(original?.45:0));m.rotation.x=-Math.PI/2;m.visible=false;m.name='boost-flame';body.add(m);flames.push(m);
+    const m=new THREE.Mesh(new THREE.ConeGeometry(i?.045:.09,i?.85:1.35,8),new THREE.MeshBasicMaterial({color:i?'#ffffff':'#53c5ff',transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));m.position.set(side*(spec.exhaust?.[0]??(original?.69:.63)),spec.exhaust?.[1]??(original?.29:.26),spec.exhaust?spec.exhaust[2]-(i?.425:.675):(i?-2.34:-2.55)-(original?.45:0));m.rotation.x=-Math.PI/2;m.visible=false;m.name='boost-flame';m.userData.skipAO=true;m.userData.skipProbe=true;body.add(m);flames.push(m);
   }
-  const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=64;const context=shadowCanvas.getContext('2d')!,gradient=context.createRadialGradient(32,32,8,32,32,32);gradient.addColorStop(0,'rgba(0,0,0,.7)');gradient.addColorStop(1,'transparent');context.fillStyle=gradient;context.fillRect(0,0,64,64);const shadowTexture=new THREE.CanvasTexture(shadowCanvas);const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.3,5.6),new THREE.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;group.add(shadow);
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.2,5.7),new THREE.MeshBasicMaterial({map:contactShadowTexture(),transparent:true,depthWrite:false}));
+  shadow.rotation.x=-Math.PI/2;shadow.position.y=.022;shadow.name='contact-shadow';shadow.userData.skipAO=true;shadow.userData.skipProbe=true;group.add(shadow);
   if(!original&&spec.shape!=='wedge'){
     body.traverse(object=>{if(!(object instanceof THREE.Mesh)||flames.includes(object))return;object.updateMatrix();object.geometry.applyMatrix4(object.matrix);object.position.set(0,0,0);object.rotation.set(0,0,0);object.scale.setScalar(1);object.updateMatrix();reshapeGeometry(object.geometry,spec.shape);});
     wheels.forEach(w=>reshapePoint(w.position,spec.shape));flames.forEach(f=>reshapePoint(f.position,spec.shape));
-    shadow.scale.set(spec.shape==='track'?1.1:1,spec.shape==='flow'?1.12:1,1);
   }
   group.scale.setScalar(1);
-  const shell=body.getObjectByName('body-shell') as THREE.Mesh;const dimensions=new THREE.Box3().setFromBufferAttribute(shell.geometry.attributes.position as THREE.BufferAttribute).getSize(new THREE.Vector3());
+  const shell=body.getObjectByName('body-shell') as THREE.Mesh;const shellBox=new THREE.Box3().setFromBufferAttribute(shell.geometry.attributes.position as THREE.BufferAttribute);const dimensions=shellBox.getSize(new THREE.Vector3());
+  shadow.scale.set(Math.max(.82,dimensions.x*1.36/3.2),Math.max(.82,dimensions.z*1.16/5.7),1);
+  addTaillightHalos(body,brake);
   return animateCar(group,body,wheels,dimensions,paint,brake,headlamps,spec.suspension,flames,()=>{throw new Error('Prepared vehicle templates live for the page lifetime.');});
 }
 
 function animateCar(group:THREE.Group,body:THREE.Group,wheels:THREE.Group[],dimensions:THREE.Vector3,paint:THREE.MeshPhysicalMaterial,brake:THREE.MeshStandardMaterial,headlamps:THREE.MeshStandardMaterial,suspension:CarSpec['suspension'],flames:THREE.Mesh[],dispose:()=>void):CarModel {
   let wheelAngle=0,previousTime=0,heaveVelocity=0;
   const glazing=body.children.filter(part=>part instanceof THREE.Mesh&&part.material.name==='Glass');
+  const tailHalos=body.getObjectsByProperty('name','taillight-halo') as THREE.Mesh[];
   const headlampIntensity=headlamps.emissiveIntensity;
   const reverse=group.getObjectByName('reverse-lamp') as THREE.Mesh;
-  const tailIntensity=brake.userData.tailIntensity??2.4;
-  const stopIntensity=brake.userData.stopIntensity??6;
+  const tailIntensity=brake.userData.tailIntensity??2.8;
+  const stopIntensity=brake.userData.stopIntensity??6.6;
   return {group,body,wheels,dimensions,paint,brake,headlamps,flames,dispose,setView(cockpit,mounted){
     glazing.forEach(part=>{part.visible=!cockpit;});
     headlamps.emissiveIntensity=mounted?Math.min(headlampIntensity,.55):headlampIntensity;
@@ -269,10 +278,93 @@ function animateCar(group:THREE.Group,body:THREE.Group,wheels:THREE.Group[],dime
     }else{
       body.position.y=THREE.MathUtils.lerp(body.position.y,-landing*.045,settle);
     }
-    brake.emissiveIntensity=braking&&speed>=0?stopIntensity:tailIntensity;
+    const stopping=braking&&speed>=0;
+    brake.emissiveIntensity=stopping?stopIntensity:tailIntensity;
+    for(const halo of tailHalos){
+      const mat=halo.material as THREE.MeshBasicMaterial;
+      mat.opacity=stopping?.68:.28;
+      const scale=stopping?1.28:1;
+      halo.scale.set(scale,scale,1);
+    }
     if(reverse)(reverse.material as THREE.MeshStandardMaterial).emissiveIntensity=speed<-.1?5:0;
     flames.forEach((f,i)=>{f.visible=boost>0;f.scale.y=(.75+Math.sin(time*70+i)*.15)*(boost===2?1.65:boost===3?1.28:1);(f.material as THREE.MeshBasicMaterial).color.set(i%2?'#ffffff':boost===2?'#b56bff':boost===3?'#ffc267':'#53c5ff');});
   }};
+}
+
+/** Add subtle metallic micro-flake sparkle and grazing Fresnel clearcoat sheen to automotive paint. */
+function applyAutomotivePaintShader(material:THREE.MeshPhysicalMaterial){
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 vPaintLocalPos;\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      '#include <begin_vertex>\nvPaintLocalPos = position;',
+    );
+    shader.fragmentShader='varying vec3 vPaintLocalPos;\n'+shader.fragmentShader.replace(
+      '#include <lights_fragment_end>',
+      /* glsl */`
+        #include <lights_fragment_end>
+        vec3 flakeCell = floor(vPaintLocalPos * 420.0);
+        float flakeHash = fract(sin(dot(flakeCell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+        float specEnergy = clamp(dot(reflectedLight.directSpecular + reflectedLight.indirectSpecular, vec3(.2126, .7152, .0722)), 0.0, 1.4);
+        float flakeSparkle = smoothstep(.88, 1.0, flakeHash) * metalnessFactor * (1.0 - roughnessFactor) * specEnergy;
+        float paintFresnel = pow(1.0 - saturate(dot(geometryNormal, geometryViewDir)), 3.2);
+        reflectedLight.indirectSpecular *= 1.0 + paintFresnel * .34;
+        reflectedLight.directSpecular += diffuseColor.rgb * flakeSparkle * .12;
+      `,
+    );
+  };
+  material.customProgramCacheKey=()=>'apex-auto-paint-v5';
+}
+
+/** Contoured supercar floor AO with anchored 4-wheel contact patches and soft underbody skirt. */
+export function contactShadowTexture(){
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+  const ctx=canvas.getContext('2d')!;
+  const soft=ctx.createRadialGradient(128,128,36,128,128,124);
+  soft.addColorStop(0,'rgba(2,4,8,.56)');soft.addColorStop(.55,'rgba(2,4,8,.26)');soft.addColorStop(1,'rgba(2,4,8,0)');
+  ctx.fillStyle=soft;ctx.fillRect(0,0,256,256);
+  ctx.save();
+  ctx.filter='blur(10px)';
+  ctx.fillStyle='rgba(1,2,4,.76)';
+  ctx.beginPath();ctx.roundRect(64,34,128,188,36);ctx.fill();
+  ctx.filter='blur(5px)';
+  ctx.fillStyle='rgba(0,0,0,.92)';
+  for(const [x,y] of [[68,72],[188,72],[68,184],[188,184]]){
+    ctx.beginPath();ctx.ellipse(x,y,15,24,0,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;return map;
+}
+
+function haloTexture(inner:string,mid:string){
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
+  const ctx=canvas.getContext('2d')!,grad=ctx.createRadialGradient(64,64,2,64,64,62);
+  grad.addColorStop(0,inner);grad.addColorStop(.28,mid);grad.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);
+  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;return map;
+}
+
+function addTaillightHalos(body:THREE.Group,brake:THREE.MeshStandardMaterial){
+  const left=new THREE.Vector3(),right=new THREE.Vector3();
+  let leftCount=0,rightCount=0;
+  body.traverse(object=>{
+    if(!(object instanceof THREE.Mesh)||object.material!==brake)return;
+    const pos=object.geometry.attributes.position as THREE.BufferAttribute|undefined;
+    if(!pos)return;
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+      if(x<0){left.x+=x;left.y+=y;left.z+=z;leftCount++;}
+      else{right.x+=x;right.y+=y;right.z+=z;rightCount++;}
+    }
+  });
+  if(!leftCount||!rightCount)return;
+  left.divideScalar(leftCount);right.divideScalar(rightCount);
+  const tailMat=new THREE.MeshBasicMaterial({map:haloTexture('rgba(255,95,95,.9)','rgba(255,18,38,.36)'),transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  const tailGeo=new THREE.PlaneGeometry(.74,.34);
+  for(const center of [left,right]){
+    const tail=new THREE.Mesh(tailGeo,tailMat);
+    tail.position.set(center.x,center.y,center.z-.06);tail.rotation.y=Math.PI;tail.name='taillight-halo';
+    tail.castShadow=false;tail.userData.skipAO=true;tail.userData.skipProbe=true;body.add(tail);
+  }
 }
 
 function carbonTexture(){

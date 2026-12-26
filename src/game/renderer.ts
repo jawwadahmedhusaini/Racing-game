@@ -133,23 +133,29 @@ export class RenderSystem {
   }
   captureEnvironment(scene:THREE.Scene,position:THREE.Vector3,hidden:THREE.Object3D[]=[]){
     if(!this.hdrPost||this.probes.has(scene))return;
-    const target=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType}),camera=new THREE.CubeCamera(.25,1500,target);
-    camera.position.copy(position);const visibility=hidden.map(o=>o.visible),shadows=this.renderer.shadowMap.enabled,probeOnly:THREE.Object3D[]=[];
-    scene.traverse(o=>{if(o.userData.probeOnly)probeOnly.push(o);});
+    const size=this.quality==='low'?128:256;
+    const target=new THREE.WebGLCubeRenderTarget(size,{type:THREE.HalfFloatType}),camera=new THREE.CubeCamera(.25,1500,target);
+    camera.position.copy(position);const shadows=this.renderer.shadowMap.enabled,probeOnly:THREE.Object3D[]=[],skipped:THREE.Object3D[]=[...hidden];
+    scene.traverse(o=>{if(o.userData.probeOnly)probeOnly.push(o);if(o.userData.skipProbe&&!skipped.includes(o))skipped.push(o);});
+    const visibility=skipped.map(o=>o.visible);
     const generator=new THREE.PMREMGenerator(this.renderer);
     try{
-      hidden.forEach(o=>o.visible=false);probeOnly.forEach(o=>o.visible=true);this.renderer.shadowMap.enabled=false;
+      skipped.forEach(o=>o.visible=false);probeOnly.forEach(o=>o.visible=true);this.renderer.shadowMap.enabled=false;
       scene.updateMatrixWorld(true);camera.update(this.renderer,scene);
       const probe=generator.fromCubemap(target.texture);this.probes.set(scene,probe);scene.environment=probe.texture;
-    }finally{hidden.forEach((o,i)=>o.visible=visibility[i]);probeOnly.forEach(o=>o.visible=false);this.renderer.shadowMap.enabled=shadows;target.dispose();generator.dispose();}
+    }finally{skipped.forEach((o,i)=>o.visible=visibility[i]);probeOnly.forEach(o=>o.visible=false);this.renderer.shadowMap.enabled=shadows;target.dispose();generator.dispose();}
   }
   async captureEnvironmentStaged(scene:THREE.Scene,position:THREE.Vector3,checkpoint:(label:string)=>Promise<void>){
     if(!this.hdrPost||this.probes.has(scene))return;
-    const renderer=this.renderer,target=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType});
+    const size=this.quality==='low'?128:256;
+    const renderer=this.renderer,target=new THREE.WebGLCubeRenderTarget(size,{type:THREE.HalfFloatType});
     const cube=new THREE.CubeCamera(.25,1500,target);cube.position.copy(position);cube.coordinateSystem=renderer.coordinateSystem;cube.updateCoordinateSystem();cube.updateMatrixWorld(true);
     const oldTarget=renderer.getRenderTarget(),oldFace=renderer.getActiveCubeFace(),oldMip=renderer.getActiveMipmapLevel(),shadows=renderer.shadowMap.enabled;
+    const skipped:THREE.Object3D[]=[];scene.traverse(o=>{if(o.userData.skipProbe)skipped.push(o);});
+    const visibility=skipped.map(o=>o.visible);
     const generator=new THREE.PMREMGenerator(renderer);target.texture.generateMipmaps=false;
     try{
+      skipped.forEach(o=>o.visible=false);
       renderer.shadowMap.enabled=false;scene.updateMatrixWorld(true);
       for(let face=0;face<6;face++){
         await checkpoint(`Lighting the circuit · ${face+1} / 6`);
@@ -157,7 +163,7 @@ export class RenderSystem {
       }
       await checkpoint('Finishing the reflections…');
       const probe=generator.fromCubemap(target.texture);this.probes.set(scene,probe);scene.environment=probe.texture;
-    }finally{renderer.setRenderTarget(oldTarget,oldFace,oldMip);renderer.shadowMap.enabled=shadows;target.dispose();generator.dispose();}
+    }finally{skipped.forEach((o,i)=>o.visible=visibility[i]);renderer.setRenderTarget(oldTarget,oldFace,oldMip);renderer.shadowMap.enabled=shadows;target.dispose();generator.dispose();}
   }
   setQuality(quality:Quality) {
     this.quality=quality;

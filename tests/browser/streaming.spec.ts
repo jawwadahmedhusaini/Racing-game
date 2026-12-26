@@ -12,13 +12,13 @@ test('garage loads only its model; optional download failure retries and late se
   await page.route('**/lf-gt.glb',route=>route.abort());await boot(page);
   expect(requests).toEqual(['veneno.glb']);const initialBytes=statSync('public/assets/veneno.glb').size;
   await openVehicles(page);await page.getByRole('button',{name:'View LF GT'}).click();await expect(page.getByText('This car could not load. Select it again to retry.')).toBeVisible();
-  expect((await state(page)).viewedCar).toBe('VENENO');expect((await state(page)).selected).toBe('veneno');
+  expect((await state(page)).viewedCar).toBe('V12 APEX');expect((await state(page)).selected).toBe('veneno');
   await page.unroute('**/lf-gt.glb');let release!:()=>void;const held=new Promise<void>(r=>release=r);let requested=false;
   await page.route('**/lf-gt.glb',async route=>{requested=true;await held;await route.continue();});
   await openVehicles(page);await page.getByRole('button',{name:'View LF GT'}).click();await expect.poll(()=>requested).toBe(true);
-  await openVehicles(page);await page.getByRole('button',{name:'View VENENO'}).click();release();
+  await openVehicles(page);await page.getByRole('button',{name:'View V12 APEX'}).click();release();
   await expect.poll(async()=>(await state(page)).vehicleCache.some((e:any)=>e.key==='lf-gt.glb'&&e.ready)).toBe(true);
-  expect((await state(page)).viewedCar).toBe('VENENO');await expect(page.locator('.vehicle-status')).toBeHidden();
+  expect((await state(page)).viewedCar).toBe('V12 APEX');await expect(page.locator('.vehicle-status')).toBeHidden();
   await openVehicles(page);await page.getByRole('button',{name:'View LF GT'}).click();await expect.poll(async()=>(await state(page)).selected).toBe('lf-gt');
   expect((await state(page)).credits).toBe(2500);
   await page.reload();await expect(page.locator('.loading')).toHaveCount(0,{timeout:60000});expect((await state(page)).viewedCar).toBe('LF GT');
