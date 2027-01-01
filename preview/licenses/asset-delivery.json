@@ -87,6 +87,62 @@
     },
     {
       "source": {
+        "file": "assets/ferrari-laferrari-lod.glb",
+        "bytes": 7855012,
+        "sha256": "4be605b9a8e25d872a57300d0e8b1dd1f08a9ac77ba58697897b93f6b2b1ee7c"
+      },
+      "outputs": [
+        {
+          "file": "assets/ferrari-laferrari-lod.glb",
+          "bytes": 3970092,
+          "sha256": "a6ab2a8de8be7815d4291c9b78e251544a0a1f2d3631a337f59984c5554dbcf8"
+        }
+      ]
+    },
+    {
+      "source": {
+        "file": "assets/ferrari-laferrari.glb",
+        "bytes": 9125120,
+        "sha256": "bd433fafee5541931133c761ec39804eeaf73e23e64f0d6163395e940a0e836e"
+      },
+      "outputs": [
+        {
+          "file": "assets/ferrari-laferrari.glb",
+          "bytes": 4770848,
+          "sha256": "2b8998095b646c61f4fa02d8bde1777b1f4102c9a27cd6f3b5c3ad3d4da89158"
+        }
+      ]
+    },
+    {
+      "source": {
+        "file": "assets/ford-mustang-gt3-lod.glb",
+        "bytes": 2169536,
+        "sha256": "ee481c35620f3e9827f47dc9b586959b38acb2a6aed22dd1fdd6f887b5628fde"
+      },
+      "outputs": [
+        {
+          "file": "assets/ford-mustang-gt3-lod.glb",
+          "bytes": 1208908,
+          "sha256": "77cefc6b4adc444a83fe51ed5bb8a675b8e3b7b15acec931d5beedd7ca29ab75"
+        }
+      ]
+    },
+    {
+      "source": {
+        "file": "assets/ford-mustang-gt3.glb",
+        "bytes": 7917264,
+        "sha256": "0a799918810c03b416eda99b868bc9fda40655d935b33a4fa172732bd4c9d34d"
+      },
+      "outputs": [
+        {
+          "file": "assets/ford-mustang-gt3.glb",
+          "bytes": 5619420,
+          "sha256": "86ff55317d12c70ef3ca10671dfc5eeb3c1ddfbcb0b2477031901aeef64af338"
+        }
+      ]
+    },
+    {
+      "source": {
         "file": "assets/harbor-architecture.glb",
         "bytes": 4713320,
         "sha256": "26c9ed96ac9912cf4c766525327ecba965b1682b2bdbc568fbffcb413b87567f"
@@ -124,6 +180,34 @@
           "file": "assets/harbor-madison-tower.glb",
           "bytes": 417364,
           "sha256": "fb7cb3f25f4c0a8887ec7fa0dff2b3888b2c4e0bcb233d619fe7db61d7de8d09"
+        }
+      ]
+    },
+    {
+      "source": {
+        "file": "assets/lamborghini-revuelto-lod.glb",
+        "bytes": 7535984,
+        "sha256": "0efcc8e041d6c6e4c157a2d6a78f0c2548ba2b4f29eb623f0e1f79f778f29b3e"
+      },
+      "outputs": [
+        {
+          "file": "assets/lamborghini-revuelto-lod.glb",
+          "bytes": 3405032,
+          "sha256": "50fc3011c8e734c18bd12b7fddca817ea5fde7a4f78ddcb2048c9c4f5b1e3636"
+        }
+      ]
+    },
+    {
+      "source": {
+        "file": "assets/lamborghini-revuelto.glb",
+        "bytes": 9404020,
+        "sha256": "1e8cde0dbf5b1dc52d35c2a2be278cc9fb422044836f545bff16aff81045b78a"
+      },
+      "outputs": [
+        {
+          "file": "assets/lamborghini-revuelto.glb",
+          "bytes": 4897616,
+          "sha256": "931a1c447edab123e234413eb4001f11a021f8f7607decfd9d1015e21531fc6f"
         }
       ]
     },
@@ -180,6 +264,20 @@
           "file": "assets/porsche-992-gt3.glb",
           "bytes": 3535800,
           "sha256": "37edd91899db1a2714cff3e38b2e3383b13d8988da371f7412bdcbb433ace732"
+        }
+      ]
+    },
+    {
+      "source": {
+        "file": "assets/red-mesa-cliff.glb",
+        "bytes": 925340,
+        "sha256": "eadd316153f1011e7b95549e9be75d0b99599c444f79448568e9ada9e47ef1b6"
+      },
+      "outputs": [
+        {
+          "file": "assets/red-mesa-cliff.glb",
+          "bytes": 815896,
+          "sha256": "79da78ffc88e3aa68b4d73e9e5982b68646d741a4fc58030590433bf5c2ddf70"
         }
       ]
     },
