@@ -211,4 +211,12 @@ export class InputSystem {
       drift:yes('drift')||!!pad?.buttons[driveButtons.drift]?.pressed,
       nitro:!brake&&(yes('nitro')||!!pad?.buttons[driveButtons.nitro]?.pressed),steeringAssist:settings.steeringAssist};
   }
+
+  lookBack():boolean {
+    const pad=this.padSuppressed?null:this.pad;
+    return this.touch.has('lookBack')
+      ||effectiveCodes(this.settings.bindings,'lookBack').some(key=>this.keys.has(key))
+      ||!!pad?.buttons[4]?.pressed
+      ||!!pad?.buttons[11]?.pressed;
+  }
 }

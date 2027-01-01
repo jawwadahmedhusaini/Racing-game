@@ -46,7 +46,7 @@ export function garageStage(turntable: boolean) {
   </div>`;
 }
 
-export function garageConsole(save: SaveData, car: CarSpec) {
+export function garageConsole(save: SaveData, car: CarSpec, raceLabel = 'Race Neon Harbor sprint') {
   const stats = carStats(save, car);
   const available = canDriveCar(save, car.id, OPEN_GARAGE);
   const {personality, recommended} = describeCar(car);
@@ -65,7 +65,7 @@ export function garageConsole(save: SaveData, car: CarSpec) {
       <button class="pit-secondary" data-action="tune" aria-haspopup="dialog">Tune</button>
       <button class="pit-secondary pit-test" data-action="test-drive" ${available?'':'disabled'}>${icon('play', 15)} Test drive</button>
       <button class="pit-primary" data-action="${available ? 'featured-race' : car.careerUnlock ? 'career' : 'buy'}" data-value="${car.id}">
-        <span>${available ? 'Race Neon Harbor sprint' : car.careerUnlock ? 'View career unlock' : `Unlock · ${car.price.toLocaleString()} C`}</span>${icon(available ? 'arrow' : 'lock', 19)}
+        <span>${available ? raceLabel : car.careerUnlock ? 'View career unlock' : `Unlock · ${car.price.toLocaleString()} C`}</span>${icon(available ? 'arrow' : 'lock', 19)}
       </button>
     </div>
   </div>`;

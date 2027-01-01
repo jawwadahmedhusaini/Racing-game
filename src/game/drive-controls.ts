@@ -1,6 +1,6 @@
 export const defaultBindings={
   throttle:['KeyW','ArrowUp'],brake:['KeyS','ArrowDown'],left:['KeyA','ArrowLeft'],right:['KeyD','ArrowRight'],
-  drift:['Space'],nitro:['ShiftLeft','ShiftRight'],camera:['KeyC'],recover:['KeyR'],
+  drift:['Space'],nitro:['ShiftLeft','ShiftRight'],camera:['KeyC'],lookBack:['KeyB'],recover:['KeyR'],
 } as const;
 export type DriveAction=keyof typeof defaultBindings;
 export type DriveBindings=Partial<Record<DriveAction,string>>;
@@ -12,7 +12,7 @@ const fixedCodes=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftL
 export const bindingCodes=[...fixedCodes,...Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ',key=>'Key'+key),...Array.from('0123456789',key=>'Digit'+key)];
 export const actionLabels:Record<DriveAction,string>={
   throttle:'Accelerate',brake:'Brake / reverse',left:'Steer left',right:'Steer right',drift:'Drift',nitro:'Nitro',
-  camera:'Change camera',recover:'Recover',
+  camera:'Change camera',lookBack:'Look back',recover:'Recover',
 };
 export const codeLabel=(code:string)=>code.startsWith('Arrow')?code.slice(5)+' arrow':code.startsWith('Key')?code.slice(3):code.startsWith('Digit')?code.slice(5):code.startsWith('Shift')?code.slice(5)+' Shift':code;
 export function effectiveCodes(bindings:DriveBindings,action:DriveAction):readonly string[]{

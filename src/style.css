@@ -198,7 +198,38 @@
 }
 .race-bottom-center {
   padding:5px 14px;border-radius:3px;background:rgba(6,13,20,.54);border:1px solid rgba(195,222,238,.12);
+  transition:opacity .7s ease;
 }
+.race-bottom-center.faded { opacity:0;pointer-events:none; }
+.rival-gap {
+  display:block;margin-top:2px;font:600 11px/1 var(--display);letter-spacing:.08em;
+  color:#ffb46e;font-variant-numeric:tabular-nums;
+}
+.rival-gap.ahead { color:#7ce8ff; }
+.hud-telemetry-row {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;
+}
+.slipstream-badge {
+  font:700 10px/1 var(--display);letter-spacing:.12em;padding:2px 6px;border-radius:2px;
+  color:#e8f9ff;background:rgba(45,159,214,.42);border:1px solid rgba(124,232,255,.65);
+  box-shadow:0 0 10px rgba(100,215,255,.45);
+}
+.prox-indicator {
+  position:absolute;top:50%;width:14px;height:120px;margin-top:-60px;pointer-events:none;
+  opacity:0;transition:opacity .12s ease,transform .12s ease;z-index:2;
+}
+.prox-left {
+  left:10px;border-left:4px solid #ffaa44;border-radius:10px 0 0 10px;
+  background:linear-gradient(90deg,rgba(255,170,68,.38),transparent);
+}
+.prox-right {
+  right:10px;border-right:4px solid #ffaa44;border-radius:0 10px 10px 0;
+  background:linear-gradient(270deg,rgba(255,170,68,.38),transparent);
+}
+.prox-indicator.near { opacity:.68; }
+.prox-indicator.close { opacity:1;transform:scaleY(1.16);border-color:#ff3c28; }
+.prox-left.close { background:linear-gradient(90deg,rgba(255,60,40,.58),transparent); }
+.prox-right.close { background:linear-gradient(270deg,rgba(255,60,40,.58),transparent); }
 .race-notice {
   width:auto;max-width:80%;padding:7px 22px;border-radius:3px;
   background:linear-gradient(90deg,rgba(7,14,22,0),rgba(7,14,22,.72) 18%,rgba(7,14,22,.72) 82%,rgba(7,14,22,0));

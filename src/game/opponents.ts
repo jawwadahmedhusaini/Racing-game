@@ -8,13 +8,19 @@ export function raceGap(a:number,b:number,length:number){return ((a-b+length/2)%
 /** Choose a complete passing corridor; nearby traffic on either side is considered. */
 export function planOpponent(driver:Driver,drivers:Driver[],track:Track,offset=0){
   const look=track.sample(driver.distance+Math.max(30,driver.speed*.8));
-  const bend=Math.max(Math.abs(look.curvature),Math.abs(track.sample(driver.distance+12).curvature));
+  const near=track.sample(driver.distance+14);
+  const far=track.sample(driver.distance+Math.max(46,driver.speed*1.05));
+  const bend=Math.max(Math.abs(look.curvature),Math.abs(near.curvature));
   const ramp=track.ramps.find(item=>{
     const approach=trackFeatureOffset(track,item,driver.distance);
     return approach>-65&&approach<item.length+15;
   });
   const rampLane=ramp&&(ramp.left+ramp.right<0?2:-2);
-  const ideal=rampLane??(clamp(-look.curvature*220,-2.8,2.8)+(driver.id%3-1)*.4+offset);
+  // Outside-apex-outside racing line: swing slightly wide entering a bend at racing speed, then clip the inside apex.
+  const apexLine=clamp(-look.curvature*235,-3.1,3.1);
+  const approachingTurn=driver.speed>26&&Math.abs(far.curvature)>Math.abs(near.curvature)+.0022&&Math.abs(near.curvature)<.004;
+  const entrySwing=approachingTurn?clamp(far.curvature*150,-1.6,1.6):0;
+  const ideal=rampLane??(apexLine+entrySwing+(driver.id%3-1)*.4+offset);
   const obstacles=drivers.filter(o=>o.id!==driver.id&&!o.eliminated&&o.finishTime===null&&Math.abs(o.airborne+o.rampLift-driver.airborne-driver.rampLift)<1.5);
   const horizon=Math.max(34,driver.speed*.5+driver.speed*driver.speed/48+9);
   const lateralRadius=(d:Driver)=>{const f=footprint(d);return Math.abs(Math.cos(d.heading))*f.width+Math.abs(Math.sin(d.heading))*f.length;};
@@ -57,6 +63,21 @@ export function planOpponent(driver:Driver,drivers:Driver[],track:Track,offset=0
     // A stopped car needs room to clear laterally before we resume full power.
     if(lead.speed<5)speedLimit=Math.min(speedLimit,Math.max(0,lead.speed)+Math.max(safe.length?7:2, (gap-7)*1.35));
 
+  }
+  // Side-by-side wheel-to-wheel awareness at racing speed: avoid chopping across an overlapping car's nose.
+  if(driver.speed>14){
+    for(const other of obstacles){
+      if(other.speed<=8)continue;
+      const d=raceGap(other.distance,driver.distance,track.length);
+      if(d<-5.5||d>6.2)continue;
+      const minSide=radius+lateralRadius(other)+.55;
+      const currentSide=driver.lateral-other.lateral;
+      const plannedSide=lane-other.lateral;
+      if(Math.abs(plannedSide)<minSide&&Math.abs(currentSide)>=minSide*.65){
+        const sideSign=Math.sign(currentSide||lane-other.lateral||1);
+        lane=other.lateral+sideSign*minSide;
+      }
+    }
   }
   return {lane:clamp(lane,-5,5),speedLimit,bend,passing,leadId:lead?.id??-1};
 }

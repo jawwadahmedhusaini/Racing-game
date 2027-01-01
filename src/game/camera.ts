@@ -12,7 +12,12 @@ export interface RaceCameraOptions {
   /** Positions and direction in world space. */
   bonnet?: Vector3;
   cockpit?: Vector3;
+  bumper?: Vector3;
   bodyForward?: Vector3;
+  /** Hold rearward view to check chasing rivals. */
+  lookBack?: boolean;
+  /** 0..1 transient upshift kick impulse. */
+  shiftKick?: number;
 }
 
 function keepLensInsideRoad(point: Vector3, track: Track, distance: number, sample: TrackSample, clearance: number, driverLateral:number) {
@@ -43,13 +48,17 @@ export class RaceCamera {
   compression = 0;
   roll = 0;
   boost = 0;
+  driftSwing = 0;
+  headLook = 0;
   private lens = new Vector3();
   private mounted = false;
   private reducedMotion = false;
+  private wasLookBack = false;
 
   reset() {
     this.initialized = false;
-    this.acceleration = this.compression = this.roll = this.boost = 0;
+    this.acceleration = this.compression = this.roll = this.boost = this.driftSwing = this.headLook = 0;
+    this.wasLookBack = false;
   }
 
   update(camera: PerspectiveCamera, track: Track, driver: Driver, position: Vector3, dt: number, time: number,
@@ -60,55 +69,81 @@ export class RaceCamera {
     const yaw = road.yaw + driver.heading;
     const speed = groundSpeed(driver);
     const reverse = driver.speed < -.1;
+    const lookBack = !!options.lookBack && options.intro === undefined && options.finish === undefined;
     const heading = new Vector3(Math.sin(yaw), road.tangent.y, Math.cos(yaw)).normalize();
     const reset = !this.initialized || position.distanceToSquared(this.lastPosition) > 2500;
     const motionStopped = reducedMotion && !this.reducedMotion;
     if (reset || motionStopped) this.forward.copy(heading);
-    else if (moving) this.forward.lerp(heading, blend(reverse ? 10 : Math.abs(driver.drift) > .1 ? 4.5 : 8)).normalize();
+    else if (moving) this.forward.lerp(heading, blend(reverse ? 10 : Math.abs(driver.drift) > .1 ? 4.2 : 8)).normalize();
 
-    this.acceleration = MathUtils.lerp(this.acceleration, MathUtils.clamp(moving ? driver.acceleration : 0, -40, 35), blend(5));
+    this.acceleration = MathUtils.lerp(this.acceleration, MathUtils.clamp(moving ? driver.acceleration : 0, -40, 35), blend(5.5));
     this.compression = MathUtils.lerp(this.compression, Math.max(0, moving ? driver.landingImpact : 0), blend(16));
     const energy = reducedMotion ? 0 : 1;
+    const shiftKick = moving && !reducedMotion ? MathUtils.clamp(options.shiftKick ?? 0, 0, 1) : 0;
     const boost = moving && !reverse && !reducedMotion ? (driver.boost === 2 ? 1 : driver.boost===3?.76:driver.boost ? .58 : 0) : 0;
     this.boost = reducedMotion ? 0 : MathUtils.lerp(this.boost, boost, blend(boost > this.boost ? 7 : 4));
+    this.driftSwing = reset || reducedMotion ? 0 : MathUtils.lerp(this.driftSwing, moving && !reverse ? driver.drift : 0, blend(4.6));
+    const targetHeadLook = moving && !reducedMotion && !lookBack && !reverse
+      ? MathUtils.clamp(driver.steer * .11 + driver.drift * .14, -.18, .18) : 0;
+    this.headLook = reset || reducedMotion ? 0 : MathUtils.lerp(this.headLook, targetHeadLook, blend(8));
+
     const braking = Math.max(0, -this.acceleration) * .025 * energy;
     const right = new Vector3(-this.forward.z, 0, this.forward.x).normalize();
     const bonnet = mode === 3;
-    const mounted = bonnet || mode === 4;
+    const cockpit = mode === 4;
+    const bumper = mode === 5;
+    const mounted = bonnet || cockpit || bumper;
     const bodyForward = options.bodyForward?.lengthSq() ? options.bodyForward : heading;
     const desired = new Vector3();
     const focus = new Vector3();
     let fov: number;
 
     if (mounted) {
-      const socket = bonnet ? options.bonnet : options.cockpit;
+      const socket = bonnet ? options.bonnet : cockpit ? options.cockpit : options.bumper;
       if (socket) desired.copy(socket);
       else {
-        desired.copy(position).addScaledVector(heading, bonnet ? 1.3 : -.35);
-        desired.y += bonnet ? 1.18 : 1.38;
+        desired.copy(position).addScaledVector(heading, bonnet ? 1.3 : bumper ? 2.45 : -.35);
+        desired.y += bonnet ? 1.18 : bumper ? .52 : 1.38;
       }
-      focus.copy(desired).addScaledVector(bodyForward, 25);
-      fov = bonnet ? 60 : 55;
-      if (!reducedMotion && !reverse) fov += Math.min(5, speed * .07);
+      const lookDir = bodyForward.clone();
+      if (lookBack) lookDir.negate();
+      else if ((bonnet || cockpit) && Math.abs(this.headLook) > 1e-4) {
+        const bodyRight = new Vector3(-bodyForward.z, 0, bodyForward.x).normalize();
+        lookDir.addScaledVector(bodyRight, this.headLook).normalize();
+      }
+      focus.copy(desired).addScaledVector(lookDir, 25);
+      fov = bonnet ? 60 : bumper ? 64 : 55;
+      if (!reducedMotion && !reverse) fov += Math.min(bumper ? 8 : 5, speed * (bumper ? .09 : .07));
     } else {
       const chase = reverse ? 11 : mode === 1 ? 5.7 : mode === 2 ? 11 : 7.4;
       const height = reverse ? 5.5 : mode === 1 ? 1.65 : mode === 2 ? 5.1 : 2.65;
-      const distance = chase + speed * .009 + energy * Math.max(0, this.acceleration) * .018 + this.boost * .75 - braking * .55;
-      desired.copy(position).addScaledVector(this.forward, -distance).addScaledVector(right, energy * driver.drift * .95);
-      desired.y += height - energy * this.compression * .54 + braking * .22 + (driver.airborne > 0 ? .25 : 0);
-      const lookAhead = reverse ? 1 : 12 + speed * .065;
-      focus.copy(position).addScaledVector(heading, lookAhead);
-      if (!reverse) {
-        const ahead = track.sample(driver.distance + lookAhead);
-        focus.lerp(ahead.position.addScaledVector(ahead.right, driver.lateral), .26 * energy);
+      const accelPullback = energy * (Math.max(0, this.acceleration) * .022 + shiftKick * .24);
+      const distance = chase + speed * .009 + accelPullback + this.boost * .78 - braking * .55;
+      if (lookBack) {
+        desired.copy(position).addScaledVector(this.forward, chase * .92);
+        desired.y += height * .92;
+        focus.copy(position).addScaledVector(this.forward, -22);
+        focus.y += .75;
+        fov = reducedMotion ? 58 : 58 + Math.min(8, speed * .08);
+      } else {
+        // Outward drift swing frames the sliding flank while keeping focus pulled toward the apex.
+        const driftLateral = energy * (driver.drift * .65 - this.driftSwing * 1.15);
+        desired.copy(position).addScaledVector(this.forward, -distance).addScaledVector(right, driftLateral);
+        desired.y += height - energy * this.compression * .54 + braking * .22 + (driver.airborne > 0 ? .25 : 0);
+        const lookAhead = reverse ? 1 : 12 + speed * .065;
+        focus.copy(position).addScaledVector(heading, lookAhead);
+        if (!reverse) {
+          const ahead = track.sample(driver.distance + lookAhead);
+          focus.lerp(ahead.position.addScaledVector(ahead.right, driver.lateral), .26 * energy);
+        }
+        focus.addScaledVector(right, energy * (driver.drift * 1.55 + this.driftSwing * .45));
+        focus.y += .6 - braking * .18;
+        fov = reverse ? 55 : reducedMotion ? 58 : 55 + Math.min(11, speed * .12) + shiftKick * .65;
       }
-      focus.addScaledVector(right, energy * driver.drift * 1.7);
-      focus.y += .6 - braking * .18;
-      fov = reverse ? 55 : reducedMotion ? 58 : 55 + Math.min(11, speed * .12);
     }
-    if (!reducedMotion && !reverse) fov = MathUtils.lerp(fov - braking * 1.15, 75, this.boost);
+    if (!reducedMotion && !reverse && !lookBack) fov = MathUtils.lerp(fov - braking * 1.15, 75, this.boost);
 
-    if (reset || motionStopped || mounted || this.mounted) {
+    if (reset || motionStopped || mounted || this.mounted || lookBack !== this.wasLookBack) {
       this.lens.copy(desired);
       this.focus.copy(focus);
     } else {
@@ -146,14 +181,25 @@ export class RaceCamera {
 
     if(!reducedMotion)fov-=3.5*(options.contact??0);
     // Apply shake only to the rendered pose so it never feeds back into damping.
-    const shake = moving ? energy * (1 - cinematic) * Math.max(driver.collision * .065, this.boost * .022) : 0;
-    camera.position.copy(desired).addScaledVector(right, Math.sin(time * 57) * shake);
-    camera.position.y += Math.cos(time * 71) * shake * .6;
+    const aeroBuffet = moving && speed > 75 && !mounted ? MathUtils.clamp((speed - 75) / 45, 0, 1) * .014 : 0;
+    const curbShake = moving ? (driver.curbRumble ?? 0) * (mounted ? .012 : .022) : 0;
+    const impactShake = moving ? driver.collision * .085 : 0;
+    const shake = moving ? energy * (1 - cinematic) * Math.max(impactShake, this.boost * .024, aeroBuffet, curbShake) : 0;
+    camera.position.copy(desired).addScaledVector(right, Math.sin(time * 57) * shake + Math.sin(time * 113) * aeroBuffet * .5 * energy * (1 - cinematic));
+    camera.position.y += Math.cos(time * 71) * shake * .6 + Math.cos(time * 97) * curbShake * .45 * energy * (1 - cinematic);
     const clearance = mounted ? MathUtils.lerp(.45, 1.1, cinematic) : 1.1;
     keepLensInsideRoad(camera.position, track, driver.distance, road, clearance,driver.lateral);
-    if (mounted && cinematic === 0) focus.copy(camera.position).addScaledVector(bodyForward, 25);
+    if (mounted && cinematic === 0) {
+      const lookDir = bodyForward.clone();
+      if (lookBack) lookDir.negate();
+      else if ((bonnet || cockpit) && Math.abs(this.headLook) > 1e-4) {
+        const bodyRight = new Vector3(-bodyForward.z, 0, bodyForward.x).normalize();
+        lookDir.addScaledVector(bodyRight, this.headLook).normalize();
+      }
+      focus.copy(camera.position).addScaledVector(lookDir, 25);
+    }
     camera.lookAt(focus);
-    const roll = energy * (1 - cinematic) * MathUtils.clamp(-driver.drift * .018 - driver.yawVelocity * .009, -.025, .025);
+    const roll = energy * (1 - cinematic) * (lookBack ? 0 : MathUtils.clamp(-driver.drift * .018 - driver.yawVelocity * .009, -.025, .025));
     this.roll = reducedMotion ? 0 : MathUtils.lerp(this.roll, roll, blend(5));
     camera.rotateZ(this.roll);
     const nextFov = reset || reducedMotion ? fov : MathUtils.lerp(camera.fov, fov, blend(4));
@@ -164,6 +210,7 @@ export class RaceCamera {
     this.initialized = true;
     this.mounted = mounted;
     this.reducedMotion = reducedMotion;
+    this.wasLookBack = lookBack;
     this.lastPosition.copy(position);
   }
 }

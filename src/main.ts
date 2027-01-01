@@ -36,7 +36,8 @@ import {claimPlaySession} from './game/session';
 import {abortable} from './game/preparation';
 import {rampSurface,surfaceTilt} from './game/ramp';
 import {RaceCamera,type RaceCameraOptions} from './game/camera';
-import {bonnetMount,cameraNames,cockpitMount} from './game/camera-mounts';
+import {bonnetMount,bumperMount,cameraNames,cockpitMount} from './game/camera-mounts';
+import {vehicleAcoustics} from './game/engine-voice';
 import {footprint,groundSpeed} from './game/contact';
 import {emptyStages,raceGrid,upgradeStats} from './game/garage-tuning';
 import {applyLivery,defaultLivery,readLivery} from './game/livery';
@@ -103,6 +104,7 @@ class Game {
   private lastLandingSerial=0;
   private lastBoostState=0;
   private lastGear=1;
+  private shiftKick=0;
   private lastRumbleAt=0;
   private lastWreckCount=0;
   private impactSlowUntil=0;
@@ -222,8 +224,12 @@ class Game {
       case 'vehicles':this.ui.vehicles();break;
       case 'tune':this.ui.tune();break;
       case 'featured-race':
-        this.ui.selectedTrack=HARBOR_SPRINT.track;this.ui.mode=HARBOR_SPRINT.mode;this.ui.reverse=false;this.ui.weather='default';
-        void this.startRace(HARBOR_SPRINT.track,HARBOR_SPRINT.mode);
+        if(this.ui.customCircuitChosen){
+          void this.startRace(this.ui.selectedTrack,this.ui.mode,null,this.ui.reverse,this.ui.weather);
+        }else{
+          this.ui.selectedTrack=HARBOR_SPRINT.track;this.ui.mode=HARBOR_SPRINT.mode;this.ui.reverse=false;this.ui.weather='default';
+          void this.startRace(HARBOR_SPRINT.track,HARBOR_SPRINT.mode);
+        }
         break;
       case 'garage':this.leaveRace();this.ui.garage();break;
       case 'rev':await this.audio.start().catch(()=>{});this.audio.preview(CARS[this.ui.viewed].id);break;
@@ -239,7 +245,7 @@ class Game {
         break;
       }
       case 'race-select':this.leaveRace();this.ui.mode='quick';this.ui.select();break;
-      case 'track':if(isTrackId(value)){this.ui.selectedTrack=value;if(this.ui.mode==='sprint'&&value!==HARBOR_SPRINT.track)this.ui.mode='quick';this.ui.select();}break;
+      case 'track':if(isTrackId(value)){this.ui.selectedTrack=value;this.ui.customCircuitChosen=true;if(this.ui.mode==='sprint'&&value!==HARBOR_SPRINT.track)this.ui.mode='quick';this.ui.select();}break;
       case 'mode':if(value!=='sprint'||this.ui.selectedTrack===HARBOR_SPRINT.track)this.ui.mode=value as RaceMode;this.ui.select();break;
       case 'career':
         this.leaveRace();this.ui.board.season=careerStage(this.save.progression.eventStars);this.ui.career();
@@ -631,15 +637,20 @@ class Game {
     if(viewMode>=3){
       car.body.updateWorldMatrix(true,false);
       options.bodyForward=this.mountedLook.set(0,0,1).transformDirection(car.body.matrixWorld);
-      if(viewMode===3)options.bonnet=car.body.localToWorld(this.mountedEye.set(...bonnetMount(player.spec.asset??player.spec.id,car.dimensions)));
-      else options.cockpit=car.body.localToWorld(this.mountedEye.set(...cockpitMount(player.spec.asset??player.spec.id)));
+      const mountKey=player.spec.asset??player.spec.id;
+      if(viewMode===3)options.bonnet=car.body.localToWorld(this.mountedEye.set(...bonnetMount(mountKey,car.dimensions)));
+      else if(viewMode===4)options.cockpit=car.body.localToWorld(this.mountedEye.set(...cockpitMount(mountKey)));
+      else options.bumper=car.body.localToWorld(this.mountedEye.set(...bumperMount(mountKey,car.dimensions)));
     }
+    options.lookBack=moving&&!this.playback&&this.input.lookBack();
+    options.shiftKick=this.shiftKick;
+    this.shiftKick=Math.max(0,this.shiftKick-dt*6.5);
     if(!this.cameraInitialized){this.raceCamera.reset();this.cameraInitialized=true;}
     this.raceCamera.update(this.render.camera,sim.track,player,car.group.position,dt,time,viewMode,moving,reduced,options);
     const active=moving&&sim.status==='racing';
     const speed=player.speed<0?player.speed:groundSpeed(player);
     this.render.updateSpeed(speed,player.boost,player.drift,time,reduced||access.reducedFlashing,active);
-    const nearbyRivals:{dist2:number;position:THREE.Vector3;forward:THREE.Vector3;brake:number;dimensions:THREE.Vector3;roadPosition:THREE.Vector3}[]=[];
+    const nearbyRivals:{dist2:number;driver:typeof player;yaw:number;position:THREE.Vector3;forward:THREE.Vector3;brake:number;dimensions:THREE.Vector3;roadPosition:THREE.Vector3}[]=[];
     for(const d of sim.drivers){
       if(d.id===0||d.eliminated)continue;
       const rCar=this.raceCars[d.id];
@@ -648,6 +659,8 @@ class Game {
       const rs=sim.track.sample(d.distance);
       nearbyRivals.push({
         dist2,
+        driver:d,
+        yaw:rs.yaw+d.heading,
         position:rCar.group.position,
         forward:new THREE.Vector3(Math.sin(rs.yaw+d.heading),rs.tangent.y,Math.cos(rs.yaw+d.heading)).normalize(),
         brake:d.acceleration<-5?1:0,
@@ -656,19 +669,28 @@ class Game {
       });
     }
     nearbyRivals.sort((a,b)=>a.dist2-b.dist2);
+    const closestRivals=nearbyRivals.slice(0,3);
     this.world!.update(time,car.group.position,forward,{
       brake:player.speed>=0?player.brakeInput:0,dimensions:car.dimensions,
       roadPosition:s.position,progress:sim.track.canonicalDistance(player.distance),active:!player.eliminated,
-    },{camera:this.render.camera,speed,active:moving,mounted:viewMode>=3,reducedMotion:reduced,intensity:sim.track.wetness(sim.elapsed)},nearbyRivals.slice(0,3));
+    },{camera:this.render.camera,speed,active:moving,mounted:viewMode>=3,reducedMotion:reduced,intensity:sim.track.wetness(sim.elapsed)},closestRivals);
     this.effects?.setReducedMotion(reduced||access.reducedFlashing);
     const playerRoadBounds=sim.track.roadBounds(player.distance);
     const onDustShoulder=player.lateral<=playerRoadBounds.left+2.1||player.lateral>=playerRoadBounds.right-2.1;
+    const wetTrack=sim.track.id==='city'||sim.track.rainy;
     if(this.raceCompleted&&!this.playback)this.effects?.settle(dt);
-    else if(moving)this.effects?.update(dt,player,car.group.position,s.yaw+player.heading,-Math.asin(s.tangent.y),
-      new THREE.Vector3().crossVectors(s.right,s.tangent).normalize(),{
-        surface:sim.track.id==='city'||sim.track.rainy?'wet':onDustShoulder?'dust':'dry',
-        reducedMotion:reduced||access.reducedFlashing,showSpeedStreaks:active&&player.speed>0,
-      });
+    else if(moving){
+      this.effects?.update(dt,player,car.group.position,s.yaw+player.heading,-Math.asin(s.tangent.y),
+        new THREE.Vector3().crossVectors(s.right,s.tangent).normalize(),{
+          surface:wetTrack?'wet':onDustShoulder?'dust':'dry',
+          reducedMotion:reduced||access.reducedFlashing,showSpeedStreaks:active&&player.speed>0,
+        });
+      for(const r of closestRivals){
+        const rBounds=sim.track.roadBounds(r.driver.distance);
+        const rDust=r.driver.lateral<=rBounds.left+2.1||r.driver.lateral>=rBounds.right-2.1;
+        this.effects?.emitRival(dt,r.driver,r.position,r.yaw,wetTrack?'wet':rDust?'dust':'dry');
+      }
+    }
   }
   private readonly pacer=new BatteryFramePacer();
   frame(now:number){
@@ -702,6 +724,7 @@ class Game {
       }else if(player.boost>0&&this.lastBoostState===0){
         this.input.vibrate(player.boost===2?.52:.28,player.boost===2?95:60);
       }else if(player.gear>this.lastGear&&player.throttle>.5&&player.speed>18){
+        this.shiftKick=1;
         this.input.vibrate(.12,32);
       }else if((player.scrape>.28||player.curbRumble>.38)&&now-this.lastRumbleAt>95&&!this.paused&&this.simulation.status==='racing'){
         this.lastRumbleAt=now;
@@ -709,9 +732,7 @@ class Game {
       }
       this.lastBoostState=player.boost;
       this.lastGear=player.gear;
-      this.updateRaceView(dt,now/1000);this.hudTime+=dt;if(this.hudTime>.08){this.ui.updateHUD(this.simulation);
-        if(this.ghost)this.ui.ghostGap(this.ghost.label,ghostDelta(this.ghost.lap,this.simulation.player.distance,this.simulation.elapsed));
-        this.hudTime=0;}
+      this.updateRaceView(dt,now/1000);
       const simTrack=this.simulation.track;
       const canonDist=simTrack.canonicalDistance(player.distance);
       const frac=canonDist/Math.max(1,simTrack.length);
@@ -733,6 +754,15 @@ class Game {
         this.simulation.status==='countdown'?(raceInput.manualThrottle??raceInput.throttle):null,
         {wetness:trackWetness,shoulder:onShoulder,finalLap:player.lap>=this.simulation.laps,trackId:simTrack.id},
       );
+      const acoustic=vehicleAcoustics(player.spec.id);
+      const ev=acoustic.powertrain==='ev-quad';
+      const voiceRpm=this.audio.voice.rpm;
+      const rpmRatio=Math.abs(player.speed)<=.5&&this.simulation.status!=='countdown'
+        ?0
+        :THREE.MathUtils.clamp((voiceRpm-acoustic.idleRpm*.5)/Math.max(1,acoustic.redline-acoustic.idleRpm*.5),0,1.02);
+      const redline=!ev&&Math.abs(player.speed)>10&&rpmRatio>=.89&&player.gear<acoustic.gearRatios.length;
+      this.ui.updateHUD(this.simulation,{rpmRatio,redline,ev});
+      if(this.ghost)this.ui.ghostGap(this.ghost.label,ghostDelta(this.ghost.lap,this.simulation.player.distance,this.simulation.elapsed));
     }else {
       const camera=this.render.camera;
       const stage=this.ui.screen==='garage'?this.ui.stage?.getBoundingClientRect():undefined;
