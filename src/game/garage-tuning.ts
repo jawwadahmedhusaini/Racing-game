@@ -52,7 +52,15 @@ const profiles:Record<string,readonly [string,string]>={
   'orion-r':['High-revving V12 with precise control','Mixed circuits and sprints'],
   'sirocco-cup':['Responsive club racer with short gearing','Medium-speed technical courses'],
   'tempest-works':['Works chassis tuned for grip recovery','Wet chicanes and broken pavement'],
-  'cavallo-575':['Planted endurance chassis','Late braking and broad corners'],
+  'cavallo-575':['Planted front-engine V12 GT1 with long sweeping slides','Late braking and broad corners'],
+  veneno:['AWD hypercar aero with razor high-speed stability','Fast street circuits and coastal sweepers'],
+  'porsche-992-gt3':['Surgical trail-braking and highest GT3 cornering downforce','Technical hairpins and alpine descents'],
+  'ferrari-296-gt3':['Crisp mid-engine rotation with explosive apex exit boost','Chicanes and linked drift corners'],
+  'terzo-millennio':['Quad-motor AWD torque vectoring with instant electric launch','Rain circuits and high-speed sprints'],
+  'ford-mustang-gt3':['Wide, playful V8 rear-drive slides with thunderous exit surge','Drift events and wide canyon bends'],
+  'ferrari-laferrari':['HY-KERS V12 hypercar agility with rapid weight transitions','Mixed circuits and high-speed sweepers'],
+  'lamborghini-revuelto':['Tri-motor AWD HPEV launch grip that pulls straight out of slides','Wet nights, sprints and long straights'],
+  'lf-works':['AWD endurance chassis tuned for wet-weather grip recovery','Rain stages and fast sweeping circuits'],
 };
 
 export function describeCar(car:CarSpec){

@@ -83,7 +83,7 @@ function planMove(grid:Grid,d:Driver,s:RivalState,profile:Rival){
   if(Math.abs(d.heading)>.55&&d.speed<22||edge<track.width*.06&&d.speed<11){
     s.lane=0;s.targetSpeed=Math.min(s.targetSpeed,13);s.intent='recovering';s.attackUntil=0;
   }
-  s.targetSpeed*=1-.05*track.wetness(elapsed);
+  s.targetSpeed*=1-.11*track.wetness(elapsed);
   const fork=track.shortcut;
   const branch=!!fork&&track.divider(d.distance)>0&&d.lateral*fork.side>track.width/2;
   const considerCut=!!fork&&(branch||s.intent!=='recovering'&&profile.aggression>.66&&config.risk>=.76);

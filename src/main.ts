@@ -100,6 +100,10 @@ class Game {
   ghostRecorder?:GhostRecorder;
   private ghostLoad?:AbortController;
   private lastImpactSerial=0;
+  private lastLandingSerial=0;
+  private lastBoostState=0;
+  private lastGear=1;
+  private lastRumbleAt=0;
   private lastWreckCount=0;
   private impactSlowUntil=0;
   private readonly systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -342,7 +346,7 @@ class Game {
       if(controller.signal.aborted||this.graphicsLost)throw new DOMException('Race preparation cancelled','AbortError');
       lastYield=performance.now();
     };
-    this.audio.cancelPreview();this.disposeRace();this.paused=false;this.raceCompleted=false;this.cameraInitialized=false;this.accumulator=0;this.lastCountdown=4;this.lastImpactSerial=0;this.lastWreckCount=0;this.impactSlowUntil=0;this.input.clear();this.ui.closeModal();this.ui.preparing(trackId,mode,career,reverse,weather,!!practice);this.audio.update(null,false);
+    this.audio.cancelPreview();this.disposeRace();this.paused=false;this.raceCompleted=false;this.cameraInitialized=false;this.accumulator=0;this.lastCountdown=4;this.lastImpactSerial=0;this.lastLandingSerial=0;this.lastBoostState=0;this.lastGear=1;this.lastRumbleAt=0;this.lastWreckCount=0;this.impactSlowUntil=0;this.input.clear();this.ui.closeModal();this.ui.preparing(trackId,mode,career,reverse,weather,!!practice);this.audio.update(null,false);
     try{
       await checkpoint('Preparing the circuit…',2);
       const spec=CARS.find(car=>car.id===this.save.selected)!;
@@ -611,7 +615,7 @@ class Game {
   updateRaceView(dt:number,time:number){
     const sim=this.simulation!;
     const moving=this.playback?this.replayPlaying:!this.preparation&&!this.paused&&!this.raceCompleted&&(!this.school||this.school.phase==='driving');
-    for(const d of sim.drivers){const car=this.raceCars[d.id],s=sim.track.sample(d.distance),ramp=d.rampLift>0?rampSurface(sim.track,d,footprint(d))?.ramp:false,tilt=surfaceTilt(s.tangent.y,d.heading,ramp??false);car.group.position.copy(s.position).addScaledVector(s.right,d.lateral);car.group.position.y+=d.airborne+d.rampLift+.025;car.group.rotation.set(d.airborne>0?-Math.atan2(d.verticalSpeed,Math.max(12,Math.abs(d.speed)))*.65:tilt.pitch,s.yaw+d.heading,d.airborne>0?d.handling.rollDirection*THREE.MathUtils.smoothstep(d.handling.roll,0,1)*Math.PI*2:tilt.roll,'YXZ');car.group.visible=!d.eliminated;car.update(moving?d.speed:0,d.steer,d.drift,access.reducedFlashing?0:d.boost,d.id===0?d.brakeInput>0:d.acceleration<-5,time,moving?d.acceleration:0,moving?d.landingImpact:0);}
+    for(const d of sim.drivers){const car=this.raceCars[d.id],s=sim.track.sample(d.distance),ramp=d.rampLift>0?rampSurface(sim.track,d,footprint(d))?.ramp:false,tilt=surfaceTilt(s.tangent.y,d.heading,ramp??false);car.group.position.copy(s.position).addScaledVector(s.right,d.lateral);car.group.position.y+=d.airborne+d.rampLift+.025;car.group.rotation.set(d.airborne>0?-Math.atan2(d.verticalSpeed,Math.max(12,Math.abs(d.speed)))*.65:tilt.pitch,s.yaw+d.heading,d.airborne>0?d.handling.rollDirection*THREE.MathUtils.smoothstep(d.handling.roll,0,1)*Math.PI*2:tilt.roll,'YXZ');car.group.visible=!d.eliminated;car.update(moving?d.speed:0,d.steer,d.drift,access.reducedFlashing?0:d.boost,d.id===0?d.brakeInput>0:d.acceleration<-5,time,moving?d.acceleration:0,moving?d.landingImpact:0,moving?d.slipAngle:0,moving?d.pitchLoad:0,moving?d.rollLoad:0,moving?d.wheelSpin:0,moving?d.curbRumble:0);}
     const player=sim.player,car=this.raceCars[0],s=sim.track.sample(player.distance);
     this.ghost?.update(sim.track,sim.elapsed,player.distance);
     const forward=new THREE.Vector3(Math.sin(s.yaw+player.heading),s.tangent.y,Math.cos(s.yaw+player.heading)).normalize();
@@ -657,10 +661,12 @@ class Game {
       roadPosition:s.position,progress:sim.track.canonicalDistance(player.distance),active:!player.eliminated,
     },{camera:this.render.camera,speed,active:moving,mounted:viewMode>=3,reducedMotion:reduced,intensity:sim.track.wetness(sim.elapsed)},nearbyRivals.slice(0,3));
     this.effects?.setReducedMotion(reduced||access.reducedFlashing);
+    const playerRoadBounds=sim.track.roadBounds(player.distance);
+    const onDustShoulder=player.lateral<=playerRoadBounds.left+2.1||player.lateral>=playerRoadBounds.right-2.1;
     if(this.raceCompleted&&!this.playback)this.effects?.settle(dt);
     else if(moving)this.effects?.update(dt,player,car.group.position,s.yaw+player.heading,-Math.asin(s.tangent.y),
       new THREE.Vector3().crossVectors(s.right,s.tangent).normalize(),{
-        surface:sim.track.id==='city'||sim.track.rainy?'wet':Math.abs(player.lateral)>=sim.track.width/2-2.4?'dust':'dry',
+        surface:sim.track.id==='city'||sim.track.rainy?'wet':onDustShoulder?'dust':'dry',
         reducedMotion:reduced||access.reducedFlashing,showSpeedStreaks:active&&player.speed>0,
       });
   }
@@ -690,7 +696,19 @@ class Game {
       if(player.impactSerial!==this.lastImpactSerial){
         this.lastImpactSerial=player.impactSerial;
         this.input.vibrate(.15+player.impact*.75,90);
+      }else if(player.landingSerial!==this.lastLandingSerial){
+        this.lastLandingSerial=player.landingSerial;
+        if(player.landingImpact>.22)this.input.vibrate(.14+player.landingImpact*.48,75);
+      }else if(player.boost>0&&this.lastBoostState===0){
+        this.input.vibrate(player.boost===2?.52:.28,player.boost===2?95:60);
+      }else if(player.gear>this.lastGear&&player.throttle>.5&&player.speed>18){
+        this.input.vibrate(.12,32);
+      }else if((player.scrape>.28||player.curbRumble>.38)&&now-this.lastRumbleAt>95&&!this.paused&&this.simulation.status==='racing'){
+        this.lastRumbleAt=now;
+        this.input.vibrate(Math.max(player.scrape*.34,player.curbRumble*.22),55);
       }
+      this.lastBoostState=player.boost;
+      this.lastGear=player.gear;
       this.updateRaceView(dt,now/1000);this.hudTime+=dt;if(this.hudTime>.08){this.ui.updateHUD(this.simulation);
         if(this.ghost)this.ui.ghostGap(this.ghost.label,ghostDelta(this.ghost.lap,this.simulation.player.distance,this.simulation.elapsed));
         this.hudTime=0;}

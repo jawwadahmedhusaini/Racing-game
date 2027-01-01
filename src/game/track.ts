@@ -74,7 +74,7 @@ export class Track {
   canonicalDistance(distance:number){return this.reverse?-distance:distance;}
   get rainy(){return this.weather==='rain'||this.weather==='default'&&this.id==='forest';}
   wetness(elapsed:number){return this.weather==='rain'?.34+.66*THREE.MathUtils.smoothstep(elapsed,2,14):Number(this.rainy);}
-  surfaceGrip(elapsed:number){return 1-.07*this.wetness(elapsed);}
+  surfaceGrip(elapsed:number){return 1-.20*this.wetness(elapsed);}
   private forkProgress(distance:number){
     const fork=this.shortcut;
     return fork?(wrap(distance,this.length)/this.length-fork.start)/(fork.end-fork.start):-1;

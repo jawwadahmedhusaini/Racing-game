@@ -85,7 +85,7 @@ export function resolveStaticContactSpeed(d:Driver,normal:{x:number;z:number},fr
  */
 export function resolveContactSpeed(a:Driver,b:Driver,normal:{x:number;z:number;dz?:number},roadTurn=0){
   const length=Math.hypot(normal.x,normal.z);if(!length)return 0;
-  const nx=normal.x/length,nz=normal.z/length;
+  const nx=normal.x/length,nz=normal.z/length,tx=-nz,tz=nx;
   const ap=supportPoint(a,{x:-nx,z:-nz}),bp=supportPoint(b,{x:nx,z:nz},roadTurn);
   const dx=b.lateral-a.lateral,dz=normal.dz===undefined?b.distance-a.distance:-normal.dz;
   const point={x:(ap.x+dx+bp.x)/2,z:(ap.z+dz+bp.z)/2};
@@ -93,7 +93,12 @@ export function resolveContactSpeed(a:Driver,b:Driver,normal:{x:number;z:number;
   const av=velocity(a),bv=velocity(b,roadTurn),closing=(av.x-bv.x)*nx+(av.z-bv.z)*nz+armA*a.impactYaw-armB*b.impactYaw;
   if(closing>=0)return 0;
   const force=-closing/(2+armA*armA/ia+armB*armB/ib);
-  impulse(a,force*nx,force*nz);impulse(b,-force*nx,-force*nz,roadTurn);
+  // Subtle passive metallic rubbing friction along the contact tangent (mu = 0.10).
+  const relTangent=(av.x-bv.x)*tx+(av.z-bv.z)*tz;
+  const maxFriction=.10*force;
+  const tForce=Math.max(-maxFriction,Math.min(maxFriction,-relTangent*.5));
+  impulse(a,force*nx+tForce*tx,force*nz+tForce*tz);
+  impulse(b,-force*nx-tForce*tx,-force*nz-tForce*tz,roadTurn);
   a.impactYaw=spin(a.impactYaw+armA*force/ia);b.impactYaw=spin(b.impactYaw-armB*force/ib);
   // Rivals cannot engage reverse; player recoil retains its physical sign.
   if(a.id!==0)a.speed=Math.max(0,a.speed);

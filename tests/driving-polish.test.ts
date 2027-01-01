@@ -53,7 +53,7 @@ it('a higher nitro rating delivers stronger boost and consumes less of the same 
  expect(b.player.speed).toBeGreaterThan(a.player.speed);expect(b.player.nitro).toBeGreaterThan(a.player.nitro);
 });
 it('drivetrain gear remains stable around shift thresholds for the HUD and audio',()=>{
- const sim=race(),d=sim.player;d.speed=20;sim.integrate(d,1/60,NO_INPUT);expect(d.gear).toBe(2);
- for(let i=0;i<100;i++){d.speed=i%2?16.9:17.1;sim.integrate(d,1/60,NO_INPUT);expect(d.gear).toBe(2);}
+ const sim=race(),d=sim.player;d.speed=26;sim.integrate(d,1/60,NO_INPUT);expect(d.gear).toBe(2);
+ for(let i=0;i<100;i++){d.speed=i%2?19.9:20.1;sim.integrate(d,1/60,NO_INPUT);expect(d.gear).toBe(2);}
  d.speed=10;sim.integrate(d,1/60,NO_INPUT);expect(d.gear).toBe(1);
 });

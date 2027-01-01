@@ -8,7 +8,7 @@ import {wingGeometry} from './aero';
 import {AssetCache} from './asset-cache';
 import {addVertexSurface,VertexSurfaceMaterial} from './batching';
 import {reshapeGeometry,reshapePoint} from './vehicle-shape';
-export interface CarModel {group:THREE.Group;body:THREE.Group;wheels:THREE.Group[];dimensions:THREE.Vector3;paint:THREE.MeshPhysicalMaterial;brake:THREE.MeshStandardMaterial;headlamps:THREE.MeshStandardMaterial;flames:THREE.Mesh[];setView:(cockpit:boolean,mounted:boolean)=>void;update:(speed:number,steer:number,drift:number,boost:number,braking:boolean,time:number,acceleration?:number,landing?:number)=>void;dispose:()=>void;}
+export interface CarModel {group:THREE.Group;body:THREE.Group;wheels:THREE.Group[];dimensions:THREE.Vector3;paint:THREE.MeshPhysicalMaterial;brake:THREE.MeshStandardMaterial;headlamps:THREE.MeshStandardMaterial;flames:THREE.Mesh[];setView:(cockpit:boolean,mounted:boolean)=>void;update:(speed:number,steer:number,drift:number,boost:number,braking:boolean,time:number,acceleration?:number,landing?:number,slipAngle?:number,pitchLoad?:number,rollLoad?:number,wheelSpin?:number,curbRumble?:number)=>void;dispose:()=>void;}
 interface VehicleAsset {template:THREE.Group;prepared:Map<string,CarModel>;}
 export function vehicleAssetKey(spec:CarSpec,racing=false){return `${spec.asset??(spec.id==='bmw-m3'?'bmw-m3':spec.shape==='grandtourer'?'solstice-gt':'concept-car')}${racing?'-lod':''}.glb`;}
 function disposeAsset(asset:VehicleAsset){
@@ -251,7 +251,7 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
 }
 
 function animateCar(group:THREE.Group,body:THREE.Group,wheels:THREE.Group[],dimensions:THREE.Vector3,paint:THREE.MeshPhysicalMaterial,brake:THREE.MeshStandardMaterial,headlamps:THREE.MeshStandardMaterial,suspension:CarSpec['suspension'],flames:THREE.Mesh[],dispose:()=>void):CarModel {
-  let wheelAngle=0,previousTime=0,heaveVelocity=0,lastAccel=0,backfireUntil=0;
+  let frontWheelAngle=0,rearWheelAngle=0,previousTime=0,heaveVelocity=0,lastAccel=0,backfireUntil=0;
   const glazing=body.children.filter(part=>part instanceof THREE.Mesh&&part.material.name==='Glass');
   const tailHalos=body.getObjectsByProperty('name','taillight-halo') as THREE.Mesh[];
   const headlampIntensity=headlamps.emissiveIntensity;
@@ -261,30 +261,38 @@ function animateCar(group:THREE.Group,body:THREE.Group,wheels:THREE.Group[],dime
   return {group,body,wheels,dimensions,paint,brake,headlamps,flames,dispose,setView(cockpit,mounted){
     glazing.forEach(part=>{part.visible=!cockpit;});
     headlamps.emissiveIntensity=mounted?Math.min(headlampIntensity,.55):headlampIntensity;
-  },update(speed,steer,drift,boost,braking,time,acceleration=0,landing=0){
+  },update(speed,steer,drift,boost,braking,time,acceleration=0,landing=0,slipAngle=0,pitchLoad=0,rollLoad=0,wheelSpin=0,curbRumble=0){
     const delta=previousTime?Math.max(0,Math.min(.1,time-previousTime)):1/60;
     previousTime=time;
-    wheelAngle+=speed*delta/(suspension?.wheelRadius??.38);
+    const radius=suspension?.wheelRadius??.38;
+    frontWheelAngle+=speed*delta/radius;
+    // Driven rear tires spin faster during launch wheelspin and power-slides.
+    rearWheelAngle+=speed*(1+wheelSpin*.85)*delta/radius;
+    // Front wheels turn into corners and visibly counter-steer into the drift slide.
+    const frontSteer=THREE.MathUtils.clamp(-steer*.32+slipAngle*.64,-.52,.52);
     wheels.forEach((wheel,index)=>{
-      wheel.children[0].rotation.x=wheelAngle;
-      if(index>=2)wheel.rotation.y=-steer*.26;
+      wheel.children[0].rotation.x=index<2?rearWheelAngle:frontWheelAngle;
+      if(index>=2)wheel.rotation.y=frontSteer;
     });
-    const settle=1-Math.exp(-delta*9);
-    const roll=-steer*Math.min(Math.abs(speed)/600,.045)-drift*.02;
-    const pitch=THREE.MathUtils.clamp(-acceleration*.001,-.035,.025);
+    const settle=1-Math.exp(-delta*10);
+    const curbShake=curbRumble>0?Math.sin(time*78)*curbRumble*.0075:0;
+    const baseRoll=-steer*Math.min(Math.abs(speed)/600,.045)-drift*.02;
+    const roll=THREE.MathUtils.clamp(rollLoad?rollLoad*.062+curbShake:baseRoll+curbShake,-.078,.078);
+    const basePitch=THREE.MathUtils.clamp(-acceleration*.001,-.035,.025);
+    const pitch=THREE.MathUtils.clamp(pitchLoad?pitchLoad*.042:basePitch,-.046,.042);
     body.rotation.z=THREE.MathUtils.lerp(body.rotation.z,roll,settle);
     body.rotation.x=THREE.MathUtils.lerp(body.rotation.x,pitch,settle);
     if(suspension){
       // Integrate chassis heave in small steps while the wheel pivots stay planted.
       const substeps=Math.max(1,Math.ceil(delta*120));
       const step=delta/substeps;
-      const compression=-Math.min(1,landing)*suspension.travel;
+      const compression=-Math.min(1,landing)*suspension.travel+curbShake*.7;
       for(let i=0;i<substeps;i++){
         heaveVelocity+=(260*(compression-body.position.y)-24*heaveVelocity)*step;
         body.position.y+=heaveVelocity*step;
       }
     }else{
-      body.position.y=THREE.MathUtils.lerp(body.position.y,-landing*.045,settle);
+      body.position.y=THREE.MathUtils.lerp(body.position.y,-landing*.045+curbShake*.6,settle);
     }
     const stopping=braking&&speed>=0;
     brake.emissiveIntensity=stopping?stopIntensity:tailIntensity;

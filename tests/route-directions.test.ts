@@ -44,6 +44,6 @@ it('adds grip changes as a selected rainstorm builds',()=>{
   expect(dry.surfaceGrip(20)).toBe(1);
   expect(rain.surfaceGrip(0)).toBeLessThan(1);
   expect(rain.surfaceGrip(8)).toBeLessThan(rain.surfaceGrip(0));
-  expect(rain.surfaceGrip(14)).toBeCloseTo(.93,12);
-  expect(blackpine.surfaceGrip(0)).toBeCloseTo(.93,12);
+  expect(rain.surfaceGrip(14)).toBeCloseTo(.80,12);
+  expect(blackpine.surfaceGrip(0)).toBeCloseTo(.80,12);
 });

@@ -136,7 +136,7 @@ export class Effects {
       return;
     }
     const speedFactor = Math.min(1, speed / 75);
-    const slip = Math.min(1, Math.abs(driver.drift) + Math.abs(driver.sideSpeed) / 24);
+    const slip = Math.min(1, Math.abs(driver.drift) + Math.abs(driver.sideSpeed) / 24 + (driver.wheelSpin ?? 0) * .55);
     const roadRate = surface === 'wet' ? 210 : surface === 'dust' ? 145 : 0;
     this.tireCarry += Math.min(.1, dt) * (roadRate * speedFactor + slip * 280) * emissionScale[this.quality];
     const pairs = Math.floor(this.tireCarry / 2);
@@ -168,7 +168,8 @@ export class Effects {
     this.sparkCarry += Math.min(.1, dt) * 275 * driver.scrape * emissionScale[this.quality];
     const count = Math.floor(this.sparkCarry);
     this.sparkCarry -= count;
-    const side = -Math.sign(driver.lateral || 1);
+    const contactSide = driver.scrapeSide || Math.sign(driver.lateral || 1);
+    const side = -Math.sign(contactSide);
     const edge = side * footprint(driver).width;
     for (let index = 0; index < count; index++) {
       this.origin.copy(position).addScaledVector(this.right, edge)
