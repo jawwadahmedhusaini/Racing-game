@@ -91,7 +91,7 @@ test('runs the named season boss and unlocks the first career edition',async({pa
   await expect(page.getByRole('button',{name:'NEXT ROUND'})).toBeVisible();
   await page.getByRole('button',{name:'BACK TO GARAGE'}).click();
   await openVehicles(page);
-  await expect(page.getByText('9 / 9 available')).toBeVisible();
+  await expect(page.getByText('12 / 12 available')).toBeVisible();
   await page.getByRole('button',{name:'View LF WORKS',exact:true}).click();
   await expect(page.getByRole('heading',{name:'AURELIA LF WORKS'})).toBeVisible({timeout:90000});
   await expect(page.getByRole('button',{name:'Test drive',exact:true})).toBeEnabled();

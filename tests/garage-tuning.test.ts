@@ -3,7 +3,7 @@ import {CARS} from '../src/game/content';
 import {garageStats,readUpgradeStages,upgradePrice} from '../src/game/garage-tuning';
 
 it('offers eight open S-class cars and the remaining career edition',()=>{
-  expect(CARS.map(car=>car.id)).toEqual(['veneno','porsche-992-gt3','ferrari-296-gt3','terzo-millennio','cavallo-575','lf-gt','spectre','stratos','lf-works']);
+  expect(CARS.map(car=>car.id)).toEqual(['veneno','porsche-992-gt3','ferrari-296-gt3','terzo-millennio','ford-mustang-gt3','ferrari-laferrari','lamborghini-revuelto','cavallo-575','lf-gt','spectre','stratos','lf-works']);
   expect(CARS.every(car=>car.class==='S')).toBe(true);
   expect(CARS.filter(car=>car.careerUnlock).map(car=>car.asset)).toEqual(['lf-gt']);
   expect(CARS.slice(0,5).every(car=>car.price===0)).toBe(true);

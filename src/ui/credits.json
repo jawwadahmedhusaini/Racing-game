@@ -142,5 +142,29 @@
     "notes": "Harbor gantry crane and Midtown skyscraper adapted for Neon Harbor.",
     "file": "",
     "private": false
+  },
+  {
+    "name": "Ford Mustang GT3 2024, Ferrari LaFerrari & Lamborghini Revuelto",
+    "by": "Sketchfab community contributors",
+    "license": "CC BY / CC BY-NC",
+    "notes": "Optimized meshes, wheel rigs, PBR materials and racing LODs for free non-commercial APEX RUSH.",
+    "file": "",
+    "private": false
+  },
+  {
+    "name": "Desert Cliff Layered Rock Formation Scan",
+    "by": "Sketchfab community contributor",
+    "license": "CC BY 4.0",
+    "notes": "Decimated photogrammetry rock formation textured with Poly Haven sandstone PBR maps for Red Mesa.",
+    "file": "",
+    "private": false
+  },
+  {
+    "name": "Circuit HDRIs & Biome PBR Maps",
+    "by": "Poly Haven",
+    "license": "CC0",
+    "notes": "Shanghai Bund, Golden Gate Hills, Alps Field, Goegap, Lilienstein HDRIs plus Asphalt Track and Rock Face 03 PBR sets (polyhaven.com).",
+    "file": "",
+    "private": false
   }
 ]

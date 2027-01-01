@@ -44,7 +44,7 @@ test('migrates the garage, installs a part, persists a livery and completes a re
   await boot(page);
   await openVehicles(page);
   await page.getByRole('button', {name: 'Class S', exact: true}).click();
-  await expect(page.locator('.pit-roster [data-action="car"]')).toHaveCount(9);
+  await expect(page.locator('.pit-roster [data-action="car"]')).toHaveCount(12);
   const cold = await selectCar(page, 'SPECTRE S', 'spectre');
   await openVehicles(page);
   await selectCar(page, 'STRATOS R', 'stratos');

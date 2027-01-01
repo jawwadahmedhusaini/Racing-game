@@ -66,6 +66,8 @@ export class RenderSystem {
   private raceTrack:TrackId|null=null;
   private readonly hdrPost:boolean;
   environment?: THREE.Texture;skyBackground?:THREE.Texture;
+  private readonly trackEnvironments=new Map<TrackId,THREE.Texture>();
+  private readonly pendingTrackEnvironments=new Map<TrackId,Promise<void>>();
   probes=new WeakMap<THREE.Scene,THREE.WebGLRenderTarget>();
   ready: Promise<void>;
   width=1; height=1;governor=new ResolutionGovernor();
@@ -97,6 +99,33 @@ export class RenderSystem {
     const tier=postTiers[this.quality];
     return this.photoLens.enabled||this.effectLevel<2&&this.hdrPost&&tier.compose&&(this.raceTrack!==null||this.bloom.enabled);
   }
+  private activeEnvironment(){
+    return (this.raceTrack?this.trackEnvironments.get(this.raceTrack):undefined)??this.environment??null;
+  }
+  private loadTrackEnvironment(track:TrackId){
+    if(!this.hdrPost||this.trackEnvironments.has(track)||this.pendingTrackEnvironments.has(track))return;
+    const files:Record<TrackId,string>={
+      city:'assets/hdri/shanghai_bund_1k.hdr',
+      coast:'assets/hdri/golden_gate_hills_1k.hdr',
+      alpine:'assets/hdri/alps_field_1k.hdr',
+      canyon:'assets/hdri/goegap_1k.hdr',
+      desert:'assets/hdri/goegap_1k.hdr',
+      forest:'assets/hdri/lilienstein_1k.hdr',
+    };
+    const job=(async()=>{
+      try{
+        const hdr=await new HDRLoader().loadAsync(publicUrl(files[track]));
+        const pmrem=new THREE.PMREMGenerator(this.renderer);
+        try{
+          const env=pmrem.fromEquirectangular(hdr).texture;
+          this.trackEnvironments.set(track,env);
+          if(this.raceTrack===track&&!this.probes.has(this.scene))this.scene.environment=env;
+        }finally{hdr.dispose();pmrem.dispose();}
+      }catch{ /* Fall back to the default showroom HDRI if a circuit HDRI fails to load. */ }
+      finally{this.pendingTrackEnvironments.delete(track);}
+    })();
+    this.pendingTrackEnvironments.set(track,job);
+  }
   private async loadEnvironment(){
     const pmrem=new THREE.PMREMGenerator(this.renderer);
     const room=new RoomEnvironment();
@@ -107,7 +136,7 @@ export class RenderSystem {
       const hdr=await new HDRLoader().loadAsync(publicUrl('assets/venice_sunset_1k.hdr'));
       const old=this.environment;
       this.environment=pmrem.fromEquirectangular(hdr).texture;
-      this.scene.environment=this.environment;
+      if(!this.probes.has(this.scene))this.scene.environment=this.activeEnvironment();
       old.dispose();
       hdr.mapping=THREE.EquirectangularReflectionMapping;
       this.skyBackground=hdr;
@@ -117,18 +146,20 @@ export class RenderSystem {
   setRaceTrack(track:TrackId|null){
     if(this.raceTrack===track)return;
     this.raceTrack=track;
+    if(track)this.loadTrackEnvironment(track);
+    if(!this.probes.has(this.scene))this.scene.environment=this.activeEnvironment();
     this.updateSpeed(0,0,0,0,false,false);
     this.resize();
   }
   updateSpeed(speed:number,boost:number,slip:number,time:number,reducedMotion:boolean,moving:boolean){
     this.speedPass.update(this.raceTrack,speedLook(speed,boost,slip,reducedMotion,moving),time);
   }
-  setScene(scene:THREE.Scene) {this.scene=scene;scene.environment=this.probes.get(scene)?.texture??this.environment??null;this.renderPass.scene=scene;this.ao.scene=scene;}
+  setScene(scene:THREE.Scene) {this.scene=scene;scene.environment=this.probes.get(scene)?.texture??this.activeEnvironment();this.renderPass.scene=scene;this.ao.scene=scene;}
   releaseScene(scene:THREE.Scene){
     const probe=this.probes.get(scene);
     if(!probe)return;
     this.probes.delete(scene);
-    if(scene.environment===probe.texture)scene.environment=this.environment??null;
+    if(scene.environment===probe.texture)scene.environment=this.activeEnvironment();
     probe.dispose();
   }
   captureEnvironment(scene:THREE.Scene,position:THREE.Vector3,hidden:THREE.Object3D[]=[]){

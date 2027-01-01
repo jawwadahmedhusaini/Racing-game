@@ -7,6 +7,7 @@ import {addTrees} from './vegetation';
 import {spatialInstances,spatialMesh,VertexSurfaceMaterial} from './batching';
 import {addLandmarks} from './landmarks';
 import {addImportedCity} from './imported-city';
+import {addImportedCanyonCliffs} from './imported-canyon';
 import {addHarbor,HARBOR_FIXTURE_SPACING,isHarborFreightSection,isHarborWaterfront} from './harbor';
 import {RoadSpace} from './road-space';
 import {HeightField} from './heightfield';
@@ -203,6 +204,7 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
       }
       addTrees(scene,trunks,[]);
     }
+    if(track.id==='canyon'){await checkpoint('Sculpting Red Mesa cliff formations…');await addImportedCanyonCliffs(scene,track,roadSpace,groundHeight,signal);}
   }else if(night){await checkpoint('Loading harbor architecture…');addHarbor(scene,track,roadSpace);await addImportedCity(scene,track,roadSpace,signal);await checkpoint('Dressing the waterfront…');addCity(scene,track,rng,roadSpace);}else{
     addVillas(scene,track,groundHeight,rng,roadSpace);
     await checkpoint('Planting roadside scenery…');

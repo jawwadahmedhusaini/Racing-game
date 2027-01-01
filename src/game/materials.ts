@@ -5,7 +5,7 @@ import type {TrackId} from './content';
 import type {RoadLighting} from './road-lighting';
 
 const surfaces = new Map<string, THREE.Texture>();
-const sharedSurfaces=['ground-color.png','ground-normal.png','water-normal.png','../road/asphalt-diff.jpg','../road/asphalt-rough.jpg'];
+const sharedSurfaces=['ground-color.png','ground-normal.png','water-normal.png','../road/asphalt-diff.jpg','../road/asphalt-rough.jpg','../road/asphalt-norm.jpg'];
 const coastSurfaces=['ground-rough.png','grass-color.png','foliage-color.png','foliage-normal.png','bark-color.jpg','bark-normal.png'];
 const pendingSurfaces=new Map<string,Promise<void>>();
 
@@ -51,51 +51,33 @@ export function random(seed: number) {return () => {seed=(Math.imul(1664525,seed
 
 /** Aggregate albedo, relief and patchy roughness share the same physical texel scale. */
 export function asphaltMaterial(length: number, width: number, wet: boolean, lighting: RoadLighting) {
-  const size=512,rng=random(781),heights=new Float32Array(size*size);
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++) {
-    const i=y*size+x,grain=rng();
-    const coarse=Math.sin(x*.045+Math.sin(y*.039)*1.7)*Math.cos(y*.052-x*.021)*.32;
-    const micro=Math.sin(x*.23+y*.19)*.12;
-    heights[i]=grain*.72+coarse+micro+(grain>.96?.24:0);
-  }
-  // Etch subtle branching tar-seal cracks into the height field so normal relief catches headlights and sky sheen.
-  for(let i=0;i<11;i++){
-    let x=rng()*size,y=rng()*size;
-    for(let j=0;j<16;j++){
-      const nx=x+(rng()-.5)*18,ny=y+6+rng()*14;
-      for(let s=0;s<=12;s++){
-        const px=((Math.round(x+(nx-x)*s/12)%size)+size)%size;
-        const py=((Math.round(y+(ny-y)*s/12)%size)+size)%size;
-        heights[py*size+px]-=.42;
-        heights[py*size+(px+1)%size]-=.2;
-      }
-      x=nx;y=ny;
-    }
-  }
-  const normalCanvas=document.createElement('canvas');normalCanvas.width=normalCanvas.height=size;
-  const nc=normalCanvas.getContext('2d')!,np=nc.createImageData(size,size);
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-    const dx=heights[y*size+(x+1)%size]-heights[y*size+(x+size-1)%size];
-    const dy=heights[((y+1)%size)*size+x]-heights[((y+size-1)%size)*size+x];
-    np.data.set([
-      THREE.MathUtils.clamp(Math.round(128+dx*82),0,255),
-      THREE.MathUtils.clamp(Math.round(128+dy*82),0,255),
-      238,255,
-    ],(y*size+x)*4);
-  }
-  nc.putImageData(np,0,0);
   const map=surface('../road/asphalt-diff.jpg').clone();
   const roughnessMap=surface('../road/asphalt-rough.jpg').clone();
-  const normalMap=new THREE.CanvasTexture(normalCanvas);
+  let normalMap:THREE.Texture;
+  if(hasSurface('../road/asphalt-norm.jpg')){
+    normalMap=surface('../road/asphalt-norm.jpg').clone();
+  }else{
+    const size=256,rng=random(781),heights=new Float32Array(size*size);
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++) heights[y*size+x]=rng()*.72+Math.sin(x*.09+y*.08)*.2;
+    const normalCanvas=document.createElement('canvas');normalCanvas.width=normalCanvas.height=size;
+    const nc=normalCanvas.getContext('2d')!,np=nc.createImageData(size,size);
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      const dx=heights[y*size+(x+1)%size]-heights[y*size+(x+size-1)%size];
+      const dy=heights[((y+1)%size)*size+x]-heights[((y+size-1)%size)*size+x];
+      np.data.set([THREE.MathUtils.clamp(Math.round(128+dx*82),0,255),THREE.MathUtils.clamp(Math.round(128+dy*82),0,255),238,255],(y*size+x)*4);
+    }
+    nc.putImageData(np,0,0);
+    normalMap=new THREE.CanvasTexture(normalCanvas);
+  }
   map.colorSpace=THREE.SRGBColorSpace;
   for(const texture of [map,normalMap,roughnessMap]){
     texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
-    texture.repeat.set(width/7,length/7);
+    texture.repeat.set(width/6.5,length/6.5);
     texture.anisotropy=8;
     texture.userData.worldTexture=true;
   }
   const material=new THREE.MeshPhysicalMaterial({
-    map,normalMap,normalScale:new THREE.Vector2(wet?.15:.13,wet?.15:.13),roughnessMap,
+    map,normalMap,normalScale:new THREE.Vector2(wet?.28:.24,wet?.28:.24),roughnessMap,
     roughness:wet?.68:.96,metalness:0,clearcoat:wet?.36:0,
     clearcoatRoughness:.24,envMapIntensity:wet?.95:.52,
   });
