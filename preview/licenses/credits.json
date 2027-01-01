@@ -110,5 +110,37 @@
     "notes": "Diffuse and roughness maps from the TrafficCone asset. Surface repeat and PBR properties adapted for the game.",
     "file": "road-surfaces.json",
     "private": false
+  },
+  {
+    "name": "2024 Porsche 992 GT3 R",
+    "by": "Dave Love (Tyler_Dave) on Sketchfab",
+    "license": "CC BY 4.0",
+    "notes": "Optimized mesh, wheel rig, PBR materials and racing LOD for APEX RUSH.",
+    "file": "",
+    "private": false
+  },
+  {
+    "name": "Ferrari 296 GT3 Verstappen.com Racing",
+    "by": "VTX (credits to MattDoesBlender) on Sketchfab",
+    "license": "CC BY-NC-SA 4.0",
+    "notes": "Optimized mesh, wheel rig, PBR materials and racing LOD for free non-commercial APEX RUSH.",
+    "file": "",
+    "private": false
+  },
+  {
+    "name": "Lamborghini Terzo Millennio",
+    "by": "Sketchfab community contributor",
+    "license": "CC BY-NC",
+    "notes": "Optimized mesh, wheel rig, emissive blades and racing LOD for free non-commercial APEX RUSH.",
+    "file": "",
+    "private": false
+  },
+  {
+    "name": "Gantry Portica & 383 Madison Avenue",
+    "by": "speedtwo and NanoRay on Sketchfab",
+    "license": "CC BY 4.0",
+    "notes": "Harbor gantry crane and Midtown skyscraper adapted for Neon Harbor.",
+    "file": "",
+    "private": false
   }
 ]
