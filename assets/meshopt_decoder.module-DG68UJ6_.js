@@ -1,0 +1,1 @@
+export{t as MeshoptDecoder}from"./three-BAkBeOy2.js";

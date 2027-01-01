@@ -88,14 +88,14 @@
     {
       "source": {
         "file": "assets/ferrari-laferrari-lod.glb",
-        "bytes": 7855012,
-        "sha256": "4be605b9a8e25d872a57300d0e8b1dd1f08a9ac77ba58697897b93f6b2b1ee7c"
+        "bytes": 482972,
+        "sha256": "f9bc88dd21135fdca5358beaaeb880d6599fe0dd9f6b63da24f8e1c85f98f430"
       },
       "outputs": [
         {
           "file": "assets/ferrari-laferrari-lod.glb",
-          "bytes": 3970092,
-          "sha256": "a6ab2a8de8be7815d4291c9b78e251544a0a1f2d3631a337f59984c5554dbcf8"
+          "bytes": 266212,
+          "sha256": "8617f0203172f5e4bd6b469d915976a0b2ce2b3c40cebcf9cf24abc9c0f8962d"
         }
       ]
     },
@@ -116,14 +116,14 @@
     {
       "source": {
         "file": "assets/ford-mustang-gt3-lod.glb",
-        "bytes": 2169536,
-        "sha256": "ee481c35620f3e9827f47dc9b586959b38acb2a6aed22dd1fdd6f887b5628fde"
+        "bytes": 477900,
+        "sha256": "b7437189e3bf6fa92f89352fe803b20adb1652a0ce0290889af74c72c87caa54"
       },
       "outputs": [
         {
           "file": "assets/ford-mustang-gt3-lod.glb",
-          "bytes": 1208908,
-          "sha256": "77cefc6b4adc444a83fe51ed5bb8a675b8e3b7b15acec931d5beedd7ca29ab75"
+          "bytes": 271260,
+          "sha256": "3df63d97952eb53009608b8b84cb49a4c0570a97e9b048ba9488001a11910685"
         }
       ]
     },
@@ -186,14 +186,14 @@
     {
       "source": {
         "file": "assets/lamborghini-revuelto-lod.glb",
-        "bytes": 7535984,
-        "sha256": "0efcc8e041d6c6e4c157a2d6a78f0c2548ba2b4f29eb623f0e1f79f778f29b3e"
+        "bytes": 414592,
+        "sha256": "3e0c673eb546ae6c6b1a1ced2d440466d7b4be48b4f4d0e717218913d27a699d"
       },
       "outputs": [
         {
           "file": "assets/lamborghini-revuelto-lod.glb",
-          "bytes": 3405032,
-          "sha256": "50fc3011c8e734c18bd12b7fddca817ea5fde7a4f78ddcb2048c9c4f5b1e3636"
+          "bytes": 236360,
+          "sha256": "c4bef8f0420785cc2af89d25b355a3b4c9b72b527db0463b1ae606e4a862c3de"
         }
       ]
     },

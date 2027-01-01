@@ -1,1 +1,0 @@
-export{t as MeshoptDecoder}from"./three-AeiKMdCO.js";
