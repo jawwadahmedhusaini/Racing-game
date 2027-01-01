@@ -99,30 +99,59 @@ function geometry(shape:Primitive):THREE.BufferGeometry {
 }
 
 function spruceGeometry(){
-  const positions:number[]=[],colors:number[]=[],segments=10;
-  const green=new THREE.Color('#486959'),bark=new THREE.Color(umber);
-  const cylinder=new THREE.CylinderGeometry(.032,.06,.38,7);
-  const trunk=cylinder.toNonIndexed().translate(0,.16,0),trunkPoints=trunk.attributes.position;
+  const positions:number[]=[],colors:number[]=[],uvs:number[]=[],segments=12;
+  const green=new THREE.Color('#395c48'),tipGreen=new THREE.Color('#5a8062'),bark=new THREE.Color(umber);
+  const cylinder=new THREE.CylinderGeometry(.026,.065,.44,8);
+  const trunk=cylinder.toNonIndexed().translate(0,.20,0),trunkPoints=trunk.attributes.position;
   cylinder.dispose();
   for(let i=0;i<trunkPoints.count;i++){
     positions.push(trunkPoints.getX(i),trunkPoints.getY(i),trunkPoints.getZ(i));
     colors.push(bark.r,bark.g,bark.b);
+    uvs.push(.5,.5);
   }
   trunk.dispose();
-  for(let layer=0;layer<5;layer++){
-    const spread=.50-layer*.077,bottom=.14+layer*.145,top=bottom+.28;
+  // 7 layered drooping conifer bough tiers with star-serrated branch tips & UV-mapped foliage texture.
+  for(let layer=0;layer<7;layer++){
+    const frac=layer/6;
+    const spread=.54*(1-frac*.78),bottom=.13+frac*.68,top=bottom+.22*(1-frac*.26);
+    const droop=.055*(1-frac*.65);
+    const tierCol=green.clone().lerp(tipGreen,frac*.55);
     for(let i=0;i<segments;i++){
-      const a=(i/segments+layer*.077)*Math.PI*2,b=((i+1)/segments+layer*.077)*Math.PI*2;
-      const r=i%2===0?spread:spread*.79,s=i%2===0?spread*.79:spread;
-      const shade=i%3===1?.75:1;
-      positions.push(r*Math.cos(a),bottom,r*Math.sin(a),0,top,0,s*Math.cos(b),bottom,s*Math.sin(b));
-      positions.push(s*Math.cos(b),bottom,s*Math.sin(b),0,bottom+.05,0,r*Math.cos(a),bottom,r*Math.sin(a));
-      for(const factor of [.70,1,.80,.55,.48,.50])colors.push(green.r*factor*shade,green.g*factor*shade,green.b*factor*shade);
+      const phase=layer*.41;
+      const a=(i/segments)*Math.PI*2+phase,b=((i+1)/segments)*Math.PI*2+phase;
+      const mid=(a+b)*.5;
+      const rA=spread*(i%2===0?1:.74),rB=spread*(i%2===0?.74:1),rMid=spread*1.08;
+      const yA=bottom-droop*(i%2===0?1:.35),yB=bottom-droop*(i%2===0?.35:1),yMid=bottom-droop*1.15;
+      const shade=.78+(i%3)*.11;
+      // Upper sculpted bough face split across serrated tip (rMid) for rich evergreen silhouette
+      positions.push(
+        rA*Math.cos(a),yA,rA*Math.sin(a),
+        0,top,0,
+        rMid*Math.cos(mid),yMid,rMid*Math.sin(mid),
+      );
+      uvs.push(0,0, .5,1, 1,0);
+      for(const f of [.78,1.06,.92])colors.push(tierCol.r*f*shade,tierCol.g*f*shade,tierCol.b*f*shade);
+      positions.push(
+        rMid*Math.cos(mid),yMid,rMid*Math.sin(mid),
+        0,top,0,
+        rB*Math.cos(b),yB,rB*Math.sin(b),
+      );
+      uvs.push(0,0, .5,1, 1,0);
+      for(const f of [.92,1.06,.78])colors.push(tierCol.r*f*shade,tierCol.g*f*shade,tierCol.b*f*shade);
+      // Shaded underside bough card for volumetric fullness from low chase-cam angles
+      positions.push(
+        rB*Math.cos(b),yB,rB*Math.sin(b),
+        0,bottom+.04,0,
+        rA*Math.cos(a),yA,rA*Math.sin(a),
+      );
+      uvs.push(1,0, .5,.5, 0,0);
+      for(const f of [.46,.38,.44])colors.push(tierCol.r*f*shade,tierCol.g*f*shade,tierCol.b*f*shade);
     }
   }
   const foliage=new THREE.BufferGeometry();
   foliage.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
   foliage.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  foliage.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
   foliage.computeVertexNormals();
   return foliage;
 }
@@ -182,7 +211,14 @@ class RouteArt {
               roughness:.92,
               ...(hasSurface('ground-normal.png')?{normalMap:tiled('ground-normal.png',2),normalScale:new THREE.Vector2(.55,.55)}:{}),
             })
-            :new THREE.MeshStandardMaterial({roughness:.88,vertexColors:shape==='spruce'});
+            :shape==='spruce'
+              ?new THREE.MeshStandardMaterial({
+                roughness:.84,
+                vertexColors:true,
+                ...(hasSurface('foliage-color.png')?{map:tiled('foliage-color.png',2)}:{}),
+                ...(hasSurface('foliage-normal.png')?{normalMap:tiled('foliage-normal.png',2),normalScale:new THREE.Vector2(.65,.65)}:{}),
+              })
+              :new THREE.MeshStandardMaterial({roughness:.88});
             break;
           case 'metal': material=new THREE.MeshStandardMaterial({roughness:.46,metalness:.48});break;
           case 'glass': material=new THREE.MeshStandardMaterial({roughness:.29,metalness:.45,emissive:'#18252f',emissiveIntensity:.36});break;

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {spatialMesh} from './batching';
-import {signTexture,tiled} from './materials';
+import {hasSurface,signTexture,tiled} from './materials';
 import {rampGeometry,rampHeight} from './ramp';
 import {GUARDRAIL_HEIGHT,type Track,type TrackSample} from './track';
 import type {RouteTheme} from './route-scenery';
@@ -36,8 +36,15 @@ export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:
   }
   grid.setAttribute('color',new THREE.BufferAttribute(colors,3));
   grid.computeVertexNormals();
-  const material=new THREE.MeshStandardMaterial({map:tiled('ground-color.png',1),normalMap:tiled('ground-normal.png',1),
-    normalScale:new THREE.Vector2(.62,.62),roughness:.97,vertexColors:true});
+  const forestMaps=track.id==='forest'&&hasSurface('../biomes/forest-floor-diff.webp');
+  const material=new THREE.MeshStandardMaterial({
+    map:tiled(forestMaps?'../biomes/forest-floor-diff.webp':'ground-color.png',1),
+    normalMap:tiled(forestMaps?'../biomes/forest-floor-norm.webp':'ground-normal.png',1),
+    ...(forestMaps&&hasSurface('../biomes/forest-floor-rough.webp')?{roughnessMap:tiled('../biomes/forest-floor-rough.webp',1)}:{}),
+    normalScale:new THREE.Vector2(forestMaps?.82:.62,forestMaps?.82:.62),
+    roughness:forestMaps?.82:.97,
+    vertexColors:true,
+  });
   material.onBeforeCompile=shader=>{
     shader.uniforms.uHazeColor={value:new THREE.Color(theme.horizon)};
     shader.vertexShader='varying vec3 vCircuitGround; varying vec3 vCircuitNormal;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',
@@ -59,9 +66,10 @@ export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:
       diffuseColor.rgb*=mix(strataTint,vec3(.96,.88,.80),flatDust*.42);
     `:track.id==='forest'?`
       vec3 nrm=normalize(vCircuitNormal);
-      float rockFace=1.-smoothstep(.58,.86,nrm.y);
+      float rockFace=1.-smoothstep(.56,.85,nrm.y);
       float mossPatch=.5+.5*sin(vCircuitGround.x*.028+cos(vCircuitGround.z*.025)*1.8);
-      diffuseColor.rgb=mix(diffuseColor.rgb*mix(vec3(.86,.94,.82),vec3(1.06,1.02,.88),mossPatch),vec3(.42,.46,.47)*(tint*.35+.65),rockFace*.55);
+      vec3 floorCol=photograph*mix(vec3(.76,.88,.68),vec3(.94,.86,.74),mossPatch);
+      diffuseColor.rgb=mix(mix(diffuseColor.rgb*.62,floorCol,.72),vec3(.34,.39,.40)*(tint*.4+.6),rockFace*.64);
     `:`
       float saltMacro=.5+.5*sin(vCircuitGround.x*.022+sin(vCircuitGround.z*.019)*1.6)*cos(vCircuitGround.z*.021);
       float crust=.92+.11*smoothstep(.2,.85,sin(vCircuitGround.x*.18)*cos(vCircuitGround.z*.18));
@@ -84,7 +92,7 @@ export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:
       gl_FragColor.rgb=mix(gl_FragColor.rgb,uHazeColor,clamp(aerialDist*aerialElev*.44,0.,.48));
     `);
   };
-  material.customProgramCacheKey=()=>`apex-ground-v3-${track.id}`;
+  material.customProgramCacheKey=()=>`apex-ground-v4-${track.id}-${forestMaps?1:0}`;
   const ground=spatialMesh(grid,material,false,340);
   ground.name='terrain';
   return {ground,groundHeight};

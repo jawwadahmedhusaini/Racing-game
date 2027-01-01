@@ -6,7 +6,8 @@ import type {RoadLighting} from './road-lighting';
 
 const surfaces = new Map<string, THREE.Texture>();
 const sharedSurfaces=['ground-color.png','ground-normal.png','water-normal.png','../road/asphalt-diff.jpg','../road/asphalt-rough.jpg','../road/asphalt-norm.jpg'];
-const coastSurfaces=['ground-rough.png','grass-color.png','foliage-color.png','foliage-normal.png','bark-color.jpg','bark-normal.png'];
+const coastSurfaces=['ground-rough.png','grass-color.png','foliage-color.png','foliage-normal.png','bark-color.jpg','bark-normal.png','../biomes/med-plaster-diff.webp','../biomes/med-plaster-norm.webp','../biomes/terracotta-roof-diff.webp','../biomes/terracotta-roof-norm.webp'];
+const forestSurfaces=['ground-rough.png','grass-color.png','foliage-color.png','foliage-normal.png','bark-color.jpg','bark-normal.png','../biomes/forest-floor-diff.webp','../biomes/forest-floor-norm.webp','../biomes/forest-floor-rough.webp'];
 const pendingSurfaces=new Map<string,Promise<void>>();
 
 let compressed:KTX2Loader|undefined;
@@ -19,7 +20,7 @@ export function configureSurfaceLoader(renderer:THREE.WebGLRenderer) {
 async function loadSurface(loader:THREE.TextureLoader, name:string) {
   const url = publicUrl('assets/surfaces/'+name);
   if (!import.meta.env.PROD) return loader.loadAsync(url);
-  if (name.startsWith('../road/')) return loader.loadAsync(url);
+  if (name.startsWith('../road/') || name.startsWith('../biomes/')) return loader.loadAsync(url);
   const stem = url.slice(0,url.lastIndexOf('.'));
   if (compressed) {
     try { return await compressed.loadAsync(stem+'.ktx2'); }
@@ -29,7 +30,8 @@ async function loadSurface(loader:THREE.TextureLoader, name:string) {
 }
 export async function loadSurfaceAssets(track:TrackId) {
   const loader=new THREE.TextureLoader();
-  const names=(track==='coast'||track==='forest')?[...sharedSurfaces,...coastSurfaces]:sharedSurfaces;
+  const extra=track==='coast'?coastSurfaces:track==='forest'?forestSurfaces:[];
+  const names=extra.length?[...sharedSurfaces,...extra]:sharedSurfaces;
   await Promise.all(names.map(name=>{
     if(surfaces.has(name))return;
     const pending=pendingSurfaces.get(name);

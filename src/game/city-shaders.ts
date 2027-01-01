@@ -25,17 +25,19 @@ export function applyInteriorParallaxShader(
   const warmBias = (options.warmBias ?? .52).toFixed(3);
 
   material.onBeforeCompile = shader => {
-    shader.vertexShader = 'varying vec3 vCityWorldPos;\nvarying vec3 vCityWorldNormal;\n' + shader.vertexShader.replace(
+    shader.vertexShader = 'varying vec3 vCityWorldPos;\nvarying vec3 vCityWorldNormal;\nvarying vec2 vCityFaceUv;\n' + shader.vertexShader.replace(
       '#include <worldpos_vertex>',
       /* glsl */`
         #include <worldpos_vertex>
         vCityWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
         vCityWorldNormal = normalize(mat3(modelMatrix) * objectNormal);
+        vCityFaceUv = uv;
       `,
     );
     shader.fragmentShader = /* glsl */`
       varying vec3 vCityWorldPos;
       varying vec3 vCityWorldNormal;
+      varying vec2 vCityFaceUv;
 
       float cityHash21(vec2 p) {
         vec3 p3 = fract(vec3(p.xyx) * .1031);
@@ -43,7 +45,7 @@ export function applyInteriorParallaxShader(
         return fract((p3.x + p3.y) * p3.z);
       }
 
-      vec4 cityInteriorRoom(vec3 worldPos, vec3 worldNormal, out float glassMask) {
+      vec4 cityInteriorRoom(vec3 worldPos, vec3 worldNormal, vec2 faceUv, out float glassMask) {
         vec3 N = normalize(worldNormal);
         float verticalWall = 1.0 - smoothstep(.30, .55, abs(N.y));
         if (verticalWall <= .001) {
@@ -54,16 +56,20 @@ export function applyInteriorParallaxShader(
         vec3 T = normalize(cross(up, N));
         vec3 B = cross(N, T);
 
-        float uCoord = dot(worldPos, T) / ${roomW};
-        float vCoord = worldPos.y / ${roomH};
+        // Snap room grid cleanly to per-building face UVs so windows never get sliced mid-pane at corners.
+        float uCoord = faceUv.x * (12.0 / ${roomW});
+        float vCoord = faceUv.y * (24.0 / ${roomH});
         vec2 cell = floor(vec2(uCoord, vCoord));
         vec2 local = fract(vec2(uCoord, vCoord));
 
+        // Solid architectural corner piers along vertical face edges & roofline parapet.
+        float cornerEdge = smoothstep(.02, .11, faceUv.x) * (1.0 - smoothstep(.0, .10, fwidth(N.x) + fwidth(N.z)));
+        float baseFloor = smoothstep(.04, .12, faceUv.y);
         // Crisp architectural spandrel floor slabs & vertical aluminum mullions.
-        float paneX = smoothstep(.05, .09, local.x) * (1.0 - smoothstep(.91, .95, local.x));
+        float paneX = smoothstep(.06, .10, local.x) * (1.0 - smoothstep(.90, .94, local.x));
         float paneY = smoothstep(.14, .19, local.y) * (1.0 - smoothstep(.90, .94, local.y));
         float centerBar = 1.0 - smoothstep(.018, .036, abs(local.x - .5)) * .55;
-        glassMask = paneX * paneY * verticalWall;
+        glassMask = paneX * paneY * verticalWall * cornerEdge * baseFloor;
         if (glassMask <= .001) return vec4(0.0);
 
         // Ray-cast from camera into unit 3D room [0,1]^3 behind the facade pane.
@@ -120,7 +126,7 @@ export function applyInteriorParallaxShader(
       /* glsl */`
         #include <emissivemap_fragment>
         float cityGlassMask = 0.0;
-        vec4 cityRoom = cityInteriorRoom(vCityWorldPos, vCityWorldNormal, cityGlassMask);
+        vec4 cityRoom = cityInteriorRoom(vCityWorldPos, vCityWorldNormal, vCityFaceUv, cityGlassMask);
         totalEmissiveRadiance = mix(totalEmissiveRadiance, totalEmissiveRadiance * .35 + cityRoom.rgb * 1.15, cityGlassMask * ${strength});
       `,
     ).replace(
