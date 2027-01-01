@@ -738,6 +738,25 @@
     },
     {
       "source": {
+        "file": "assets/audio/circuit-city.ogg",
+        "bytes": 493891,
+        "sha256": "bdb41a0b93ef60821e506ba839b60f108ea1dbf263828fdab549555ef7326e4e"
+      },
+      "outputs": [
+        {
+          "file": "assets/audio/circuit-city.opus",
+          "bytes": 444416,
+          "sha256": "deaebc1a99e6c5f55053cb53e6a78dcf125ea75a60d4272c7d0eeac8362d533f"
+        },
+        {
+          "file": "assets/audio/circuit-city.mp3",
+          "bytes": 624753,
+          "sha256": "eb48a4bf4689fe2b34f89c148f7d7c35484e4d8e0f1203b5467c13eed1bac869"
+        }
+      ]
+    },
+    {
+      "source": {
         "file": "assets/audio/circuit-desert.ogg",
         "bytes": 321338,
         "sha256": "122b9c240c9054d2f5c510e7bdcaf20e379ac98dc14ab545705f01d4ed657441"
