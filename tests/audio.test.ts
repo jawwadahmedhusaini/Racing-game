@@ -25,4 +25,49 @@ it('builds wind with speed and softens it inside the cockpit or underpass',async
   expect(outside.wind).toBeGreaterThan(speedAudioMix(84,0,false,true).wind);
   expect(speedAudioMix(100,2,false,false).boost).toBeGreaterThan(speedAudioMix(100,1,false,false).boost);
   expect(speedAudioMix(0,0,false,false).wind).toBe(0);
+  expect(speedAudioMix(92,0,false,false).buffet).toBeGreaterThan(0);
 });
+
+it('gives every active S-class car its own authentic acoustic profile and RPM-coupled gearbox',async()=>{
+  const {CARS}=await import('../src/game/content');
+  const {VEHICLE_ACOUSTICS,vehicleAcoustics}=await import('../src/game/vehicle-acoustics');
+  for(const car of CARS){
+    expect(VEHICLE_ACOUSTICS[car.id]).toBeDefined();
+  }
+  const terzo=vehicleAcoustics('terzo-millennio');
+  expect(terzo.powertrain).toBe('ev-quad');
+  expect(terzo.sampleMix).toBe(0);
+  expect(terzo.electricDrive).toBe(1);
+  expect(terzo.overrunStyle).toBe('none');
+  expect(terzo.turbo.enabled).toBe(false);
+
+  const porsche=vehicleAcoustics('porsche-992-gt3');
+  expect(porsche.powertrain).toBe('na-flat6');
+  expect(porsche.redline).toBe(9250);
+  expect(porsche.gearboxWhine).toBeGreaterThan(.8);
+  expect(porsche.turbo.enabled).toBe(false);
+
+  const ferrari296=vehicleAcoustics('ferrari-296-gt3');
+  expect(ferrari296.powertrain).toBe('tt-v6');
+  expect(ferrari296.turbo.enabled).toBe(true);
+  expect(ferrari296.turbo.flutterPulses).toBeGreaterThanOrEqual(3);
+
+  const mustang=vehicleAcoustics('ford-mustang-gt3');
+  expect(mustang.powertrain).toBe('na-v8');
+  expect(mustang.overrunStyle).toBe('gunshot');
+  expect(mustang.turbo.enabled).toBe(false);
+  // Verify RPM-coupled shifting upshifts cleanly across gears instead of flatlining.
+  const voice=new EngineVoice();
+  const gearsSeen=new Set<number>();
+  for(let speed=5;speed<=92;speed+=3){
+    const state=voice.update('ford-mustang-gt3',speed,1,1/30);
+    gearsSeen.add(state.gear);
+  }
+  expect(gearsSeen.size).toBeGreaterThanOrEqual(5);
+
+  const revuelto=vehicleAcoustics('lamborghini-revuelto');
+  expect(revuelto.gearRatios.length).toBe(8);
+  expect(revuelto.electricDrive).toBeGreaterThan(.3);
+  expect(revuelto.turbo.enabled).toBe(false);
+});
+

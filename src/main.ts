@@ -685,7 +685,7 @@ class Game {
       if(wreckCount!==this.lastWreckCount){
         this.lastWreckCount=wreckCount;
         if(!this.reduceRaceMotion)this.impactSlowUntil=now/1000+.28;
-        this.audio.tone(114,.23,.13);
+        this.audio.takedown();
       }
       if(player.impactSerial!==this.lastImpactSerial){
         this.lastImpactSerial=player.impactSerial;
@@ -694,9 +694,27 @@ class Game {
       this.updateRaceView(dt,now/1000);this.hudTime+=dt;if(this.hudTime>.08){this.ui.updateHUD(this.simulation);
         if(this.ghost)this.ui.ghostGap(this.ghost.label,ghostDelta(this.ghost.lap,this.simulation.player.distance,this.simulation.elapsed));
         this.hudTime=0;}
-      this.audio.setUnderpass(this.simulation.track.id==='city'&&isHarborUnderpass(this.simulation.track.canonicalDistance(this.simulation.player.distance),this.simulation.track.length));
-      this.audio.setWet(this.simulation.track.id==='city'||this.simulation.track.rainy);
-      this.audio.update(this.simulation.player,!this.paused&&this.simulation.status!=='finished'&&(!this.school||this.school.phase==='driving'),this.simulation.drivers,this.simulation.track.length,this.cameraMode,this.simulation.status==='countdown'?this.input.read().throttle:null);
+      const simTrack=this.simulation.track;
+      const canonDist=simTrack.canonicalDistance(player.distance);
+      const frac=canonDist/Math.max(1,simTrack.length);
+      const shedFrac=simTrack.setPieces[1]??.454;
+      const enclosed=(simTrack.id==='city'&&isHarborUnderpass(canonDist,simTrack.length))
+        ||((simTrack.id==='alpine'||simTrack.id==='forest')&&Math.abs(frac-shedFrac)<.022);
+      this.audio.setUnderpass(enclosed);
+      const trackWetness=simTrack.id==='city'?1:simTrack.wetness(this.simulation.elapsed);
+      this.audio.setWet(trackWetness);
+      const roadEdges=simTrack.roadBounds(player.distance);
+      const onShoulder=player.lateral<roadEdges.left+2.1||player.lateral>roadEdges.right-2.1;
+      const raceInput=this.input.read();
+      this.audio.update(
+        player,
+        !this.paused&&this.simulation.status!=='finished'&&(!this.school||this.school.phase==='driving'),
+        this.simulation.drivers,
+        simTrack.length,
+        this.cameraMode,
+        this.simulation.status==='countdown'?(raceInput.manualThrottle??raceInput.throttle):null,
+        {wetness:trackWetness,shoulder:onShoulder,finalLap:player.lap>=this.simulation.laps,trackId:simTrack.id},
+      );
     }else {
       const camera=this.render.camera;
       const stage=this.ui.screen==='garage'?this.ui.stage?.getBoundingClientRect():undefined;
