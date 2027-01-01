@@ -31,6 +31,20 @@
     },
     {
       "source": {
+        "file": "assets/coastal-cliff.glb",
+        "bytes": 821028,
+        "sha256": "90d736bccf9fd6cb9c82c6a3dddb2b8e8e89e94c9bb2b3d57fc0811e6f5dfeba"
+      },
+      "outputs": [
+        {
+          "file": "assets/coastal-cliff.glb",
+          "bytes": 716920,
+          "sha256": "ab77632b467e6b6964b560d7cf773a2e4e7271c4016d76ec1f086eaa44428175"
+        }
+      ]
+    },
+    {
+      "source": {
         "file": "assets/concept-car-lod.glb",
         "bytes": 2578168,
         "sha256": "f66c5c0e1b58fbde1bf46285b060bbdc404a45bfd84475ad4c7a21286e23a064"
