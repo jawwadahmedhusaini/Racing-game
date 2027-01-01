@@ -168,6 +168,7 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
         if(!spec.asset&&spec.id==='bmw-m3'){mat.userData.tailIntensity=1.5;mat.userData.stopIntensity=5.2;mat.emissiveIntensity=1.5;}
       }
       if(source.name==='Headlight'){mat.emissive.set('#d8f1ff');mat.emissiveIntensity=4.0;headlamps=mat;}
+      if(source.name==='AccentGlow'){mat.emissive.set('#ff6216');mat.emissiveIntensity=3.2;}
       if(source.name==='Rim2'){if(spec.id!=='orion-r')mat.color.set(spec.shape==='track'?'#c4b082':'#a7b6c4');mat.metalness=.78;mat.roughness=.22;mat.envMapIntensity=1.4;}
       if(source.name==='Forged wheels and tyres'){mat.metalness=.48;mat.roughness=.32;mat.envMapIntensity=1.35;}
     }
