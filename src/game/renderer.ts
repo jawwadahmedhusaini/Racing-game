@@ -67,6 +67,7 @@ export class RenderSystem {
   private readonly hdrPost:boolean;
   environment?: THREE.Texture;skyBackground?:THREE.Texture;
   private readonly trackEnvironments=new Map<TrackId,THREE.Texture>();
+  private readonly trackSkies=new Map<TrackId,THREE.Texture>();
   private readonly pendingTrackEnvironments=new Map<TrackId,Promise<void>>();
   probes=new WeakMap<THREE.Scene,THREE.WebGLRenderTarget>();
   ready: Promise<void>;
@@ -76,18 +77,26 @@ export class RenderSystem {
     configureSurfaceLoader(this.renderer);
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
     this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFShadowMap;
-    this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=.85;
+    this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=.96;
     this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.info.autoReset=false;
     this.renderer.domElement.id='game-canvas';this.renderer.domElement.setAttribute('aria-label','3D racing game');container.append(this.renderer.domElement);
     this.hdrPost=this.renderer.extensions.has('EXT_color_buffer_float')||this.renderer.extensions.has('EXT_color_buffer_half_float');
-    const target=new THREE.WebGLRenderTarget(1,1,{type:this.hdrPost?THREE.HalfFloatType:THREE.UnsignedByteType});
+    const gl=this.renderer.getContext();
+    const dbg=gl.getExtension('WEBGL_debug_renderer_info');
+    const gpu=dbg?String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)):String(gl.getParameter(gl.RENDERER));
+    const software=/swiftshader|llvmpipe|software/i.test(gpu);
+    const msaaSamples=this.renderer.capabilities.isWebGL2&&!software?4:0;
+    const target=new THREE.WebGLRenderTarget(1,1,{
+      type:this.hdrPost?THREE.HalfFloatType:THREE.UnsignedByteType,
+      samples:msaaSamples,
+    });
     this.composer=new EffectComposer(this.renderer,target);
     this.composer.setPixelRatio(1);
     this.renderPass=new RenderPass(this.scene,this.camera);this.composer.addPass(this.renderPass);
     this.ao=new ContactAOPass(this.scene,this.camera,1,1);this.ao.blendIntensity=.45;
     this.ao.updateGtaoMaterial({radius:1.2,distanceExponent:1.5,thickness:1.5,distanceFallOff:.8,scale:1,samples:12,screenSpaceRadius:false});
     this.ao.updatePdMaterial({radius:3,rings:2,samples:8});this.composer.addPass(this.ao);
-    this.bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.19,.52,1.72);
+    this.bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.20,.54,1.68);
     this.composer.addPass(this.bloom);
     this.composer.addPass(this.photoLens);
     this.speedPass=new SpeedPass();
@@ -103,28 +112,67 @@ export class RenderSystem {
     return (this.raceTrack?this.trackEnvironments.get(this.raceTrack):undefined)??this.environment??null;
   }
   private loadTrackEnvironment(track:TrackId){
-    if(!this.hdrPost||this.trackEnvironments.has(track)||this.pendingTrackEnvironments.has(track))return;
-    const files:Record<TrackId,string>={
+    if(!this.hdrPost)return Promise.resolve();
+    if(this.trackEnvironments.has(track)&&this.trackSkies.has(track))return Promise.resolve();
+    const existing=this.pendingTrackEnvironments.get(track);
+    if(existing)return existing;
+    const hdrFiles:Record<TrackId,string>={
       city:'assets/hdri/shanghai_bund_1k.hdr',
       coast:'assets/hdri/golden_gate_hills_1k.hdr',
       alpine:'assets/hdri/alps_field_1k.hdr',
       canyon:'assets/hdri/goegap_1k.hdr',
-      desert:'assets/hdri/goegap_1k.hdr',
+      desert:'assets/hdri/belfast_sunset_puresky_1k.hdr',
       forest:'assets/hdri/lilienstein_1k.hdr',
     };
+    const skyFiles:Record<TrackId,string>={
+      city:'assets/sky/shanghai_bund.webp',
+      coast:'assets/sky/golden_gate_hills.webp',
+      alpine:'assets/sky/alps_field.webp',
+      canyon:'assets/sky/goegap.webp',
+      desert:'assets/sky/belfast_sunset_puresky.webp',
+      forest:'assets/sky/lilienstein.webp',
+    };
     const job=(async()=>{
-      try{
-        const hdr=await new HDRLoader().loadAsync(publicUrl(files[track]));
+      const texLoader=new THREE.TextureLoader();
+      const [hdrResult,skyResult]=await Promise.allSettled([
+        this.trackEnvironments.has(track)?Promise.resolve(null):new HDRLoader().loadAsync(publicUrl(hdrFiles[track])),
+        this.trackSkies.has(track)?Promise.resolve(null):texLoader.loadAsync(publicUrl(skyFiles[track])),
+      ]);
+      if(hdrResult.status==='fulfilled'&&hdrResult.value){
+        const hdr=hdrResult.value;
         const pmrem=new THREE.PMREMGenerator(this.renderer);
         try{
           const env=pmrem.fromEquirectangular(hdr).texture;
           this.trackEnvironments.set(track,env);
-          if(this.raceTrack===track&&!this.probes.has(this.scene))this.scene.environment=env;
         }finally{hdr.dispose();pmrem.dispose();}
-      }catch{ /* Fall back to the default showroom HDRI if a circuit HDRI fails to load. */ }
-      finally{this.pendingTrackEnvironments.delete(track);}
-    })();
+      }
+      if(skyResult.status==='fulfilled'&&skyResult.value){
+        const sky=skyResult.value;
+        sky.colorSpace=THREE.SRGBColorSpace;
+        sky.mapping=THREE.EquirectangularReflectionMapping;
+        sky.minFilter=THREE.LinearMipmapLinearFilter;
+        sky.magFilter=THREE.LinearFilter;
+        sky.anisotropy=4;
+        this.trackSkies.set(track,sky);
+      }
+      if(this.raceTrack===track){
+        const env=this.trackEnvironments.get(track);
+        if(env&&!this.probes.has(this.scene))this.scene.environment=env;
+        const sky=this.trackSkies.get(track);
+        const applySky=this.scene.userData.applySkyMap as ((t:THREE.Texture)=>void)|undefined;
+        if(sky&&applySky)applySky(sky);
+      }
+    })().finally(()=>{this.pendingTrackEnvironments.delete(track);});
     this.pendingTrackEnvironments.set(track,job);
+    return job;
+  }
+  async prepareTrackEnvironment(track:TrackId,scene:THREE.Scene){
+    await this.loadTrackEnvironment(track);
+    const env=this.trackEnvironments.get(track);
+    if(env)scene.environment=env;
+    const sky=this.trackSkies.get(track);
+    const applySky=scene.userData.applySkyMap as ((t:THREE.Texture)=>void)|undefined;
+    if(sky&&applySky)applySky(sky);
   }
   private async loadEnvironment(){
     const pmrem=new THREE.PMREMGenerator(this.renderer);
@@ -146,7 +194,7 @@ export class RenderSystem {
   setRaceTrack(track:TrackId|null){
     if(this.raceTrack===track)return;
     this.raceTrack=track;
-    if(track)this.loadTrackEnvironment(track);
+    if(track)void this.loadTrackEnvironment(track);
     if(!this.probes.has(this.scene))this.scene.environment=this.activeEnvironment();
     this.updateSpeed(0,0,0,0,false,false);
     this.resize();
@@ -154,7 +202,16 @@ export class RenderSystem {
   updateSpeed(speed:number,boost:number,slip:number,time:number,reducedMotion:boolean,moving:boolean){
     this.speedPass.update(this.raceTrack,speedLook(speed,boost,slip,reducedMotion,moving),time);
   }
-  setScene(scene:THREE.Scene) {this.scene=scene;scene.environment=this.probes.get(scene)?.texture??this.activeEnvironment();this.renderPass.scene=scene;this.ao.scene=scene;}
+  setScene(scene:THREE.Scene) {
+    this.scene=scene;
+    scene.environment=this.probes.get(scene)?.texture??this.activeEnvironment();
+    if(this.raceTrack){
+      const sky=this.trackSkies.get(this.raceTrack);
+      const applySky=scene.userData.applySkyMap as ((t:THREE.Texture)=>void)|undefined;
+      if(sky&&applySky)applySky(sky);
+    }
+    this.renderPass.scene=scene;this.ao.scene=scene;
+  }
   releaseScene(scene:THREE.Scene){
     const probe=this.probes.get(scene);
     if(!probe)return;

@@ -378,8 +378,11 @@ class Game {
       }
       await checkpoint('Setting the light…',65);
       this.render.setRaceTrack(trackId);this.render.resetAdaptive();this.world=cached.world;this.render.setScene(this.world.scene);this.applyQuality();
-      const grid=cached.track.sample(0);this.world.update(0,grid.position,grid.tangent);await this.render.captureEnvironmentStaged(this.world.scene,grid.position.clone().add(new THREE.Vector3(0,2,0)),label=>checkpoint(label,Math.min(69,progress+.5)));
-      this.render.camera.clearViewOffset();this.render.renderer.toneMappingExposure=trackId==='city'?.95:.9;
+      const grid=cached.track.sample(0);this.world.update(0,grid.position,grid.tangent);
+      await abortable(this.render.prepareTrackEnvironment(trackId,this.world.scene),controller.signal);
+      this.render.camera.clearViewOffset();
+      const exposures:Record<TrackId,number>={city:1.02,coast:.91,alpine:.86,canyon:.91,forest:.96,desert:.88};
+      this.render.renderer.toneMappingExposure=exposures[trackId]??1.0;
       const raceOptions:RaceOptions={car:spec,track:cached.track,mode,difficulty:this.save.settings.difficulty,upgrade,upgradeStages,seed,laps:career?.laps,boss:career?.boss};
       if(practice==='school')this.school=new DrivingSchool(raceOptions);
       this.simulation=this.school?.race??new RaceSimulation(raceOptions);
@@ -387,10 +390,11 @@ class Game {
       if(mode==='time'&&!practice)this.ghostRecorder=new GhostRecorder(this.simulation);
       await checkpoint('Loading the race grid…',69);
       await abortable(downloadGrid,controller.signal);
+      const rivalShadows=this.save.settings.quality!=='low';
       for(const [i,d] of this.simulation.drivers.entries()){
         await checkpoint(`Preparing car ${i+1} of ${this.simulation.drivers.length}…`,70+i*3);
         const car=i===0?this.makePlayerCar(d.spec,this.save.settings.quality==='low'):createCar(d.spec,d.rival?.color,true,true);
-        car.group.userData.detailLevel=i===0&&this.save.settings.quality!=='low';car.group.traverse(o=>{if(o instanceof THREE.Mesh&&i!==0)o.castShadow=false;});this.world.scene.add(car.group);this.raceCars.push(car);
+        car.group.userData.detailLevel=i===0&&this.save.settings.quality!=='low';car.group.traverse(o=>{if(o instanceof THREE.Mesh&&i!==0)o.castShadow=rivalShadows&&o.name!=='contact-shadow';});this.world.scene.add(car.group);this.raceCars.push(car);
       }
       trimVehicleCache([vehicleAssetKey(this.simulation.player.spec),vehicleAssetKey(this.simulation.player.spec,true)]);
       this.effects=new Effects(this.world.scene,this.save.settings.quality);this.updateRaceView(1/60,performance.now()/1000);
@@ -422,7 +426,7 @@ class Game {
   }
   applyQuality(){
     const quality=this.save.settings.quality;this.effects?.setQuality(quality);this.showroom.setQuality(quality);
-    const size={low:256,medium:1024,high:2048,ultra:4096}[quality];
+    const size={low:256,medium:1024,high:2048,ultra:2048}[quality];
     for(const scene of [this.showroom.scene,...[...this.worlds.values()].map(w=>w.world.scene)]){
       scene.userData.quality=quality;
       scene.traverse(o=>{

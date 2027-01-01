@@ -39,20 +39,26 @@ const fragmentShader=/* glsl */`
 
   vec3 brightPass(vec3 c){
     float l=luma(c);
-    return c*smoothstep(1.38,2.65,l);
+    return c*smoothstep(1.58,2.75,l);
   }
 
   vec3 edgeAA(vec2 uv,vec3 center){
-    float north=luma(texture2D(tDiffuse,uv+vec2(0.0,texel.y)).rgb);
-    float south=luma(texture2D(tDiffuse,uv-vec2(0.0,texel.y)).rgb);
-    float west=luma(texture2D(tDiffuse,uv-vec2(texel.x,0.0)).rgb);
-    float east=luma(texture2D(tDiffuse,uv+vec2(texel.x,0.0)).rgb);
-    float middle=luma(center);
-    float bright=max(middle,max(max(north,south),max(west,east)));
-    float dark=min(middle,min(min(north,south),min(west,east)));
-    if(bright-dark<max(.034,bright*.20))return center;
-    vec2 along=abs(north-south)>abs(east-west)?vec2(texel.x,0):vec2(0,texel.y);
-    return center*.48+.26*(texture2D(tDiffuse,uv+along*.75).rgb+texture2D(tDiffuse,uv-along*.75).rgb);
+    vec3 rgbNW=texture2D(tDiffuse,uv+vec2(-texel.x,texel.y)).rgb;
+    vec3 rgbNE=texture2D(tDiffuse,uv+vec2(texel.x,texel.y)).rgb;
+    vec3 rgbSW=texture2D(tDiffuse,uv+vec2(-texel.x,-texel.y)).rgb;
+    vec3 rgbSE=texture2D(tDiffuse,uv+vec2(texel.x,-texel.y)).rgb;
+    float lumaNW=luma(rgbNW),lumaNE=luma(rgbNE),lumaSW=luma(rgbSW),lumaSE=luma(rgbSE),lumaM=luma(center);
+    float lumaMin=min(lumaM,min(min(lumaNW,lumaNE),min(lumaSW,lumaSE)));
+    float lumaMax=max(lumaM,max(max(lumaNW,lumaNE),max(lumaSW,lumaSE)));
+    if(lumaMax-lumaMin<max(.031,lumaMax*.125))return center;
+    vec2 dir=vec2(-((lumaNW+lumaNE)-(lumaSW+lumaSE)),((lumaNW+lumaSW)-(lumaNE+lumaSE)));
+    float dirReduce=max((lumaNW+lumaNE+lumaSW+lumaSE)*.03125,.0078125);
+    float rcpDirMin=1.0/(min(abs(dir.x),abs(dir.y))+dirReduce);
+    dir=clamp(dir*rcpDirMin,vec2(-6.0),vec2(6.0))*texel;
+    vec3 rgbA=.5*(texture2D(tDiffuse,uv+dir*(1.0/3.0-.5)).rgb+texture2D(tDiffuse,uv+dir*(2.0/3.0-.5)).rgb);
+    vec3 rgbB=rgbA*.5+.25*(texture2D(tDiffuse,uv+dir*-.5).rgb+texture2D(tDiffuse,uv+dir*.5).rgb);
+    float lumaB=luma(rgbB);
+    return (lumaB<lumaMin||lumaB>lumaMax)?rgbA:rgbB;
   }
 
   void main(){
@@ -85,15 +91,16 @@ const fragmentShader=/* glsl */`
       color=mix(color,mix(smoothed,fringe,clamp(boost*.15+ringHighlight*.45,0.0,.6)),edge*min(1.0,motion+.16)*retainHighlights);
     }
 
-    // Smooth continuous anamorphic horizontal flare off true HDR lights (streetlamps, neon, boost plasma).
+    // Smooth continuous 13-tap Gaussian anamorphic flare off true HDR lights (eliminates beaded ghosts).
     if(streakGain>.001){
       float tx=texel.x;
-      vec3 streak=
-        (brightPass(texture2D(tDiffuse,uv+vec2(tx*3.5,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*3.5,0.0)).rgb))*.25+
-        (brightPass(texture2D(tDiffuse,uv+vec2(tx*7.5,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*7.5,0.0)).rgb))*.20+
-        (brightPass(texture2D(tDiffuse,uv+vec2(tx*12.5,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*12.5,0.0)).rgb))*.14+
-        (brightPass(texture2D(tDiffuse,uv+vec2(tx*19.0,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*19.0,0.0)).rgb))*.08+
-        (brightPass(texture2D(tDiffuse,uv+vec2(tx*27.0,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*27.0,0.0)).rgb))*.04;
+      vec3 streak=brightPass(color)*.18+
+        (brightPass(texture2D(tDiffuse,uv+vec2(tx*1.6,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*1.6,0.0)).rgb))*.16+
+        (brightPass(texture2D(tDiffuse,uv+vec2(tx*3.6,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*3.6,0.0)).rgb))*.14+
+        (brightPass(texture2D(tDiffuse,uv+vec2(tx*6.2,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*6.2,0.0)).rgb))*.11+
+        (brightPass(texture2D(tDiffuse,uv+vec2(tx*9.6,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*9.6,0.0)).rgb))*.08+
+        (brightPass(texture2D(tDiffuse,uv+vec2(tx*13.8,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*13.8,0.0)).rgb))*.055+
+        (brightPass(texture2D(tDiffuse,uv+vec2(tx*19.0,0.0)).rgb)+brightPass(texture2D(tDiffuse,uv-vec2(tx*19.0,0.0)).rgb))*.032;
       color+=streak*anamorphicTint*streakGain*(1.0+boost*.48);
     }
 

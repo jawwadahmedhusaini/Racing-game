@@ -102,7 +102,8 @@ function createBindings(car: CarModel) {
     const material = part.material;
     if (material.name === 'Brake' || /caliper/i.test(material.name)) calipers.set(material, material.color.clone());
     const atlas = material.name === 'BMW wheel' || material.name === 'LF wheels';
-    if ((!atlas && material.name !== 'Rim2') || wheels.has(material)) return;
+    const isRim = material.name === 'Rim2' || /^(EXT_RIM|Jantes|rim\.|t_rims_|Wheel$)/i.test(material.name);
+    if ((!atlas && !isRim) || wheels.has(material)) return;
     const tint = new Color();
     wheels.set(material, {material, factoryColor: material.color.clone(), tint, texturedAccent: atlas ? texturedWheelAccent(material, tint) : undefined});
   });

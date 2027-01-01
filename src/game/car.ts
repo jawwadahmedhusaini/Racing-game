@@ -156,9 +156,14 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
       }
       if(source.name==='Paint 1 BMW'){mat.metalness=.55;mat.roughness=racing?.24:.21;mat.clearcoatRoughness=.09;}
       if(source.name.startsWith('Paint 2')){mat.color.set('#222a30');mat.metalness=.48;mat.roughness=.28;mat.clearcoat=.6;mat.clearcoatRoughness=.14;}
-      if(source.name==='Glass'){mat.color.set(racing?'#1a2b36':'#3c5460');mat.metalness=.28;mat.roughness=.045;mat.transmission=0;mat.transparent=!racing;mat.opacity=racing ? 1 : spec.id==='orion-r' ? .62 : .72;mat.depthWrite=racing;mat.envMapIntensity=1.75;mat.clearcoat=1;mat.clearcoatRoughness=.04;mat.aoMap=null;mat.normalMap=null;}
+      if(source.name==='Glass'||source.name==='Vitres'){
+        mat.name='Glass';
+        mat.color.set(racing?'#101d26':'#2d424e');mat.metalness=.26;mat.roughness=.035;mat.transmission=0;
+        mat.transparent=true;mat.opacity=racing ? .78 : spec.id==='orion-r' ? .62 : .68;
+        mat.depthWrite=false;mat.envMapIntensity=1.95;mat.clearcoat=1;mat.clearcoatRoughness=.03;mat.aoMap=null;mat.normalMap=null;
+      }
       if(!spec.asset&&spec.id==='bmw-m3'&&source.name==='Glass'){
-        mat.color.set(racing?'#232b31':'#4c606a');mat.metalness=.18;mat.roughness=.07;mat.opacity=racing?1:.66;
+        mat.color.set(racing?'#162028':'#3d505a');mat.metalness=.18;mat.roughness=.06;mat.opacity=racing?.80:.66;
       }
       if(source.name==='BMW headlamp cover')mat.depthWrite=false;
       if(source.name.startsWith('Interior 3'))mat.color.set(color).multiplyScalar(.55);
@@ -307,28 +312,32 @@ function animateCar(group:THREE.Group,body:THREE.Group,wheels:THREE.Group[],dime
   }};
 }
 
-/** Add subtle metallic micro-flake sparkle and grazing Fresnel clearcoat sheen to automotive paint. */
+/** Add distance-faded smooth metallic micro-flake and deep two-tone clearcoat Fresnel flop to automotive paint. */
 function applyAutomotivePaintShader(material:THREE.MeshPhysicalMaterial){
   material.onBeforeCompile=shader=>{
-    shader.vertexShader='varying vec3 vPaintLocalPos;\n'+shader.vertexShader.replace(
+    shader.vertexShader='varying vec3 vPaintLocalPos; varying float vPaintViewDist;\n'+shader.vertexShader.replace(
       '#include <begin_vertex>',
-      '#include <begin_vertex>\nvPaintLocalPos = position;',
+      '#include <begin_vertex>\nvPaintLocalPos = position;\nvPaintViewDist = length((modelViewMatrix * vec4(transformed, 1.0)).xyz);',
     );
-    shader.fragmentShader='varying vec3 vPaintLocalPos;\n'+shader.fragmentShader.replace(
+    shader.fragmentShader='varying vec3 vPaintLocalPos; varying float vPaintViewDist;\n'+shader.fragmentShader.replace(
       '#include <lights_fragment_end>',
       /* glsl */`
         #include <lights_fragment_end>
-        vec3 flakeCell = floor(vPaintLocalPos * 420.0);
-        float flakeHash = fract(sin(dot(flakeCell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
-        float specEnergy = clamp(dot(reflectedLight.directSpecular + reflectedLight.indirectSpecular, vec3(.2126, .7152, .0722)), 0.0, 1.4);
-        float flakeSparkle = smoothstep(.88, 1.0, flakeHash) * metalnessFactor * (1.0 - roughnessFactor) * specEnergy;
-        float paintFresnel = pow(1.0 - saturate(dot(geometryNormal, geometryViewDir)), 3.2);
-        reflectedLight.indirectSpecular *= 1.0 + paintFresnel * .34;
-        reflectedLight.directSpecular += diffuseColor.rgb * flakeSparkle * .12;
+        float flakeFade = 1.0 - smoothstep(4.5, 18.0, vPaintViewDist);
+        float p1 = sin(vPaintLocalPos.x * 260.0 + sin(vPaintLocalPos.z * 210.0) * 1.7) * cos(vPaintLocalPos.y * 290.0 - vPaintLocalPos.z * 185.0);
+        float p2 = sin(vPaintLocalPos.z * 430.0 - vPaintLocalPos.x * 390.0) * cos(vPaintLocalPos.x * 310.0 + vPaintLocalPos.y * 370.0);
+        float flakeSparkle = smoothstep(.62, .98, abs(p1 * p2)) * flakeFade * metalnessFactor * (1.0 - roughnessFactor);
+        float specEnergy = clamp(dot(reflectedLight.directSpecular + reflectedLight.indirectSpecular, vec3(.2126, .7152, .0722)), 0.0, 1.6);
+        float ndv = saturate(dot(geometryNormal, geometryViewDir));
+        float paintFresnel = pow(1.0 - ndv, 3.0);
+        // Subtle dark-flop under grazing view + rich clearcoat mirror reflection.
+        reflectedLight.directDiffuse *= mix(.84, 1.06, ndv);
+        reflectedLight.indirectSpecular *= 1.0 + paintFresnel * .42;
+        reflectedLight.directSpecular += (diffuseColor.rgb * .65 + vec3(.35)) * flakeSparkle * specEnergy * .22;
       `,
     );
   };
-  material.customProgramCacheKey=()=>'apex-auto-paint-v5';
+  material.customProgramCacheKey=()=>'apex-auto-paint-v7';
 }
 
 /** Contoured supercar floor AO with anchored 4-wheel contact patches and soft underbody skirt. */
@@ -374,12 +383,14 @@ function addTaillightHalos(body:THREE.Group,brake:THREE.MeshStandardMaterial){
   });
   if(!leftCount||!rightCount)return;
   left.divideScalar(leftCount);right.divideScalar(rightCount);
-  const tailMat=new THREE.MeshBasicMaterial({map:haloTexture('rgba(255,95,95,.9)','rgba(255,18,38,.36)'),transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
-  const tailGeo=new THREE.PlaneGeometry(.74,.34);
-  for(const center of [left,right]){
-    const tail=new THREE.Mesh(tailGeo,tailMat);
-    tail.position.set(center.x,center.y,center.z-.06);tail.rotation.y=Math.PI;tail.name='taillight-halo';
-    tail.castShadow=false;tail.userData.skipAO=true;tail.userData.skipProbe=true;body.add(tail);
+  const tailMat=new THREE.MeshBasicMaterial({map:haloTexture('rgba(255,95,95,.88)','rgba(255,18,38,.32)'),transparent:true,opacity:.26,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  const tailGeo=new THREE.PlaneGeometry(.72,.32);
+  for(const [idx,center] of [left,right].entries()){
+    for(const yaw of [Math.PI, Math.PI+(idx===0?.62:-.62)]){
+      const tail=new THREE.Mesh(tailGeo,tailMat);
+      tail.position.set(center.x,center.y,center.z-.06);tail.rotation.y=yaw;tail.name='taillight-halo';
+      tail.castShadow=false;tail.userData.skipAO=true;tail.userData.skipProbe=true;body.add(tail);
+    }
   }
 }
 

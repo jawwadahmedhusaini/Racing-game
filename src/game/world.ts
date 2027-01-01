@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import {Sky} from 'three/addons/objects/Sky.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {GUARDRAIL_HEIGHT,HARBOR_UNDERPASS,isHarborUnderpass,Track} from './track';
 import {asphaltMaterial,terrainMaterial,tiled,surface,random,signTexture} from './materials';
@@ -42,26 +41,95 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   await checkpoint('Sculpting the landscape…');
   const fog=customConditions&&weather==='night'?'#121d32':customConditions&&weather==='rain'?'#768b93':theme?.fog??(night?'#172436':'#a7b7bd');
   const lightingDark=weather==='night';
-  scene.background=new THREE.Color(fog);scene.fog=new THREE.FogExp2(fog,weather==='rain'?.0026:theme?.fogDensity??(night?.0021:.00105));scene.environmentIntensity=night?1.1:.9;
-  const ambient=new THREE.HemisphereLight(theme?.ambientSky??(night?'#a1bfed':'#b8d3ee'),theme?.ambientGround??(night?'#1e2029':'#6c644e'),lightingDark?.45:weather==='rain'?.53:.65);
+  scene.background=new THREE.Color(fog);scene.fog=new THREE.FogExp2(fog,weather==='rain'?.0024:theme?.fogDensity??(night?.00185:.00092));scene.environmentIntensity=night?1.18:weather==='rain'?.92:.94;
+  const ambient=new THREE.HemisphereLight(theme?.ambientSky??(night?'#a1bfed':'#b8d3ee'),theme?.ambientGround??(night?'#1e2029':'#6c644e'),lightingDark?.46:weather==='rain'?.54:.58);
   if(customConditions&&lightingDark){ambient.color.set('#a1bbf5');ambient.groundColor.set('#273450');}
   scene.add(ambient);
-  const sunDirection=new THREE.Vector3(-.65,.48,-.5).normalize();
-  const sunLevel=lightingDark?.8:weather==='rain'?1.08:theme?.sunIntensity??3.3;
-  const sun=new THREE.DirectionalLight(lightingDark?'#9bbbed':weather==='rain'?'#d5e1ef':theme?.sun??'#ffe4bd',sunLevel);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:5,far:450});sun.shadow.bias=-.00009;sun.shadow.normalBias=.025;scene.add(sun,sun.target);
+  const trackSunDirs:Record<string,[number,number,number]>={
+    coast:[-.68,.34,-.64],
+    city:[-.55,.42,-.72],
+    alpine:[-.48,.66,-.58],
+    canyon:[-.76,.28,-.58],
+    forest:[-.42,.62,-.66],
+    desert:[-.82,.20,-.53],
+  };
+  const sunVec=trackSunDirs[track.id]??[-.65,.48,-.5];
+  const sunDirection=new THREE.Vector3(sunVec[0],sunVec[1],sunVec[2]).normalize();
+  const sunLevel=lightingDark?.85:weather==='rain'?1.10:Math.min(2.95,theme?.sunIntensity??2.9);
+  const sun=new THREE.DirectionalLight(lightingDark?'#9bbbed':weather==='rain'?'#d5e1ef':theme?.sun??'#ffe4bd',sunLevel);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-58,right:58,top:64,bottom:-58,near:5,far:480});sun.shadow.bias=-.00012;sun.shadow.normalBias=.032;scene.add(sun,sun.target);
   const followShadow = new FollowShadow(sun, sunDirection);
-  const sky=new Sky();sky.scale.setScalar(3000);sky.material.uniforms.turbidity.value=night?6:3.1;sky.material.uniforms.rayleigh.value=night?.35:2;sky.material.uniforms.mieCoefficient.value=.003;sky.material.uniforms.mieDirectionalG.value=.82;sky.material.uniforms.sunPosition.value.copy(night?new THREE.Vector3(-.7,-.12,-.5):sunDirection);scene.add(sky);
-  // Bound atmospheric radiance before bloom; a bright horizon must not wash out the whole frame.
-  sky.material.fragmentShader=sky.material.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );','texColor *= 1.35 / max(1.35, max(texColor.r, max(texColor.g, texColor.b))); gl_FragColor = vec4(texColor, 1.0);');
-  if(theme||customConditions){
-    const upper=new THREE.Color(lightingDark?'#0d172a':weather==='rain'?'#576d83':weather==='dusk'?'#5e6992':theme?.sky??'#6c9bc9');
-    const lower=new THREE.Color(lightingDark?'#3a516b':weather==='rain'?'#9cabb0':weather==='dusk'?theme?.horizon??'#e1b08a':theme?.horizon??'#cedbeb');
-    const color=(color:THREE.Color)=>`vec3(${color.r.toFixed(5)},${color.g.toFixed(5)},${color.b.toFixed(5)})`;
-    sky.material.fragmentShader=sky.material.fragmentShader.replace('gl_FragColor = vec4(texColor, 1.0);',
-      `float elevation=max(normalize(vWorldPosition).y,0.0); gl_FragColor=vec4(mix(${color(lower)},${color(upper)},pow(elevation,.42)),1.0);`);
-  }else if(night){
-    sky.material.fragmentShader=sky.material.fragmentShader.replace('gl_FragColor = vec4(texColor, 1.0);', 'float elevation = max(normalize(vWorldPosition).y, 0.0); vec3 dusk = mix(vec3(0.045,0.078,0.12),vec3(0.006,0.014,0.035),pow(elevation,0.45)); gl_FragColor = vec4(dusk,1.0);');
-  }
+  const upperCol=new THREE.Color(lightingDark?'#0b1426':weather==='rain'?'#52667a':weather==='dusk'?'#535e86':theme?.sky??'#4f86c2');
+  const lowerCol=new THREE.Color(lightingDark?'#2d415a':weather==='rain'?'#8fa0a8':weather==='dusk'?theme?.horizon??'#e4a97d':theme?.horizon??'#cedbeb');
+  const fogCol=new THREE.Color(fog);
+  const sunTint=new THREE.Color(lightingDark?'#8cb4ef':weather==='rain'?'#d5dfe8':theme?.sun??'#ffdfb0');
+  const skyMat=new THREE.ShaderMaterial({
+    side:THREE.BackSide,depthWrite:false,fog:false,
+    uniforms:{
+      uSkyMap:{value:null as THREE.Texture|null},
+      uHasMap:{value:0},
+      uUpper:{value:upperCol},
+      uLower:{value:lowerCol},
+      uHorizon:{value:fogCol},
+      uSunDir:{value:sunDirection.clone()},
+      uSunColor:{value:sunTint},
+      uSunStrength:{value:lightingDark?0.0:weather==='rain'?0.22:1.65},
+      uExposure:{value:lightingDark?0.42:weather==='rain'?0.68:weather==='dusk'?0.92:1.05},
+      uTint:{value:new THREE.Color(lightingDark?'#7ea0d4':weather==='rain'?'#a8bac6':'#ffffff')},
+    },
+    vertexShader:/* glsl */`
+      varying vec3 vDir;
+      void main(){
+        vDir=normalize(position);
+        vec4 mvPosition=modelViewMatrix*vec4(position,1.0);
+        gl_Position=projectionMatrix*mvPosition;
+      }
+    `,
+    fragmentShader:/* glsl */`
+      uniform sampler2D uSkyMap;
+      uniform float uHasMap;
+      uniform vec3 uUpper;
+      uniform vec3 uLower;
+      uniform vec3 uHorizon;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunColor;
+      uniform float uSunStrength;
+      uniform float uExposure;
+      uniform vec3 uTint;
+      varying vec3 vDir;
+      void main(){
+        vec3 d=normalize(vDir);
+        float elev=clamp(d.y,0.0,1.0);
+        vec3 fallback=mix(uLower,uUpper,pow(elev,0.46));
+        vec3 col=fallback;
+        if(uHasMap>0.5){
+          float u=atan(d.z,d.x)/(2.0*3.14159265)+0.5;
+          float v=asin(clamp(d.y,-1.0,1.0))/3.14159265+0.5;
+          // Sample equirectangular photographic skybox with subtle upward remap so horizon sits cleanly above terrain.
+          float sampleV=mix(0.505,0.995,clamp(v*2.0-1.0,0.0,1.0));
+          vec3 photo=texture2D(uSkyMap,vec2(u,sampleV)).rgb;
+          col=photo*uTint*uExposure;
+        }
+        // Subtle HDR solar disc and Mie scattering halo aligned to the real DirectionalLight sun.
+        if(uSunStrength>0.01){
+          float sunDot=max(dot(d,normalize(uSunDir)),0.0);
+          float mie=pow(sunDot,10.0)*0.22+pow(sunDot,96.0)*0.65;
+          float disc=smoothstep(0.9991,0.99975,sunDot)*2.2;
+          col+=uSunColor*(mie+disc)*uSunStrength*smoothstep(-0.02,0.08,d.y);
+        }
+        // Seamless aerial blend into horizon fog below ~4 deg elevation (eliminates lower-hemisphere ground photo seams).
+        float horizonBlend=smoothstep(-0.01,0.11,d.y);
+        col=mix(uHorizon,col,horizonBlend);
+        gl_FragColor=vec4(col,1.0);
+      }
+    `,
+  });
+  const skyDome=new THREE.Mesh(new THREE.SphereGeometry(2900,48,28),skyMat);
+  skyDome.name='sky-dome';skyDome.userData.skipAO=true;skyDome.frustumCulled=false;
+  scene.add(skyDome);
+  scene.userData.applySkyMap=(tex:THREE.Texture)=>{
+    skyMat.uniforms.uSkyMap.value=tex;
+    skyMat.uniforms.uHasMap.value=1;
+  };
   const water=theme?undefined:createWater(night,sunDirection);if(water)scene.add(water);
   const nearest=(x:number,z:number)=>nearestRoad(track,x,z);
   const rawHeight=(x:number,z:number)=>{
@@ -94,7 +162,7 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   const darkMetal=new THREE.MeshStandardMaterial({color:'#283036',metalness:.65,roughness:.4});
   const white=new THREE.MeshStandardMaterial({color:'#e7e3d6',roughness:.86});
   const reflectionFixtures: RoadReflectionFixture[] = [];
-  const roadLighting = new RoadLighting(night, reflectionFixtures, track.length,lightingDark?1:.08);
+  const roadLighting = new RoadLighting(night, reflectionFixtures, track.length, lightingDark ? 1 : .08, night);
   const asphalt = asphaltMaterial(track.length, track.width, night, roadLighting);
   const edgeOffset=(side:number)=>(distance:number)=>side*track.forkOffset(distance)*(track.shortcut?.side===side?1:0);
   const leftOffset=edgeOffset(-1),rightOffset=edgeOffset(1);
@@ -241,6 +309,13 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   if(night){
     for(let i=0;i<3;i++){const light=new THREE.SpotLight('#ffd29d',380,44,1.02,1,2);scene.add(light,light.target);streetLights.push(light);}
   }
+  // Real dynamic twin-beam player headlight SpotLights illuminating barriers, rivals, tunnels, and trees.
+  const playerHeadlamps=[
+    new THREE.SpotLight('#e6f3ff',0,72,0.56,0.68,1.5),
+    new THREE.SpotLight('#e6f3ff',0,72,0.56,0.68,1.5),
+  ];
+  for(const lamp of playerHeadlamps)scene.add(lamp,lamp.target);
+  const headlampRight=new THREE.Vector3();
   // Combine equal-material road strips before cell culling, avoiding a draw per tire stripe.
   await checkpoint('Optimizing the circuit…');
   const ribbons=new Map<THREE.Material,THREE.BufferGeometry[]>();
@@ -277,14 +352,16 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
       const radius=mesh.boundingSphere?.radius??0,center=mesh.boundingSphere?.center;
       if(center)mesh.visible=center.distanceTo(position)<(lowPreset?45:quality==='medium'?95:130)+radius;
     }
-    followShadow.update(vehicle?.roadPosition ?? position);
+    followShadow.update(vehicle?.roadPosition ?? position, forward);
     roadLighting.setQuality(asphalt,quality);
     roadLighting.updateVehicle(time, position, forward, vehicle);
     roadLighting.updateRivals(rivals);
+    let inTunnel=false;
     if(night){
       const progress=THREE.MathUtils.euclideanModulo(vehicle?.progress ?? nearest(position.x,position.z).progress, track.length);
       roadLighting.updateFixtures(progress);
       const nearTunnel=progress>=start-13&&progress<=end+13;
+      inTunnel=nearTunnel;
       const poolSpacing=HARBOR_FIXTURE_SPACING*2;
       const tunnelFixture=start+HARBOR_FIXTURE_SPACING/2;
       const lastFixture=Math.floor((end-tunnelFixture)/poolSpacing);
@@ -300,6 +377,20 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
         light.angle=nearTunnel?.78:1.02;
         light.target.position.copy(sample.position);
       });
+    }
+    const beamIntensity=lowPreset||!vehicle||vehicle.active===false?0:inTunnel?115:lightingDark?92:weather==='rain'?62:weather==='dusk'?38:0;
+    headlampRight.crossVectors(forward,UP).normalize();
+    const noseOffset=(vehicle?.dimensions.z??4.6)*.44;
+    const lampSpread=(vehicle?.dimensions.x??2.0)*.36;
+    for(let i=0;i<2;i++){
+      const lamp=playerHeadlamps[i],side=i===0?-1:1;
+      lamp.intensity=beamIntensity;
+      if(beamIntensity>0){
+        lamp.position.copy(position).addScaledVector(forward,noseOffset).addScaledVector(headlampRight,side*lampSpread);
+        lamp.position.y+=.64;
+        lamp.target.position.copy(lamp.position).addScaledVector(forward,26).addScaledVector(headlampRight,side*1.2);
+        lamp.target.position.y-=1.1;
+      }
     }
   }};
   }catch(error){weatherEffects.dispose();disposeWorldScene(scene);throw error;}

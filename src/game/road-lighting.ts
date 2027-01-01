@@ -34,6 +34,7 @@ export class FollowShadow {
   private readonly direction: THREE.Vector3;
   private readonly horizontal: THREE.Vector3;
   private readonly vertical: THREE.Vector3;
+  private readonly focus = new THREE.Vector3();
 
   constructor(private readonly light: THREE.DirectionalLight, direction: THREE.Vector3) {
     this.direction = direction.clone().normalize();
@@ -41,14 +42,23 @@ export class FollowShadow {
     this.vertical = new THREE.Vector3().crossVectors(this.direction, this.horizontal);
   }
 
-  update(position: THREE.Vector3) {
+  update(position: THREE.Vector3, forward?: THREE.Vector3) {
     const {shadow} = this.light;
     const {camera, mapSize} = shadow;
     const texelX = (camera.right - camera.left) / (camera.zoom * mapSize.x);
     const texelY = (camera.top - camera.bottom) / (camera.zoom * mapSize.y);
-    const x = position.dot(this.horizontal);
-    const y = position.dot(this.vertical);
-    const target = this.light.target.position.copy(position);
+    this.focus.copy(position);
+    if (forward) {
+      const hLen = Math.hypot(forward.x, forward.z);
+      if (hLen > 0.01) {
+        // Shift shadow coverage ahead of the car so crisp shadows reach ~96m down the track.
+        this.focus.x += (forward.x / hLen) * 32;
+        this.focus.z += (forward.z / hLen) * 32;
+      }
+    }
+    const x = this.focus.dot(this.horizontal);
+    const y = this.focus.dot(this.vertical);
+    const target = this.light.target.position.copy(this.focus);
     // Keep the map aligned in light space, where camera movement otherwise shifts every shadow edge.
     target.addScaledVector(this.horizontal, Math.round(x / texelX) * texelX - x);
     target.addScaledVector(this.vertical, Math.round(y / texelY) * texelY - y);
@@ -81,6 +91,7 @@ export class RoadLighting {
     private readonly fixtures: readonly RoadReflectionFixture[] = [],
     private readonly trackLength = 1,
     private readonly headlampPreset = wetPreset ? 1 : .08,
+    private readonly urbanReflections = wetPreset,
   ) {}
 
   attach(material: THREE.MeshPhysicalMaterial) {
@@ -109,9 +120,9 @@ export class RoadLighting {
             }
           }
         `)
-        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + roadLightingContribution(this.wetPreset));
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + roadLightingContribution(this.wetPreset, this.urbanReflections));
     };
-    material.customProgramCacheKey = () => this.wetPreset ? 'apex-wet-preset-road-v5' : 'apex-road-v5';
+    material.customProgramCacheKey = () => `${this.wetPreset ? 'apex-wet' : 'apex-dry'}-${this.urbanReflections ? 'urban' : 'rural'}-road-v7`;
   }
 
   setWeather(wetness: number, spray = 0) {
@@ -338,7 +349,7 @@ const roadWetSurface = (wetPreset: boolean) => /* glsl */`
   }
 `;
 
-const roadLightingContribution = (wetPreset: boolean) => /* glsl */`
+const roadLightingContribution = (wetPreset: boolean, urbanReflections: boolean) => /* glsl */`
   if (roadWeather.x > 0.0 || ${wetPreset ? 'true' : 'false'}) {
     reflectedLight.indirectSpecular *= 1.0 + roadPuddleMask * .55 + roadWeather.x * .38 + roadSprayFilm * .20;
     // Softly compress point-source SpotLight specular spikes so puddles reflect stretched pillars rather than circular bloom blobs.
@@ -380,7 +391,8 @@ const roadLightingContribution = (wetPreset: boolean) => /* glsl */`
         }
       }
 
-      // Ambient neon skyline color reflection bands along wet pools and grazing sightlines.
+      ${urbanReflections ? /* glsl */`
+      // Ambient neon skyline color reflection bands along wet pools in Neon Harbor.
       float horizonBand = smoothstep(-.04, .18, roadRay.y) * (1.0 - smoothstep(.16, .52, roadRay.y));
       float az = atan(roadRay.z, roadRay.x);
       float skylinePulse = .5 + .5 * sin(az * 5.0 + vRoadWorld.x * .009 + vRoadWorld.z * .007);
@@ -391,6 +403,11 @@ const roadLightingContribution = (wetPreset: boolean) => /* glsl */`
       vec3 skylineGlow = mix(neonCyan, neonAmber, smoothstep(.28, .76, skylinePulse));
       skylineGlow = mix(skylineGlow, neonMagenta, smoothstep(.72, .96, accentPulse) * .42);
       localReflection += skylineGlow * horizonBand * mix(.08, .36, roadPuddleMask) * fresnel;
+      ` : /* glsl */`
+      // Natural overcast sky & horizon cloud reflection in rural wet puddles (no city neon).
+      float skyHorizon = smoothstep(-.02, .22, roadRay.y) * (1.0 - smoothstep(.25, .75, roadRay.y));
+      localReflection += vec3(.24, .29, .34) * skyHorizon * mix(.05, .20, roadPuddleMask) * fresnel;
+      `}
 
       // Player and nearby rivals cast elongated wet-tarmac headlight & taillight reflections.
       localReflection += roadVehicleReflection(roadLightOrigin, roadLightShape, roadLightStrengths, roadRay, rayAcross, rayAlong, roadPuddleMask);
