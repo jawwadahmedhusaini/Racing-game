@@ -173,7 +173,9 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   const white=new THREE.MeshStandardMaterial({color:'#e7e3d6',roughness:.86});
   const reflectionFixtures: RoadReflectionFixture[] = [];
   const roadLighting = new RoadLighting(night, reflectionFixtures, track.length, lightingDark ? 1 : .08, night);
+  const isAlpine=track.id==='alpine',isDesert=track.id==='desert',isCanyon=track.id==='canyon';
   const asphalt = asphaltMaterial(track.length, track.width, night, roadLighting);
+  if(isAlpine){asphalt.clearcoat=.24;asphalt.clearcoatRoughness=.32;asphalt.roughness=.78;}
   const edgeOffset=(side:number)=>(distance:number)=>side*track.forkOffset(distance)*(track.shortcut?.side===side?1:0);
   const leftOffset=edgeOffset(-1),rightOffset=edgeOffset(1);
   const road=ribbon(track,-half,half,.015,asphalt,leftOffset,rightOffset);scene.add(road);
@@ -182,18 +184,29 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   const sidewalkMat=night?new THREE.MeshStandardMaterial({color:'#57616a',map:tiled('ground-color.png',2),normalMap:tiled('ground-normal.png',2),normalScale:new THREE.Vector2(.22,.22),roughness:.84}):undefined;
   const harborCurbMat=night?new THREE.MeshStandardMaterial({color:'#d8a63c',roughness:.66,metalness:.12}):undefined;
   const forestShoulder=track.id==='forest'&&hasSurface('../biomes/forest-floor-diff.webp');
-  const shoulderColor=track.id==='canyon'?'#ab6d4c':track.id==='alpine'?'#cbd7df':track.id==='forest'?(forestShoulder?'#96a088':'#5a6148'):track.id==='desert'?'#c6bcb4':'#beb39c';
+  const alpineShoulder=isAlpine&&hasSurface('../biomes/alpine-snow-diff.webp');
+  const canyonShoulder=isCanyon&&hasSurface('../biomes/canyon-sandstone-diff.webp');
+  const desertShoulder=isDesert&&hasSurface('../biomes/salt-crust-diff.webp');
+  const shoulderDiff=forestShoulder?'../biomes/forest-floor-diff.webp'
+    :alpineShoulder?'../biomes/alpine-snow-diff.webp'
+    :canyonShoulder?'../biomes/canyon-sandstone-diff.webp'
+    :desertShoulder?'../biomes/salt-crust-diff.webp':'ground-color.png';
+  const shoulderNorm=forestShoulder?'../biomes/forest-floor-norm.webp'
+    :alpineShoulder?'../biomes/alpine-snow-norm.webp'
+    :canyonShoulder?'../biomes/canyon-sandstone-norm.webp'
+    :desertShoulder?'../biomes/salt-crust-norm.webp':'ground-normal.png';
+  const shoulderColor=isCanyon?(canyonShoulder?'#d89f80':'#ab6d4c'):isAlpine?'#dce6ee':track.id==='forest'?(forestShoulder?'#96a088':'#5a6148'):isDesert?'#ded4cc':'#beb39c';
   const shoulderMaterial=!night?new THREE.MeshStandardMaterial({
     color:shoulderColor,
-    map:tiled(forestShoulder?'../biomes/forest-floor-diff.webp':'ground-color.png',1),
-    normalMap:tiled(forestShoulder?'../biomes/forest-floor-norm.webp':'ground-normal.png',1),
-    normalScale:new THREE.Vector2(forestShoulder?.65:.38,forestShoulder?.65:.38),
-    roughness:forestShoulder?.82:.96,polygonOffset:true,polygonOffsetFactor:1,
+    map:tiled(shoulderDiff,1),
+    normalMap:tiled(shoulderNorm,1),
+    normalScale:new THREE.Vector2(forestShoulder||canyonShoulder?.65:.42,forestShoulder||canyonShoulder?.65:.42),
+    roughness:desertShoulder?.55:alpineShoulder?.72:forestShoulder?.82:.94,polygonOffset:true,polygonOffsetFactor:1,
   }):undefined;
   for(const side of [-1,1]){
     const offset=side<0?leftOffset:rightOffset;
     scene.add(ribbon(track,side<0?-half-1:half,side<0?-half:half+1,-.04,concrete,offset,offset));
-    scene.add(wallRibbon(track,side*(half+1),-.15,-2.3,wallMaterial,offset));
+    if(!isDesert)scene.add(wallRibbon(track,side*(half+1),-.15,-2.3,wallMaterial,offset));
     scene.add(ribbon(track,side*(half-.42)-.075,side*(half-.42)+.075,.036,white,offset,offset));
     if(gutterMaterial)scene.add(ribbon(track,side<0?-half-.08:half-.34,side<0?-half+.34:half+.08,.026,gutterMaterial,offset,offset));
     if(sidewalkMat&&harborCurbMat){
@@ -213,26 +226,43 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
     // Outer lanes travel farther through a bend; scale panels to keep the barrier continuous.
     const extension=(side===-1?leftOffset:rightOffset)(d);
     const spanLen=4.16*Math.max(.6,1+s.curvature*(side*(half+.45)+extension));
+    if(isDesert){
+      // Open Bonneville salt-flat horizon: sleek spaced motorsport pylons instead of opaque highway walls.
+      if(Math.floor(d/4.1)%4===0){
+        posts.push(at(s,side*(half+.48)+extension,.52,new THREE.Vector3(.26,1.04,.26)));
+        reflectors.push(at(s,side*(half+.48)+extension,.96,new THREE.Vector3(.28,.18,.28)));
+      }
+      continue;
+    }
     const seaBridgeView=track.id==='coast'&&s.position.x>140&&side===1;
-    // Open coastal railing feel on Costa Aurelia's seaside bridge; rustic timber/W-beam on Blackpine.
-    const barrierH=seaBridgeView?.68:isTimberGuard?.78:1.06;
-    const barrierY=seaBridgeView?.36:isTimberGuard?.58:.54;
-    const barrierW=isTimberGuard?.30:.55;
+    // Packed snowbanks on Glacier Pass, open railing on Costa Aurelia sea bridge, timber/W-beam on Blackpine.
+    const barrierH=isAlpine?.92:seaBridgeView?.68:isTimberGuard?.78:1.06;
+    const barrierY=isAlpine?.46:seaBridgeView?.36:isTimberGuard?.58:.54;
+    const barrierW=isAlpine?.96:isTimberGuard?.30:.55;
     jerseys.push(at(s,side*(half+.45)+extension,barrierY,new THREE.Vector3(barrierW,barrierH,spanLen)));
     if(isTimberGuard||Math.floor(d/4.1)%3===0){
-      posts.push(at(s,side*(half+.45)+extension,isTimberGuard?.62:1.26,new THREE.Vector3(isTimberGuard?.14:.055,isTimberGuard?1.24:.72,isTimberGuard?.14:.065)));
-      if(Math.floor(d/4.1)%3===0)reflectors.push(at(s,side*(half+.12)+extension,.77,new THREE.Vector3(.07,.08,.2)));
+      posts.push(at(s,side*(half+.45)+extension,isAlpine?1.08:isTimberGuard?.62:1.26,new THREE.Vector3(isAlpine?.08:isTimberGuard?.14:.055,isAlpine?1.75:isTimberGuard?1.24:.72,isAlpine?.08:isTimberGuard?.14:.065)));
+      if(Math.floor(d/4.1)%3===0)reflectors.push(at(s,side*(half+.12)+extension,isAlpine?1.78:.77,new THREE.Vector3(isAlpine?.12:.07,isAlpine?.26:.08,isAlpine?.12:.2)));
     }
   }}
   for(let d=0;d<track.length;d+=32){const s=track.sample(d);if(night||s.position.x>135){const base=night&&s.position.z>-472?-2:-11,height=s.position.y-2.2-base;for(const side of [-1,1])piers.push(matrix(new THREE.Vector3(s.position.x+s.right.x*side*5.7,base+height/2,s.position.z+s.right.z*side*5.7),new THREE.Vector3(1.8,height,2.7),s.yaw));caps.push(at(s,0,-2.5,new THREE.Vector3(track.width+1,.8,3.8)));joints.push(at(s,0,.032,new THREE.Vector3(track.width,.012,.07)));}}
   instanced(scene,new THREE.BoxGeometry(),white,laneMarks,false);
-  instanced(scene,isTimberGuard?new THREE.BoxGeometry():jerseyGeometry(),barrierMat,jerseys,true);
-  instanced(scene,new THREE.BoxGeometry(),isTimberGuard?darkMetal:metal,posts,true);
+  const snowbankMat=isAlpine?new THREE.MeshStandardMaterial({
+    color:'#e4edf4',
+    map:tiled(alpineShoulder?'../biomes/alpine-snow-diff.webp':'ground-color.png',1),
+    normalMap:tiled(alpineShoulder?'../biomes/alpine-snow-norm.webp':'ground-normal.png',1),
+    normalScale:new THREE.Vector2(.45,.45),roughness:.74,
+  }):barrierMat;
+  const postMat=isDesert?new THREE.MeshStandardMaterial({color:'#d94726',roughness:.58,metalness:.1})
+    :isAlpine?new THREE.MeshStandardMaterial({color:'#f07b24',roughness:.62})
+    :isTimberGuard?darkMetal:metal;
+  if(jerseys.length)instanced(scene,isTimberGuard?new THREE.BoxGeometry():jerseyGeometry(),snowbankMat,jerseys,true);
+  instanced(scene,isDesert?new THREE.CylinderGeometry(.25,.65,1,8):new THREE.BoxGeometry(),postMat,posts,true);
   instanced(scene,new THREE.BoxGeometry(),concrete,[...piers,...caps],true);
   instanced(scene,new THREE.BoxGeometry(),new THREE.MeshStandardMaterial({color:'#15191b',roughness:.9}),joints,false);
-  const reflectorGroup=instanced(scene,new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({color:isTimberGuard?'#ffb84d':'#f4d5a2'}),reflectors,false);
+  const reflectorGroup=instanced(scene,new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({color:isDesert?'#ffffff':isAlpine?'#ff8822':isTimberGuard?'#ffb84d':'#f4d5a2'}),reflectors,false);
   reflectorGroup?.traverse(o=>{o.userData.lowDetail=true;});
-  for(const side of [-1,1]){const offset=side===-1?leftOffset:rightOffset;scene.add(ribbon(track,side*(half+.45)-.045,side*(half+.45)+.045,GUARDRAIL_HEIGHT,metal,offset,offset));}
+  if(!isDesert&&!isAlpine)for(const side of [-1,1]){const offset=side===-1?leftOffset:rightOffset;scene.add(ribbon(track,side*(half+.45)-.045,side*(half+.45)+.045,GUARDRAIL_HEIGHT,metal,offset,offset));}
   // Tire wear, patch seams and road drains give the tarmac scale without a noisy overlay.
   const skidMat=new THREE.MeshBasicMaterial({color:'#0b1014',transparent:true,opacity:night?.06:.09,depthWrite:false});
   for(const x of [-6.1,-5.0,-1.0,.1,4.1,5.2])scene.add(ribbon(track,x,x+.17,.037,skidMat));
@@ -254,7 +284,8 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   await checkpoint('Installing circuit lighting…');
   const poleTransforms:THREE.Matrix4[]=[],armTransforms:THREE.Matrix4[]=[],bulbs:THREE.Matrix4[]=[];
   const coneTransforms:THREE.Matrix4[]=[],coneColors:THREE.Color[]=[];
-  for(let d=18;d<track.length;d+=night?38:64){if(night&&isHarborUnderpass(d,track.length))continue;const s=track.sample(d);for(const side of night?[-1,1]:[1]){
+  // Leave Bonneville Saltline open to the sunset sky without urban streetlamp clutter.
+  if(!isDesert)for(let d=18;d<track.length;d+=night?38:64){if(night&&isHarborUnderpass(d,track.length))continue;const s=track.sample(d);for(const side of night?[-1,1]:[1]){
     poleTransforms.push(at(s,side*(half+1.5),4.3,new THREE.Vector3(.12,8.6,.12)));
     armTransforms.push(at(s,side*(half+.35),8.4,new THREE.Vector3(2.5,.10,.12)));
     const bulb = at(s,side*(half-.8),8.32,new THREE.Vector3(.85,.07,.34));

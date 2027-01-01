@@ -19,20 +19,47 @@ export function addCircuitDetail(scene:THREE.Scene,track:Track,space:RoadSpace,h
     geometry.rotateY(yaw).translate(position.x,position.y,position.z);const list=batches.get(material)??[];list.push(geometry.index?geometry.toNonIndexed():geometry);if(geometry.index)geometry.dispose();batches.set(material,list);
   };
   const block=(base:THREE.Vector3,yaw:number,x:number,y:number,z:number,w:number,h:number,d:number,mat:THREE.Material)=>add(new THREE.BoxGeometry(w,h,d),mat,new THREE.Vector3(x,y,z).applyAxisAngle(up,yaw).add(base),yaw);
-  // Brake-distance references teach the route instead of relying on a wall hit.
+  // 150m / 100m / 50m motorsport braking distance boards before hard bends.
   const used:number[]=[],brakeMats=new Map<number,THREE.MeshStandardMaterial>();
-  for(const before of [100,50]){
-    const mat=new THREE.MeshStandardMaterial({map:signTexture(String(before),track.id==='coast'?'#f0cf96':'#a5dce8','BRAKE'),roughness:.7,emissive:'#ffffff',emissiveIntensity:track.id==='city'?.3:0});
+  for(const before of [150,100,50]){
+    const mat=new THREE.MeshStandardMaterial({map:signTexture(String(before),track.id==='coast'?'#f0cf96':track.id==='canyon'?'#f29b58':track.id==='desert'?'#ffba5a':'#a5dce8','BRAKE'),roughness:.7,emissive:'#ffffff',emissiveIntensity:track.id==='city'?.32:.08});
     mat.emissiveMap=mat.map;
     brakeMats.set(before,mat);
   }
+  const tireBlack=new THREE.MeshStandardMaterial({color:'#1d2126',roughness:.88});
+  const tireRed=new THREE.MeshStandardMaterial({color:'#c9362d',roughness:.74});
+  const tireWhite=new THREE.MeshStandardMaterial({color:'#e8e4da',roughness:.78});
+  const curbRed=new THREE.MeshStandardMaterial({color:'#c93228',roughness:.82,polygonOffset:true,polygonOffsetFactor:-1});
+  const curbWhite=new THREE.MeshStandardMaterial({color:'#ece8de',roughness:.84,polygonOffset:true,polygonOffsetFactor:-1});
   for(let d=90;d<track.length-100;d+=18){
-    if((track.id==='city'&&isHarborFreightSection(d))||Math.abs(track.sample(d).curvature)<.012||used.some(v=>Math.abs(d-v)<180))continue;used.push(d);
-    for(const before of [100,50]){
+    if((track.id==='city'&&isHarborFreightSection(d))||Math.abs(track.sample(d).curvature)<.011||used.some(v=>Math.abs(d-v)<180))continue;used.push(d);
+    for(const before of [150,100,50]){
       const s=track.sample(d-before),p=s.position.clone().addScaledVector(s.right,12);
       if(!space.place('braking-board',p.x,p.z,.65))continue;
       block(p,s.yaw,0,1.3,0,.065,2.6,.065,steel);block(p,s.yaw,0,2.4,0,1.15,.8,.06,brakeMats.get(before)!);
     }
+    // Outside-corner motorsport tire-barrier wall behind the barrier edge (safely clear of road).
+    const apex=track.sample(d),outSide=apex.curvature>0?-1:1;
+    for(let k=-2;k<=2;k++){
+      const s=track.sample(d+k*4.2),p=s.position.clone().addScaledVector(s.right,outSide*11.6);
+      if(!space.place('tire-barrier',p.x,p.z,.95))continue;
+      for(let tier=0;tier<2;tier++){
+        const tire=new THREE.CylinderGeometry(.42,.42,.36,10);
+        add(tire,tier===1?(k%2===0?tireRed:tireWhite):tireBlack,p.clone().add(new THREE.Vector3(0,.22+tier*.38,0)),s.yaw);
+      }
+    }
+  }
+  // 3D FIA red/white striped apex rumble curbs along real corner inside/outside edges.
+  for(let d=12,idx=0;d<track.length-12;d+=2.6,idx++){
+    const s=track.sample(d);
+    if(Math.abs(s.curvature)<.0042)continue;
+    if(track.ramps.some(r=>Math.abs(d-track.length*r.fraction)<r.length+8))continue;
+    const inSide=s.curvature>0?1:-1;
+    const bounds=track.roadBounds(d);
+    const edge=inSide>0?bounds.right-.42:bounds.left+.42;
+    const pos=s.position.clone().addScaledVector(s.right,edge);
+    pos.y+=.048;
+    block(pos,s.yaw,0,0,0,.78,.065,2.52,idx%2===0?curbRed:curbWhite);
   }
   // Tall fabric banners leave the road and all starting-grid sightlines clear.
   const bannerMats={
@@ -75,5 +102,5 @@ export function addCircuitDetail(scene:THREE.Scene,track:Track,space:RoadSpace,h
     }
   }
   for(const [material,geometries] of batches){const merged=mergeGeometries(geometries)!;geometries.forEach(g=>g.dispose());const group=spatialMesh(merged,material,true,240);group.name='circuit-detail';scene.add(group);}
-  for(const mat of [...brakeMats.values(),bannerMats.pos,bannerMats.neg]){if(!batches.has(mat)){mat.map?.dispose();mat.dispose();}}
+  for(const mat of [...brakeMats.values(),bannerMats.pos,bannerMats.neg,tireBlack,tireRed,tireWhite,curbRed,curbWhite]){if(!batches.has(mat)){mat.map?.dispose();mat.dispose();}}
 }

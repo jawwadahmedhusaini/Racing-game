@@ -74,7 +74,7 @@ export class WeatherEffects {
     forceSinglePass: true,
   }));
 
-  private readonly bolt?: THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>;
+  private readonly bolt?: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
   private readonly inverseCamera = new THREE.Quaternion();
   private readonly boltForward = new THREE.Vector3();
   private readonly boltAcross = new THREE.Vector3();
@@ -97,15 +97,43 @@ export class WeatherEffects {
       scene.add(mesh);
     }
     if (trackId === 'desert') {
+      // Tapered volumetric plasma lightning ribbon (6 vertices / 2 triangles per segment) with glowing halo.
       const geometry = new THREE.BufferGeometry();
-      const vertices = new THREE.Float32BufferAttribute(new Float32Array(boltSegments * 6), 3);
+      const vertices = new THREE.Float32BufferAttribute(new Float32Array(boltSegments * 18), 3);
+      const uvs = new THREE.Float32BufferAttribute(new Float32Array(boltSegments * 12), 2);
+      for (let i = 0; i < boltSegments; i++) {
+        uvs.setXY(i * 6 + 0, 0, 0); uvs.setXY(i * 6 + 1, 1, 0); uvs.setXY(i * 6 + 2, 0, 1);
+        uvs.setXY(i * 6 + 3, 1, 0); uvs.setXY(i * 6 + 4, 1, 1); uvs.setXY(i * 6 + 5, 0, 1);
+      }
       geometry.setAttribute('position', vertices.setUsage(THREE.DynamicDrawUsage));
-      this.bolt = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({
-        color: '#c0d9eb', transparent: true, opacity: 0, depthWrite: false, fog: false, toneMapped: false,
+      geometry.setAttribute('uv', uvs);
+      this.bolt = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
+        uniforms: {uEnergy: {value: 0}},
+        transparent: true,
+        depthWrite: false,
+        fog: false,
+        toneMapped: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        vertexShader: 'varying vec2 vBoltUv;void main(){vBoltUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+        fragmentShader: `
+          uniform float uEnergy;
+          varying vec2 vBoltUv;
+          void main(){
+            float d=abs(vBoltUv.x*2.0-1.0);
+            float core=smoothstep(.42,.0,d);
+            float halo=pow(clamp(1.0-d,0.0,1.0),2.4)*.68;
+            vec3 col=mix(vec3(.45,.72,1.0),vec3(1.8,1.95,2.2),core);
+            float alpha=(core+halo)*uEnergy;
+            if(alpha<=.005)discard;
+            gl_FragColor=vec4(col*alpha,alpha);
+          }
+        `,
       }));
       this.bolt.name = 'storm-lightning';
       this.bolt.frustumCulled = false;
       this.bolt.visible = false;
+      this.bolt.userData.skipAO = true;
       scene.add(this.bolt);
     }
   }
@@ -192,7 +220,7 @@ export class WeatherEffects {
     const energy = THREE.MathUtils.smoothstep(this.strikeAge, 0, .15)
       * (1 - THREE.MathUtils.smoothstep(this.strikeAge, .19, strikeDuration));
     this.bolt.visible = energy > 0;
-    this.bolt.material.opacity = energy * .65;
+    this.bolt.material.uniforms.uEnergy.value = energy;
     return energy;
   }
 
@@ -203,26 +231,33 @@ export class WeatherEffects {
     this.boltAcross.set(-this.boltForward.z, 0, this.boltForward.x);
     camera.getWorldPosition(this.boltOrigin).addScaledVector(this.boltForward, 420)
       .addScaledVector(this.boltAcross, (rng() - .5) * 220);
-    const point = (index: number, across: number, height: number) => {
+    const seg = (index: number, ax: number, ay: number, bx: number, by: number, halfW: number) => {
       const {x, y, z} = this.boltOrigin;
-      vertices.setXYZ(index, x + this.boltAcross.x * across, y + height, z + this.boltAcross.z * across);
+      const sx = this.boltAcross.x, sz = this.boltAcross.z;
+      const base = index * 6;
+      const set = (o: number, across: number, height: number) =>
+        vertices.setXYZ(base + o, x + sx * across, y + height, z + sz * across);
+      set(0, ax - halfW, ay); set(1, ax + halfW, ay); set(2, bx - halfW * .82, by);
+      set(3, ax + halfW, ay); set(4, bx + halfW * .82, by); set(5, bx - halfW * .82, by);
     };
-    let across = 0, height = 120, branchAcross = 0, branchHeight = 0;
+    let across = 0, height = 148, branchAcross = 0, branchHeight = 0;
     for (let i = 0; i < 8; i++) {
       if (i === 3) {
         branchAcross = across;
         branchHeight = height;
       }
-      point(i * 2, across, height);
-      across += (rng() - .5) * 32;
-      height -= 9 + rng() * 7;
-      point(i * 2 + 1, across, height);
+      const nextAcross = across + (rng() - .5) * 34;
+      const nextHeight = height - (12 + rng() * 9);
+      seg(i, across, height, nextAcross, nextHeight, 4.4 - i * .32);
+      across = nextAcross;
+      height = nextHeight;
     }
     for (let i = 8; i < boltSegments; i++) {
-      point(i * 2, branchAcross, branchHeight);
-      branchAcross -= 8 + rng() * 14;
-      branchHeight -= 6 + rng() * 7;
-      point(i * 2 + 1, branchAcross, branchHeight);
+      const nextAcross = branchAcross - (10 + rng() * 16);
+      const nextHeight = branchHeight - (8 + rng() * 9);
+      seg(i, branchAcross, branchHeight, nextAcross, nextHeight, 2.4 - (i - 8) * .45);
+      branchAcross = nextAcross;
+      branchHeight = nextHeight;
     }
     vertices.needsUpdate = true;
   }

@@ -410,6 +410,19 @@ function alpine(art:RouteArt){
       art.part(cliff,'rock',snow,[x+.45,y+h*.78,z-.4],[13,h*.28,20],'solid',[0,i*.66,0],false);
     }
   }
+  // Snow-dusted alpine conifers along Glacier Pass slopes.
+  const pineRng=random(6142);
+  for(let d=14;d<art.track.length;d+=24){
+    const frame=art.road(d/art.track.length);
+    for(const side of [-1,1]){
+      const p=local(frame,side*(21+pineRng()*26),0,(pineRng()-.5)*14);
+      const h=8+pineRng()*10,width=h*(.31+pineRng()*.08);
+      if(art.space.place('alpine-pine',p.x,p.z,width*.56)){
+        const y=art.ground(p.x,p.z);
+        art.part({base:new THREE.Vector3(p.x,y-.18,p.z),yaw:pineRng()*Math.PI*2},'spruce',pineRng()>.4?'#d5e6e6':'#b8d0cf',[0,0,0],[width,h,width],'solid',undefined,false);
+      }
+    }
+  }
   roadsideRocks(art,[...slate,snow],93,36);
 }
 
@@ -519,6 +532,19 @@ function canyon(art:RouteArt){
     for(const [x,z,h,d] of [[-3,0,14,4.4],[3,3,10,3],[1,-5,8,2.7]]){
       mesa(art,{base:local(frame,x,.65,z),yaw:frame.yaw+.31},d,h,d);
       art.part(frame,'rock',stone[1],[x,h*.91-1.72,z],[d*.94,1.15,d*.87]);
+    }
+  }
+  // Low desert sagebrush & scrub clusters along Red Mesa red-dirt shoulders.
+  const scrubRng=random(8812);
+  for(let d=16;d<art.track.length;d+=18){
+    const frame=art.road(d/art.track.length);
+    for(const side of [-1,1]){
+      if(scrubRng()>.62)continue;
+      const p=local(frame,side*(15+scrubRng()*14),0,(scrubRng()-.5)*10);
+      if(!art.space.place('desert-scrub',p.x,p.z,1.2))continue;
+      p.y=art.ground(p.x,p.z)+.38;
+      const w=1.1+scrubRng()*1.2,h=.75+scrubRng()*.85;
+      art.part({base:p,yaw:scrubRng()*6.28},'rock',scrubRng()>.5?'#646c49':'#757652',[0,0,0],[w,h,w],'solid',undefined,false);
     }
   }
   roadsideRocks(art,stone,179,29);
@@ -664,6 +690,17 @@ function desert(art:RouteArt){
   for(const [f,h,side] of [[.051,27,-1],[observatoryAt+.018,32,-1],[.601,23,1],[sunsetAt+.032,26,1],[.961,23,-1]]){
     const mast=art.site('saltline-antenna',f,side,26,6);
     if(mast)antenna(art,mast,h);
+  }
+  // Distant silhouetted Bonneville mountain range encircling the vast sunset salt flats.
+  const bounds=new THREE.Box3().setFromPoints(art.track.samples.map(s=>s.position));
+  const center=bounds.getCenter(new THREE.Vector3());
+  const rangeRadius=Math.max(bounds.getSize(new THREE.Vector3()).x,bounds.getSize(new THREE.Vector3()).z)*.62+260;
+  for(let i=0;i<28;i++){
+    const a=i/28*Math.PI*2;
+    const dist=rangeRadius+(i%3)*55;
+    const px=center.x+Math.cos(a)*dist,pz=center.z+Math.sin(a)*dist;
+    const h=42+(i%5)*22,w=120+(i%4)*38;
+    art.part({base:new THREE.Vector3(px,bounds.min.y-4+h*.34,pz),yaw:a},'rock',i%2?'#8c7a88':'#9c848a',[0,0,0],[w,h,w*.75],'solid',undefined,false);
   }
   roadsideRocks(art,['#b0a3a8','#a093a0','#cbbdb6','#d9c9bc'],423,91);
 }

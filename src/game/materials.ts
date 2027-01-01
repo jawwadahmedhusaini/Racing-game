@@ -8,6 +8,9 @@ const surfaces = new Map<string, THREE.Texture>();
 const sharedSurfaces=['ground-color.png','ground-normal.png','water-normal.png','../road/asphalt-diff.jpg','../road/asphalt-rough.jpg','../road/asphalt-norm.jpg'];
 const coastSurfaces=['ground-rough.png','grass-color.png','foliage-color.png','foliage-normal.png','bark-color.jpg','bark-normal.png','../biomes/med-plaster-diff.webp','../biomes/med-plaster-norm.webp','../biomes/terracotta-roof-diff.webp','../biomes/terracotta-roof-norm.webp'];
 const forestSurfaces=['ground-rough.png','grass-color.png','foliage-color.png','foliage-normal.png','bark-color.jpg','bark-normal.png','../biomes/forest-floor-diff.webp','../biomes/forest-floor-norm.webp','../biomes/forest-floor-rough.webp'];
+const alpineSurfaces=['foliage-color.png','foliage-normal.png','../biomes/alpine-snow-diff.webp','../biomes/alpine-snow-norm.webp','../biomes/alpine-rock-diff.webp','../biomes/alpine-rock-norm.webp'];
+const canyonSurfaces=['../biomes/canyon-sandstone-diff.webp','../biomes/canyon-sandstone-norm.webp'];
+const desertSurfaces=['../biomes/salt-crust-diff.webp','../biomes/salt-crust-norm.webp'];
 const pendingSurfaces=new Map<string,Promise<void>>();
 
 let compressed:KTX2Loader|undefined;
@@ -30,7 +33,11 @@ async function loadSurface(loader:THREE.TextureLoader, name:string) {
 }
 export async function loadSurfaceAssets(track:TrackId) {
   const loader=new THREE.TextureLoader();
-  const extra=track==='coast'?coastSurfaces:track==='forest'?forestSurfaces:[];
+  const extra=track==='coast'?coastSurfaces
+    :track==='forest'?forestSurfaces
+    :track==='alpine'?alpineSurfaces
+    :track==='canyon'?canyonSurfaces
+    :track==='desert'?desertSurfaces:[];
   const names=extra.length?[...sharedSurfaces,...extra]:sharedSurfaces;
   await Promise.all(names.map(name=>{
     if(surfaces.has(name))return;

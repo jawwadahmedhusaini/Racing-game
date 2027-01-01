@@ -37,45 +37,87 @@ export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:
   grid.setAttribute('color',new THREE.BufferAttribute(colors,3));
   grid.computeVertexNormals();
   const forestMaps=track.id==='forest'&&hasSurface('../biomes/forest-floor-diff.webp');
+  const alpineSnow=track.id==='alpine'&&hasSurface('../biomes/alpine-snow-diff.webp');
+  const alpineRock=track.id==='alpine'&&hasSurface('../biomes/alpine-rock-diff.webp');
+  const canyonMaps=track.id==='canyon'&&hasSurface('../biomes/canyon-sandstone-diff.webp');
+  const desertMaps=track.id==='desert'&&hasSurface('../biomes/salt-crust-diff.webp');
+  const diffName=forestMaps?'../biomes/forest-floor-diff.webp'
+    :alpineSnow?'../biomes/alpine-snow-diff.webp'
+    :canyonMaps?'../biomes/canyon-sandstone-diff.webp'
+    :desertMaps?'../biomes/salt-crust-diff.webp':'ground-color.png';
+  const normName=forestMaps?'../biomes/forest-floor-norm.webp'
+    :alpineSnow?'../biomes/alpine-snow-norm.webp'
+    :canyonMaps?'../biomes/canyon-sandstone-norm.webp'
+    :desertMaps?'../biomes/salt-crust-norm.webp':'ground-normal.png';
   const material=new THREE.MeshStandardMaterial({
-    map:tiled(forestMaps?'../biomes/forest-floor-diff.webp':'ground-color.png',1),
-    normalMap:tiled(forestMaps?'../biomes/forest-floor-norm.webp':'ground-normal.png',1),
+    map:tiled(diffName,1),
+    normalMap:tiled(normName,1),
     ...(forestMaps&&hasSurface('../biomes/forest-floor-rough.webp')?{roughnessMap:tiled('../biomes/forest-floor-rough.webp',1)}:{}),
-    normalScale:new THREE.Vector2(forestMaps?.82:.62,forestMaps?.82:.62),
-    roughness:forestMaps?.82:.97,
+    normalScale:new THREE.Vector2(forestMaps||canyonMaps?.86:desertMaps?.74:.68,forestMaps||canyonMaps?.86:desertMaps?.74:.68),
+    roughness:desertMaps?.62:alpineSnow?.68:forestMaps?.82:.94,
+    metalness:desertMaps?.02:0,
     vertexColors:true,
   });
   material.onBeforeCompile=shader=>{
     shader.uniforms.uHazeColor={value:new THREE.Color(theme.horizon)};
+    if(alpineRock)shader.uniforms.uAlpineRock={value:tiled('../biomes/alpine-rock-diff.webp',1)};
     shader.vertexShader='varying vec3 vCircuitGround; varying vec3 vCircuitNormal;\n'+shader.vertexShader.replace('#include <worldpos_vertex>',
       '#include <worldpos_vertex>\nvCircuitGround=(modelMatrix*vec4(position,1.0)).xyz; vCircuitNormal=mat3(modelMatrix)*normal;');
     const terrain=track.id==='alpine'?`
       vec3 nrm=normalize(vCircuitNormal);
       float drift=14.0*sin(vCircuitGround.x*.032+vCircuitGround.z*.018)+6.0*cos(vCircuitGround.x*.075-vCircuitGround.z*.062);
-      float snow=smoothstep(.36,.84,nrm.y)*smoothstep(-16.0,52.0,vCircuitGround.y+drift);
-      float slateBand=.82+.18*smoothstep(-.5,.7,sin(vCircuitGround.y*.95+vCircuitGround.x*.03));
-      diffuseColor.rgb*=mix(slateBand,1.,snow);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.81,.86)*(tint*.22+.78),snow*.88);
+      float snow=smoothstep(.40,.84,nrm.y)*smoothstep(-16.0,46.0,vCircuitGround.y+drift);
+      float slateBand=.80+.20*smoothstep(-.5,.7,sin(vCircuitGround.y*.95+vCircuitGround.x*.03));
+      ${alpineRock?`
+        vec3 crag=texture2D(uAlpineRock,vCircuitGround.zy*.11).rgb*weights.x
+          +texture2D(uAlpineRock,vCircuitGround.xz*.11).rgb*weights.y
+          +texture2D(uAlpineRock,vCircuitGround.xy*.11).rgb*weights.z;
+        vec3 cragCol=crag*vec3(.56,.62,.69)*slateBand;
+        vec3 snowCol=mix(vec3(.82,.88,.93),photograph*vec3(.92,.96,1.0),.62);
+        diffuseColor.rgb=mix(cragCol,snowCol,snow);
+      `:`
+        diffuseColor.rgb*=mix(slateBand,1.,snow);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.81,.86)*(tint*.22+.78),snow*.88);
+      `}
     `:track.id==='canyon'?`
       vec3 nrm=normalize(vCircuitNormal);
       float warp=sin(vCircuitGround.x*.029+vCircuitGround.z*.017)*2.1+cos(vCircuitGround.z*.041)*1.1;
       float bandA=smoothstep(-.65,.72,sin(vCircuitGround.y*1.15+warp));
       float bandB=smoothstep(-.45,.82,sin(vCircuitGround.y*2.85-warp*.7));
-      vec3 strataTint=mix(vec3(.82,.64,.56),vec3(1.10,.98,.86),bandA)*mix(.88,1.06,bandB);
+      vec3 strataTint=mix(vec3(.80,.58,.46),vec3(1.12,.92,.76),bandA)*mix(.86,1.08,bandB);
       float flatDust=smoothstep(.76,.96,nrm.y);
-      diffuseColor.rgb*=mix(strataTint,vec3(.96,.88,.80),flatDust*.42);
+      ${canyonMaps?`
+        vec3 sandCol=photograph*mix(vec3(1.18,.78,.58),vec3(1.06,.86,.70),flatDust);
+        diffuseColor.rgb=mix(diffuseColor.rgb*.55,sandCol,.76)*mix(strataTint,vec3(.98,.88,.78),flatDust*.48);
+      `:`
+        diffuseColor.rgb*=mix(strataTint,vec3(.96,.88,.80),flatDust*.42);
+      `}
     `:track.id==='forest'?`
       vec3 nrm=normalize(vCircuitNormal);
       float rockFace=1.-smoothstep(.56,.85,nrm.y);
       float mossPatch=.5+.5*sin(vCircuitGround.x*.028+cos(vCircuitGround.z*.025)*1.8);
-      vec3 floorCol=photograph*mix(vec3(.76,.88,.68),vec3(.94,.86,.74),mossPatch);
-      diffuseColor.rgb=mix(mix(diffuseColor.rgb*.62,floorCol,.72),vec3(.34,.39,.40)*(tint*.4+.6),rockFace*.64);
+      vec3 floorCol=photograph*mix(vec3(.72,.84,.64),vec3(.88,.82,.70),mossPatch);
+      diffuseColor.rgb=mix(mix(diffuseColor.rgb*.56,floorCol,.74),vec3(.32,.37,.38)*(tint*.4+.6),rockFace*.64);
     `:`
       float saltMacro=.5+.5*sin(vCircuitGround.x*.022+sin(vCircuitGround.z*.019)*1.6)*cos(vCircuitGround.z*.021);
-      float crust=.92+.11*smoothstep(.2,.85,sin(vCircuitGround.x*.18)*cos(vCircuitGround.z*.18));
-      diffuseColor.rgb*=mix(.92,1.08,saltMacro)*crust;
+      float crust=.92+.12*smoothstep(.2,.85,sin(vCircuitGround.x*.18)*cos(vCircuitGround.z*.18));
+      ${desertMaps?`
+        vec3 saltCol=mix(vec3(.84,.80,.78),vec3(.98,.94,.90),smoothstep(.22,.78,tint));
+        float brine=smoothstep(.56,.88,saltMacro);
+        diffuseColor.rgb=mix(saltCol*crust,vec3(.92,.85,.82),brine*.28);
+      `:`
+        diffuseColor.rgb*=mix(.92,1.08,saltMacro)*crust;
+      `}
     `;
-    shader.fragmentShader='uniform vec3 uHazeColor; varying vec3 vCircuitGround; varying vec3 vCircuitNormal;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+    const extraDecl=alpineRock?'uniform sampler2D uAlpineRock;\n':'';
+    const saltSpecular=track.id==='desert'?`
+      #include <lights_fragment_end>
+      vec3 saltV=normalize(cameraPosition-vCircuitGround);
+      float saltFresnel=pow(1.0-max(dot(normalize(vCircuitNormal),saltV),0.0),3.2);
+      float saltPool=smoothstep(.45,.86,.5+.5*sin(vCircuitGround.x*.018+cos(vCircuitGround.z*.016)*1.7));
+      reflectedLight.indirectSpecular+=vec3(.24,.20,.18)*saltFresnel*(.16+saltPool*.38);
+    `:`#include <lights_fragment_end>`;
+    shader.fragmentShader=`uniform vec3 uHazeColor;\n${extraDecl}varying vec3 vCircuitGround; varying vec3 vCircuitNormal;\n`+shader.fragmentShader.replace('#include <map_fragment>',`
       vec3 weights=pow(abs(normalize(vCircuitNormal)),vec3(4.));
       weights/=max(.001,weights.x+weights.y+weights.z);
       vec3 photograph=texture2D(map,vCircuitGround.zy*.14).rgb*weights.x
@@ -85,14 +127,14 @@ export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:
       float tint=dot(photograph,vec3(.2126,.7152,.0722));
       diffuseColor.rgb *= .59+.72*tint;
       ${terrain}
-    `).replace('#include <fog_fragment>',`
+    `).replace('#include <lights_fragment_end>',saltSpecular).replace('#include <fog_fragment>',`
       #include <fog_fragment>
       float aerialDist=smoothstep(135.,860.,length(cameraPosition-vCircuitGround));
       float aerialElev=1.-smoothstep(24.,210.,vCircuitGround.y)*.28;
       gl_FragColor.rgb=mix(gl_FragColor.rgb,uHazeColor,clamp(aerialDist*aerialElev*.44,0.,.48));
     `);
   };
-  material.customProgramCacheKey=()=>`apex-ground-v4-${track.id}-${forestMaps?1:0}`;
+  material.customProgramCacheKey=()=>`apex-ground-v5-${track.id}-${forestMaps?1:0}-${alpineSnow?1:0}-${canyonMaps?1:0}-${desertMaps?1:0}`;
   const ground=spatialMesh(grid,material,false,340);
   ground.name='terrain';
   return {ground,groundHeight};
