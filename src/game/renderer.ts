@@ -109,7 +109,7 @@ export class RenderSystem {
     this.ao=new ContactAOPass(this.scene,this.camera,1,1);this.ao.blendIntensity=.45;
     this.ao.updateGtaoMaterial({radius:1.2,distanceExponent:1.5,thickness:1.5,distanceFallOff:.8,scale:1,samples:12,screenSpaceRadius:false});
     this.ao.updatePdMaterial({radius:3,rings:2,samples:8});this.composer.addPass(this.ao);
-    this.bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.20,.54,1.68);
+    this.bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.14,.48,1.98);
     this.composer.addPass(this.bloom);
     this.composer.addPass(this.photoLens);
     this.speedPass=new SpeedPass();

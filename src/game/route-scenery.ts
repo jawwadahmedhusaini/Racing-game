@@ -20,23 +20,23 @@ export interface RouteTheme {
 
 const themes = {
   alpine: {
-    fog:'#9db8cb',fogDensity:.00124,sky:'#598ab8',horizon:'#bdd8e5',
-    ambientSky:'#c1dcff',ambientGround:'#7e91a7',sun:'#f6ebdf',sunIntensity:3.0,
+    fog:'#9db8cb',fogDensity:.00118,sky:'#598ab8',horizon:'#bdd8e5',
+    ambientSky:'#c1dcff',ambientGround:'#7e91a7',sun:'#f6ebdf',sunIntensity:2.05,
     ground:'#95a7ac',groundDark:'#657682',groundLight:'#e2eaf0',
   },
   canyon: {
-    fog:'#d9aa88',fogDensity:.00105,sky:'#719dc0',horizon:'#e5b699',
-    ambientSky:'#e9d2bc',ambientGround:'#984f39',sun:'#ffd8a9',sunIntensity:3.2,
+    fog:'#d9aa88',fogDensity:.00098,sky:'#719dc0',horizon:'#e5b699',
+    ambientSky:'#e9d2bc',ambientGround:'#984f39',sun:'#ffd8a9',sunIntensity:2.20,
     ground:'#b37353',groundDark:'#824b39',groundLight:'#d49b70',
   },
   forest: {
-    fog:'#899f9b',fogDensity:.00153,sky:'#658e9e',horizon:'#bac9b0',
-    ambientSky:'#b9dadd',ambientGround:'#4c5740',sun:'#ffe2ad',sunIntensity:2.65,
+    fog:'#899f9b',fogDensity:.00118,sky:'#658e9e',horizon:'#bac9b0',
+    ambientSky:'#b9dadd',ambientGround:'#4c5740',sun:'#ffe2ad',sunIntensity:1.95,
     ground:'#647150',groundDark:'#404d3e',groundLight:'#868667',
   },
   desert: {
-    fog:'#c6a6a5',fogDensity:.00088,sky:'#746c98',horizon:'#f1bd9b',
-    ambientSky:'#d0cef2',ambientGround:'#a395a4',sun:'#ffba86',sunIntensity:2.85,
+    fog:'#c6a6a5',fogDensity:.00084,sky:'#746c98',horizon:'#f1bd9b',
+    ambientSky:'#d0cef2',ambientGround:'#a395a4',sun:'#ffba86',sunIntensity:2.05,
     ground:'#c9bdba',groundDark:'#958b9c',groundLight:'#e2d7ce',
   },
 } satisfies Record<string,RouteTheme>;
@@ -53,13 +53,13 @@ type Frame = {base:THREE.Vector3;yaw:number};
 type Instances = {shape:Primitive;surface:Surface;matrices:THREE.Matrix4[];colors:THREE.Color[];cast:boolean};
 
 const up=new THREE.Vector3(0,1,0);
-const stone=['#c1855d','#a96242','#cb8a61','#a85737','#d69669'];
-const slate=['#52606b','#73838b','#606e7c','#929fa5'];
+const stone=['#b47f5d','#9a6347','#be8863','#96593e','#c7926c'];
+const slate=['#52606b','#73838b','#606e7c','#88959c'];
 const pine=['#cadad2','#e0eee0','#f1e9dd','#dbeae8','#e1e4ea'];
 const umber='#584132';
 const paleWood='#9f7451';
 const snow='#dce8eb';
-const signal='#ed9a3e';
+const signal='#c48442';
 const steel='#46535c';
 
 function local(frame:Frame,x:number,y:number,z:number) {
@@ -71,7 +71,7 @@ function geometry(shape:Primitive):THREE.BufferGeometry {
     case 'box': return new THREE.BoxGeometry();
     case 'round': return new THREE.CylinderGeometry(.5,.5,1,20);
     case 'drum': return new THREE.CylinderGeometry(.43,.5,1,12);
-    case 'cone': return new THREE.CylinderGeometry(.27,.5,1,9);
+    case 'cone': return new THREE.CylinderGeometry(.27,.5,1,12);
     case 'dome': return new THREE.SphereGeometry(.5,28,12,0,Math.PI*2,0,Math.PI/2);
     case 'dish': return new THREE.LatheGeometry([
       new THREE.Vector2(.001,0),new THREE.Vector2(.12,.009),new THREE.Vector2(.23,.032),
@@ -79,17 +79,17 @@ function geometry(shape:Primitive):THREE.BufferGeometry {
       new THREE.Vector2(.496,.179),new THREE.Vector2(.30,.072),new THREE.Vector2(.001,.018),
     ],24);
     case 'rock': {
-      const base=new THREE.CylinderGeometry(.38,.54,1,9,4).toNonIndexed();
+      const base=new THREE.CylinderGeometry(.32,.56,1,14,6).toNonIndexed();
       const points=base.attributes.position;
       for(let i=0;i<points.count;i++){
         const x=points.getX(i),y=points.getY(i),z=points.getZ(i);
         const angle=Math.atan2(x,z);
-        const ridge=1+.17*Math.sin(angle*3+.4)+.11*Math.cos(angle*5-.8);
-        const strata=1+.085*Math.sin(y*13.5+angle*.7)+.05*Math.cos(y*7.0-angle*2.0);
-        const cap=Math.abs(y)>.46?.96:1;
-        const factor=ridge*strata*cap;
-        const ledgeY=y>.46?y+(x-z)*.04:y+(x-z)*.08;
-        points.setXYZ(i,x*factor+(y+.5)*.06,ledgeY,z*factor+y*.08);
+        const ridge=1+.20*Math.sin(angle*3+.4)+.13*Math.cos(angle*5-.8)+.07*Math.sin(angle*7+1.2);
+        const strata=1+.09*Math.sin(y*15.5+angle*.8)+.06*Math.cos(y*8.5-angle*2.0);
+        const crown=y>.34?1-(y-.34)*1.15:1;
+        const factor=ridge*strata*Math.max(.42,crown);
+        const ledgeY=y>.44?y+(x-z)*.06-.03*Math.hypot(x,z):y+(x-z)*.09;
+        points.setXYZ(i,x*factor+(y+.5)*.05,ledgeY,z*factor+y*.07);
       }
       base.computeVertexNormals();
       return base;
@@ -200,6 +200,13 @@ class RouteArt {
   finish(scene:THREE.Scene){
     const shapes=new Map<Primitive,THREE.BufferGeometry>();
     const materials=new Map<string,THREE.Material>();
+    const id=this.track.id;
+    const rockDiff=id==='canyon'&&hasSurface('../biomes/canyon-sandstone-diff.webp')?'../biomes/canyon-sandstone-diff.webp'
+      :(id==='alpine'||id==='forest')&&hasSurface('../biomes/alpine-rock-diff.webp')?'../biomes/alpine-rock-diff.webp'
+      :id==='desert'&&hasSurface('../biomes/salt-crust-diff.webp')?'../biomes/salt-crust-diff.webp':undefined;
+    const rockNorm=id==='canyon'&&hasSurface('../biomes/canyon-sandstone-norm.webp')?'../biomes/canyon-sandstone-norm.webp'
+      :(id==='alpine'||id==='forest')&&hasSurface('../biomes/alpine-rock-norm.webp')?'../biomes/alpine-rock-norm.webp'
+      :hasSurface('ground-normal.png')?'ground-normal.png':undefined;
     for(const {shape,surface,matrices,colors,cast} of this.batches.values()){
       const key=`${surface}/${shape==='spruce'?'spruce':shape==='rock'?'rock':'base'}`;
       let material=materials.get(key),model=shapes.get(shape);
@@ -209,7 +216,8 @@ class RouteArt {
           case 'solid': material=shape==='rock'
             ?new THREE.MeshStandardMaterial({
               roughness:.92,
-              ...(hasSurface('ground-normal.png')?{normalMap:tiled('ground-normal.png',2),normalScale:new THREE.Vector2(.55,.55)}:{}),
+              ...(rockDiff?{map:tiled(rockDiff,2)}:{ }),
+              ...(rockNorm?{normalMap:tiled(rockNorm,2),normalScale:new THREE.Vector2(.75,.75)}:{ }),
             })
             :shape==='spruce'
               ?new THREE.MeshStandardMaterial({
@@ -363,26 +371,26 @@ function retainingWall(art:RouteArt,fraction:number,side:number,count:number){
 }
 
 function quarry(art:RouteArt,frame:Frame){
-  const orange='#bc6334',conveyor='#3e4b53';
-  art.part(frame,'box','#707a80',[0,-.45,0],[21,1.45,28]);
-  cabin(art,{base:local(frame,-6,0,4),yaw:frame.yaw},6.5,9.5,'#7c6655','#596d79');
+  const girder='#536069',conveyor='#3a464e',accent='#7d664f';
+  art.part(frame,'box','#6a747c',[0,-.45,0],[21,1.45,28]);
+  cabin(art,{base:local(frame,-6,0,4),yaw:frame.yaw},6.5,9.5,'#756354','#4d5c66');
   for(const x of [-3,3]){
     for(const [z,y] of [[-13,6],[0,13],[12,20]]){
-      art.beam(frame,[x,0,z],[x*.72,y,z],.53,orange,'metal');
-      art.beam(frame,[-x*.83,0,z-2.3],[x*.72,y,z],.27,orange,'metal');
+      art.beam(frame,[x,0,z],[x*.72,y,z],.53,girder,'metal');
+      art.beam(frame,[-x*.83,0,z-2.3],[x*.72,y,z],.27,girder,'metal');
       art.part(frame,'box',steel,[x,1.1,z],[1.5,2.2,1.7]);
     }
-    art.beam(frame,[x,6,-13],[x*.72,20,12],.62,orange,'metal');
-    art.beam(frame,[x,7.4,-13],[x*.72,21.4,12],.28,orange,'metal');
+    art.beam(frame,[x,6,-13],[x*.72,20,12],.62,girder,'metal');
+    art.beam(frame,[x,7.4,-13],[x*.72,21.4,12],.28,girder,'metal');
     for(let i=0;i<6;i++){
       const z=-13+i*4.15,y=6+i*2.33;
-      art.beam(frame,[x,y,z],[x,y+3.55,z+4.15],.18,orange,'metal');
-      art.beam(frame,[x,y+1.45,z],[x,y+2.2,z+4.15],.18,orange,'metal');
+      art.beam(frame,[x,y,z],[x,y+3.55,z+4.15],.18,girder,'metal');
+      art.beam(frame,[x,y+1.45,z],[x,y+2.2,z+4.15],.18,girder,'metal');
     }
   }
   art.part(frame,'box',conveyor,[0,13.28,-.5],[4.8,.65,28.55],'metal',[-Math.atan2(14,25),0,0]);
   art.part(frame,'cone',steel,[0,19.55,12],[6.7,4,6.4],'metal',[Math.PI,0,0]);
-  art.part(frame,'box','#cf9a4a',[0,22,12],[7.2,2.6,7.2],'metal');
+  art.part(frame,'box',accent,[0,22,12],[7.2,2.6,7.2],'metal');
   for(const side of [-1,1])art.part(frame,'box','#182c3b',[side*3.62,22.35,12],[.06,1.05,5.7],'glass');
   for(let i=0;i<5;i++)art.part(frame,'rock',slate[i%4],[4+Math.sin(i*3)*2,1.2,13-i*2.2],[4.8,3.2,5],'solid',[0,i*1.7,0]);
 }
@@ -399,17 +407,6 @@ function alpine(art:RouteArt){
   retainingWall(art,.036,-1,10);
   retainingWall(art,quarryAt-.018,1,8);
   retainingWall(art,overlookAt,-1,13);
-  for(const f of [.094,.24,.30,.48,.59,.666,.79,.91,.976])for(const side of [-1,1]){
-    const cliff=art.site('alpine-ridge',f,side,79,34);
-    if(!cliff)continue;
-    for(let i=0;i<5;i++){
-      const x=(i-2)*9,z=Math.sin(i*3.4)*10;
-      const foot=local(cliff,x,0,z),y=art.ground(foot.x,foot.z)-cliff.base.y;
-      const h=18+(2-Math.abs(i-2))*9;
-      art.part(cliff,'rock',slate[i%4],[x,y+h*.38,z],[17,h,25],'solid',[0,i*.66,0],false);
-      art.part(cliff,'rock',snow,[x+.45,y+h*.78,z-.4],[13,h*.28,20],'solid',[0,i*.66,0],false);
-    }
-  }
   // Snow-dusted alpine conifers along Glacier Pass slopes.
   const pineRng=random(6142);
   for(let d=14;d<art.track.length;d+=24){
@@ -423,7 +420,7 @@ function alpine(art:RouteArt){
       }
     }
   }
-  roadsideRocks(art,[...slate,snow],93,36);
+  roadsideRocks(art,[...slate,snow],93,44);
 }
 
 function naturalArch(art:RouteArt,fraction:number){
@@ -441,7 +438,7 @@ function naturalArch(art:RouteArt,fraction:number){
         art.part(frame,'rock',stone[layer],[x,y[i]+h*(layer+.37)/5,0],[14.5*scale,h/4.1,13.6*scale],'solid',[0,.24*layer,0]);
       }
     });
-    const segments=21,bands=5,position:number[]=[],color:number[]=[],rng=random(573);
+    const segments=21,bands=5,position:number[]=[],color:number[]=[],uvs:number[]=[],rng=random(573);
     const jitter=Array.from({length:segments+1},()=>rng()-.5);
     const point=(i:number,t:number,side:number)=>{
       const angle=Math.PI*i/segments,sin=Math.sin(angle),cos=-Math.cos(angle);
@@ -451,23 +448,31 @@ function naturalArch(art:RouteArt,fraction:number){
       const z=side*(3.8+sin*.9+(t-.5)*1.7)+1.95*Math.sin(angle*3.7)+jitter[i]*1.65;
       return local(frame,x,height,z);
     };
-    const face=(a:THREE.Vector3,b:THREE.Vector3,c:THREE.Vector3,d:THREE.Vector3,tint:string,shade:number)=>{
+    const face=(a:THREE.Vector3,b:THREE.Vector3,c:THREE.Vector3,d:THREE.Vector3,tint:string,shade:number,u0:number,u1:number,v0:number,v1:number)=>{
       const v=new THREE.Color(tint).multiplyScalar(shade);
-      for(const p of [a,b,c,a,c,d]){position.push(p.x,p.y,p.z);color.push(v.r,v.g,v.b);}
+      const coords:[THREE.Vector3,number,number][]=[[a,u0,v0],[b,u1,v0],[c,u1,v1],[a,u0,v0],[c,u1,v1],[d,u0,v1]];
+      for(const [p,uu,vv] of coords){position.push(p.x,p.y,p.z);color.push(v.r,v.g,v.b);uvs.push(uu,vv);}
     };
     for(let i=0;i<segments;i++){
+      const u0=i/segments*6,u1=(i+1)/segments*6;
       for(let band=0;band<bands;band++){
         const lo=band/bands,hi=(band+1)/bands;
-        for(const side of [-1,1])face(point(i,lo,side),point(i+1,lo,side),point(i+1,hi,side),point(i,hi,side),stone[band],.86+rng()*.25);
+        for(const side of [-1,1])face(point(i,lo,side),point(i+1,lo,side),point(i+1,hi,side),point(i,hi,side),stone[band],.88+rng()*.20,u0,u1,lo*2.5,hi*2.5);
       }
-      face(point(i,0,-1),point(i,0,1),point(i+1,0,1),point(i+1,0,-1),stone[1],.72);
-      face(point(i,1,-1),point(i,1,1),point(i+1,1,1),point(i+1,1,-1),stone[4],1.07);
+      face(point(i,0,-1),point(i,0,1),point(i+1,0,1),point(i+1,0,-1),stone[1],.74,u0,u1,0,1.5);
+      face(point(i,1,-1),point(i,1,1),point(i+1,1,1),point(i+1,1,-1),stone[4],1.04,u0,u1,0,1.5);
     }
     const arch=new THREE.BufferGeometry();
     arch.setAttribute('position',new THREE.Float32BufferAttribute(position,3));
     arch.setAttribute('color',new THREE.Float32BufferAttribute(color,3));
+    arch.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
     arch.computeVertexNormals();
-    const group=spatialMesh(arch,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.94,side:THREE.DoubleSide}),true,280);
+    const archMat=new THREE.MeshStandardMaterial({
+      vertexColors:true,roughness:.94,side:THREE.DoubleSide,
+      ...(hasSurface('../biomes/canyon-sandstone-diff.webp')?{map:tiled('../biomes/canyon-sandstone-diff.webp',1)}:{}),
+      ...(hasSurface('../biomes/canyon-sandstone-norm.webp')?{normalMap:tiled('../biomes/canyon-sandstone-norm.webp',1),normalScale:new THREE.Vector2(.8,.8)}:{}),
+    });
+    const group=spatialMesh(arch,archMat,true,280);
     group.name='sandstone-arch';
     art.group.add(group);
     return;
@@ -475,22 +480,22 @@ function naturalArch(art:RouteArt,fraction:number){
 }
 
 function mesa(art:RouteArt,frame:Frame,width:number,height:number,depth:number){
+  // Natural Monument Valley butte: wide sloping talus apron rising into a sheer monolithic sandstone cliff cap (no overhanging pancake rings).
   const tiers:[number,number,number,number,number,number][]=[
-    [1.14,1.10,.26,0,0,0],
-    [.85,.83,.44,.52,.30,.21],
-    [.73,.71,.13,.82,.46,.38],
-    [.82,.79,.20,.90,.50,.26],
+    [1.34,1.26,.34,0,0,0],
+    [1.04,.98,.38,.35,.22,.18],
+    [.86,.82,.36,.52,.30,.31],
   ];
-  let y=-2.4;
+  let y=-2.8;
   tiers.forEach(([ws,ds,hf,dx,dz,yaw],i)=>{
     const h=height*hf;
-    art.part(frame,'rock',stone[(i*2)%stone.length],[dx,y+h/2,dz],[width*ws,h+.55,depth*ds],'solid',[0,yaw,0],false);
-    y+=h*.91;
+    art.part(frame,'rock',stone[(i*2)%stone.length],[dx,y+h/2,dz],[width*ws,h+1.2,depth*ds],'solid',[0,yaw,0],false);
+    y+=h*.84;
   });
 }
 
 function adobe(art:RouteArt,frame:Frame){
-  const adobe='#bf825a',plaster='#dbab7e',rafter='#674638',shadow='#503c34',teal='#436e6d';
+  const adobe='#b88260',plaster='#cfb090',rafter='#62463a',shadow='#4b3b34',teal='#436362';
   const rooms=[[-5,0,-7,8,5.7,9],[-3,0,3,12,7.2,11],[4,0,8,8,4.2,8],[-4,7.1,2,6,4.2,6]];
   art.part(frame,'box',stone[1],[0,-.64,1],[20,1.6,27]);
   for(const [x,y,z,w,h,d] of rooms){
@@ -507,7 +512,7 @@ function adobe(art:RouteArt,frame:Frame){
   }
   for(const side of [-1,1])art.beam(frame,[1.8+side*.49,0,4.7],[.58+side*.49,7.6,4.7],.14,rafter);
   for(let i=1;i<14;i++)art.beam(frame,[1.31-i*.086,i*.54,4.7],[2.29-i*.086,i*.54,4.7],.11,rafter);
-  art.part(frame,'drum','#a96545',[7.2,1,0],[7.2,2.65,7.2]);
+  art.part(frame,'drum','#a1674a',[7.2,1,0],[7.2,2.65,7.2]);
   art.part(frame,'round',plaster,[7.2,2.25,0],[7.05,.33,7.05]);
   art.part(frame,'round',shadow,[7.2,2.43,0],[1.2,.08,1.1]);
   art.part(frame,'box',rafter,[7.2,.77,-3.17],[1.1,1.55,.16]);
@@ -522,32 +527,18 @@ function canyon(art:RouteArt){
   if(entry)adobe(art,entry);
   for(const f of [mesasAt-.035,mesasAt,mesasAt+.035,.409,.563,.647,.764,.852,.938]){
     for(const side of [-1,1]){
-      const frame=art.site('sandstone-mesa',f,side,66,25);
-      if(frame)mesa(art,frame,36,24+18*(.5+.5*Math.sin(f*38+side)),34);
+      const frame=art.site('sandstone-mesa',f,side,74,25);
+      if(frame)mesa(art,frame,36,22+16*(.5+.5*Math.sin(f*38+side)),34);
     }
   }
-  for(const f of [.051,.102,.192,.263,archAt-.052,.555,.684,.732,.78,.959]){
-    const frame=art.site('sandstone-hoodoo',f,f>.5?-1:1,26,7);
+  for(const f of [.051,.192,.263,archAt-.052,.555,.732,.959]){
+    const frame=art.site('sandstone-hoodoo',f,f>.5?-1:1,28,7);
     if(!frame)continue;
-    for(const [x,z,h,d] of [[-3,0,14,4.4],[3,3,10,3],[1,-5,8,2.7]]){
-      mesa(art,{base:local(frame,x,.65,z),yaw:frame.yaw+.31},d,h,d);
-      art.part(frame,'rock',stone[1],[x,h*.91-1.72,z],[d*.94,1.15,d*.87]);
+    for(const [x,z,h,d] of [[-2.8,0,6.5,4.8],[2.6,2.8,4.6,3.8]]){
+      art.part(frame,'rock',stone[Math.abs(Math.round(f*30))%stone.length],[x,h*.36,z],[d*1.3,h,d*1.1],'solid',[0,f*11,0],false);
     }
   }
-  // Low desert sagebrush & scrub clusters along Red Mesa red-dirt shoulders.
-  const scrubRng=random(8812);
-  for(let d=16;d<art.track.length;d+=18){
-    const frame=art.road(d/art.track.length);
-    for(const side of [-1,1]){
-      if(scrubRng()>.62)continue;
-      const p=local(frame,side*(15+scrubRng()*14),0,(scrubRng()-.5)*10);
-      if(!art.space.place('desert-scrub',p.x,p.z,1.2))continue;
-      p.y=art.ground(p.x,p.z)+.38;
-      const w=1.1+scrubRng()*1.2,h=.75+scrubRng()*.85;
-      art.part({base:p,yaw:scrubRng()*6.28},'rock',scrubRng()>.5?'#646c49':'#757652',[0,0,0],[w,h,w],'solid',undefined,false);
-    }
-  }
-  roadsideRocks(art,stone,179,29);
+  roadsideRocks(art,stone,179,38);
 }
 
 function timberYard(art:RouteArt,frame:Frame){
@@ -627,7 +618,7 @@ function solarField(art:RouteArt,frame:Frame){
 }
 
 function antenna(art:RouteArt,frame:Frame,h:number){
-  const pale='#ded4cc',shadow='#53566c',orange='#bd664b';
+  const pale='#d4cfc8',shadow='#48525c',orange='#9c4e3e';
   const legs=[[-2.9,-2],[2.9,-2],[0,2.9]];
   for(const [x,z] of legs){
     art.part(frame,'box','#817e88',[x,.13,z],[1.32,.58,1.32]);
@@ -691,16 +682,5 @@ function desert(art:RouteArt){
     const mast=art.site('saltline-antenna',f,side,26,6);
     if(mast)antenna(art,mast,h);
   }
-  // Distant silhouetted Bonneville mountain range encircling the vast sunset salt flats.
-  const bounds=new THREE.Box3().setFromPoints(art.track.samples.map(s=>s.position));
-  const center=bounds.getCenter(new THREE.Vector3());
-  const rangeRadius=Math.max(bounds.getSize(new THREE.Vector3()).x,bounds.getSize(new THREE.Vector3()).z)*.62+260;
-  for(let i=0;i<28;i++){
-    const a=i/28*Math.PI*2;
-    const dist=rangeRadius+(i%3)*55;
-    const px=center.x+Math.cos(a)*dist,pz=center.z+Math.sin(a)*dist;
-    const h=42+(i%5)*22,w=120+(i%4)*38;
-    art.part({base:new THREE.Vector3(px,bounds.min.y-4+h*.34,pz),yaw:a},'rock',i%2?'#8c7a88':'#9c848a',[0,0,0],[w,h,w*.75],'solid',undefined,false);
-  }
-  roadsideRocks(art,['#b0a3a8','#a093a0','#cbbdb6','#d9c9bc'],423,91);
+  roadsideRocks(art,['#b0a3a8','#a093a0','#cbbdb6','#d9c9bc'],423,98);
 }

@@ -193,7 +193,7 @@ export class RaceCamera {
     // Apply shake only to the rendered pose so it never feeds back into damping.
     const aeroBuffet = moving && speed > 75 && !mounted ? MathUtils.clamp((speed - 75) / 45, 0, 1) * .014 : 0;
     const curbShake = moving ? (driver.curbRumble ?? 0) * (mounted ? .012 : .022) : 0;
-    const impactShake = moving ? driver.collision * .085 : 0;
+    const impactShake = moving ? driver.collision * Math.min(1, .30 + driver.impact * 1.45) * .085 : 0;
     const shake = moving ? energy * (1 - cinematic) * Math.max(impactShake, this.boost * .024, aeroBuffet, curbShake) : 0;
     camera.position.copy(desired).addScaledVector(right, Math.sin(time * 57) * shake + Math.sin(time * 113) * aeroBuffet * .5 * energy * (1 - cinematic));
     camera.position.y += Math.cos(time * 71) * shake * .6 + Math.cos(time * 97) * curbShake * .45 * energy * (1 - cinematic);

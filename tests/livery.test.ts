@@ -24,7 +24,7 @@ function vehicle(rimName = 'Rim2') {
   const car: CarModel = {
     group, body, wheels: [wheel], dimensions: new THREE.Vector3(2, 1.2, 4.6), paint,
     brake: new THREE.MeshStandardMaterial(), headlamps: new THREE.MeshStandardMaterial(), flames: [],
-    setView() {}, update() {}, dispose() {},
+    setView() {}, setLighting() {}, update() {}, dispose() {},
   };
   return {car, shell, glass, trim, rim, tire, caliper, spin, rimMesh};
 }

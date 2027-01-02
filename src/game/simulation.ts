@@ -175,15 +175,15 @@ export class RaceSimulation {
       }
     }
     // Broadphase for seven cars: physical separation and speed exchange on close contact.
-    for(let pass=0;pass<4;pass++){
+    for(let pass=0;pass<5;pass++){
     for(let i=0;i<this.drivers.length;i++)for(let j=i+1;j<this.drivers.length;j++) {
       const a=this.drivers[i],b=this.drivers[j];if(a.eliminated||b.eliminated||a.finishTime!==null||b.finishTime!==null||Math.abs(a.airborne+a.rampLift-b.airborne-b.rampLift)>1)continue;
-      if(a.handling.wreck>0||b.handling.wreck>0)continue;
       if(Math.abs(a.lateral-b.lateral)>6.4||Math.abs(raceGap(a.distance,b.distance,this.track.length))>6.4)continue;
       const aYaw=this.track.sample(a.distance).yaw,bYaw=this.track.sample(b.distance).yaw,roadTurn=angleDelta(aYaw,bYaw);
       const contact=contactOffset(a,b,this.track.length,roadTurn);
       if(contact){
-        const candidate=takedownCandidate(a,b,contact,roadTurn);
+        const canTakedown=a.handling.wreck<=0&&b.handling.wreck<=0;
+        const candidate=canTakedown?takedownCandidate(a,b,contact,roadTurn):undefined;
         const av=velocity(a),bv=velocity(b,roadTurn);
         const relSpeed=Math.hypot(av.x-bv.x,av.z-bv.z);
         const closing=resolveContactSpeed(a,b,contact,roadTurn);
@@ -195,7 +195,23 @@ export class RaceSimulation {
           a.scrape=Math.max(a.scrape,sparkIntensity);a.scrapeSide=sideA;
           b.scrape=Math.max(b.scrape,sparkIntensity);b.scrapeSide=-sideA;
         }
-        a.lateral+=contact.x;b.lateral-=contact.x;a.distance+=contact.z;b.distance-=contact.z;
+        // Wall-aware lateral separation: if one car is pinned against a rail, push the inboard car clear instead of clipping.
+        let shiftA=contact.x,shiftB=-contact.x;
+        if(contact.x!==0){
+          const railsA=this.roadLimits(a),railsB=this.roadLimits(b);
+          const roomA=shiftA>0?Math.max(0,railsA.right-a.lateral):Math.max(0,a.lateral-railsA.left);
+          const roomB=shiftB>0?Math.max(0,railsB.right-b.lateral):Math.max(0,b.lateral-railsB.left);
+          if(Math.abs(shiftA)>roomA){
+            const rem=Math.sign(shiftA)*(Math.abs(shiftA)-roomA);
+            shiftA=Math.sign(shiftA)*roomA;
+            shiftB-=rem;
+          }else if(Math.abs(shiftB)>roomB){
+            const rem=Math.sign(shiftB)*(Math.abs(shiftB)-roomB);
+            shiftB=Math.sign(shiftB)*roomB;
+            shiftA-=rem;
+          }
+        }
+        a.lateral+=shiftA;b.lateral+=shiftB;a.distance+=contact.z;b.distance-=contact.z;
         a.heading=angleDelta(0,a.heading-angleDelta(aYaw,this.track.sample(a.distance).yaw));
         b.heading=angleDelta(0,b.heading-angleDelta(bYaw,this.track.sample(b.distance).yaw));
         if(closing>1)a.collision=b.collision=.25;

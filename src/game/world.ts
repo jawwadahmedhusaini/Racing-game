@@ -43,8 +43,8 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   await checkpoint('Sculpting the landscape…');
   const fog=customConditions&&weather==='night'?'#121d32':customConditions&&weather==='rain'?'#768b93':theme?.fog??(night?'#172436':'#a7b7bd');
   const lightingDark=weather==='night';
-  scene.background=new THREE.Color(fog);scene.fog=new THREE.FogExp2(fog,weather==='rain'?.0024:theme?.fogDensity??(night?.00185:.00092));scene.environmentIntensity=night?1.18:weather==='rain'?.92:.94;
-  const ambient=new THREE.HemisphereLight(theme?.ambientSky??(night?'#a1bfed':'#b8d3ee'),theme?.ambientGround??(night?'#1e2029':'#6c644e'),lightingDark?.46:weather==='rain'?.54:.58);
+  scene.background=new THREE.Color(fog);scene.fog=new THREE.FogExp2(fog,weather==='rain'?.0024:theme?.fogDensity??(night?.00185:.00092));scene.environmentIntensity=night?.94:weather==='rain'?.78:.78;
+  const ambient=new THREE.HemisphereLight(theme?.ambientSky??(night?'#a1bfed':'#b8d3ee'),theme?.ambientGround??(night?'#1e2029':'#6c644e'),lightingDark?.42:weather==='rain'?.48:.50);
   if(customConditions&&lightingDark){ambient.color.set('#a1bbf5');ambient.groundColor.set('#273450');}
   scene.add(ambient);
   const trackSunDirs:Record<string,[number,number,number]>={
@@ -57,7 +57,7 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
   };
   const sunVec=trackSunDirs[track.id]??[-.65,.48,-.5];
   const sunDirection=new THREE.Vector3(sunVec[0],sunVec[1],sunVec[2]).normalize();
-  const sunLevel=lightingDark?.85:weather==='rain'?1.10:Math.min(2.95,theme?.sunIntensity??2.9);
+  const sunLevel=lightingDark?.82:weather==='rain'?1.05:Math.min(2.25,theme?.sunIntensity??2.15);
   const sun=new THREE.DirectionalLight(lightingDark?'#9bbbed':weather==='rain'?'#d5e1ef':theme?.sun??'#ffe4bd',sunLevel);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-58,right:58,top:64,bottom:-58,near:5,far:480});sun.shadow.bias=-.00012;sun.shadow.normalBias=.032;scene.add(sun,sun.target);
   const followShadow = new FollowShadow(sun, sunDirection);
   const upperCol=new THREE.Color(lightingDark?'#0b1426':weather==='rain'?'#52667a':weather==='dusk'?'#535e86':theme?.sky??'#4f86c2');
@@ -74,8 +74,8 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
       uHorizon:{value:fogCol},
       uSunDir:{value:sunDirection.clone()},
       uSunColor:{value:sunTint},
-      uSunStrength:{value:lightingDark?0.0:weather==='rain'?0.22:1.65},
-      uExposure:{value:lightingDark?0.42:weather==='rain'?0.68:weather==='dusk'?0.92:1.05},
+      uSunStrength:{value:lightingDark?0.0:weather==='rain'?0.18:1.15},
+      uExposure:{value:lightingDark?0.42:weather==='rain'?0.68:weather==='dusk'?0.88:0.96},
       uTint:{value:new THREE.Color(lightingDark?'#7ea0d4':weather==='rain'?'#a8bac6':'#ffffff')},
     },
     vertexShader:/* glsl */`
@@ -442,12 +442,12 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
         // Smooth distance-envelope crossfade prevents abrupt lighting pops when lights reassign.
         const distAhead=Math.abs(d-progress);
         const fade=nearTunnel?1:THREE.MathUtils.clamp(1-Math.max(0,(distAhead-22)/36),0,1);
-        light.intensity=(nearTunnel?1080:410)*fade*fade;
+        light.intensity=(nearTunnel?320:145)*fade*fade;
         light.angle=nearTunnel?.78:1.06;
         light.target.position.copy(sample.position);
       });
     }
-    const beamIntensity=lowPreset||!vehicle||vehicle.active===false?0:inTunnel?115:lightingDark?92:weather==='rain'?62:weather==='dusk'?38:0;
+    const beamIntensity=lowPreset||!vehicle||vehicle.active===false?0:inTunnel?58:lightingDark?48:weather==='rain'?30:weather==='dusk'?20:0;
     headlampRight.crossVectors(forward,UP).normalize();
     const noseOffset=(vehicle?.dimensions.z??4.6)*.44;
     const lampSpread=(vehicle?.dimensions.x??2.0)*.36;

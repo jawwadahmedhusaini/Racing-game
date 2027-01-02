@@ -12,9 +12,6 @@ export function addCircuitDetail(scene:THREE.Scene,track:Track,space:RoadSpace,h
   const steel=new THREE.MeshStandardMaterial({color:'#455057',metalness:.6,roughness:.4});
   const cream=new THREE.MeshStandardMaterial({color:'#e3dac3',roughness:.83});
   const wood=new THREE.MeshStandardMaterial({color:'#886249',roughness:.85});
-  const amber=new THREE.MeshStandardMaterial({color:'#d67d49',roughness:.65});
-  const navy=new THREE.MeshStandardMaterial({color:'#29424d',roughness:.83});
-  const skin=new THREE.MeshStandardMaterial({color:'#b48c70',roughness:.95});
   const add=(geometry:THREE.BufferGeometry,material:THREE.Material,position:THREE.Vector3,yaw=0)=>{
     geometry.rotateY(yaw).translate(position.x,position.y,position.z);const list=batches.get(material)??[];list.push(geometry.index?geometry.toNonIndexed():geometry);if(geometry.index)geometry.dispose();batches.set(material,list);
   };
@@ -92,12 +89,9 @@ export function addCircuitDetail(scene:THREE.Scene,track:Track,space:RoadSpace,h
         block(base,yaw,-2,.65,z,1.5,.16,2.8,wood);for(const dz of [-.9,.9])block(base,yaw,-2,.3,z+dz,1.2,.6,.12,steel);
         for(const x of [-3.8,3.8])block(base,yaw,x,.35,z,1,.7,1,cream);
       }
-      for(let i=0;i<12;i++){
-        const local=new THREE.Vector3(3.2+(i%2)*.5,0,-9+i*1.6).applyAxisAngle(up,yaw).add(base);
-        add(new THREE.CapsuleGeometry(.17,.48,2,6),i%3===0?amber:navy,local.clone().add(new THREE.Vector3(0,1.12,0)));
-        add(new THREE.SphereGeometry(.13,8,5),skin,local.clone().add(new THREE.Vector3(0,1.65,0)));
-        for(const x of [-.10,.10])block(local,yaw,x,.40,0,.12,.80,.14,navy);
-      }
+      // Low stone balustrade along the track-facing terrace edge.
+      block(base,yaw,4.55,.55,0,.32,1.1,22.5,cream);
+      block(base,yaw,4.55,1.12,0,.44,.12,22.8,cream);
       break;
     }
   }

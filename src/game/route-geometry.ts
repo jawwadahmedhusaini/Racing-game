@@ -15,10 +15,23 @@ export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:
     const grain=Math.sin(x*.046+z*.018)*Math.cos(z*.035-x*.016);
     const beyond=Math.max(0,near.distance-25);
     const fade=1-Math.exp(-beyond*.017);
-    const ridges=Math.pow(Math.abs(Math.sin(x*.0064+z*.0044)+.32*Math.sin(x*.021-z*.01))/1.32,3);
-    const mountains=track.id==='alpine'?Math.min(1,beyond/180)*ridges*192:0;
-    const relief=rocky?coarse*(track.id==='alpine'?47:36)+grain*7+mountains:
-      track.id==='forest'?coarse*19+grain*2.5:coarse*4+grain*.65;
+    let mountains=0;
+    if(track.id==='alpine'){
+      // Multi-octave ridged alpine peaks replace the smooth sine-cubed cones with realistic craggy ridges.
+      const r1=1-Math.abs(Math.sin(x*.0068+z*.0048+Math.sin(z*.0042)*1.3));
+      const r2=1-Math.abs(Math.sin(x*.0165-z*.0125+Math.cos(x*.011)*.8));
+      const r3=1-Math.abs(Math.sin(x*.034+z*.029));
+      const crag=Math.pow(r1,2.2)*.64+Math.pow(r2,1.8)*.26+r3*.10;
+      mountains=Math.min(1,beyond/165)*crag*124;
+    }else if(track.id==='desert'){
+      // Continuous sculpted Bonneville mountain range encircling the salt flat beyond 150m.
+      const rim=THREE.MathUtils.smoothstep(beyond,135,310);
+      const ridgeA=1-Math.abs(Math.sin(x*.0052+z*.0038+Math.cos(z*.0031)*1.4));
+      const ridgeB=1-Math.abs(Math.sin(x*.013-z*.0095));
+      mountains=rim*(ridgeA*ridgeA*42+ridgeB*14+8);
+    }
+    const relief=rocky?coarse*(track.id==='alpine'?34:32)+grain*6.5+mountains:
+      track.id==='forest'?coarse*19+grain*2.5:coarse*2.6+grain*.45+mountains;
     const floor=track.id==='desert'?2:near.sample.position.y-(rocky?13:7);
     return THREE.MathUtils.lerp(near.sample.position.y-.96,floor+relief,fade);
   };
@@ -101,12 +114,15 @@ export function routeTerrain(track:Track, theme:RouteTheme, nearest:(x:number,z:
     `:`
       float saltMacro=.5+.5*sin(vCircuitGround.x*.022+sin(vCircuitGround.z*.019)*1.6)*cos(vCircuitGround.z*.021);
       float crust=.92+.12*smoothstep(.2,.85,sin(vCircuitGround.x*.18)*cos(vCircuitGround.z*.18));
+      float rangeMask=smoothstep(6.0,26.0,vCircuitGround.y);
+      vec3 rangeCol=mix(vec3(.56,.48,.52),vec3(.74,.62,.58),smoothstep(10.0,46.0,vCircuitGround.y))*(.78+.28*tint);
       ${desertMaps?`
         vec3 saltCol=mix(vec3(.84,.80,.78),vec3(.98,.94,.90),smoothstep(.22,.78,tint));
         float brine=smoothstep(.56,.88,saltMacro);
-        diffuseColor.rgb=mix(saltCol*crust,vec3(.92,.85,.82),brine*.28);
+        vec3 flatCol=mix(saltCol*crust,vec3(.92,.85,.82),brine*.28);
+        diffuseColor.rgb=mix(flatCol,rangeCol,rangeMask);
       `:`
-        diffuseColor.rgb*=mix(.92,1.08,saltMacro)*crust;
+        diffuseColor.rgb=mix(diffuseColor.rgb*mix(.92,1.08,saltMacro)*crust,rangeCol,rangeMask);
       `}
     `;
     const extraDecl=alpineRock?'uniform sampler2D uAlpineRock;\n':'';

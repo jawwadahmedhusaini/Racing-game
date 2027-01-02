@@ -8,7 +8,7 @@ import {wingGeometry} from './aero';
 import {AssetCache} from './asset-cache';
 import {addVertexSurface,VertexSurfaceMaterial} from './batching';
 import {reshapeGeometry,reshapePoint} from './vehicle-shape';
-export interface CarModel {group:THREE.Group;body:THREE.Group;wheels:THREE.Group[];dimensions:THREE.Vector3;paint:THREE.MeshPhysicalMaterial;brake:THREE.MeshStandardMaterial;headlamps:THREE.MeshStandardMaterial;flames:THREE.Mesh[];setView:(cockpit:boolean,mounted:boolean)=>void;update:(speed:number,steer:number,drift:number,boost:number,braking:boolean,time:number,acceleration?:number,landing?:number,slipAngle?:number,pitchLoad?:number,rollLoad?:number,wheelSpin?:number,curbRumble?:number)=>void;dispose:()=>void;}
+export interface CarModel {group:THREE.Group;body:THREE.Group;wheels:THREE.Group[];dimensions:THREE.Vector3;paint:THREE.MeshPhysicalMaterial;brake:THREE.MeshStandardMaterial;headlamps:THREE.MeshStandardMaterial;flames:THREE.Mesh[];setView:(cockpit:boolean,mounted:boolean)=>void;setLighting:(dark:boolean)=>void;update:(speed:number,steer:number,drift:number,boost:number,braking:boolean,time:number,acceleration?:number,landing?:number,slipAngle?:number,pitchLoad?:number,rollLoad?:number,wheelSpin?:number,curbRumble?:number)=>void;dispose:()=>void;}
 interface VehicleAsset {template:THREE.Group;prepared:Map<string,CarModel>;}
 export function vehicleAssetKey(spec:CarSpec,racing=false){return `${spec.asset??(spec.id==='bmw-m3'?'bmw-m3':spec.shape==='grandtourer'?'solstice-gt':'concept-car')}${racing?'-lod':''}.glb`;}
 function disposeAsset(asset:VehicleAsset){
@@ -154,16 +154,19 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
       if(source.name.startsWith('Paint 1')){
         const hasLiveryMap=!!mat.map;
         mat.color.set(color);
+        // Clearcoat curved car body shells lack MikkTSpace tangents after attribute batching; dropping the tangent-space normalMap eliminates lumpy dent shading on smooth panels.
+        mat.normalMap=null;
         if(hasLiveryMap){
-          mat.metalness=.28;mat.roughness=.26;mat.clearcoat=.85;mat.clearcoatRoughness=.08;
-          mat.envMapIntensity=1.05;
+          mat.metalness=.26;mat.roughness=.25;mat.clearcoat=.85;mat.clearcoatRoughness=.08;
+          mat.envMapIntensity=.92;
         }else{
-          mat.metalness=.44;mat.roughness=.20;mat.clearcoat=.95;mat.clearcoatRoughness=.06;
-          mat.envMapIntensity=1.22;
+          mat.metalness=.42;mat.roughness=.20;mat.clearcoat=.95;mat.clearcoatRoughness=.06;
+          mat.envMapIntensity=1.05;
         }
-        if(mat.normalMap)mat.normalScale?.setScalar(.85);
         applyAutomotivePaintShader(mat);
         paint=mat;
+      }else if(mat.normalMap){
+        mat.normalScale?.setScalar(.45);
       }
       if(source.name==='Paint 1 BMW'){mat.metalness=.50;mat.roughness=racing?.24:.21;mat.clearcoatRoughness=.09;}
       if(source.name.startsWith('Paint 2')){mat.color.set('#222a30');mat.metalness=.44;mat.roughness=.28;mat.clearcoat=.6;mat.clearcoatRoughness=.14;}
@@ -171,7 +174,7 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
         mat.name='Glass';
         mat.color.set(racing?'#101d26':'#2d424e');mat.metalness=.22;mat.roughness=.04;mat.transmission=0;
         mat.transparent=true;mat.opacity=racing ? .78 : spec.id==='orion-r' ? .62 : .68;
-        mat.depthWrite=false;mat.envMapIntensity=1.65;mat.clearcoat=1;mat.clearcoatRoughness=.03;mat.aoMap=null;mat.normalMap=null;
+        mat.depthWrite=false;mat.envMapIntensity=1.35;mat.clearcoat=1;mat.clearcoatRoughness=.03;mat.aoMap=null;mat.normalMap=null;
       }
       if(!spec.asset&&spec.id==='bmw-m3'&&source.name==='Glass'){
         mat.color.set(racing?'#162028':'#3d505a');mat.metalness=.18;mat.roughness=.06;mat.opacity=racing?.80:.66;
@@ -180,13 +183,13 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
       if(source.name.startsWith('Interior 3'))mat.color.set(color).multiplyScalar(.55);
       if(source.name==='Reverse'){mat.emissive.set('#deefff');mat.emissiveIntensity=0;}
       if(source.name==='Brakelight'){
-        mat.emissive.set('#ff1733');mat.emissiveIntensity=3.0;brake=mat;
-        if(!spec.asset&&spec.id==='bmw-m3'){mat.userData.tailIntensity=1.5;mat.userData.stopIntensity=5.2;mat.emissiveIntensity=1.5;}
+        mat.emissive.set('#ff1733');mat.emissiveIntensity=2.6;brake=mat;
+        if(!spec.asset&&spec.id==='bmw-m3'){mat.userData.tailIntensity=1.5;mat.userData.stopIntensity=4.8;mat.emissiveIntensity=1.5;}
       }
-      if(source.name==='Headlight'){mat.emissive.set('#d8f1ff');mat.emissiveIntensity=4.0;headlamps=mat;}
-      if(source.name==='AccentGlow'){mat.emissive.set('#ff6216');mat.emissiveIntensity=3.2;}
-      if(source.name==='Rim2'){if(spec.id!=='orion-r')mat.color.set(spec.shape==='track'?'#c4b082':'#a7b6c4');mat.metalness=.78;mat.roughness=.22;mat.envMapIntensity=1.4;}
-      if(source.name==='Forged wheels and tyres'){mat.metalness=.48;mat.roughness=.32;mat.envMapIntensity=1.35;}
+      if(source.name==='Headlight'){mat.emissive.set('#d8f1ff');mat.emissiveIntensity=1.25;headlamps=mat;}
+      if(source.name==='AccentGlow'){mat.emissive.set('#ff6216');mat.emissiveIntensity=2.4;}
+      if(source.name==='Rim2'){if(spec.id!=='orion-r')mat.color.set(spec.shape==='track'?'#c4b082':'#a7b6c4');mat.metalness=.78;mat.roughness=.22;mat.envMapIntensity=1.2;}
+      if(source.name==='Forged wheels and tyres'){mat.metalness=.48;mat.roughness=.32;mat.envMapIntensity=1.15;}
     }
     const geo=o.geometry.clone().applyMatrix4(o.matrixWorld);
     if(wheelIndex>=0){const center=wheels[wheelIndex].position;geo.translate(-center.x,-center.y,-center.z);}
@@ -265,13 +268,17 @@ function animateCar(group:THREE.Group,body:THREE.Group,wheels:THREE.Group[],dime
   let frontWheelAngle=0,rearWheelAngle=0,previousTime=0,heaveVelocity=0,lastAccel=0,backfireUntil=0;
   const glazing=body.children.filter(part=>part instanceof THREE.Mesh&&part.material.name==='Glass');
   const tailHalos=body.getObjectsByProperty('name','taillight-halo') as THREE.Mesh[];
-  const headlampIntensity=headlamps.emissiveIntensity;
+  let baseHeadlamp=headlamps.emissiveIntensity,isMounted=false;
   const reverse=group.getObjectByName('reverse-lamp') as THREE.Mesh;
-  const tailIntensity=brake.userData.tailIntensity??2.8;
-  const stopIntensity=brake.userData.stopIntensity??6.6;
+  const tailIntensity=brake.userData.tailIntensity??2.5;
+  const stopIntensity=brake.userData.stopIntensity??5.8;
   return {group,body,wheels,dimensions,paint,brake,headlamps,flames,dispose,setView(cockpit,mounted){
     glazing.forEach(part=>{part.visible=!cockpit;});
-    headlamps.emissiveIntensity=mounted?Math.min(headlampIntensity,.55):headlampIntensity;
+    isMounted=mounted;
+    headlamps.emissiveIntensity=mounted?Math.min(baseHeadlamp,.55):baseHeadlamp;
+  },setLighting(dark){
+    baseHeadlamp=dark?3.1:1.25;
+    headlamps.emissiveIntensity=isMounted?Math.min(baseHeadlamp,.55):baseHeadlamp;
   },update(speed,steer,drift,boost,braking,time,acceleration=0,landing=0,slipAngle=0,pitchLoad=0,rollLoad=0,wheelSpin=0,curbRumble=0){
     const delta=previousTime?Math.max(0,Math.min(.1,time-previousTime)):1/60;
     previousTime=time;
@@ -349,10 +356,10 @@ function applyAutomotivePaintShader(material:THREE.MeshPhysicalMaterial){
         float specEnergy = clamp(dot(reflectedLight.directSpecular + reflectedLight.indirectSpecular, vec3(.2126, .7152, .0722)), 0.0, 1.6);
         float ndv = saturate(dot(geometryNormal, geometryViewDir));
         float paintFresnel = pow(1.0 - ndv, 3.0);
-        // Subtle dark-flop under grazing view + rich clearcoat mirror reflection.
-        reflectedLight.directDiffuse *= mix(.84, 1.06, ndv);
-        reflectedLight.indirectSpecular *= 1.0 + paintFresnel * .42;
-        reflectedLight.directSpecular += (diffuseColor.rgb * .65 + vec3(.35)) * flakeSparkle * specEnergy * .22;
+        // Subtle dark-flop under grazing view + controlled clearcoat mirror reflection.
+        reflectedLight.directDiffuse *= mix(.86, 1.04, ndv);
+        reflectedLight.indirectSpecular *= 1.0 + paintFresnel * .28;
+        reflectedLight.directSpecular += (diffuseColor.rgb * .65 + vec3(.35)) * flakeSparkle * specEnergy * .18;
       `,
     );
   };

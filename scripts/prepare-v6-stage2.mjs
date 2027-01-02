@@ -518,7 +518,15 @@ async function processCar(cfg) {
       const result = [];
       for (const [material, chunks] of grouped) {
         const merged = mergeBuckets(chunks);
-        const simplified = simplifyChunk(merged, Math.min(1, ratio * simplifyScale), variant.isLod);
+        const mName = material.getName();
+        const isPaint = mName.startsWith('Paint 1');
+        const isInt = /^int_|alcantara|sparco|belt|racelogic|sas|dash|seat|steer|mangueira/i.test(mName);
+        const effRatio = !variant.isLod && isPaint
+          ? Math.min(1, Math.max(0.68, ratio * 5.0))
+          : !variant.isLod && isInt
+            ? Math.min(1, ratio * 0.25)
+            : Math.min(1, ratio * simplifyScale);
+        const simplified = simplifyChunk(merged, effRatio, variant.isLod, !variant.isLod && isPaint ? 0.002 : undefined);
         result.push({material, chunk: simplified});
       }
       return result;

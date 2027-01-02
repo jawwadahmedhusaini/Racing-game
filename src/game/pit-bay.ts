@@ -12,7 +12,7 @@ export function createShowroom() {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#07101a');
   scene.fog = new THREE.FogExp2('#07101a', .0115);
-  scene.environmentIntensity = 1.25;
+  scene.environmentIntensity = .88;
 
   const group = new THREE.Group();
   scene.add(group);
@@ -31,7 +31,7 @@ export function createShowroom() {
   wallSheet.needsUpdate = true;
   const asphalt = new THREE.MeshStandardMaterial({
     color: '#222b35', roughness: .48, metalness: .14, map: sheet,
-    bumpMap: sheet, bumpScale: .016, transparent: true, opacity: .64, depthWrite: false,
+    bumpMap: sheet, bumpScale: .016, transparent: true, opacity: .68, depthWrite: false,
   });
   const concrete = new THREE.MeshStandardMaterial({color: '#888b88', roughness: .86, map: wallSheet});
   const charcoal = new THREE.MeshStandardMaterial({color: '#252c30', roughness: .78, map: wallSheet});
@@ -40,9 +40,9 @@ export function createShowroom() {
   const rubber = new THREE.MeshStandardMaterial({color: '#141819', roughness: .91});
   const oxblood = new THREE.MeshStandardMaterial({color: '#8f3229', roughness: .59, metalness: .27});
   const safety = new THREE.MeshStandardMaterial({color: '#b1a15f', roughness: .7});
-  const warmFixture = new THREE.MeshBasicMaterial({color: new THREE.Color(2.4, 2.05, 1.55)});
-  const coolFixture = new THREE.MeshBasicMaterial({color: new THREE.Color(.42, .86, 1.32)});
-  const warning = new THREE.MeshBasicMaterial({color: new THREE.Color(2.1, .32, .085)});
+  const warmFixture = new THREE.MeshBasicMaterial({color: new THREE.Color(1.42, 1.26, 1.04)});
+  const coolFixture = new THREE.MeshBasicMaterial({color: new THREE.Color(.38, .72, 1.05)});
+  const warning = new THREE.MeshBasicMaterial({color: new THREE.Color(1.75, .28, .08)});
   const exterior = new THREE.MeshStandardMaterial({color: '#142634', roughness: .74, metalness: .18});
   const containers = [
     new THREE.MeshStandardMaterial({color: '#183b44', roughness: .68, metalness: .26}),
@@ -65,7 +65,7 @@ export function createShowroom() {
     clipBias: .004,
     textureWidth: 512,
     textureHeight: 512,
-    color: 0x607285,
+    color: 0x465564,
     shader: epoxyReflectorShader,
   });
   reflector.rotation.x = -Math.PI / 2;
@@ -252,8 +252,8 @@ export function createShowroom() {
   };
 
   // Studio 3-point rig + high-contrast off-camera softboxes for crisp automotive reflections.
-  scene.add(new THREE.HemisphereLight('#d6e7ff', '#4b505c', .75));
-  const key = new THREE.DirectionalLight('#fff2dc', 2.45);
+  scene.add(new THREE.HemisphereLight('#d6e7ff', '#4b505c', .58));
+  const key = new THREE.DirectionalLight('#fff2dc', 1.85);
   key.position.set(2.9, 6.9, 3.4);
   key.castShadow = true;
   key.shadow.mapSize.set(2048,2048);
@@ -261,22 +261,22 @@ export function createShowroom() {
   key.shadow.normalBias = .023;
   key.shadow.bias = -.00012;
   scene.add(key);
-  const rim = new THREE.DirectionalLight('#7ec8ff', 1.45);
+  const rim = new THREE.DirectionalLight('#7ec8ff', 1.05);
   rim.position.set(-1.6, 2.35, -7.6);
   scene.add(rim);
-  const fill = new THREE.DirectionalLight('#ffe6c9', .68);
+  const fill = new THREE.DirectionalLight('#ffe6c9', .52);
   fill.position.set(-5.2, 1.85, 2.8);
   scene.add(fill);
-  const yardLight = new THREE.PointLight('#6fb0e8', 26, 30, 2);
+  const yardLight = new THREE.PointLight('#6fb0e8', 14, 28, 2);
   yardLight.position.set(-1.25, 5.2, -16.7);
-  const benchLight = new THREE.PointLight('#ffdcab', 15, 12, 2);
+  const benchLight = new THREE.PointLight('#ffdcab', 9, 11, 2);
   benchLight.position.set(-6.31, 2.05, -7.61);
   scene.add(yardLight,benchLight);
 
-  const overheadPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(4.2, 3.95, 3.6), side: THREE.DoubleSide});
-  const keyPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(3.3, 2.95, 2.4), side: THREE.DoubleSide});
-  const warmPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(2.7, 1.9, 1.2), side: THREE.DoubleSide});
-  const rimPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(.8, 1.95, 3.2), side: THREE.DoubleSide});
+  const overheadPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(2.6, 2.45, 2.25), side: THREE.DoubleSide});
+  const keyPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(2.1, 1.88, 1.58), side: THREE.DoubleSide});
+  const warmPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(1.7, 1.25, .82), side: THREE.DoubleSide});
+  const rimPanel = new THREE.MeshBasicMaterial({color: new THREE.Color(.55, 1.35, 2.05), side: THREE.DoubleSide});
   for (const [x,y,z,w,h,material] of [
     [0, 4.38, .2, 2.15, 7.8, overheadPanel],
     [2.6, 3.95, 2.1, 5.8, 1.25, keyPanel],

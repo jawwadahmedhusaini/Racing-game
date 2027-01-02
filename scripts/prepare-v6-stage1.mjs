@@ -189,12 +189,13 @@ function mergeBuckets(chunks) {
   return {positions, normals, uvs, indices};
 }
 
-function simplifyChunk(chunk, ratio, isLod = false) {
+function simplifyChunk(chunk, ratio, isLod = false, customError = null) {
   if (ratio >= 0.99 || chunk.indices.length < 180) return chunk;
   const targetCount = Math.max(60, Math.floor((chunk.indices.length * ratio) / 3) * 3);
+  const err = customError ?? (isLod ? 0.06 : 0.012);
   const [simplified] = isLod
-    ? MeshoptSimplifier.simplify(chunk.indices, chunk.positions, 3, targetCount, 0.06)
-    : MeshoptSimplifier.simplify(chunk.indices, chunk.positions, 3, targetCount, 0.012, ['LockBorder']);
+    ? MeshoptSimplifier.simplify(chunk.indices, chunk.positions, 3, targetCount, err)
+    : MeshoptSimplifier.simplify(chunk.indices, chunk.positions, 3, targetCount, err, ['LockBorder']);
   if (!simplified || simplified.length < 12) return chunk;
   // Compact used vertices.
   const remap = new Int32Array(chunk.positions.length / 3).fill(-1);
@@ -449,7 +450,15 @@ async function processCar(cfg) {
       const result = [];
       for (const [material, chunks] of grouped) {
         const merged = mergeBuckets(chunks);
-        const simplified = simplifyChunk(merged, Math.min(1, ratio * simplifyScale), variant.isLod);
+        const mName = material.getName();
+        const isPaint = mName.startsWith('Paint 1');
+        const isInt = /^int_|alcantara|sparco|belt|racelogic|sas|dash|seat|steer|mangueira/i.test(mName);
+        const effRatio = !variant.isLod && isPaint
+          ? Math.min(1, Math.max(0.68, ratio * 5.0))
+          : !variant.isLod && isInt
+            ? Math.min(1, ratio * 0.25)
+            : Math.min(1, ratio * simplifyScale);
+        const simplified = simplifyChunk(merged, effRatio, variant.isLod, !variant.isLod && isPaint ? 0.002 : null);
         result.push({material, chunk: simplified});
       }
       return result;

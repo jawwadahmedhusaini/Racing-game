@@ -394,8 +394,8 @@ class Game {
       const grid=cached.track.sample(0);this.world.update(0,grid.position,grid.tangent);
       await abortable(this.render.prepareTrackEnvironment(trackId,this.world.scene),controller.signal);
       this.render.camera.clearViewOffset();
-      const exposures:Record<TrackId,number>={city:1.02,coast:.91,alpine:.86,canyon:.91,forest:.96,desert:.88};
-      this.render.renderer.toneMappingExposure=exposures[trackId]??1.0;
+      const exposures:Record<TrackId,number>={city:.96,coast:.88,alpine:.84,canyon:.88,forest:.92,desert:.86};
+      this.render.renderer.toneMappingExposure=exposures[trackId]??.92;
       const raceOptions:RaceOptions={car:spec,track:cached.track,mode,difficulty:this.save.settings.difficulty,upgrade,upgradeStages,seed,laps:career?.laps,boss:career?.boss};
       if(practice==='school')this.school=new DrivingSchool(raceOptions);
       this.simulation=this.school?.race??new RaceSimulation(raceOptions);
@@ -404,9 +404,11 @@ class Game {
       await checkpoint('Loading the race grid…',69);
       await abortable(downloadGrid,controller.signal);
       const rivalShadows=this.save.settings.quality!=='low';
+      const darkRace=weather==='night'||weather==='rain'||(weather==='default'&&(trackId==='city'||cached.track.rainy));
       for(const [i,d] of this.simulation.drivers.entries()){
         await checkpoint(`Preparing car ${i+1} of ${this.simulation.drivers.length}…`,70+i*3);
         const car=i===0?this.makePlayerCar(d.spec,this.save.settings.quality==='low'):createCar(d.spec,d.rival?.color,true,true);
+        car.setLighting(darkRace);
         car.group.userData.detailLevel=i===0&&this.save.settings.quality!=='low';car.group.traverse(o=>{if(o instanceof THREE.Mesh&&i!==0)o.castShadow=rivalShadows&&o.name!=='contact-shadow';});this.world.scene.add(car.group);this.raceCars.push(car);
       }
       trimVehicleCache([vehicleAssetKey(this.simulation.player.spec),vehicleAssetKey(this.simulation.player.spec,true)]);
@@ -450,6 +452,9 @@ class Game {
     const player=this.raceCars[0],detailed=quality!=='low';
     if(player&&player.group.userData.detailLevel!==detailed){
       const spec=this.simulation!.player.spec,car=this.makePlayerCar(spec,!detailed);
+      const t=this.simulation!.track;
+      const darkRace=t.weather==='night'||t.weather==='rain'||(t.weather==='default'&&(t.id==='city'||t.rainy));
+      car.setLighting(darkRace);
       car.group.userData.detailLevel=detailed;player.group.removeFromParent();player.dispose();this.raceCars[0]=car;this.world!.scene.add(car.group);
     }
   }
