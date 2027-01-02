@@ -20,17 +20,18 @@ export interface RaceCameraOptions {
   shiftKick?: number;
 }
 
+const _roadOffset = new Vector3();
+
 function keepLensInsideRoad(point: Vector3, track: Track, distance: number, sample: TrackSample, clearance: number, driverLateral:number) {
   // Project the final lens onto the nearby road in plan view. This works for chase,
   // mounted, and orbiting views, including when smoothing or shake shifts the lens.
-  const offset = new Vector3();
   for (let i = 0; i < 2; i++) {
-    offset.copy(point).sub(sample.position);
-    offset.y = 0;
-    distance += offset.dot(sample.tangent) / (1 - sample.tangent.y ** 2);
+    _roadOffset.copy(point).sub(sample.position);
+    _roadOffset.y = 0;
+    distance += _roadOffset.dot(sample.tangent) / (1 - sample.tangent.y ** 2);
     sample = track.sample(distance);
   }
-  const side = offset.copy(point).sub(sample.position).dot(sample.right);
+  const side = _roadOffset.copy(point).sub(sample.position).dot(sample.right);
   const branch=!!track.shortcut&&driverLateral*track.shortcut.side>track.width/2;
   const road=track.laneBounds(distance,branch);
   const lateral = MathUtils.clamp(side,road.left+.9,road.right-.9);
@@ -54,6 +55,15 @@ export class RaceCamera {
   private mounted = false;
   private reducedMotion = false;
   private wasLookBack = false;
+  private readonly _heading = new Vector3();
+  private readonly _right = new Vector3();
+  private readonly _desired = new Vector3();
+  private readonly _focus = new Vector3();
+  private readonly _travel = new Vector3();
+  private readonly _orbit = new Vector3();
+  private readonly _hero = new Vector3();
+  private readonly _lookDir = new Vector3();
+  private readonly _bodyRight = new Vector3();
 
   reset() {
     this.initialized = false;
@@ -70,7 +80,7 @@ export class RaceCamera {
     const speed = groundSpeed(driver);
     const reverse = driver.speed < -.1;
     const lookBack = !!options.lookBack && options.intro === undefined && options.finish === undefined;
-    const heading = new Vector3(Math.sin(yaw), road.tangent.y, Math.cos(yaw)).normalize();
+    const heading = this._heading.set(Math.sin(yaw), road.tangent.y, Math.cos(yaw)).normalize();
     const reset = !this.initialized || position.distanceToSquared(this.lastPosition) > 2500;
     const motionStopped = reducedMotion && !this.reducedMotion;
     if (reset || motionStopped) this.forward.copy(heading);
@@ -88,14 +98,14 @@ export class RaceCamera {
     this.headLook = reset || reducedMotion ? 0 : MathUtils.lerp(this.headLook, targetHeadLook, blend(8));
 
     const braking = Math.max(0, -this.acceleration) * .025 * energy;
-    const right = new Vector3(-this.forward.z, 0, this.forward.x).normalize();
+    const right = this._right.set(-this.forward.z, 0, this.forward.x).normalize();
     const bonnet = mode === 3;
     const cockpit = mode === 4;
     const bumper = mode === 5;
     const mounted = bonnet || cockpit || bumper;
     const bodyForward = options.bodyForward?.lengthSq() ? options.bodyForward : heading;
-    const desired = new Vector3();
-    const focus = new Vector3();
+    const desired = this._desired;
+    const focus = this._focus;
     let fov: number;
 
     if (mounted) {
@@ -105,10 +115,10 @@ export class RaceCamera {
         desired.copy(position).addScaledVector(heading, bonnet ? 1.3 : bumper ? 2.45 : -.35);
         desired.y += bonnet ? 1.18 : bumper ? .52 : 1.38;
       }
-      const lookDir = bodyForward.clone();
+      const lookDir = this._lookDir.copy(bodyForward);
       if (lookBack) lookDir.negate();
       else if ((bonnet || cockpit) && Math.abs(this.headLook) > 1e-4) {
-        const bodyRight = new Vector3(-bodyForward.z, 0, bodyForward.x).normalize();
+        const bodyRight = this._bodyRight.set(-bodyForward.z, 0, bodyForward.x).normalize();
         lookDir.addScaledVector(bodyRight, this.headLook).normalize();
       }
       focus.copy(desired).addScaledVector(lookDir, 25);
@@ -149,7 +159,7 @@ export class RaceCamera {
     } else {
       // Use measured displacement to follow the car without creeping when physics pauses.
       if (moving) {
-        const travel = position.clone().sub(this.lastPosition);
+        const travel = this._travel.copy(position).sub(this.lastPosition);
         this.lens.add(travel);
         this.focus.add(travel);
       }
@@ -168,12 +178,12 @@ export class RaceCamera {
       cinematic = finishing ? MathUtils.smoothstep(progress, 0, .35) : 1 - MathUtils.smoothstep(progress, .38, 1);
       const sweep = finishing ? MathUtils.smoothstep(progress, 0, 1) : MathUtils.smoothstep(progress, 0, .88);
       const angle = finishing ? MathUtils.lerp(2.4, .76, sweep) : MathUtils.lerp(.76, 2.5, sweep);
-      const orbit = position.clone()
+      const orbit = this._orbit.copy(position)
         .addScaledVector(road.tangent, Math.cos(angle) * 7.2)
         .addScaledVector(road.right, Math.sin(angle) * 6.1);
       orbit.y += finishing ? 2.85 - progress * .65 : 2.2 + progress * 1.45;
       desired.lerp(orbit, cinematic);
-      const hero = position.clone().addScaledVector(road.tangent, .6);
+      const hero = this._hero.copy(position).addScaledVector(road.tangent, .6);
       hero.y += .8;
       focus.lerp(hero, cinematic);
       fov = MathUtils.lerp(fov, finishing ? 54 : 51, cinematic);
@@ -190,10 +200,10 @@ export class RaceCamera {
     const clearance = mounted ? MathUtils.lerp(.45, 1.1, cinematic) : 1.1;
     keepLensInsideRoad(camera.position, track, driver.distance, road, clearance,driver.lateral);
     if (mounted && cinematic === 0) {
-      const lookDir = bodyForward.clone();
+      const lookDir = this._lookDir.copy(bodyForward);
       if (lookBack) lookDir.negate();
       else if ((bonnet || cockpit) && Math.abs(this.headLook) > 1e-4) {
-        const bodyRight = new Vector3(-bodyForward.z, 0, bodyForward.x).normalize();
+        const bodyRight = this._bodyRight.set(-bodyForward.z, 0, bodyForward.x).normalize();
         lookDir.addScaledVector(bodyRight, this.headLook).normalize();
       }
       focus.copy(camera.position).addScaledVector(lookDir, 25);

@@ -17,13 +17,18 @@ import {postTiers,speedLook} from './speed-look';
 // Transparent effects and leaf cards should not become solid silhouettes in the AO buffer.
 class ContactAOPass extends GTAOPass {
   scale=.42;
+  private readonly aoCenter=new THREE.Vector3();
+  private readonly aoBox=new THREE.Box3();
+  private readonly aoHidden:THREE.Object3D[]=[];
+  private readonly aoLods:{lod:THREE.LOD;autoUpdate:boolean;near:boolean;far:boolean}[]=[];
   override setSize(width:number,height:number){
     super.setSize(Math.max(1,Math.round(width*this.scale)),Math.max(1,Math.round(height*this.scale)));
   }
   override render(renderer:THREE.WebGLRenderer,writeBuffer:THREE.WebGLRenderTarget,readBuffer:THREE.WebGLRenderTarget,deltaTime:number,maskActive:boolean){
-    const hidden:THREE.Object3D[]=[],center=new THREE.Vector3(),box=new THREE.Box3();
-    const lods:{lod:THREE.LOD;autoUpdate:boolean;near:boolean;far:boolean}[]=[];
+    const hidden=this.aoHidden,center=this.aoCenter,box=this.aoBox,lods=this.aoLods;
+    hidden.length=0;lods.length=0;
     const shadows=renderer.shadowMap.enabled;
+    const camPos=this.camera.position;
     this.scene.traverse(object=>{
       if(object instanceof THREE.LOD&&object.userData.batchAO){
         const near=object.levels[0].object,far=object.levels[1].object;
@@ -32,22 +37,30 @@ class ContactAOPass extends GTAOPass {
         near.visible=false;far.visible=true;object.autoUpdate=false;
       }
       if(!(object instanceof THREE.Mesh)||!object.visible)return;
-      const materials=Array.isArray(object.material)?object.material:[object.material];
+      const mat=object.material;
+      let skipMat=false;
+      if(Array.isArray(mat)){
+        for(let i=0;i<mat.length;i++){if(mat[i].transparent||mat[i].alphaTest>0){skipMat=true;break;}}
+      }else if(mat.transparent||mat.alphaTest>0){
+        skipMat=true;
+      }
       const bounds=object instanceof THREE.InstancedMesh?object:object.geometry;
       const sphere=bounds.boundingSphere;
       const distant=bounds.boundingBox
-        ? box.copy(bounds.boundingBox).applyMatrix4(object.matrixWorld).distanceToPoint(this.camera.position)>90
-        : sphere&&center.copy(sphere.center).applyMatrix4(object.matrixWorld).distanceTo(this.camera.position)>90+sphere.radius*object.matrixWorld.getMaxScaleOnAxis();
-      if(object instanceof Sky||object.userData.skipAO||distant||materials.some(m=>m.transparent||m.alphaTest>0)){hidden.push(object);object.visible=false;}
+        ? box.copy(bounds.boundingBox).applyMatrix4(object.matrixWorld).distanceToPoint(camPos)>90
+        : sphere&&center.copy(sphere.center).applyMatrix4(object.matrixWorld).distanceTo(camPos)>90+sphere.radius*object.matrixWorld.getMaxScaleOnAxis();
+      if(object instanceof Sky||object.userData.skipAO||distant||skipMat){hidden.push(object);object.visible=false;}
     });
     // The GTAO normal material does not sample shadow maps. Keep the maps from the color pass.
     renderer.shadowMap.enabled=false;
     try {super.render(renderer,writeBuffer,readBuffer,deltaTime,maskActive);}finally{
       renderer.shadowMap.enabled=shadows;
-      hidden.forEach(object=>object.visible=true);
-      for(const {lod,autoUpdate,near,far} of lods){
+      for(let i=0;i<hidden.length;i++)hidden[i].visible=true;
+      for(let i=0;i<lods.length;i++){
+        const {lod,autoUpdate,near,far}=lods[i];
         lod.autoUpdate=autoUpdate;lod.levels[0].object.visible=near;lod.levels[1].object.visible=far;
       }
+      hidden.length=0;lods.length=0;
     }
   }
 }

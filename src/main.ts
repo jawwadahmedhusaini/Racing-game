@@ -118,6 +118,9 @@ class Game {
   private finishStartedAt=0;
   private readonly mountedLook=new THREE.Vector3();
   private readonly mountedEye=new THREE.Vector3();
+  private readonly raceForward=new THREE.Vector3();
+  private readonly roadNormal=new THREE.Vector3();
+  private readonly rivalForwards=Array.from({length:8},()=>new THREE.Vector3());
   private get reduceRaceMotion(){return this.save.settings.reducedMotion||this.systemMotion.matches;}
   rotation=.0;dragging=false;dragX=0;cameraInitialized=false;result?:Result;lastCountdown=4;
   fps=0;frames=0;fpsTimer=0;raceCompleted=false;settingsFromPause=false;lastRace={track:'coast' as TrackId,mode:'quick' as RaceMode,event:null as number|null,reverse:false,weather:'default' as RaceWeather,practice:false as PracticeMode};
@@ -624,7 +627,7 @@ class Game {
     for(const d of sim.drivers){const car=this.raceCars[d.id],s=sim.track.sample(d.distance),ramp=d.rampLift>0?rampSurface(sim.track,d,footprint(d))?.ramp:false,tilt=surfaceTilt(s.tangent.y,d.heading,ramp??false);car.group.position.copy(s.position).addScaledVector(s.right,d.lateral);car.group.position.y+=d.airborne+d.rampLift+.025;car.group.rotation.set(d.airborne>0?-Math.atan2(d.verticalSpeed,Math.max(12,Math.abs(d.speed)))*.65:tilt.pitch,s.yaw+d.heading,d.airborne>0?d.handling.rollDirection*THREE.MathUtils.smoothstep(d.handling.roll,0,1)*Math.PI*2:tilt.roll,'YXZ');car.group.visible=!d.eliminated;car.update(moving?d.speed:0,d.steer,d.drift,access.reducedFlashing?0:d.boost,d.id===0?d.brakeInput>0:d.acceleration<-5,time,moving?d.acceleration:0,moving?d.landingImpact:0,moving?d.slipAngle:0,moving?d.pitchLoad:0,moving?d.rollLoad:0,moving?d.wheelSpin:0,moving?d.curbRumble:0);}
     const player=sim.player,car=this.raceCars[0],s=sim.track.sample(player.distance);
     this.ghost?.update(sim.track,sim.elapsed,player.distance);
-    const forward=new THREE.Vector3(Math.sin(s.yaw+player.heading),s.tangent.y,Math.cos(s.yaw+player.heading)).normalize();
+    const forward=this.raceForward.set(Math.sin(s.yaw+player.heading),s.tangent.y,Math.cos(s.yaw+player.heading)).normalize();
     const reduced=this.reduceRaceMotion;
     const options:RaceCameraOptions={};
     const rolling=player.handling.roll>0&&!player.handling.rollCompleted;
@@ -657,12 +660,13 @@ class Game {
       const dist2=rCar.group.position.distanceToSquared(car.group.position);
       if(dist2>9025)continue;
       const rs=sim.track.sample(d.distance);
+      const rForward=(this.rivalForwards[d.id]??new THREE.Vector3()).set(Math.sin(rs.yaw+d.heading),rs.tangent.y,Math.cos(rs.yaw+d.heading)).normalize();
       nearbyRivals.push({
         dist2,
         driver:d,
         yaw:rs.yaw+d.heading,
         position:rCar.group.position,
-        forward:new THREE.Vector3(Math.sin(rs.yaw+d.heading),rs.tangent.y,Math.cos(rs.yaw+d.heading)).normalize(),
+        forward:rForward,
         brake:d.acceleration<-5?1:0,
         dimensions:rCar.dimensions,
         roadPosition:rs.position,
@@ -681,7 +685,7 @@ class Game {
     if(this.raceCompleted&&!this.playback)this.effects?.settle(dt);
     else if(moving){
       this.effects?.update(dt,player,car.group.position,s.yaw+player.heading,-Math.asin(s.tangent.y),
-        new THREE.Vector3().crossVectors(s.right,s.tangent).normalize(),{
+        this.roadNormal.crossVectors(s.right,s.tangent).normalize(),{
           surface:wetTrack?'wet':onDustShoulder?'dust':'dry',
           reducedMotion:reduced||access.reducedFlashing,showSpeedStreaks:active&&player.speed>0,
         });
