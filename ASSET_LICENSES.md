@@ -117,3 +117,19 @@ The production build stores the distributed model geometry with EXT_meshopt_comp
 The nine BabylonJS surface maps are resized, vertically oriented for compressed GPU upload, and mipmapped into KTX2 containers. Albedo and roughness use ETC1S. Normal maps use UASTC and renormalized mipmaps. WebP alternatives retain the image-loader orientation. The map source and CC BY 4.0 terms are recorded in the surface manifest. The Basis Universal transcoder is distributed under Apache 2.0. [Surface credits](public/licenses/surface-assets.json) · [Basis Universal license](public/licenses/Basis-Apache-2.0.txt)
 
 The release encodes the authored audio gain and channel layout as Opus and MP3. The original recordings, licensing and adaptations appear in the audio manifests. Each production build writes its source-to-delivery filenames, byte counts and SHA-256 hashes to `licenses/asset-delivery.json`. [Sample credits](public/licenses/audio.json) · [Circuit music credits](public/licenses/circuit-scores.json)
+
+## v6 / v7 community supercars and environment imports
+
+At the project owner's explicit request, the playable garage includes six user-supplied Sketchfab supercar models and three environment props processed via `scripts/prepare-v6-stage1.mjs` and `scripts/prepare-v6-stage2.mjs`:
+
+- **Porsche 992 GT3 R** (`porsche-992-gt3.glb` / `porsche-992-gt3-lod.glb`): https://sketchfab.com/3d-models/2024-porsche-992-gt3-r-b76c9b2ae2d548c3869426eac4ab8a19
+- **Ferrari 296 GT3** (`ferrari-296-gt3.glb` / `ferrari-296-gt3-lod.glb`): https://sketchfab.com/3d-models/ferrari-296-gt3-verstappencom-racing-185d2643d08d4a49b07591febefc80fc
+- **Lamborghini Terzo Millennio** (`terzo-millennio.glb` / `terzo-millennio-lod.glb`): Sketchfab community download (`free__lamborghini_terzo_millennio.glb`)
+- **Ford Mustang GT3** (`ford-mustang-gt3.glb` / `ford-mustang-gt3-lod.glb`): https://sketchfab.com/3d-models/ford-mustang-gt3-2024-9fc338218e1945a198ce46b603c26596
+- **Ferrari LaFerrari** (`ferrari-laferrari.glb` / `ferrari-laferrari-lod.glb`): https://sketchfab.com/3d-models/ferrari-laferrari-wwwvecarzcom-979f7085012e4d6399f38de3f9c39012
+- **Lamborghini Revuelto** (`lamborghini-revuelto.glb` / `lamborghini-revuelto-lod.glb`): Sketchfab community download (`lamborghini_revuelto.zip`)
+- **Environment imports:** `harbor-gantry-crane.glb`, `harbor-madison-tower.glb`, `red-mesa-cliff.glb`, and `coastal-cliff.glb` (user-supplied Sketchfab downloads processed into game-ready GLBs).
+- **Biome PBR surfaces & skies:** Poly Haven CC0 textures and 1K HDRI/sky maps (`public/assets/biomes/`, `public/assets/hdri/`, `public/assets/sky/`), CC0 1.0 (https://polyhaven.com/license).
+
+**Status note:** Manufacturer trademark/design authorization and commercial redistribution clearance for the six real-world Sketchfab vehicle models have **not** been established. They are included for personal/non-commercial preview at the repository owner's direction and must be replaced or formally licensed prior to any commercial distribution.
+

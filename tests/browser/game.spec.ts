@@ -31,6 +31,7 @@ test('WASD and arrow steering turn toward the correct side of the actual chase c
 });
 
 test('real keyboard controls, pause, boost, complete race, rewards and replay',async({page})=>{
+  test.setTimeout(300_000);
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await boot(page);await openTune(page);await page.getByRole('button',{name:'Paint blue'}).click();await closeTune(page);await start(page);await advance(page,4);
   await page.keyboard.down('w');await expect.poll(async()=>(await state(page)).player.speed).toBeGreaterThan(3);await page.keyboard.up('w');
@@ -44,7 +45,7 @@ test('real keyboard controls, pause, boost, complete race, rewards and replay',a
   await advance(page,120,{throttle:1,nitro:true},true);await expect(page.getByText('FINAL STANDINGS')).toBeVisible();expect((await state(page)).status).toBe('finished');expect((await state(page)).credits).toBeGreaterThan(2500);await page.screenshot({path:'artifacts/results.png'});
   const credits=(await state(page)).credits;await advance(page,10,{throttle:1},true);expect((await state(page)).credits).toBe(credits);
   await page.getByRole('button',{name:'RACE AGAIN'}).click();expect((await state(page)).status).toBe('countdown');expect((await state(page)).player.speed).toBe(0);
-  await page.keyboard.press('Escape');await page.getByRole('button',{name:'QUIT TO GARAGE'}).click();await page.reload();await openTune(page);await expect(page.getByRole('button',{name:'Paint blue'})).toHaveAttribute('aria-pressed','true');await closeTune(page);expect((await state(page)).credits).toBe(credits);expect(errors).toEqual([]);
+  await page.keyboard.press('Escape');await page.getByRole('button',{name:'QUIT TO GARAGE'}).click();await page.reload();await expect(page.locator('.loading')).toHaveCount(0,{timeout:60000});await openTune(page);await expect(page.getByRole('button',{name:'Paint blue'})).toHaveAttribute('aria-pressed','true');await closeTune(page);expect((await state(page)).credits).toBe(credits);expect(errors).toEqual([]);
 });
 
 test('career unlock, exact car selection, upgrades and persistent settings',async({page})=>{

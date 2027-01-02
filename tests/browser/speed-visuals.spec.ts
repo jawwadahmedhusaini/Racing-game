@@ -25,7 +25,7 @@ test('Harbor camera controls, quality tiers and reduced motion stay usable',asyn
   expect((await state()).speedLook.post).toBe(false);
 
   const camera=page.getByRole('button',{name:'Change camera'});
-  const names=['Close chase','Far chase','Bonnet','Cockpit','Chase'];
+  const names=['Close chase','Far chase','Bonnet','Cockpit','Bumper','Chase'];
   for(const name of names){
     await page.keyboard.press('c');
     await expect(camera).toHaveAttribute('title',`Camera: ${name}`);

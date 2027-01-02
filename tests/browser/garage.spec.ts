@@ -17,7 +17,8 @@ test('preview vehicles are driveable immediately and keep selection without spen
   await expect(page.locator('.loading')).toHaveCount(0,{timeout:90000});
   await expect(page.locator('.pit-roster')).toHaveCount(0);
   await openVehicles(page);
-  await expect(page.getByText('5 / 6 available')).toBeVisible();
+  const available=CARS.filter(car=>!car.careerUnlock).length;
+  await expect(page.getByText(`${available} / ${CARS.length} available`)).toBeVisible();
   await expect(page.locator('.pit-car')).toHaveCount(CARS.length);
   for(const [index,car] of CARS.entries()){
     if(car.careerUnlock)continue;

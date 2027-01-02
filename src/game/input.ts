@@ -21,8 +21,6 @@ export class InputSystem {
   private tiltAt=0;
   private enterTilt?: (status:string)=>void;
   private tiltRequest=0;
-  private digitalSteer=0;
-  private lastReadAt=0;
   tiltStatus='TILT OFF';
 
   onPause=()=>{};onCamera=()=>{};onRecover=()=>{};
@@ -86,7 +84,6 @@ export class InputSystem {
 
   clear(){
     this.keys.clear();this.keyboardActions.clear();this.touch.clear();this.buffered.clear();
-    this.digitalSteer=0;this.lastReadAt=0;
     this.padSuppressed=!!this.pad;
     const pointers=[...this.pointers];this.pointers.clear();
     for(const [id,{element}] of pointers)if(element.hasPointerCapture(id))element.releasePointerCapture(id);
@@ -180,8 +177,6 @@ export class InputSystem {
     const settings=this.settings;
     const pad=this.padSuppressed?null:this.pad;
     const now=performance.now();
-    const dt=this.lastReadAt?Math.min(.05,Math.max(0,(now-this.lastReadAt)/1000)):1/60;
-    if(consume)this.lastReadAt=now;
     const yes=(action:DriveAction)=>{
       const pending=consume&&(this.buffered.get(action)??-Infinity)>=now;
       if(consume)this.buffered.delete(action);
@@ -192,21 +187,8 @@ export class InputSystem {
     const digital=Number(yes('right'))-Number(yes('left'));
     const analog=gamepadSteering(pad?.axes[0]??0,settings.steeringAssist);
     const tilt=this.tiltAt>0&&now-this.tiltAt<650&&screenAngle()===this.tiltAngle?this.tiltValue:0;
-    let steer=0;
-    if(digital!==0){
-      const sens=Math.max(.65,Math.min(1.4,settings.steeringSensitivity));
-      const reversing=this.digitalSteer*digital<0;
-      const base=Math.abs(this.digitalSteer)<.08||reversing?digital*.38:this.digitalSteer;
-      const rate=(reversing?22:13.5)*sens;
-      const next=base+Math.sign(digital-base)*Math.min(Math.abs(digital-base),rate*dt);
-      if(consume)this.digitalSteer=next;
-      steer=Math.max(-1,Math.min(1,next));
-    }else{
-      const decayed=Math.abs(this.digitalSteer)<.02?0:this.digitalSteer*Math.exp(-dt*20);
-      if(consume)this.digitalSteer=decayed;
-      const rawAnalog=analog||tilt;
-      steer=rawAnalog?Math.sign(rawAnalog)*range(Math.abs(rawAnalog)*settings.steeringSensitivity):decayed;
-    }
+    const rawAnalog=analog||tilt;
+    const steer=digital!==0?digital:rawAnalog?Math.sign(rawAnalog)*range(Math.abs(rawAnalog)*settings.steeringSensitivity):0;
     return {throttle:brake?0:settings.autoAccelerate?1:manualThrottle,manualThrottle,brake,
       steer,
       drift:yes('drift')||!!pad?.buttons[driveButtons.drift]?.pressed,

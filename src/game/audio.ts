@@ -33,6 +33,15 @@ function makeSaturationCurve(amount:number):Float32Array<ArrayBuffer>{
 
 const driveCurves=[0,.15,.3,.45,.6].map(makeSaturationCurve);
 const pickCurve=(drive:number)=>driveCurves[Math.min(driveCurves.length-1,Math.max(0,Math.round(drive*6.5)))];
+const peakCeilingCurve=(()=>{
+  const samples=1025,curve=new Float32Array(new ArrayBuffer(samples*4));
+  const knee=.78,headroom=.16; // Linear up to 0.78, smooth tanh saturation asymptotically capped at 0.94 (< 0.99).
+  for(let i=0;i<samples;i++){
+    const x=(i*2)/(samples-1)-1,a=Math.abs(x);
+    curve[i]=a<=knee?x:Math.sign(x)*(knee+headroom*Math.tanh((a-knee)/headroom));
+  }
+  return curve;
+})();
 
 type Layer={source:AudioBufferSourceNode;gain:GainNode};
 /** Multi-layer engine voice with 3-band per-car formant EQ, WOT exhaust saturation, and cockpit muffler. */
@@ -149,8 +158,9 @@ export class AudioSystem {
     const ctx=new AudioContext({latencyHint:'interactive'});
     try{
       this.master=ctx.createGain();this.master.gain.value=0;
-      this.limiter=ctx.createDynamicsCompressor();this.limiter.threshold.value=-7;this.limiter.knee.value=10;this.limiter.ratio.value=8;this.limiter.attack.value=.003;this.limiter.release.value=.15;
-      this.master.connect(this.limiter);this.limiter.connect(ctx.destination);
+      this.limiter=ctx.createDynamicsCompressor();this.limiter.threshold.value=-9;this.limiter.knee.value=8;this.limiter.ratio.value=12;this.limiter.attack.value=.001;this.limiter.release.value=.12;
+      const safetyClip=ctx.createWaveShaper();safetyClip.oversample='none';safetyClip.curve=peakCeilingCurve;
+      this.master.connect(this.limiter);this.limiter.connect(safetyClip);safetyClip.connect(ctx.destination);
       this.engineBus=ctx.createGain();this.effectsBus=ctx.createGain();this.musicGain=ctx.createGain();
       this.musicFilter=ctx.createBiquadFilter();this.musicFilter.type='lowpass';this.musicFilter.frequency.value=16000;this.musicFilter.Q.value=.6;
       this.engineBus.gain.value=0;this.engineBus.connect(this.master);
@@ -586,7 +596,7 @@ export class AudioSystem {
   private track(source:AudioScheduledSourceNode,nodes:AudioNode[]){this.transients.add(source);source.onended=()=>{this.transients.delete(source);source.disconnect();nodes.forEach(n=>n.disconnect());};}
 
   private burst(name:string,duration:number,gain:number,bus:AudioNode,frequency=18000,delay=0,rate=1){
-    const ctx=this.context;if(!ctx||this.muted||this.transients.size>=18)return;
+    const ctx=this.context;if(!ctx||this.muted||this.transients.size>=12)return;
     const buffer=this.buffers.get(name)??this.buffers.get('noise')!;
     const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),level=ctx.createGain();
     const t=ctx.currentTime+delay;source.buffer=buffer;source.playbackRate.value=rate;
@@ -604,7 +614,7 @@ export class AudioSystem {
   }
 
   private oscTone(freq:number,duration:number,gain:number,bus:AudioNode,delay=0,tailRatio=.62,type:OscillatorType='sine'){
-    const ctx=this.context;if(!ctx||this.muted||this.transients.size>=18)return;
+    const ctx=this.context;if(!ctx||this.muted||this.transients.size>=12)return;
     const osc=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;
     osc.type=type;osc.frequency.setValueAtTime(freq,t);osc.frequency.exponentialRampToValueAtTime(freq*tailRatio,t+duration);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+duration);

@@ -8,11 +8,11 @@ A complete, independent single-player browser arcade racer: pick a car, choose a
 
 [Download the current editable source and tests](https://github.com/jawwadahmedhusaini/Racing-game/archive/refs/heads/main.zip) · [Audit response and remaining targets](AUDIT_RESPONSE.md)
 
-The current source and game are version 4.0.0. Use a current browser with WebGL 2 and hardware acceleration. Settings contains graphics, controls, accessibility and asset credits. The game stores progress in this browser. [Hosting and update notes](HOSTING.md)
+The current source and game are version **7.2.0**. Use a current browser with WebGL 2 and hardware acceleration. Settings contains graphics, controls, accessibility and asset credits. The game stores progress in this browser. [Hosting and update notes](HOSTING.md)
 
-## 4.0 public car release
+## 7.2 flagship release
 
-Lamborghini Veneno and Ferrari 575 GTC are playable at the public game link. Orion R and Orion Cup have been retired from the garage and rival grids. Old selections move to Veneno, and installed Orion upgrades receive a one-time refund. This release also improves compact landscape garage framing, imports photographic road materials and exposes all six circuits on the title page. [Current audit and remaining visual work](docs/audits/4.0-review.md)
+APEX RUSH 7.2 ships a 12-car roster (including 6 hero supercars with 2K exterior liveries, dedicated race LODs, and per-car acoustic profiles), 6 circuits (Neon Harbor, Costa Aurelia, Glacier Pass, Red Mesa, Blackpine, Saltline) with PBR biome surfaces and photographic skies, true-peak limited Web Audio, 120 Hz fixed-step arcade physics with anti-ghosting solid collisions, and full Chromium E2E verification. See [ASSET_LICENSES.md](ASSET_LICENSES.md) for asset provenance and [docs/audits/4.0-review.md](docs/audits/4.0-review.md) for historical audit context.
 
 ## 3.9 Phase 7
 
