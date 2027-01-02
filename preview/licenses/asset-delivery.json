@@ -88,14 +88,14 @@
     {
       "source": {
         "file": "assets/ferrari-296-gt3.glb",
-        "bytes": 14194264,
-        "sha256": "c42e02e47abfbfc11cb674c85bc8620107dac3cffbedddfa5b1025b2d4f257e8"
+        "bytes": 15249148,
+        "sha256": "b51dd607704cd7ff05f197a99610f3f247e6fbdbb43907af051b1dab8fa50cb9"
       },
       "outputs": [
         {
           "file": "assets/ferrari-296-gt3.glb",
-          "bytes": 11932804,
-          "sha256": "1333fe13808bb767adc60b951f57d21c7e1bf717e2c704cb06b1354a89f1ead6"
+          "bytes": 12372912,
+          "sha256": "f1fcb0f44158d475a99f4bf0e4dcfd6cc212b0497722eaa0a43144f7e0142fb3"
         }
       ]
     },
@@ -116,14 +116,14 @@
     {
       "source": {
         "file": "assets/ferrari-laferrari.glb",
-        "bytes": 9175424,
-        "sha256": "c8c6f0353243332dff645ef991f47d1445dd23b00d686145f9b07db39af3e2f2"
+        "bytes": 10350632,
+        "sha256": "d8c271647e0ca70fc0f7d73cfda5706e77cd45f3dddf3a5acccc7a54dab69ac4"
       },
       "outputs": [
         {
           "file": "assets/ferrari-laferrari.glb",
-          "bytes": 4829056,
-          "sha256": "057ac63a84b067967b9380f4fe59a0697a87a81d6d309aa34c5c4b7cd0838dcb"
+          "bytes": 5264944,
+          "sha256": "a54293252a05173c8a324bed951211a432fb7476c106d50bfd9e4ad949fa43bd"
         }
       ]
     },
@@ -144,14 +144,14 @@
     {
       "source": {
         "file": "assets/ford-mustang-gt3.glb",
-        "bytes": 12801164,
-        "sha256": "80169f0b26ecbd1918c610e21dccaafaceed7935a51bc16b20cf5d167613a2bc"
+        "bytes": 13933628,
+        "sha256": "b1f755de2b9ff765c8acf9cd39fc631123541e88c8f09cb7f5a811affd0e04ec"
       },
       "outputs": [
         {
           "file": "assets/ford-mustang-gt3.glb",
-          "bytes": 10484944,
-          "sha256": "46ad1f0d13566d40da44a941a39053b50d61d829c53bb975bca4aee595103c46"
+          "bytes": 10915508,
+          "sha256": "ac7c4635ef471a44220c98e6aa404080020c572e6afd9832b4e29222096f71b9"
         }
       ]
     },
@@ -214,14 +214,14 @@
     {
       "source": {
         "file": "assets/lamborghini-revuelto.glb",
-        "bytes": 10033344,
-        "sha256": "a6b34f4bf89179e453a6bfa8a3661cdf568932c19b0a074aa819f30662fbd716"
+        "bytes": 10703460,
+        "sha256": "3d4b02c03fa9396aff2598d028e361fcd494b91377f8e48e353a170e0bdf394a"
       },
       "outputs": [
         {
           "file": "assets/lamborghini-revuelto.glb",
-          "bytes": 5508608,
-          "sha256": "a4618d57f81aadfad6ec22342164f48c1017be0a4606c5b974584c0546a1e662"
+          "bytes": 5898176,
+          "sha256": "8b38312d2126470f0994fa6925562e4aab52b3791773e5c0594206d499f86367"
         }
       ]
     },
@@ -270,14 +270,14 @@
     {
       "source": {
         "file": "assets/porsche-992-gt3.glb",
-        "bytes": 6755308,
-        "sha256": "be80bd06dab0d0b9091801f7e769a1bdf1efcbb507f8915baddd3d4c23cb19f7"
+        "bytes": 7873840,
+        "sha256": "d0fccdf6560fe85846e37bafc7061bce78e38104964c02e7df1461079de45c50"
       },
       "outputs": [
         {
           "file": "assets/porsche-992-gt3.glb",
-          "bytes": 4146340,
-          "sha256": "332e99c3cdad3f5003453e0cf3ccb5cc0a06bf016a6893d8feb11687e7ea1027"
+          "bytes": 4605372,
+          "sha256": "4c9e6220d79e03eb4acfbb743919bb1ba4074f97d7935b4e49305c8e7fed860e"
         }
       ]
     },
@@ -312,14 +312,14 @@
     {
       "source": {
         "file": "assets/terzo-millennio.glb",
-        "bytes": 3283388,
-        "sha256": "a45940f55bf0384a4902ae4b20ff54d31318c39ba74db0b8b03e8e66a8acd2f1"
+        "bytes": 3558684,
+        "sha256": "bfb3ae6891aaa9b9b11db3ab10f81643d232fa4f503ad624cd1b98bb6dff0966"
       },
       "outputs": [
         {
           "file": "assets/terzo-millennio.glb",
-          "bytes": 2249516,
-          "sha256": "23d720133a820b8e449fa618cd456ba98ffd8627af45e752b3aa0b554b0dbf57"
+          "bytes": 2402664,
+          "sha256": "30fe2586e897acb82b0fc6afe67ac5fc01b05521f391e5aa9255943bdb0d88ee"
         }
       ]
     },
