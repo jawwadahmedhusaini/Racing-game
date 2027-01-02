@@ -4,8 +4,8 @@ import type {Quality} from './content';
 export const postTiers:Record<Quality,{compose:boolean;ao:number;bloom:boolean}>={
   low:{compose:false,ao:0,bloom:false},
   medium:{compose:true,ao:0,bloom:false},
-  high:{compose:true,ao:.42,bloom:true},
-  ultra:{compose:true,ao:.64,bloom:true},
+  high:{compose:true,ao:0,bloom:true},
+  ultra:{compose:true,ao:.56,bloom:true},
 };
 
 export type SpeedLook={motion:number;boost:number;slip:number};

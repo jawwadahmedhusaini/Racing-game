@@ -43,7 +43,7 @@ export class ResolutionGovernor {
     this.fastWindows=ms<target*1.025?this.fastWindows+1:0;
     if(this.slowWindows>=2){
       if(this.effectLevel<this.maxEffectLevel&&!this.batterySaver)this.effectLevel++;
-      else this.scale=Math.max(.55,Math.round((this.scale-.1)*100)/100);
+      else this.scale=Math.max(.80,Math.round((this.scale-.05)*100)/100);
     }else if(this.fastWindows>=4){
       if(this.scale<1)this.scale=Math.min(1,Math.round((this.scale+.05)*100)/100);
       else this.effectLevel=Math.max(0,this.effectLevel-1);

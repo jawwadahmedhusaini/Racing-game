@@ -48,28 +48,34 @@ export async function addImportedCanyonCliffs(
     });
   };
 
+  const templateBox=new THREE.Box3().setFromObject(template);
+  const templateSize=templateBox.getSize(new THREE.Vector3());
+  const templateRadius=Math.hypot(templateSize.x*.5,templateSize.z*.5);
+
   // Place multi-scale hero canyon cliff clusters framing key straights and sweeping bends with strict road clearance.
   const placements:[number,number,number,number,number][]=[
-    [.035, 1, 34, 1.30, 0.7],
-    [.085, 1, 36, 1.50, 0.2],
-    [.130,-1, 35, 1.25, 4.1],
-    [.175,-1, 38, 1.65, 1.9],
-    [.240, 1, 42, 1.85, 5.2],
-    [.295, 1, 38, 1.60, 3.6],
-    [.385,-1, 40, 1.75, 2.3],
-    [.455,-1, 36, 1.45, 0.9],
-    [.530, 1, 39, 1.65, 5.8],
-    [.615, 1, 37, 1.50, 2.7],
-    [.685,-1, 38, 1.40, 1.4],
-    [.760, 1, 41, 1.70, 3.9],
-    [.815,-1, 36, 1.45, 4.4],
-    [.910, 1, 38, 1.55, 0.5],
+    [.035, 1, 38, 1.25, 0.7],
+    [.085, 1, 42, 1.45, 0.2],
+    [.130,-1, 40, 1.20, 4.1],
+    [.175,-1, 44, 1.55, 1.9],
+    [.240, 1, 48, 1.70, 5.2],
+    [.295, 1, 44, 1.50, 3.6],
+    [.385,-1, 46, 1.60, 2.3],
+    [.455,-1, 42, 1.35, 0.9],
+    [.530, 1, 45, 1.55, 5.8],
+    [.615, 1, 43, 1.40, 2.7],
+    [.685,-1, 42, 1.30, 1.4],
+    [.760, 1, 46, 1.55, 3.9],
+    [.815,-1, 42, 1.35, 4.4],
+    [.910, 1, 44, 1.45, 0.5],
   ];
   let placed=0;
   for(const [fraction,side,offset,scale,yawOffset] of placements){
     const s=track.sample(fraction*track.length);
-    const p=s.position.clone().addScaledVector(s.right,side*offset);
-    if(!space.reserve('red-mesa-cliff',p.x,p.z,13*scale))continue;
+    const radius=templateRadius*scale+5;
+    const dist=Math.max(offset,radius+14);
+    const p=s.position.clone().addScaledVector(s.right,side*dist);
+    if(!space.reserve('red-mesa-cliff',p.x,p.z,radius))continue;
     p.y=groundHeight(p.x,p.z)-1.9;
     const transform=new THREE.Matrix4().compose(
       p,

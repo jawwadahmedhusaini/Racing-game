@@ -335,7 +335,7 @@ export async function createWorld(track:Track,checkpoint:(label:string)=>Promise
       addTrees(scene,trunks,[]);
     }
     if(track.id==='canyon'){await checkpoint('Sculpting Red Mesa cliff formations…');await addImportedCanyonCliffs(scene,track,roadSpace,groundHeight,signal);}
-  }else if(night){await checkpoint('Loading harbor architecture…');addHarbor(scene,track,roadSpace);await addImportedCity(scene,track,roadSpace,signal);await checkpoint('Dressing the waterfront…');addCity(scene,track,rng,roadSpace);addHarborStreetProps(scene,track,rng);}else{
+  }else if(night){await checkpoint('Loading harbor architecture…');addHarbor(scene,track,roadSpace);await addImportedCity(scene,track,roadSpace,signal);await checkpoint('Dressing the waterfront…');addCity(scene,track,rng,roadSpace);addHarborStreetProps(scene,track,rng,roadSpace);}else{
     addVillas(scene,track,groundHeight,rng,roadSpace);
     await checkpoint('Sculpting coastal headlands…');
     await addImportedCoastalCliffs(scene,track,roadSpace,groundHeight,signal);
@@ -832,7 +832,7 @@ function addVillas(scene:THREE.Scene,track:Track,height:(x:number,z:number)=>num
   instanced(scene,new THREE.BoxGeometry(),new THREE.MeshStandardMaterial({color:'#3c5e4e',roughness:.82}),shutters,false);
 }
 /** Dockside bollards, industrial drums, and glowing safety pylons along Neon Harbor sidewalks. */
-function addHarborStreetProps(scene:THREE.Scene,track:Track,rng:()=>number){
+function addHarborStreetProps(scene:THREE.Scene,track:Track,rng:()=>number,roadSpace:RoadSpace){
   const bollards:THREE.Matrix4[]=[],drums:THREE.Matrix4[]=[],drumColors:THREE.Color[]=[],pylons:THREE.Matrix4[]=[],pylonColors:THREE.Color[]=[];
   const half=track.width/2;
   const drumPalette=['#266c86','#b84c2b','#354a5a','#c88d2c'];
@@ -841,14 +841,19 @@ function addHarborStreetProps(scene:THREE.Scene,track:Track,rng:()=>number){
     const s=track.sample(d);
     for(const side of [-1,1]){
       const ext=side*track.forkOffset(d)*(track.shortcut?.side===side?1:0);
-      const lane=side*(half+2.15)+ext;
+      const lane=side*(half+2.5)+ext;
+      const bx=s.position.x+s.right.x*lane,bz=s.position.z+s.right.z*lane;
+      if(!roadSpace.clear(bx,bz,.45))continue;
       bollards.push(at(s,lane,.52,new THREE.Vector3(.22,.82,.22)));
       pylons.push(at(s,lane,.92,new THREE.Vector3(.16,.14,.16)));
       pylonColors.push(new THREE.Color(streetLightColor(d)));
       if(rng()<.36){
-        const cluster=side*(half+2.75)+ext;
-        drums.push(at(s,cluster,.58,new THREE.Vector3(.58,.86,.58),(rng()-.5)*4));
-        drumColors.push(new THREE.Color(drumPalette[Math.floor(rng()*drumPalette.length)]));
+        const cluster=side*(half+3.2)+ext;
+        const dx=s.position.x+s.right.x*cluster,dz=s.position.z+s.right.z*cluster;
+        if(roadSpace.clear(dx,dz,.65)){
+          drums.push(at(s,cluster,.58,new THREE.Vector3(.58,.86,.58),(rng()-.5)*4));
+          drumColors.push(new THREE.Color(drumPalette[Math.floor(rng()*drumPalette.length)]));
+        }
       }
     }
   }

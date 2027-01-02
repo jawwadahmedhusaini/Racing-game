@@ -64,7 +64,7 @@ function buildRivalLOD(source:CarModel){
     lod.userData.batchAO=true;
     far.name='rival-trim';far.receiveShadow=true;
     merged.computeBoundingBox();merged.computeBoundingSphere();
-    near.add(...parts);lod.addLevel(near);lod.addLevel(far,18,.15);
+    near.add(...parts);lod.addLevel(near);lod.addLevel(far,52,.15);
     parent.add(lod);
   }
   return group;
@@ -147,20 +147,31 @@ function buildCar(spec:CarSpec,template:THREE.Group,color=spec.color,racing=fals
     // Orion also uses its alloy material on the exhaust. A wheel accent should leave the body trim alone.
     const copies=wheelIndex>=0&&source.name==='Rim2'?wheelMaterials:materials;
     let mat=copies.get(source) as THREE.MeshPhysicalMaterial|undefined;
-    if(!mat){mat=source.clone() as THREE.MeshPhysicalMaterial;copies.set(source,mat);mat.vertexColors=false;mat.envMapIntensity=1.15;mat.aoMapIntensity=.78;
+    if(!mat){mat=source.clone() as THREE.MeshPhysicalMaterial;copies.set(source,mat);mat.vertexColors=false;mat.envMapIntensity=1.08;mat.aoMapIntensity=.78;
+      for(const tex of [mat.map,mat.normalMap,mat.roughnessMap,mat.metalnessMap,mat.aoMap,mat.emissiveMap]){
+        if(tex){tex.anisotropy=16;tex.needsUpdate=true;}
+      }
       if(source.name.startsWith('Paint 1')){
-        mat.color.set(color);mat.metalness=.56;mat.roughness=.20;mat.clearcoat=1;mat.clearcoatRoughness=.045;
-        mat.envMapIntensity=1.48;mat.normalScale?.setScalar(.065);
+        const hasLiveryMap=!!mat.map;
+        mat.color.set(color);
+        if(hasLiveryMap){
+          mat.metalness=.28;mat.roughness=.26;mat.clearcoat=.85;mat.clearcoatRoughness=.08;
+          mat.envMapIntensity=1.05;
+        }else{
+          mat.metalness=.44;mat.roughness=.20;mat.clearcoat=.95;mat.clearcoatRoughness=.06;
+          mat.envMapIntensity=1.22;
+        }
+        if(mat.normalMap)mat.normalScale?.setScalar(.85);
         applyAutomotivePaintShader(mat);
         paint=mat;
       }
-      if(source.name==='Paint 1 BMW'){mat.metalness=.55;mat.roughness=racing?.24:.21;mat.clearcoatRoughness=.09;}
-      if(source.name.startsWith('Paint 2')){mat.color.set('#222a30');mat.metalness=.48;mat.roughness=.28;mat.clearcoat=.6;mat.clearcoatRoughness=.14;}
+      if(source.name==='Paint 1 BMW'){mat.metalness=.50;mat.roughness=racing?.24:.21;mat.clearcoatRoughness=.09;}
+      if(source.name.startsWith('Paint 2')){mat.color.set('#222a30');mat.metalness=.44;mat.roughness=.28;mat.clearcoat=.6;mat.clearcoatRoughness=.14;}
       if(source.name==='Glass'||source.name==='Vitres'){
         mat.name='Glass';
-        mat.color.set(racing?'#101d26':'#2d424e');mat.metalness=.26;mat.roughness=.035;mat.transmission=0;
+        mat.color.set(racing?'#101d26':'#2d424e');mat.metalness=.22;mat.roughness=.04;mat.transmission=0;
         mat.transparent=true;mat.opacity=racing ? .78 : spec.id==='orion-r' ? .62 : .68;
-        mat.depthWrite=false;mat.envMapIntensity=1.95;mat.clearcoat=1;mat.clearcoatRoughness=.03;mat.aoMap=null;mat.normalMap=null;
+        mat.depthWrite=false;mat.envMapIntensity=1.65;mat.clearcoat=1;mat.clearcoatRoughness=.03;mat.aoMap=null;mat.normalMap=null;
       }
       if(!spec.asset&&spec.id==='bmw-m3'&&source.name==='Glass'){
         mat.color.set(racing?'#162028':'#3d505a');mat.metalness=.18;mat.roughness=.06;mat.opacity=racing?.80:.66;

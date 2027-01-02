@@ -39,7 +39,7 @@ if has_alpha or sys.argv[4] == '0':
     im.convert('RGBA' if has_alpha else 'RGB').save(sys.argv[2], format='PNG', optimize=True)
     print('image/png')
 else:
-    im.convert('RGB').save(sys.argv[2], format='JPEG', quality=86, optimize=True)
+    im.convert('RGB').save(sys.argv[2], format='JPEG', quality=85, subsampling=0, optimize=True)
     print('image/jpeg')
 `;
   const outMime = execFileSync('python3', ['-c', py, inFile, outFile, String(maxSize), preferJpeg ? '1' : '0'], {encoding: 'utf8'}).trim();
@@ -193,8 +193,8 @@ function simplifyChunk(chunk, ratio, isLod = false) {
   if (ratio >= 0.99 || chunk.indices.length < 180) return chunk;
   const targetCount = Math.max(60, Math.floor((chunk.indices.length * ratio) / 3) * 3);
   const [simplified] = isLod
-    ? MeshoptSimplifier.simplify(chunk.indices, chunk.positions, 3, targetCount, 0.12)
-    : MeshoptSimplifier.simplify(chunk.indices, chunk.positions, 3, targetCount, 0.035, ['LockBorder']);
+    ? MeshoptSimplifier.simplify(chunk.indices, chunk.positions, 3, targetCount, 0.06)
+    : MeshoptSimplifier.simplify(chunk.indices, chunk.positions, 3, targetCount, 0.012, ['LockBorder']);
   if (!simplified || simplified.length < 12) return chunk;
   // Compact used vertices.
   const remap = new Int32Array(chunk.positions.length / 3).fill(-1);
@@ -244,7 +244,7 @@ function copyMaterial(outDoc, srcMat, canonicalName, texCache, maxTexSize, isLod
     if (!srcTex) return null;
     const img = srcTex.getImage();
     if (!img || img.byteLength === 0) return null;
-    const texCap = isLod ? Math.min(maxTexSize, 256) : isInterior ? Math.min(maxTexSize, 512) : maxTexSize;
+    const texCap = isLod ? Math.min(maxTexSize, 512) : isInterior ? Math.min(maxTexSize, 512) : isColor ? maxTexSize : Math.min(maxTexSize, 1024);
     const key = `${srcTex.getName()}:${img.byteLength}:${texCap}:${isColor ? 1 : 0}`;
     if (texCache.has(key)) return texCache.get(key);
     const {bytes, mimeType} = resizeImageBuffer(img, srcTex.getMimeType() || 'image/png', texCap, true);
@@ -417,8 +417,8 @@ async function processCar(cfg) {
   const rawTris = entries.reduce((sum, e) => sum + e.chunk.indices.length / 3, 0);
 
   for (const variant of [
-    {suffix: '', targetTris: cfg.heroTris, maxTex: 1024, isLod: false},
-    {suffix: '-lod', targetTris: cfg.lodTris, maxTex: 256, isLod: true},
+    {suffix: '', targetTris: cfg.heroTris, maxTex: 2048, isLod: false},
+    {suffix: '-lod', targetTris: cfg.lodTris, maxTex: 512, isLod: true},
   ]) {
     const ratio = Math.min(1, variant.targetTris / Math.max(1, rawTris));
     const outDoc = new Document();
@@ -589,44 +589,46 @@ await processCar({
   },
 });
 
-await processProp({
-  id: 'harbor-gantry-crane',
-  input: '/tmp/v6-stage1-extract/gantry_portica/scene.gltf',
-  targetHeight: 22.0,
-  maxTex: 1024,
-  tuneMaterial: mat => {
-    mat.setRoughnessFactor(0.55);
-    mat.setMetallicFactor(0.55);
-  },
-});
+if (!process.argv.includes('--cars-only')) {
+  await processProp({
+    id: 'harbor-gantry-crane',
+    input: '/tmp/v6-stage1-extract/gantry_portica/scene.gltf',
+    targetHeight: 22.0,
+    maxTex: 1024,
+    tuneMaterial: mat => {
+      mat.setRoughnessFactor(0.55);
+      mat.setMetallicFactor(0.55);
+    },
+  });
 
-await processProp({
-  id: 'harbor-madison-tower',
-  input: '/tmp/v6-stage1-extract/383_madison_avenue/scene.gltf',
-  targetHeight: 112.0,
-  maxTex: 1024,
-  mapMaterial: name => {
-    if (name === 'color_2063007') return 'Madison_Glass';
-    if (name === 'color_4693649') return 'Madison_Steel';
-    return 'Madison_Stone';
-  },
-  tuneMaterial: (mat, name) => {
-    if (name === 'Madison_Glass') {
-      mat.setBaseColorFactor([0.14, 0.24, 0.34, 1]);
-      mat.setRoughnessFactor(0.18);
-      mat.setMetallicFactor(0.62);
-      mat.setEmissiveFactor([0.55, 0.72, 0.85]);
-    } else if (name === 'Madison_Steel') {
-      mat.setBaseColorFactor([0.16, 0.20, 0.24, 1]);
-      mat.setRoughnessFactor(0.38);
-      mat.setMetallicFactor(0.68);
-    } else {
-      mat.setBaseColorFactor([0.36, 0.38, 0.40, 1]);
-      mat.setRoughnessFactor(0.76);
-      mat.setMetallicFactor(0.12);
-    }
-  },
-});
+  await processProp({
+    id: 'harbor-madison-tower',
+    input: '/tmp/v6-stage1-extract/383_madison_avenue/scene.gltf',
+    targetHeight: 112.0,
+    maxTex: 1024,
+    mapMaterial: name => {
+      if (name === 'color_2063007') return 'Madison_Glass';
+      if (name === 'color_4693649') return 'Madison_Steel';
+      return 'Madison_Stone';
+    },
+    tuneMaterial: (mat, name) => {
+      if (name === 'Madison_Glass') {
+        mat.setBaseColorFactor([0.14, 0.24, 0.34, 1]);
+        mat.setRoughnessFactor(0.18);
+        mat.setMetallicFactor(0.62);
+        mat.setEmissiveFactor([0.55, 0.72, 0.85]);
+      } else if (name === 'Madison_Steel') {
+        mat.setBaseColorFactor([0.16, 0.20, 0.24, 1]);
+        mat.setRoughnessFactor(0.38);
+        mat.setMetallicFactor(0.68);
+      } else {
+        mat.setBaseColorFactor([0.36, 0.38, 0.40, 1]);
+        mat.setRoughnessFactor(0.76);
+        mat.setMetallicFactor(0.12);
+      }
+    },
+  });
+}
 
 rmSync(tmpDir, {recursive: true, force: true});
 console.log('\nALL STAGE 1 ASSETS BUILT SUCCESSFULLY!');

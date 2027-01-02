@@ -196,12 +196,13 @@ export class InputSystem {
     if(digital!==0){
       const sens=Math.max(.65,Math.min(1.4,settings.steeringSensitivity));
       const reversing=this.digitalSteer*digital<0;
-      const rate=(reversing?14.5:7.2)*sens;
-      const next=this.digitalSteer+Math.sign(digital-this.digitalSteer)*Math.min(Math.abs(digital-this.digitalSteer),rate*dt);
+      const base=Math.abs(this.digitalSteer)<.08||reversing?digital*.38:this.digitalSteer;
+      const rate=(reversing?22:13.5)*sens;
+      const next=base+Math.sign(digital-base)*Math.min(Math.abs(digital-base),rate*dt);
       if(consume)this.digitalSteer=next;
       steer=Math.max(-1,Math.min(1,next));
     }else{
-      const decayed=Math.abs(this.digitalSteer)<.015?0:this.digitalSteer*Math.exp(-dt*14);
+      const decayed=Math.abs(this.digitalSteer)<.02?0:this.digitalSteer*Math.exp(-dt*20);
       if(consume)this.digitalSteer=decayed;
       const rawAnalog=analog||tilt;
       steer=rawAnalog?Math.sign(rawAnalog)*range(Math.abs(rawAnalog)*settings.steeringSensitivity):decayed;

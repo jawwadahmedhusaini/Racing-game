@@ -39,7 +39,7 @@ if has_alpha or sys.argv[4] == '0':
     im.convert('RGBA' if has_alpha else 'RGB').save(sys.argv[2], format='PNG', optimize=True)
     print('image/png')
 else:
-    im.convert('RGB').save(sys.argv[2], format='JPEG', quality=86, optimize=True)
+    im.convert('RGB').save(sys.argv[2], format='JPEG', quality=85, subsampling=0, optimize=True)
     print('image/jpeg')
 `;
   const outMime = execFileSync('python3', ['-c', py, inFile, outFile, String(maxSize), preferJpeg ? '1' : '0'], {encoding: 'utf8'}).trim();
@@ -286,11 +286,11 @@ function simplifyChunk(chunk, ratio, isLod = false, maxErr = null, weldGrid = 0)
   const src = weldGrid > 0 ? weldChunk(chunk, weldGrid) : chunk;
   const targetCount = Math.max(60, Math.floor((src.indices.length * ratio) / 3) * 3);
   if (targetCount >= src.indices.length) return src;
-  const err = maxErr ?? (isLod ? 0.2 : 0.06);
+  const err = maxErr ?? (isLod ? 0.12 : 0.018);
   let [simplified] = MeshoptSimplifier.simplify(src.indices, src.positions, 3, targetCount, err);
   if ((!simplified || simplified.length > targetCount * 1.6) && (isLod || src.indices.length > 36000)) {
     try {
-      const [sloppy] = MeshoptSimplifier.simplifySloppy(src.indices, src.positions, 3, targetCount, isLod ? 0.25 : 0.04);
+      const [sloppy] = MeshoptSimplifier.simplifySloppy(src.indices, src.positions, 3, targetCount, isLod ? 0.18 : 0.025);
       if (sloppy && sloppy.length >= 12 && (!simplified || sloppy.length < simplified.length)) {
         simplified = sloppy;
       }
@@ -320,7 +320,7 @@ function copyMaterial(outDoc, srcMat, canonicalName, texCache, maxTexSize, isLod
     if (!srcTex) return null;
     const img = srcTex.getImage();
     if (!img || img.byteLength === 0) return null;
-    const texCap = isLod ? Math.min(maxTexSize, 256) : isInterior ? Math.min(maxTexSize, 512) : maxTexSize;
+    const texCap = isLod ? Math.min(maxTexSize, 512) : isInterior ? Math.min(maxTexSize, 1024) : maxTexSize;
     const key = `${srcTex.getName()}:${img.byteLength}:${texCap}:${isColor ? 1 : 0}`;
     if (texCache.has(key)) return texCache.get(key);
     const {bytes, mimeType} = resizeImageBuffer(img, srcTex.getMimeType() || 'image/png', texCap, true);
@@ -487,8 +487,8 @@ async function processCar(cfg) {
   const rawTris = entries.reduce((sum, e) => sum + e.chunk.indices.length / 3, 0);
 
   for (const variant of [
-    {suffix: '', targetTris: cfg.heroTris, maxTex: 1024, isLod: false},
-    {suffix: '-lod', targetTris: cfg.lodTris, maxTex: 256, isLod: true},
+    {suffix: '', targetTris: cfg.heroTris, maxTex: 2048, isLod: false},
+    {suffix: '-lod', targetTris: cfg.lodTris, maxTex: 512, isLod: true},
   ]) {
     const ratio = Math.min(1, variant.targetTris / Math.max(1, rawTris));
     const outDoc = new Document();
@@ -674,7 +674,9 @@ await processCar({
 });
 
 // 4. Red Mesa Desert Cliff
-await processDesertCliff();
+if (!process.argv.includes('--cars-only')) {
+  await processDesertCliff();
+}
 
 rmSync(tmpDir, {recursive: true, force: true});
 console.log('\nStage 2 asset preparation complete.');

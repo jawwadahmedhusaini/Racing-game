@@ -175,11 +175,11 @@ export class RaceSimulation {
       }
     }
     // Broadphase for seven cars: physical separation and speed exchange on close contact.
-    for(let pass=0;pass<3;pass++){
+    for(let pass=0;pass<4;pass++){
     for(let i=0;i<this.drivers.length;i++)for(let j=i+1;j<this.drivers.length;j++) {
       const a=this.drivers[i],b=this.drivers[j];if(a.eliminated||b.eliminated||a.finishTime!==null||b.finishTime!==null||Math.abs(a.airborne+a.rampLift-b.airborne-b.rampLift)>1)continue;
       if(a.handling.wreck>0||b.handling.wreck>0)continue;
-      if(Math.abs(a.lateral-b.lateral)>6||Math.abs(raceGap(a.distance,b.distance,this.track.length))>6)continue;
+      if(Math.abs(a.lateral-b.lateral)>6.4||Math.abs(raceGap(a.distance,b.distance,this.track.length))>6.4)continue;
       const aYaw=this.track.sample(a.distance).yaw,bYaw=this.track.sample(b.distance).yaw,roadTurn=angleDelta(aYaw,bYaw);
       const contact=contactOffset(a,b,this.track.length,roadTurn);
       if(contact){

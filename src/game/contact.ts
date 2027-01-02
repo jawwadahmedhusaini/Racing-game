@@ -92,7 +92,9 @@ export function resolveContactSpeed(a:Driver,b:Driver,normal:{x:number;z:number;
   const armA=point.x*nz-point.z*nx,armB=(point.x-dx)*nz-(point.z-dz)*nx,ia=inertia(a),ib=inertia(b);
   const av=velocity(a),bv=velocity(b,roadTurn),closing=(av.x-bv.x)*nx+(av.z-bv.z)*nz+armA*a.impactYaw-armB*b.impactYaw;
   if(closing>=0)return 0;
-  const force=-closing/(2+armA*armA/ia+armB*armB/ib);
+  const bothMoving=groundSpeed(a)>2&&groundSpeed(b)>2;
+  const restitution=bothMoving&&closing<-2.5?.08:0;
+  const force=-(1+restitution)*closing/(2+armA*armA/ia+armB*armB/ib);
   // Subtle passive metallic rubbing friction along the contact tangent (mu = 0.10).
   const relTangent=(av.x-bv.x)*tx+(av.z-bv.z)*tz;
   const maxFriction=.10*force;
@@ -109,7 +111,7 @@ export function resolveContactSpeed(a:Driver,b:Driver,normal:{x:number;z:number;
 // unwrapped; physical contact must wrap at the start line, including lapped cars.
 export function contactOffset(a:Driver,b:Driver,trackLength:number,roadTurn=0){
   const dx=a.lateral-b.lateral,dz=((a.distance-b.distance+trackLength/2)%trackLength+trackLength)%trackLength-trackLength/2;
-  if(Math.abs(dx)>6||Math.abs(dz)>6)return null;
+  if(Math.abs(dx)>6.4||Math.abs(dz)>6.4)return null;
   const box=(d:Driver,heading:number)=>{const c=Math.cos(heading),s=Math.sin(heading);return {axes:[{x:c,z:s},{x:-s,z:c}],...footprint(d)};};
   const aa=box(a,a.heading),bb=box(b,b.heading+roadTurn);
   let depth=Infinity,normal={x:0,z:0};
@@ -119,5 +121,5 @@ export function contactOffset(a:Driver,b:Driver,trackLength:number,roadTurn=0){
     if(overlap<=0)return null;
     if(overlap<depth){depth=overlap;const sign=separation>=0?1:-1;normal={x:axis.x*sign,z:axis.z*sign};}
   }
-  return {x:normal.x*(depth+.01)*.5,z:normal.z*(depth+.01)*.5,dz};
+  return {x:normal.x*(depth+.025)*.5,z:normal.z*(depth+.025)*.5,dz};
 }

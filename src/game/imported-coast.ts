@@ -48,26 +48,32 @@ export async function addImportedCoastalCliffs(
     });
   };
 
-  // Frame Costa Aurelia's uphill cliff cuts and coastal headlands with generous road clearance.
+  const templateBox=new THREE.Box3().setFromObject(template);
+  const templateSize=templateBox.getSize(new THREE.Vector3());
+  const templateRadius=Math.hypot(templateSize.x*.5,templateSize.z*.5);
+
+  // Frame Costa Aurelia's uphill cliff cuts with strict full-footprint road clearance.
   const placements:[number,number,number,number,number][]=[
-    [.11, -1, 36, 1.35, 0.4],
-    [.23, -1, 38, 1.55, 2.1],
-    [.36,  1, 36, 1.40, 3.8],
-    [.49, -1, 37, 1.50, 1.2],
-    [.64, -1, 38, 1.45, 4.9],
-    [.82, -1, 36, 1.30, 2.9],
+    [.11, -1, 46, 0.24, 0.4],
+    [.23, -1, 50, 0.28, 2.1],
+    [.36, -1, 48, 0.25, 3.8],
+    [.49, -1, 52, 0.28, 1.2],
+    [.64, -1, 50, 0.26, 4.9],
+    [.82, -1, 46, 0.24, 2.9],
   ];
   let placed=0;
   for(const [fraction,side,offset,scale,yawOffset] of placements){
     const s=track.sample(fraction*track.length);
     if(s.position.x>120)continue;
-    const p=s.position.clone().addScaledVector(s.right,side*offset);
-    if(!space.reserve('coastal-cliff',p.x,p.z,13*scale))continue;
-    p.y=groundHeight(p.x,p.z)-2.6;
+    const radius=templateRadius*scale+6;
+    const dist=Math.max(offset,radius+14);
+    const p=s.position.clone().addScaledVector(s.right,side*dist);
+    if(!space.reserve('coastal-cliff',p.x,p.z,radius))continue;
+    p.y=groundHeight(p.x,p.z)-1.8;
     const transform=new THREE.Matrix4().compose(
       p,
       new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),s.yaw+yawOffset),
-      new THREE.Vector3(scale*1.15,scale,scale*1.15),
+      new THREE.Vector3(scale,scale*1.65,scale),
     );
     stamp(transform);
     placed++;

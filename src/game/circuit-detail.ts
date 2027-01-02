@@ -49,17 +49,17 @@ export function addCircuitDetail(scene:THREE.Scene,track:Track,space:RoadSpace,h
       }
     }
   }
-  // 3D FIA red/white striped apex rumble curbs along real corner inside/outside edges.
+  // 3D FIA red/white striped apex rumble curbs flush along flat corner edges (clear of forks/ramps/steep slopes).
   for(let d=12,idx=0;d<track.length-12;d+=2.6,idx++){
     const s=track.sample(d);
-    if(Math.abs(s.curvature)<.0042)continue;
-    if(track.ramps.some(r=>Math.abs(d-track.length*r.fraction)<r.length+8))continue;
+    if(Math.abs(s.curvature)<.0048||Math.abs(s.tangent.y)>.045||track.forkOffset(d)>0)continue;
+    if(track.ramps.some(r=>Math.abs(d-track.length*r.fraction)<r.length+10))continue;
     const inSide=s.curvature>0?1:-1;
     const bounds=track.roadBounds(d);
-    const edge=inSide>0?bounds.right-.42:bounds.left+.42;
+    const edge=inSide>0?bounds.right-.38:bounds.left+.38;
     const pos=s.position.clone().addScaledVector(s.right,edge);
-    pos.y+=.048;
-    block(pos,s.yaw,0,0,0,.78,.065,2.52,idx%2===0?curbRed:curbWhite);
+    pos.y+=.024;
+    block(pos,s.yaw,0,0,0,.72,.032,2.48,idx%2===0?curbRed:curbWhite);
   }
   // Tall fabric banners leave the road and all starting-grid sightlines clear.
   const bannerMats={
